@@ -2,7 +2,9 @@
 return [
     'ctrl' => [
         'title' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person',
-        'label' => 'label_name',
+        'label' => 'birth_name',
+        'label_alt' => 'first_name, birth_name, birth_year, birth_month, birth_day',
+        'label_userFunc' => \KBM\Genealogy\UserFuncs\LabelsUserFunc::class . '->getPersonLabels',
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
         'cruser_id' => 'cruser_id',
@@ -29,8 +31,7 @@ return [
             image_caption,
             image_titletext,
             image_alttext,
-            email,
-            label_name',
+            email,',
         'typeicon_classes' => [
             'default' => 'gy-person-icon',
         ],
@@ -71,7 +72,6 @@ return [
                 image_titletext, 
                 image_alttext, 
                 email, 
-                label_name, 
                 birth_name, 
                 first_name, 
                 father, 
@@ -715,18 +715,6 @@ return [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.email',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.email.description',
-            'config' => [
-                'type' => 'text',
-                'cols' => 40,
-                'rows' => 15,
-                'eval' => 'trim',
-                'default' => ''
-            ]
-        ],
-        'label_name' => [
-            'exclude' => true,
-            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.label_name',
-            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.label_name.description',
             'config' => [
                 'type' => 'text',
                 'cols' => 40,

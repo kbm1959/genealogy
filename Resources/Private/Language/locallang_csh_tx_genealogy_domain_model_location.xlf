@@ -9,9 +9,6 @@
 			<trans-unit id="zip.description" resname="zip.description">
 				<source>zip</source>
 			</trans-unit>
-			<trans-unit id="label_name.description" resname="label_name.description">
-				<source>labelName</source>
-			</trans-unit>
 			<trans-unit id="lo_comment.description" resname="lo_comment.description">
 				<source>loComment</source>
 			</trans-unit>

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace KBM\Genealogy\Domain\Model;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
+use SJBR\StaticInfoTables\Domain\Model\Country; // for countries
+use SJBR\StaticInfoTables\Domain\Model\CountryZone; // for zones/regions
 
 /**
  * This file is part of the "Genealogical Table" Extension for TYPO3 CMS.
@@ -72,17 +74,18 @@ class Location extends AbstractEntity
     /**
      * country
      *
-     * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Statictables>
-     * @TYPO3\CMS\Extbase\Annotation\ORM\Cascade("remove")
+     * @var ?Country
+     * @see \SJBR\StaticInfoTables\Domain\Model\Country
      */
-    protected $country = null;
+    protected ?Country $country = null;
 
     /**
      * select region in country
      *
-     * @var \KBM\Genealogy\Domain\Model\Statictables
+     * @var ?CountryZone
+     * @see \SJBR\StaticInfoTables\Domain\Model\CountryZone
      */
-    protected $region = null;
+    protected ?CountryZone $region = null;
 
     /**
      * Returns the city
@@ -211,56 +214,11 @@ class Location extends AbstractEntity
     }
 
     /**
-     * __construct
-     */
-    public function __construct()
-    {
-
-        // Do not remove the next line: It would break the functionality
-        $this->initializeObject();
-    }
-
-    /**
-     * Initializes all ObjectStorage properties when model is reconstructed from DB (where __construct is not called)
-     * Do not modify this method!
-     * It will be rewritten on each save in the extension builder
-     * You may modify the constructor of this class instead
-     *
-     * @return void
-     */
-    public function initializeObject() : void
-    {
-        $this->country = $this->country ?: new \TYPO3\CMS\Extbase\Persistence\ObjectStorage();
-    }
-
-    /**
-     * Adds a Statictables
-     *
-     * @param \KBM\Genealogy\Domain\Model\Statictables $country
-     * @return void
-     */
-    public function addCountry(\KBM\Genealogy\Domain\Model\Statictables $country) : void
-    {
-        $this->country->attach($country);
-    }
-
-    /**
-     * Removes a Statictables
-     *
-     * @param \KBM\Genealogy\Domain\Model\Statictables $countryToRemove The Statictables to be removed
-     * @return void
-     */
-    public function removeCountry(\KBM\Genealogy\Domain\Model\Statictables $countryToRemove) : void
-    {
-        $this->country->detach($countryToRemove);
-    }
-
-    /**
      * Returns the country
      *
-     * @return \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Statictables>
+     * @return ?Country
      */
-    public function getCountry() : \TYPO3\CMS\Extbase\Persistence\ObjectStorage
+    public function getCountry() : ?Country 
     {
         return $this->country;
     }
@@ -268,10 +226,10 @@ class Location extends AbstractEntity
     /**
      * Sets the country
      *
-     * @param \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Statictables> $country
+     * @param ?Country $country
      * @return void
      */
-    public function setCountry(\TYPO3\CMS\Extbase\Persistence\ObjectStorage $country) : void
+    public function setCountry(?Country $country) : void
     {
         $this->country = $country;
     }
@@ -302,7 +260,7 @@ class Location extends AbstractEntity
      *
      * @return \KBM\Genealogy\Domain\Model\Statictables
      */
-    public function getRegion()
+    public function getRegion() : ?CountryZone
     {
         return $this->region;
     }
@@ -313,7 +271,7 @@ class Location extends AbstractEntity
      * @param \KBM\Genealogy\Domain\Model\Statictables $region
      * @return void
      */
-    public function setRegion(\KBM\Genealogy\Domain\Model\Statictables $region)
+    public function setRegion(?CountryZone $region) : void
     {
         $this->region = $region;
     }

@@ -54,7 +54,6 @@ Otherwise your changes will be overwritten the next time you save the extension 
             <th><f:translate key="tx_genealogy_domain_model_person.image_titletext" /></th>
             <th><f:translate key="tx_genealogy_domain_model_person.image_alttext" /></th>
             <th><f:translate key="tx_genealogy_domain_model_person.email" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.label_name" /></th>
             <th></th>
             <th></th>
         </tr>
@@ -97,13 +96,10 @@ Otherwise your changes will be overwritten the next time you save the extension 
                 <td>{person.imageTitletext}</td>
                 <td>{person.imageAlttext}</td>
                 <td>{person.email}</td>
-                <td>{person.labelName}</td>
                 <td><f:link.action action="edit" arguments="{person : person}">Edit</f:link.action></td>
                 <td><f:link.action action="delete" arguments="{person : person}">Delete</f:link.action></td>
             </tr>
-<!--            
-            <f:debug>{person.image}</f:debug>
--->            
+       
         </f:for>
     </table>
 

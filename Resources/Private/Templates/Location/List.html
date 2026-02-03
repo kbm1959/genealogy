@@ -4,7 +4,6 @@
 This template is responsible for creating a table of domain objects.
 
 <f:section name="content">
-<f:debug title="Debug">{_all}</f:debug>
     <h1>Listing for Location</h1>
 
     <f:flashMessages />
@@ -13,25 +12,29 @@ This template is responsible for creating a table of domain objects.
         <tr>
             <th><f:translate key="tx_genealogy_domain_model_location.city" /></th>
             <th><f:translate key="tx_genealogy_domain_model_location.zip" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_location.label_name" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_location.lo_comment" /></th>
             <th><f:translate key="tx_genealogy_domain_model_location.longitude" /></th>
             <th><f:translate key="tx_genealogy_domain_model_location.latitude" /></th>
             <th><f:translate key="tx_genealogy_domain_model_location.location_link" /></th>
-            <th></th>
+            <th><f:translate key="tx_genealogy_domain_model_location.country" /></th>
+            <th><f:translate key="tx_genealogy_domain_model_location.region" /></th>
+            <th><f:translate key="tx_genealogy_domain_model_location.lo_comment" /></th>
             <th></th>
         </tr>
         <f:for each="{locations}" as="location">
             <tr>
-                <td><f:link.action action="show" arguments="{location : location}">{location.city}</f:link.action></td>
-                <td><f:link.action action="show" arguments="{location : location}">{location.zip}</f:link.action></td>
-                <td><f:link.action action="show" arguments="{location : location}">{location.labelName}</f:link.action></td>
-                <td><f:link.action action="show" arguments="{location : location}">{location.loComment}</f:link.action></td>
-                <td><f:link.action action="show" arguments="{location : location}">{location.longitude}</f:link.action></td>
-                <td><f:link.action action="show" arguments="{location : location}">{location.latitude}</f:link.action></td>
-                <td><f:link.action action="show" arguments="{location : location}">{location.locationLink}</f:link.action></td>
+                <td>{location.city}</td>
+                <td>{location.zip}</td>
+                <td>{location.longitude}</td>
+                <td>{location.latitude}</td>
+                <td>{location.locationLink}</td>
+                <td>{location.country.shortNameLocal} ({location.country.isoCodeA2})</td>
+                <td>
+                    <f:if condition="{location.region}">
+                        , {location.region.localName} ({location.region.isoCode})
+                    </f:if>
+                </td>
+                <td>{location.loComment}</td>
                 <td><f:link.action action="edit" arguments="{location : location}">Edit</f:link.action></td>
-                <td><f:link.action action="delete" arguments="{location : location}">Delete</f:link.action></td>
             </tr>
         </f:for>
     </table>

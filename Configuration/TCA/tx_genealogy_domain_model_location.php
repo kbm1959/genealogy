@@ -3,6 +3,8 @@ return [
     'ctrl' => [
         'title' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_location',
         'label' => 'city',
+        'label_alt' => 'zip, country, region',
+        'label_userFunc' => \KBM\Genealogy\UserFuncs\LabelsUserFunc::class . '->getLocationLabels',
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
         'cruser_id' => 'cruser_id',
@@ -17,27 +19,20 @@ return [
             'endtime' => 'endtime',
         ],
         'searchFields' => 'city,label_name,lo_comment,longitude,latitude,location_link',
-        'iconfile' => 'EXT:genealogy/Resources/Public/Icons/tx_genealogy_domain_model_location.gif'
+        'typeicon_classes' => [
+            'default' => 'gy-location-icon',
+        ],
     ],
     'types' => [
         '1' => ['showitem' => 
             'city, 
             zip, 
-            label_name, 
             lo_comment, 
             longitude, 
             latitude, 
             location_link, 
             country, 
-            region, 
-            --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:language, 
-            sys_language_uid, 
-            l10n_parent, 
-            l10n_diffsource, 
-            --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access, 
-            hidden, 
-            starttime, 
-            endtime'
+            region'
         ],
     ],
     'columns' => [
@@ -134,17 +129,6 @@ return [
                 'default' => 0
             ]
         ],
-        'label_name' => [
-            'exclude' => true,
-            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_location.label_name',
-            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_location.label_name.description',
-            'config' => [
-                'type' => 'input',
-                'size' => 30,
-                'eval' => 'trim',
-                'default' => ''
-            ],
-        ],
         'lo_comment' => [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_location.lo_comment',
@@ -194,26 +178,14 @@ return [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_location.country',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_location.country.description',
             'config' => [
-                'type' => 'select',
-                'renderType' => 'selectSingle',
+                'type' => 'group',
+                'allowed' => 'static_countries',
+                'relationship' => 'manyToOne',
                 'foreign_table' => 'static_countries',
                 'foreign_table_where' => "ORDER BY static_countries.cn_short_en",
-                'default' => 0,
+                'default' => 54,
                 'size' => 1,
-                'autoSizeMax' => 30,
-                'maxitems' => 9999,
-                'multiple' => 0,
-                'fieldControl' => [
-                    'editPopup' => [
-                        'disabled' => false,
-                    ],
-                    'addRecord' => [
-                        'disabled' => false,
-                    ],
-                    'listModule' => [
-                        'disabled' => true,
-                    ],
-                ],
+                'minitems' => 0,
             ],
 
         ],
@@ -222,29 +194,52 @@ return [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_location.region',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_location.region.description',
             'config' => [
-                'type' => 'select',
-                'renderType' => 'selectSingle',
+                'type' => 'group',
+                'allowed' => 'static_country_zones',
                 'foreign_table' => 'static_country_zones',
                 'foreign_table_where' => "AND static_country_zones.zn_country_iso_nr = (SELECT cn_iso_nr from static_countries WHERE static_countries.uid = ###REC_FIELD_country###) ORDER BY static_country_zones.zn_code",
-                'default' => 0,
+                'default' => 89,
                 'size' => 1,
-                'autoSizeMax' => 30,
-                'maxitems' => 1,
-                'multiple' => 0,
-                'fieldControl' => [
-                    'editPopup' => [
-                        'disabled' => false,
-                    ],
-                    'addRecord' => [
-                        'disabled' => false,
-                    ],
-                    'listModule' => [
-                        'disabled' => true,
-                    ],
-                ],
+                'minitems' => 0,    
             ],
-            
         ],
     
     ],
+    'palettes' => [
+        'addressRow1' => [
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:location.palette.addressRow1',
+            'showitem' => 'zip, city',
+        ],
+        'addressRow2' => [
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:location.palette.addressRow2',
+            'showitem' => 'country, region',
+        ],
+        'addressRow3' => [
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:location.palette.addressRow3',
+            'showitem' => 'lo_comment',
+        ],
+        'coordinates' => [
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:location.palette.coordinates',
+            'showitem' => 'longitude, latitude',
+        ],
+        'link' => [
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:location.palette.link',
+            'showitem' => 'location_link',
+        ],
+],
+
+    'types' => [
+        '1' => [
+            'showitem' => '
+                --div--;LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:location.tabs.address,
+                --palette--;;addressRow1,
+                --palette--;;addressRow2,
+                --palette--;;addressRow3,
+                --div--;LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:location.tabs.references,
+                --palette--;;coordinates,
+                --palette--;;link
+            ',
+        ],
+    ],
+
 ];

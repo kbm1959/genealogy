@@ -256,8 +256,7 @@
 				<source>Birth Location</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.birth_location.description" resname="tx_genealogy_domain_model_person.birth_location.description">
-				<source>Select Birth Location
-</source>
+				<source>Select Birth Location</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.birth_source" resname="tx_genealogy_domain_model_person.birth_source">
 				<source>Birth Source</source>
@@ -759,6 +758,18 @@
 			</trans-unit>
 			<trans-unit id="tx_genealogy_person.description" resname="tx_genealogy_person.description">
 				<source>A person within the genealogical table</source>
+			</trans-unit>
+			<trans-unit id="location.tabs.address" resname="location.tabs.address">
+				<source>Address</source>
+			</trans-unit>
+			<trans-unit id="location.tabs.references" resname="location.tabs.references">
+				<source>References</source>
+			</trans-unit>
+			<trans-unit id="location.tabs.links" resname="location.tabs.links">
+				<source>Link</source>
+			</trans-unit>
+			<trans-unit id="location.tabs.coordinates" resname="location.tabs.coordinates">
+				<source>Coordinates</source>
 			</trans-unit>
 		</body>
 	</file>

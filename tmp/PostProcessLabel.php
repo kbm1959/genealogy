@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace KBM\Genealogy\Hooks;
+namespace KBM\Genealogy\UserFuncs;
 
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
 use KBM\Genealogy\Domain\Repository\PersonRepository;
-use TYPO3\CMS\Core\Utility\DebugUtility;
+/*use TYPO3\CMS\Core\Utility\DebugUtility; */
 
 /**
  * Class to build a label for genealogical person records from givenname, birthname and birthyear
@@ -33,12 +33,12 @@ class PostProcessLabel
     /**
      * @param string $status action status: new/update is relevant for us
      * @param string $table db table
-     * @param int $id record uid
+     * @param string $id record uid
      * @param array $fieldArray record
      * @param DataHandler $pObj parent object
      * @return void
      */
-    public function processDatamap_postProcessFieldArray(string $status, string $table, $id, array &$fieldArray, DataHandler $pObj): void
+    public function processDatamap_afterDatabaseOperations(string $status, string $table, string $id, array &$fieldArray, DataHandler $pObj): void
     {
         if ($table === 'tx_genealogy_domain_model_person') {
             if ($status === 'new' || $status === 'update') {
@@ -46,9 +46,9 @@ class PostProcessLabel
                 if ($person !== null) {
                     // Build a label based on givenname, birthname, and birthyear
                     $givenName = $this->processObjectStorage($person->getFirstName(), 'getGnName');
-                    DebugUtility::debug([
+                    /*DebugUtility::debug([
                         'field array' => $fieldArray,
-                    ], 'genealogy');
+                    ], 'genealogy');*/
                     $birthName = $this->processObjectStorage($person->getBirthName(), 'getSnName');
                     $birthDay = $person->getBirthDay();
                     $birthMonth = $person->getBirthMonth();
@@ -61,10 +61,15 @@ class PostProcessLabel
                     } else {
                         $formattedBirthDate = '';
                     }
-
                     $label = $birthName . ', ' . $givenName . ' (' . $formattedBirthDate . ')';
-                    $fieldArray['label_name'] = $label;
 
+                    $connectionPool = GeneralUtility::makeInstance(ConnectionPool::class);
+                    $q = $connectionPool->getQueryBuilderForTable($table);
+                    $connection = $connectionPool->getConnectionByName('Default');
+                    $updateSql = 'UPDATE '.$table.' SET label_name = "'.$label.'" WHERE uid = '. $id;
+                    $statement = $connection->executeQuery($updateSql);
+                    /**DebugUtility::debug([
+                        'statement' => $statement], 'genealogy');**/
                 }
             }
         }
@@ -78,7 +83,9 @@ class PostProcessLabel
         
         $items = [];
         foreach ($objects as $singleItem) {
-            $items[] = $singleItem->$getterMethod();
+            if (method_exists($singleItem, $getterMethod)) {
+                $items[] = $singleItem->$getterMethod();
+            }
         }
         return implode(' ', $items);
     }
