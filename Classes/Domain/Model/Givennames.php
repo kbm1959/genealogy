@@ -1,0 +1,78 @@
+<?php
+
+declare(strict_types=1);
+
+namespace KBM\Genealogy\Domain\Model;
+
+
+/**
+ * This file is part of the "Genealogical Table" Extension for TYPO3 CMS.
+ *
+ * For the full copyright and license information, please read the
+ * LICENSE.txt file that was distributed with this source code.
+ *
+ * (c) 2023 Karl Molter <kontakt@karl-molter.de>
+ */
+
+/**
+ * Givennames
+ */
+class Givennames extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
+{
+
+    /**
+     * gnName
+     *
+     * @var string
+     */
+    protected $gnName = '';
+
+    /**
+     * gnComment
+     *
+     * @var string
+     */
+    protected $gnComment = '';
+
+    /**
+     * Returns the gnName
+     *
+     * @return string
+     */
+    public function getGnName()
+    {
+        return $this->gnName;
+    }
+
+    /**
+     * Sets the gnName
+     *
+     * @param string $gnName
+     * @return void
+     */
+    public function setGnName(string $gnName)
+    {
+        $this->gnName = $gnName;
+    }
+
+    /**
+     * Returns the gnComment
+     *
+     * @return string
+     */
+    public function getGnComment()
+    {
+        return $this->gnComment;
+    }
+
+    /**
+     * Sets the gnComment
+     *
+     * @param string $gnComment
+     * @return void
+     */
+    public function setGnComment(string $gnComment)
+    {
+        $this->gnComment = $gnComment;
+    }
+}

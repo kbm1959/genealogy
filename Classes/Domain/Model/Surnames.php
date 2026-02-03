@@ -1,0 +1,78 @@
+<?php
+
+declare(strict_types=1);
+
+namespace KBM\Genealogy\Domain\Model;
+
+
+/**
+ * This file is part of the "Genealogical Table" Extension for TYPO3 CMS.
+ *
+ * For the full copyright and license information, please read the
+ * LICENSE.txt file that was distributed with this source code.
+ *
+ * (c) 2023 Karl Molter <kontakt@karl-molter.de>
+ */
+
+/**
+ * Surnames
+ */
+class Surnames extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
+{
+
+    /**
+     * snName
+     *
+     * @var string
+     */
+    protected $snName = '';
+
+    /**
+     * snComment
+     *
+     * @var string
+     */
+    protected $snComment = '';
+
+    /**
+     * Returns the snName
+     *
+     * @return string
+     */
+    public function getSnName()
+    {
+        return $this->snName;
+    }
+
+    /**
+     * Sets the snName
+     *
+     * @param string $snName
+     * @return void
+     */
+    public function setSnName(string $snName)
+    {
+        $this->snName = $snName;
+    }
+
+    /**
+     * Returns the snComment
+     *
+     * @return string
+     */
+    public function getSnComment()
+    {
+        return $this->snComment;
+    }
+
+    /**
+     * Sets the snComment
+     *
+     * @param string $snComment
+     * @return void
+     */
+    public function setSnComment(string $snComment)
+    {
+        $this->snComment = $snComment;
+    }
+}

@@ -1,0 +1,47 @@
+{
+    "name": "kbm/genealogy",
+    "type": "typo3-cms-extension",
+    "description": "A typo3 frontend extension to display a pedigree table",
+    "authors": [
+        {
+            "name": "Karl Molter",
+            "role": "Developer"
+        }
+    ],
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "typo3/cms-core": "^13.4",
+        "typo3/cms-extbase": "^13.4"
+    },
+    "require-dev": {
+        "typo3/testing-framework": "^6.9.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "KBM\\Genealogy\\": "Classes"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "KBM\\Genealogy\\Tests\\": "Tests"
+        }
+    },
+    "replace": {
+        "typo3-ter/genealogy": "self.version"
+    },
+    "config": {
+        "vendor-dir": ".Build/vendor",
+        "bin-dir": ".Build/bin"
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "TYPO3\\TestingFramework\\Composer\\ExtensionTestEnvironment::prepare"
+        ]
+    },
+    "extra": {
+        "typo3/cms": {
+            "web-dir": ".Build/Web",
+            "extension-key": "genealogy"
+        }
+    }
+}

@@ -1,0 +1,741 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" datatype="plaintext" original="EXT:genealogy/Resources/Private/Language/locallang.xlf" date="2023-12-25T14:42:49Z" product-name="genealogy">
+		<header/>
+		<body>
+			<trans-unit id="tx_genealogy_domain_model_person" resname="tx_genealogy_domain_model_person">
+				<source>Person</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.description" resname="tx_genealogy_domain_model_person.description">
+				<source>Person Record</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_day" resname="tx_genealogy_domain_model_person.birth_day">
+				<source>Birth Day</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_day.description" resname="tx_genealogy_domain_model_person.birth_day.description">
+				<source>Day Of Birth</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_month" resname="tx_genealogy_domain_model_person.birth_month">
+				<source>Birth Month</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_month.description" resname="tx_genealogy_domain_model_person.birth_month.description">
+				<source>Month Of Birth</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_year" resname="tx_genealogy_domain_model_person.birth_year">
+				<source>Birth Year</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_year.description" resname="tx_genealogy_domain_model_person.birth_year.description">
+				<source>Year Of Birth</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_precision" resname="tx_genealogy_domain_model_person.birth_precision">
+				<source>Birth Precision</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_precision.description" resname="tx_genealogy_domain_model_person.birth_precision.description">
+				<source>Birth Precision</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_day" resname="tx_genealogy_domain_model_person.death_day">
+				<source>Death Day</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_day.description" resname="tx_genealogy_domain_model_person.death_day.description">
+				<source>Death Day</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_month" resname="tx_genealogy_domain_model_person.death_month">
+				<source>Death Month</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_month.description" resname="tx_genealogy_domain_model_person.death_month.description">
+				<source>Death Month</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_year" resname="tx_genealogy_domain_model_person.death_year">
+				<source>Death Year</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_year.description" resname="tx_genealogy_domain_model_person.death_year.description">
+				<source>Death Year</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_precision" resname="tx_genealogy_domain_model_person.death_precision">
+				<source>Death Precision</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_precision.description" resname="tx_genealogy_domain_model_person.death_precision.description">
+				<source>Death Precision</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_day" resname="tx_genealogy_domain_model_person.burial_day">
+				<source>Burial Day</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_day.description" resname="tx_genealogy_domain_model_person.burial_day.description">
+				<source>Burial Day</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_month" resname="tx_genealogy_domain_model_person.burial_month">
+				<source>Burial Month</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_month.description" resname="tx_genealogy_domain_model_person.burial_month.description">
+				<source>Burial Month</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_year" resname="tx_genealogy_domain_model_person.burial_year">
+				<source>Burial Year</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_year.description" resname="tx_genealogy_domain_model_person.burial_year.description">
+				<source>Burial Year</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_precision" resname="tx_genealogy_domain_model_person.burial_precision">
+				<source>Burial Precision</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_precision.description" resname="tx_genealogy_domain_model_person.burial_precision.description">
+				<source>Burial Precision</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_day" resname="tx_genealogy_domain_model_person.baptism_day">
+				<source>Baptism Day</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_day.description" resname="tx_genealogy_domain_model_person.baptism_day.description">
+				<source>Baptism Day</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_month" resname="tx_genealogy_domain_model_person.baptism_month">
+				<source>Baptism Month</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_month.description" resname="tx_genealogy_domain_model_person.baptism_month.description">
+				<source>Baptism Month</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_year" resname="tx_genealogy_domain_model_person.baptism_year">
+				<source>Batism Year</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_year.description" resname="tx_genealogy_domain_model_person.baptism_year.description">
+				<source>Batism Year</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_precision" resname="tx_genealogy_domain_model_person.baptism_precision">
+				<source>Baptism Precision</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_precision.description" resname="tx_genealogy_domain_model_person.baptism_precision.description">
+				<source>Baptism Precision</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.comment" resname="tx_genealogy_domain_model_person.comment">
+				<source>Comment</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.comment.description" resname="tx_genealogy_domain_model_person.comment.description">
+				<source>Comment</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.address" resname="tx_genealogy_domain_model_person.address">
+				<source>Address</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.address.description" resname="tx_genealogy_domain_model_person.address.description">
+				<source>Address</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.phone" resname="tx_genealogy_domain_model_person.phone">
+				<source>Phone</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.phone.description" resname="tx_genealogy_domain_model_person.phone.description">
+				<source>Phone</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.mobile" resname="tx_genealogy_domain_model_person.mobile">
+				<source>Mobile</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.mobile.description" resname="tx_genealogy_domain_model_person.mobile.description">
+				<source>Mobile</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.address_in_use" resname="tx_genealogy_domain_model_person.address_in_use">
+				<source>Address In Use</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.address_in_use.description" resname="tx_genealogy_domain_model_person.address_in_use.description">
+				<source>Address In Use</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.gender" resname="tx_genealogy_domain_model_person.gender">
+				<source>Gender</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.gender.description" resname="tx_genealogy_domain_model_person.gender.description">
+				<source>Gender</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_reason" resname="tx_genealogy_domain_model_person.death_reason">
+				<source>Death Reason</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_reason.description" resname="tx_genealogy_domain_model_person.death_reason.description">
+				<source>Death Reason</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.education" resname="tx_genealogy_domain_model_person.education">
+				<source>Education</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.education.description" resname="tx_genealogy_domain_model_person.education.description">
+				<source>Education</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.source_general" resname="tx_genealogy_domain_model_person.source_general">
+				<source>Source General</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.source_general.description" resname="tx_genealogy_domain_model_person.source_general.description">
+				<source>Source General</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.media" resname="tx_genealogy_domain_model_person.media">
+				<source>Media</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.media.description" resname="tx_genealogy_domain_model_person.media.description">
+				<source>Media</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.media_title" resname="tx_genealogy_domain_model_person.media_title">
+				<source>Media Title</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.media_title.description" resname="tx_genealogy_domain_model_person.media_title.description">
+				<source>Media Title</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.media_poster" resname="tx_genealogy_domain_model_person.media_poster">
+				<source>Media Poster</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.media_poster.description" resname="tx_genealogy_domain_model_person.media_poster.description">
+				<source>Media Poster</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.image" resname="tx_genealogy_domain_model_person.image">
+				<source>Image</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.image.description" resname="tx_genealogy_domain_model_person.image.description">
+				<source>Image</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.image_caption" resname="tx_genealogy_domain_model_person.image_caption">
+				<source>Image Caption</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.image_caption.description" resname="tx_genealogy_domain_model_person.image_caption.description">
+				<source>Image Caption</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.image_titletext" resname="tx_genealogy_domain_model_person.image_titletext">
+				<source>Image Titletext</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.image_titletext.description" resname="tx_genealogy_domain_model_person.image_titletext.description">
+				<source>Image Titletext</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.image_alttext" resname="tx_genealogy_domain_model_person.image_alttext">
+				<source>Image Alttext</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.image_alttext.description" resname="tx_genealogy_domain_model_person.image_alttext.description">
+				<source>Image Alttext</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.email" resname="tx_genealogy_domain_model_person.email">
+				<source>Email</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.email.description" resname="tx_genealogy_domain_model_person.email.description">
+				<source>Email</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.label_name" resname="tx_genealogy_domain_model_person.label_name">
+				<source>Label Name</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.label_name.description" resname="tx_genealogy_domain_model_person.label_name.description">
+				<source>Label Name</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_name" resname="tx_genealogy_domain_model_person.birth_name">
+				<source>Birth Name</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_name.description" resname="tx_genealogy_domain_model_person.birth_name.description">
+				<source>Enter Surname Of That Person</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.first_name" resname="tx_genealogy_domain_model_person.first_name">
+				<source>First Name</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.first_name.description" resname="tx_genealogy_domain_model_person.first_name.description">
+				<source>Enter All Givennames Of That Person</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.father" resname="tx_genealogy_domain_model_person.father">
+				<source>Father</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.father.description" resname="tx_genealogy_domain_model_person.father.description">
+				<source>Select Father Of That Person</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.mother" resname="tx_genealogy_domain_model_person.mother">
+				<source>Mother</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.mother.description" resname="tx_genealogy_domain_model_person.mother.description">
+				<source>Select Mother Of That Person</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_location" resname="tx_genealogy_domain_model_person.birth_location">
+				<source>Birth Location</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_location.description" resname="tx_genealogy_domain_model_person.birth_location.description">
+				<source>Select Birth Location
+</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_source" resname="tx_genealogy_domain_model_person.birth_source">
+				<source>Birth Source</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_source.description" resname="tx_genealogy_domain_model_person.birth_source.description">
+				<source>Select Source Of Birth Information</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.profession" resname="tx_genealogy_domain_model_person.profession">
+				<source>Profession</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.profession.description" resname="tx_genealogy_domain_model_person.profession.description">
+				<source>Select Profession</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_location" resname="tx_genealogy_domain_model_person.death_location">
+				<source>Death Location</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_location.description" resname="tx_genealogy_domain_model_person.death_location.description">
+				<source>Select Profession</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_source" resname="tx_genealogy_domain_model_person.death_source">
+				<source>Death Source</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_source.description" resname="tx_genealogy_domain_model_person.death_source.description">
+				<source>Select Profession</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_location" resname="tx_genealogy_domain_model_person.burial_location">
+				<source>Burial Location</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_location.description" resname="tx_genealogy_domain_model_person.burial_location.description">
+				<source>Select Profession</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_source" resname="tx_genealogy_domain_model_person.burial_source">
+				<source>Burial Source</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_source.description" resname="tx_genealogy_domain_model_person.burial_source.description">
+				<source>Select Profession</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_location" resname="tx_genealogy_domain_model_person.baptism_location">
+				<source>Batism Location</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_location.description" resname="tx_genealogy_domain_model_person.baptism_location.description">
+				<source>Select Profession</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_source" resname="tx_genealogy_domain_model_person.baptism_source">
+				<source>Batism Source</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_source.description" resname="tx_genealogy_domain_model_person.baptism_source.description">
+				<source>Select Profession</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.city" resname="tx_genealogy_domain_model_person.city">
+				<source>City</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.city.description" resname="tx_genealogy_domain_model_person.city.description">
+				<source>Select Profession</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.life_location" resname="tx_genealogy_domain_model_person.life_location">
+				<source>Life Location</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.life_location.description" resname="tx_genealogy_domain_model_person.life_location.description">
+				<source>Select Profession</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.denomination" resname="tx_genealogy_domain_model_person.denomination">
+				<source>Denomination</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.denomination.description" resname="tx_genealogy_domain_model_person.denomination.description">
+				<source>Select Profession</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.title" resname="tx_genealogy_domain_model_person.title">
+				<source>Title</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.title.description" resname="tx_genealogy_domain_model_person.title.description">
+				<source>Select Profession</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.name_suffix" resname="tx_genealogy_domain_model_person.name_suffix">
+				<source>Name Suffix</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.name_suffix.description" resname="tx_genealogy_domain_model_person.name_suffix.description">
+				<source>Select Profession</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.title_suffix" resname="tx_genealogy_domain_model_person.title_suffix">
+				<source>Title Suffix</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.title_suffix.description" resname="tx_genealogy_domain_model_person.title_suffix.description">
+				<source>Select Profession</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.relation" resname="tx_genealogy_domain_model_person.relation">
+				<source>Relation</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.relation.description" resname="tx_genealogy_domain_model_person.relation.description">
+				<source>Select Profession</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.partners" resname="tx_genealogy_domain_model_person.partners">
+				<source>Partners</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.partners.description" resname="tx_genealogy_domain_model_person.partners.description">
+				<source>Select Profession</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_surnames" resname="tx_genealogy_domain_model_surnames">
+				<source>Surnames</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_surnames.description" resname="tx_genealogy_domain_model_surnames.description">
+				<source>Surname Table</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_surnames.sn_name" resname="tx_genealogy_domain_model_surnames.sn_name">
+				<source>Sn Name</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_surnames.sn_name.description" resname="tx_genealogy_domain_model_surnames.sn_name.description">
+				<source>Sn Name</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_surnames.sn_comment" resname="tx_genealogy_domain_model_surnames.sn_comment">
+				<source>Sn Comment</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_surnames.sn_comment.description" resname="tx_genealogy_domain_model_surnames.sn_comment.description">
+				<source>Sn Comment</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_givennames" resname="tx_genealogy_domain_model_givennames">
+				<source>Givennames</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_givennames.description" resname="tx_genealogy_domain_model_givennames.description">
+				<source>Givennames</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_givennames.gn_name" resname="tx_genealogy_domain_model_givennames.gn_name">
+				<source>Gn Name</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_givennames.gn_name.description" resname="tx_genealogy_domain_model_givennames.gn_name.description">
+				<source>Gn Name</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_givennames.gn_comment" resname="tx_genealogy_domain_model_givennames.gn_comment">
+				<source>Gn Comment</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_givennames.gn_comment.description" resname="tx_genealogy_domain_model_givennames.gn_comment.description">
+				<source>Gn Comment</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location" resname="tx_genealogy_domain_model_location">
+				<source>Location</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.description" resname="tx_genealogy_domain_model_location.description">
+				<source>Location</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.city" resname="tx_genealogy_domain_model_location.city">
+				<source>City</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.city.description" resname="tx_genealogy_domain_model_location.city.description">
+				<source>City</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.zip" resname="tx_genealogy_domain_model_location.zip">
+				<source>Zip</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.zip.description" resname="tx_genealogy_domain_model_location.zip.description">
+				<source>Zip</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.label_name" resname="tx_genealogy_domain_model_location.label_name">
+				<source>Label Name</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.label_name.description" resname="tx_genealogy_domain_model_location.label_name.description">
+				<source>Label Name</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.lo_comment" resname="tx_genealogy_domain_model_location.lo_comment">
+				<source>Lo Comment</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.lo_comment.description" resname="tx_genealogy_domain_model_location.lo_comment.description">
+				<source>Lo Comment</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.longitude" resname="tx_genealogy_domain_model_location.longitude">
+				<source>Longitude</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.longitude.description" resname="tx_genealogy_domain_model_location.longitude.description">
+				<source>Longitude</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.latitude" resname="tx_genealogy_domain_model_location.latitude">
+				<source>Latitude</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.latitude.description" resname="tx_genealogy_domain_model_location.latitude.description">
+				<source>Latitude</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.location_link" resname="tx_genealogy_domain_model_location.location_link">
+				<source>Location Link</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.location_link.description" resname="tx_genealogy_domain_model_location.location_link.description">
+				<source>Location Link</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.country" resname="tx_genealogy_domain_model_location.country">
+				<source>Country</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.country.description" resname="tx_genealogy_domain_model_location.country.description">
+				<source>Country</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.region" resname="tx_genealogy_domain_model_location.region">
+				<source>Region</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.region.description" resname="tx_genealogy_domain_model_location.region.description">
+				<source>Select Region In Country</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source" resname="tx_genealogy_domain_model_source">
+				<source>Source</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.description" resname="tx_genealogy_domain_model_source.description">
+				<source>Source</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.source" resname="tx_genealogy_domain_model_source.source">
+				<source>Source</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.source.description" resname="tx_genealogy_domain_model_source.source.description">
+				<source>Source</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.s_comment" resname="tx_genealogy_domain_model_source.s_comment">
+				<source>S Comment</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.s_comment.description" resname="tx_genealogy_domain_model_source.s_comment.description">
+				<source>S Comment</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.source_link" resname="tx_genealogy_domain_model_source.source_link">
+				<source>Source Link</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.source_link.description" resname="tx_genealogy_domain_model_source.source_link.description">
+				<source>Source Link</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_profession" resname="tx_genealogy_domain_model_profession">
+				<source>Profession</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_profession.description" resname="tx_genealogy_domain_model_profession.description">
+				<source>Profession</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_profession.profession" resname="tx_genealogy_domain_model_profession.profession">
+				<source>Profession</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_profession.profession.description" resname="tx_genealogy_domain_model_profession.profession.description">
+				<source>Profession</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_profession.p_comment" resname="tx_genealogy_domain_model_profession.p_comment">
+				<source>P Comment</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_profession.p_comment.description" resname="tx_genealogy_domain_model_profession.p_comment.description">
+				<source>P Comment</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_statictables" resname="tx_genealogy_domain_model_statictables">
+				<source>Statictables</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_statictables.description" resname="tx_genealogy_domain_model_statictables.description">
+				<source>Statictables</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_statictables.some_property" resname="tx_genealogy_domain_model_statictables.some_property">
+				<source>Some Property</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_statictables.some_property.description" resname="tx_genealogy_domain_model_statictables.some_property.description">
+				<source>Some Property</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_denomination" resname="tx_genealogy_domain_model_denomination">
+				<source>Denomination</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_denomination.description" resname="tx_genealogy_domain_model_denomination.description">
+				<source>Denomination</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_denomination.short_title" resname="tx_genealogy_domain_model_denomination.short_title">
+				<source>Short Title</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_denomination.short_title.description" resname="tx_genealogy_domain_model_denomination.short_title.description">
+				<source>Short Title</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_denomination.long_title" resname="tx_genealogy_domain_model_denomination.long_title">
+				<source>Long Title</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_denomination.long_title.description" resname="tx_genealogy_domain_model_denomination.long_title.description">
+				<source>Long Title</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_denomination.d_comment" resname="tx_genealogy_domain_model_denomination.d_comment">
+				<source>D Comment</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_denomination.d_comment.description" resname="tx_genealogy_domain_model_denomination.d_comment.description">
+				<source>D Comment</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_titles" resname="tx_genealogy_domain_model_titles">
+				<source>Titles</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_titles.description" resname="tx_genealogy_domain_model_titles.description">
+				<source>Titles</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_titles.title_long" resname="tx_genealogy_domain_model_titles.title_long">
+				<source>Title Long</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_titles.title_long.description" resname="tx_genealogy_domain_model_titles.title_long.description">
+				<source>Title Long</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_titles.title_short" resname="tx_genealogy_domain_model_titles.title_short">
+				<source>Title Short</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_titles.title_short.description" resname="tx_genealogy_domain_model_titles.title_short.description">
+				<source>Title Short</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_titles.title_comment" resname="tx_genealogy_domain_model_titles.title_comment">
+				<source>Title Comment</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_titles.title_comment.description" resname="tx_genealogy_domain_model_titles.title_comment.description">
+				<source>Title Comment</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_namesuffixes" resname="tx_genealogy_domain_model_namesuffixes">
+				<source>Name Suffixes</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_namesuffixes.description" resname="tx_genealogy_domain_model_namesuffixes.description">
+				<source>Name Suffixes</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_namesuffixes.name_suffix_short" resname="tx_genealogy_domain_model_namesuffixes.name_suffix_short">
+				<source>Name Suffix Short</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_namesuffixes.name_suffix_short.description" resname="tx_genealogy_domain_model_namesuffixes.name_suffix_short.description">
+				<source>Name Suffix Short</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_namesuffixes.name_suffix_long" resname="tx_genealogy_domain_model_namesuffixes.name_suffix_long">
+				<source>Name Suffix Long</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_namesuffixes.name_suffix_long.description" resname="tx_genealogy_domain_model_namesuffixes.name_suffix_long.description">
+				<source>Name Suffix Long</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_namesuffixes.bane_suffix_comment" resname="tx_genealogy_domain_model_namesuffixes.bane_suffix_comment">
+				<source>Bane Suffix Comment</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_namesuffixes.bane_suffix_comment.description" resname="tx_genealogy_domain_model_namesuffixes.bane_suffix_comment.description">
+				<source>Bane Suffix Comment</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_titlesuffixes" resname="tx_genealogy_domain_model_titlesuffixes">
+				<source>Title Suffixes</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_titlesuffixes.description" resname="tx_genealogy_domain_model_titlesuffixes.description">
+				<source>Title Suffixes</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_titlesuffixes.title_suffix_short" resname="tx_genealogy_domain_model_titlesuffixes.title_suffix_short">
+				<source>Title Suffix Short</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_titlesuffixes.title_suffix_short.description" resname="tx_genealogy_domain_model_titlesuffixes.title_suffix_short.description">
+				<source>Title Suffix Short</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_titlesuffixes.title_suffix_long" resname="tx_genealogy_domain_model_titlesuffixes.title_suffix_long">
+				<source>Title Suffix Long</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_titlesuffixes.title_suffix_long.description" resname="tx_genealogy_domain_model_titlesuffixes.title_suffix_long.description">
+				<source>Title Suffix Long</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_titlesuffixes.title_suffix_comment" resname="tx_genealogy_domain_model_titlesuffixes.title_suffix_comment">
+				<source>Title Suffix Comment</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_titlesuffixes.title_suffix_comment.description" resname="tx_genealogy_domain_model_titlesuffixes.title_suffix_comment.description">
+				<source>Title Suffix Comment</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furtherrelation" resname="tx_genealogy_domain_model_furtherrelation">
+				<source>Further Relation</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furtherrelation.description" resname="tx_genealogy_domain_model_furtherrelation.description">
+				<source>Further Relation</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furtherrelation.sorting_person" resname="tx_genealogy_domain_model_furtherrelation.sorting_person">
+				<source>Sorting Person</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furtherrelation.sorting_person.description" resname="tx_genealogy_domain_model_furtherrelation.sorting_person.description">
+				<source>Sorting Person</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furtherrelation.sorting_relation" resname="tx_genealogy_domain_model_furtherrelation.sorting_relation">
+				<source>Sorting Relation</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furtherrelation.sorting_relation.description" resname="tx_genealogy_domain_model_furtherrelation.sorting_relation.description">
+				<source>Sorting Relation</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furtherrelation.further_relation" resname="tx_genealogy_domain_model_furtherrelation.further_relation">
+				<source>Further Relation</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furtherrelation.further_relation.description" resname="tx_genealogy_domain_model_furtherrelation.further_relation.description">
+				<source>Further Relation</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage" resname="tx_genealogy_domain_model_marriage">
+				<source>Marriage</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.description" resname="tx_genealogy_domain_model_marriage.description">
+				<source>Marriage</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.married" resname="tx_genealogy_domain_model_marriage.married">
+				<source>Married</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.married.description" resname="tx_genealogy_domain_model_marriage.married.description">
+				<source>Married</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_day" resname="tx_genealogy_domain_model_marriage.marriage_day">
+				<source>Marriage Day</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_day.description" resname="tx_genealogy_domain_model_marriage.marriage_day.description">
+				<source>Marriage Day</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_month" resname="tx_genealogy_domain_model_marriage.marriage_month">
+				<source>Marriage Month</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_month.description" resname="tx_genealogy_domain_model_marriage.marriage_month.description">
+				<source>Marriage Month</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_year" resname="tx_genealogy_domain_model_marriage.marriage_year">
+				<source>Marriage Year</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_year.description" resname="tx_genealogy_domain_model_marriage.marriage_year.description">
+				<source>Marriage Year</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_precision" resname="tx_genealogy_domain_model_marriage.marriage_precision">
+				<source>Marriage Precision</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_precision.description" resname="tx_genealogy_domain_model_marriage.marriage_precision.description">
+				<source>Marriage Precision</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_day" resname="tx_genealogy_domain_model_marriage.divorce_day">
+				<source>Divorce Day</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_day.description" resname="tx_genealogy_domain_model_marriage.divorce_day.description">
+				<source>Divorce Day</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_month" resname="tx_genealogy_domain_model_marriage.divorce_month">
+				<source>Divorce Month</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_month.description" resname="tx_genealogy_domain_model_marriage.divorce_month.description">
+				<source>Divorce Month</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_year" resname="tx_genealogy_domain_model_marriage.divorce_year">
+				<source>Divorce Year</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_year.description" resname="tx_genealogy_domain_model_marriage.divorce_year.description">
+				<source>Divorce Year</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_precision" resname="tx_genealogy_domain_model_marriage.divorce_precision">
+				<source>Divorce Precision</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_precision.description" resname="tx_genealogy_domain_model_marriage.divorce_precision.description">
+				<source>Divorce Precision</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorced" resname="tx_genealogy_domain_model_marriage.divorced">
+				<source>Divorced</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorced.description" resname="tx_genealogy_domain_model_marriage.divorced.description">
+				<source>Divorced</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.sorting_person" resname="tx_genealogy_domain_model_marriage.sorting_person">
+				<source>Sorting Person</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.sorting_person.description" resname="tx_genealogy_domain_model_marriage.sorting_person.description">
+				<source>Sorting Person</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.sorting_spouse" resname="tx_genealogy_domain_model_marriage.sorting_spouse">
+				<source>Sorting Spouse</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.sorting_spouse.description" resname="tx_genealogy_domain_model_marriage.sorting_spouse.description">
+				<source>Sorting Spouse</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.m_comment" resname="tx_genealogy_domain_model_marriage.m_comment">
+				<source>M Comment</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.m_comment.description" resname="tx_genealogy_domain_model_marriage.m_comment.description">
+				<source>M Comment</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.spouse" resname="tx_genealogy_domain_model_marriage.spouse">
+				<source>Spouse</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.spouse.description" resname="tx_genealogy_domain_model_marriage.spouse.description">
+				<source>Spouse</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.m_marriage_name" resname="tx_genealogy_domain_model_marriage.m_marriage_name">
+				<source>M Marriage Name</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.m_marriage_name.description" resname="tx_genealogy_domain_model_marriage.m_marriage_name.description">
+				<source>M Marriage Name</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.f_marriage_name" resname="tx_genealogy_domain_model_marriage.f_marriage_name">
+				<source>F Marriage Name</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.f_marriage_name.description" resname="tx_genealogy_domain_model_marriage.f_marriage_name.description">
+				<source>F Marriage Name</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_location" resname="tx_genealogy_domain_model_marriage.marriage_location">
+				<source>Marriage Location</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_location.description" resname="tx_genealogy_domain_model_marriage.marriage_location.description">
+				<source>Marriage Location</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_source" resname="tx_genealogy_domain_model_marriage.marriage_source">
+				<source>Marriage Source</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_source.description" resname="tx_genealogy_domain_model_marriage.marriage_source.description">
+				<source>Marriage Source</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_location" resname="tx_genealogy_domain_model_marriage.divorce_location">
+				<source>Divorce Location</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_location.description" resname="tx_genealogy_domain_model_marriage.divorce_location.description">
+				<source>Divorce Location</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_source" resname="tx_genealogy_domain_model_marriage.divorce_source">
+				<source>Divorce Source</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_source.description" resname="tx_genealogy_domain_model_marriage.divorce_source.description">
+				<source>Divorce Source</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

@@ -1,0 +1,694 @@
+<?php
+
+declare(strict_types=1);
+
+namespace KBM\Genealogy\Domain\Model;
+
+
+/**
+ * This file is part of the "Genealogical Table" Extension for TYPO3 CMS.
+ *
+ * For the full copyright and license information, please read the
+ * LICENSE.txt file that was distributed with this source code.
+ *
+ * (c) 2023 Karl Molter <kontakt@karl-molter.de>
+ */
+
+/**
+ * Marriage
+ */
+class Marriage extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
+{
+
+    /**
+     * married
+     *
+     * @var bool
+     */
+    protected $married = false;
+
+    /**
+     * marriageDay
+     *
+     * @var int
+     */
+    protected $marriageDay = 0;
+
+    /**
+     * marriageMonth
+     *
+     * @var int
+     */
+    protected $marriageMonth = 0;
+
+    /**
+     * marriageYear
+     *
+     * @var int
+     */
+    protected $marriageYear = 0;
+
+    /**
+     * marriagePrecision
+     *
+     * @var int
+     */
+    protected $marriagePrecision = 0;
+
+    /**
+     * divorceDay
+     *
+     * @var int
+     */
+    protected $divorceDay = 0;
+
+    /**
+     * divorceMonth
+     *
+     * @var int
+     */
+    protected $divorceMonth = 0;
+
+    /**
+     * divorceYear
+     *
+     * @var int
+     */
+    protected $divorceYear = 0;
+
+    /**
+     * divorcePrecision
+     *
+     * @var int
+     */
+    protected $divorcePrecision = 0;
+
+    /**
+     * divorced
+     *
+     * @var bool
+     */
+    protected $divorced = false;
+
+    /**
+     * sortingPerson
+     *
+     * @var int
+     */
+    protected $sortingPerson = 0;
+
+    /**
+     * sortingSpouse
+     *
+     * @var int
+     */
+    protected $sortingSpouse = 0;
+
+    /**
+     * mComment
+     *
+     * @var string
+     */
+    protected $mComment = '';
+
+    /**
+     * spouse
+     *
+     * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Person>
+     * @TYPO3\CMS\Extbase\Annotation\ORM\Cascade("remove")
+     */
+    protected $spouse = null;
+
+    /**
+     * mMarriageName
+     *
+     * @var \KBM\Genealogy\Domain\Model\Surnames
+     */
+    protected $mMarriageName = null;
+
+    /**
+     * fMarriageName
+     *
+     * @var \KBM\Genealogy\Domain\Model\Surnames
+     */
+    protected $fMarriageName = null;
+
+    /**
+     * marriageLocation
+     *
+     * @var \KBM\Genealogy\Domain\Model\Location
+     */
+    protected $marriageLocation = null;
+
+    /**
+     * marriageSource
+     *
+     * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Source>
+     */
+    protected $marriageSource = null;
+
+    /**
+     * divorceLocation
+     *
+     * @var \KBM\Genealogy\Domain\Model\Location
+     */
+    protected $divorceLocation = null;
+
+    /**
+     * divorceSource
+     *
+     * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Source>
+     */
+    protected $divorceSource = null;
+
+    /**
+     * __construct
+     */
+    public function __construct()
+    {
+
+        // Do not remove the next line: It would break the functionality
+        $this->initializeObject();
+    }
+
+    /**
+     * Initializes all ObjectStorage properties when model is reconstructed from DB (where __construct is not called)
+     * Do not modify this method!
+     * It will be rewritten on each save in the extension builder
+     * You may modify the constructor of this class instead
+     *
+     * @return void
+     */
+    public function initializeObject()
+    {
+        $this->spouse = $this->spouse ?: new \TYPO3\CMS\Extbase\Persistence\ObjectStorage();
+        $this->marriageSource = $this->marriageSource ?: new \TYPO3\CMS\Extbase\Persistence\ObjectStorage();
+        $this->divorceSource = $this->divorceSource ?: new \TYPO3\CMS\Extbase\Persistence\ObjectStorage();
+    }
+
+    /**
+     * Returns the married
+     *
+     * @return bool
+     */
+    public function getMarried()
+    {
+        return $this->married;
+    }
+
+    /**
+     * Sets the married
+     *
+     * @param bool $married
+     * @return void
+     */
+    public function setMarried(bool $married)
+    {
+        $this->married = $married;
+    }
+
+    /**
+     * Returns the boolean state of married
+     *
+     * @return bool
+     */
+    public function isMarried()
+    {
+        return $this->married;
+    }
+
+    /**
+     * Returns the marriageDay
+     *
+     * @return int
+     */
+    public function getMarriageDay()
+    {
+        return $this->marriageDay;
+    }
+
+    /**
+     * Sets the marriageDay
+     *
+     * @param int $marriageDay
+     * @return void
+     */
+    public function setMarriageDay(int $marriageDay)
+    {
+        $this->marriageDay = $marriageDay;
+    }
+
+    /**
+     * Returns the marriageMonth
+     *
+     * @return int
+     */
+    public function getMarriageMonth()
+    {
+        return $this->marriageMonth;
+    }
+
+    /**
+     * Sets the marriageMonth
+     *
+     * @param int $marriageMonth
+     * @return void
+     */
+    public function setMarriageMonth(int $marriageMonth)
+    {
+        $this->marriageMonth = $marriageMonth;
+    }
+
+    /**
+     * Returns the marriageYear
+     *
+     * @return int
+     */
+    public function getMarriageYear()
+    {
+        return $this->marriageYear;
+    }
+
+    /**
+     * Sets the marriageYear
+     *
+     * @param int $marriageYear
+     * @return void
+     */
+    public function setMarriageYear(int $marriageYear)
+    {
+        $this->marriageYear = $marriageYear;
+    }
+
+    /**
+     * Returns the marriagePrecision
+     *
+     * @return int
+     */
+    public function getMarriagePrecision()
+    {
+        return $this->marriagePrecision;
+    }
+
+    /**
+     * Sets the marriagePrecision
+     *
+     * @param int $marriagePrecision
+     * @return void
+     */
+    public function setMarriagePrecision(int $marriagePrecision)
+    {
+        $this->marriagePrecision = $marriagePrecision;
+    }
+
+    /**
+     * Returns the divorceDay
+     *
+     * @return int
+     */
+    public function getDivorceDay()
+    {
+        return $this->divorceDay;
+    }
+
+    /**
+     * Sets the divorceDay
+     *
+     * @param int $divorceDay
+     * @return void
+     */
+    public function setDivorceDay(int $divorceDay)
+    {
+        $this->divorceDay = $divorceDay;
+    }
+
+    /**
+     * Returns the divorceMonth
+     *
+     * @return int
+     */
+    public function getDivorceMonth()
+    {
+        return $this->divorceMonth;
+    }
+
+    /**
+     * Sets the divorceMonth
+     *
+     * @param int $divorceMonth
+     * @return void
+     */
+    public function setDivorceMonth(int $divorceMonth)
+    {
+        $this->divorceMonth = $divorceMonth;
+    }
+
+    /**
+     * Returns the divorceYear
+     *
+     * @return int
+     */
+    public function getDivorceYear()
+    {
+        return $this->divorceYear;
+    }
+
+    /**
+     * Sets the divorceYear
+     *
+     * @param int $divorceYear
+     * @return void
+     */
+    public function setDivorceYear(int $divorceYear)
+    {
+        $this->divorceYear = $divorceYear;
+    }
+
+    /**
+     * Returns the divorcePrecision
+     *
+     * @return int
+     */
+    public function getDivorcePrecision()
+    {
+        return $this->divorcePrecision;
+    }
+
+    /**
+     * Sets the divorcePrecision
+     *
+     * @param int $divorcePrecision
+     * @return void
+     */
+    public function setDivorcePrecision(int $divorcePrecision)
+    {
+        $this->divorcePrecision = $divorcePrecision;
+    }
+
+    /**
+     * Returns the divorced
+     *
+     * @return bool
+     */
+    public function getDivorced()
+    {
+        return $this->divorced;
+    }
+
+    /**
+     * Sets the divorced
+     *
+     * @param bool $divorced
+     * @return void
+     */
+    public function setDivorced(bool $divorced)
+    {
+        $this->divorced = $divorced;
+    }
+
+    /**
+     * Returns the boolean state of divorced
+     *
+     * @return bool
+     */
+    public function isDivorced()
+    {
+        return $this->divorced;
+    }
+
+    /**
+     * Returns the sortingSpouse
+     *
+     * @return int
+     */
+    public function getSortingSpouse()
+    {
+        return $this->sortingSpouse;
+    }
+
+    /**
+     * Sets the sortingSpouse
+     *
+     * @param int $sortingSpouse
+     * @return void
+     */
+    public function setSortingSpouse(int $sortingSpouse)
+    {
+        $this->sortingSpouse = $sortingSpouse;
+    }
+
+    /**
+     * Returns the mComment
+     *
+     * @return string
+     */
+    public function getMComment()
+    {
+        return $this->mComment;
+    }
+
+    /**
+     * Sets the mComment
+     *
+     * @param string $mComment
+     * @return void
+     */
+    public function setMComment(string $mComment)
+    {
+        $this->mComment = $mComment;
+    }
+
+    /**
+     * Adds a Person
+     *
+     * @param \KBM\Genealogy\Domain\Model\Person $spouse
+     * @return void
+     */
+    public function addSpouse(\KBM\Genealogy\Domain\Model\Person $spouse)
+    {
+        $this->spouse->attach($spouse);
+    }
+
+    /**
+     * Removes a Person
+     *
+     * @param \KBM\Genealogy\Domain\Model\Person $spouseToRemove The Person to be removed
+     * @return void
+     */
+    public function removeSpouse(\KBM\Genealogy\Domain\Model\Person $spouseToRemove)
+    {
+        $this->spouse->detach($spouseToRemove);
+    }
+
+    /**
+     * Returns the spouse
+     *
+     * @return \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Person>
+     */
+    public function getSpouse()
+    {
+        return $this->spouse;
+    }
+
+    /**
+     * Sets the spouse
+     *
+     * @param \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Person> $spouse
+     * @return void
+     */
+    public function setSpouse(\TYPO3\CMS\Extbase\Persistence\ObjectStorage $spouse)
+    {
+        $this->spouse = $spouse;
+    }
+
+    /**
+     * Adds a Source
+     *
+     * @param \KBM\Genealogy\Domain\Model\Source $marriageSource
+     * @return void
+     */
+    public function addMarriageSource(\KBM\Genealogy\Domain\Model\Source $marriageSource)
+    {
+        $this->marriageSource->attach($marriageSource);
+    }
+
+    /**
+     * Removes a Source
+     *
+     * @param \KBM\Genealogy\Domain\Model\Source $marriageSourceToRemove The Source to be removed
+     * @return void
+     */
+    public function removeMarriageSource(\KBM\Genealogy\Domain\Model\Source $marriageSourceToRemove)
+    {
+        $this->marriageSource->detach($marriageSourceToRemove);
+    }
+
+    /**
+     * Returns the marriageSource
+     *
+     * @return \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Source>
+     */
+    public function getMarriageSource()
+    {
+        return $this->marriageSource;
+    }
+
+    /**
+     * Sets the marriageSource
+     *
+     * @param \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Source> $marriageSource
+     * @return void
+     */
+    public function setMarriageSource(\TYPO3\CMS\Extbase\Persistence\ObjectStorage $marriageSource)
+    {
+        $this->marriageSource = $marriageSource;
+    }
+
+    /**
+     * Adds a Source
+     *
+     * @param \KBM\Genealogy\Domain\Model\Source $divorceSource
+     * @return void
+     */
+    public function addDivorceSource(\KBM\Genealogy\Domain\Model\Source $divorceSource)
+    {
+        $this->divorceSource->attach($divorceSource);
+    }
+
+    /**
+     * Removes a Source
+     *
+     * @param \KBM\Genealogy\Domain\Model\Source $divorceSourceToRemove The Source to be removed
+     * @return void
+     */
+    public function removeDivorceSource(\KBM\Genealogy\Domain\Model\Source $divorceSourceToRemove)
+    {
+        $this->divorceSource->detach($divorceSourceToRemove);
+    }
+
+    /**
+     * Returns the divorceSource
+     *
+     * @return \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Source>
+     */
+    public function getDivorceSource()
+    {
+        return $this->divorceSource;
+    }
+
+    /**
+     * Sets the divorceSource
+     *
+     * @param \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Source> $divorceSource
+     * @return void
+     */
+    public function setDivorceSource(\TYPO3\CMS\Extbase\Persistence\ObjectStorage $divorceSource)
+    {
+        $this->divorceSource = $divorceSource;
+    }
+
+    /**
+     * Returns the mMarriageName
+     *
+     * @return \KBM\Genealogy\Domain\Model\Surnames
+     */
+    public function getMMarriageName()
+    {
+        return $this->mMarriageName;
+    }
+
+    /**
+     * Sets the mMarriageName
+     *
+     * @param \KBM\Genealogy\Domain\Model\Surnames $mMarriageName
+     * @return void
+     */
+    public function setMMarriageName(\KBM\Genealogy\Domain\Model\Surnames $mMarriageName)
+    {
+        $this->mMarriageName = $mMarriageName;
+    }
+
+    /**
+     * Returns the fMarriageName
+     *
+     * @return \KBM\Genealogy\Domain\Model\Surnames
+     */
+    public function getFMarriageName()
+    {
+        return $this->fMarriageName;
+    }
+
+    /**
+     * Sets the fMarriageName
+     *
+     * @param \KBM\Genealogy\Domain\Model\Surnames $fMarriageName
+     * @return void
+     */
+    public function setFMarriageName(\KBM\Genealogy\Domain\Model\Surnames $fMarriageName)
+    {
+        $this->fMarriageName = $fMarriageName;
+    }
+
+    /**
+     * Returns the marriageLocation
+     *
+     * @return \KBM\Genealogy\Domain\Model\Location
+     */
+    public function getMarriageLocation()
+    {
+        return $this->marriageLocation;
+    }
+
+    /**
+     * Sets the marriageLocation
+     *
+     * @param \KBM\Genealogy\Domain\Model\Location $marriageLocation
+     * @return void
+     */
+    public function setMarriageLocation(\KBM\Genealogy\Domain\Model\Location $marriageLocation)
+    {
+        $this->marriageLocation = $marriageLocation;
+    }
+
+    /**
+     * Returns the divorceLocation
+     *
+     * @return \KBM\Genealogy\Domain\Model\Location
+     */
+    public function getDivorceLocation()
+    {
+        return $this->divorceLocation;
+    }
+
+    /**
+     * Sets the divorceLocation
+     *
+     * @param \KBM\Genealogy\Domain\Model\Location $divorceLocation
+     * @return void
+     */
+    public function setDivorceLocation(\KBM\Genealogy\Domain\Model\Location $divorceLocation)
+    {
+        $this->divorceLocation = $divorceLocation;
+    }
+
+    /**
+     * Returns the sortingPerson
+     *
+     * @return int sortingPerson
+     */
+    public function getSortingPerson()
+    {
+        return $this->sortingPerson;
+    }
+
+    /**
+     * Sets the sortingPerson
+     *
+     * @param int $sortingPerson
+     * @return void
+     */
+    public function setSortingPerson(int $sortingPerson)
+    {
+        $this->sortingPerson = $sortingPerson;
+    }
+}

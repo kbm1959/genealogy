@@ -1,0 +1,62 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+
+This template is responsible for creating a table of domain objects.
+
+If you modify this template, do not forget to change the overwrite settings
+in /Configuration/ExtensionBuilder/settings.yaml:
+  Resources:
+    Private:
+      Templates:
+        Marriage:
+          List.html: keep
+
+Otherwise your changes will be overwritten the next time you save the extension in the extension builder
+
+<f:section name="content">
+    <h1>Listing for Marriage</h1>
+
+    <f:flashMessages />
+
+    <table class="tx_genealogy">
+        <tr>
+            <th><f:translate key="tx_genealogy_domain_model_marriage.married" /></th>
+            <th><f:translate key="tx_genealogy_domain_model_marriage.marriage_day" /></th>
+            <th><f:translate key="tx_genealogy_domain_model_marriage.marriage_month" /></th>
+            <th><f:translate key="tx_genealogy_domain_model_marriage.marriage_year" /></th>
+            <th><f:translate key="tx_genealogy_domain_model_marriage.marriage_precision" /></th>
+            <th><f:translate key="tx_genealogy_domain_model_marriage.divorce_day" /></th>
+            <th><f:translate key="tx_genealogy_domain_model_marriage.divorce_month" /></th>
+            <th><f:translate key="tx_genealogy_domain_model_marriage.divorce_year" /></th>
+            <th><f:translate key="tx_genealogy_domain_model_marriage.divorce_precision" /></th>
+            <th><f:translate key="tx_genealogy_domain_model_marriage.divorced" /></th>
+            <th><f:translate key="tx_genealogy_domain_model_marriage.sorting_self" /></th>
+            <th><f:translate key="tx_genealogy_domain_model_marriage.sorting_spouse" /></th>
+            <th><f:translate key="tx_genealogy_domain_model_marriage.m_comment" /></th>
+            <th></th>
+            <th></th>
+        </tr>
+        <f:for each="{marriages}" as="marriage">
+            <tr>
+                <td><f:link.action action="show" arguments="{marriage : marriage}">{marriage.married}</f:link.action></td>
+                <td><f:link.action action="show" arguments="{marriage : marriage}">{marriage.marriageDay}</f:link.action></td>
+                <td><f:link.action action="show" arguments="{marriage : marriage}">{marriage.marriageMonth}</f:link.action></td>
+                <td><f:link.action action="show" arguments="{marriage : marriage}">{marriage.marriageYear}</f:link.action></td>
+                <td><f:link.action action="show" arguments="{marriage : marriage}">{marriage.marriagePrecision}</f:link.action></td>
+                <td><f:link.action action="show" arguments="{marriage : marriage}">{marriage.divorceDay}</f:link.action></td>
+                <td><f:link.action action="show" arguments="{marriage : marriage}">{marriage.divorceMonth}</f:link.action></td>
+                <td><f:link.action action="show" arguments="{marriage : marriage}">{marriage.divorceYear}</f:link.action></td>
+                <td><f:link.action action="show" arguments="{marriage : marriage}">{marriage.divorcePrecision}</f:link.action></td>
+                <td><f:link.action action="show" arguments="{marriage : marriage}">{marriage.divorced}</f:link.action></td>
+                <td><f:link.action action="show" arguments="{marriage : marriage}">{marriage.sortingSelf}</f:link.action></td>
+                <td><f:link.action action="show" arguments="{marriage : marriage}">{marriage.sortingSpouse}</f:link.action></td>
+                <td><f:link.action action="show" arguments="{marriage : marriage}">{marriage.mComment}</f:link.action></td>
+                <td><f:link.action action="edit" arguments="{marriage : marriage}">Edit</f:link.action></td>
+                <td><f:link.action action="delete" arguments="{marriage : marriage}">Delete</f:link.action></td>
+            </tr>
+        </f:for>
+    </table>
+
+    <f:link.action action="new">New Marriage</f:link.action>
+</f:section>
+</html>

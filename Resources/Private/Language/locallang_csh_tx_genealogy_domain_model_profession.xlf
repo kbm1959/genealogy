@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" datatype="plaintext" original="EXT:genealogy/Resources/Private/Language/locallang_csh_tx_genealogy_domain_model_profession.xlf" date="2023-12-25T14:42:49Z" product-name="genealogy">
+		<header/>
+		<body>
+			<trans-unit id="profession.description" resname="profession.description">
+				<source>profession</source>
+			</trans-unit>
+			<trans-unit id="p_comment.description" resname="p_comment.description">
+				<source>pComment</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

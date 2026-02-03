@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" datatype="plaintext" original="EXT:genealogy/Resources/Private/Language/locallang_csh_tx_genealogy_domain_model_relation.xlf" date="2023-12-25T12:37:11Z" product-name="genealogy">
+		<header/>
+		<body>
+			<trans-unit id="sorting_rself.description" resname="sorting_rself.description">
+				<source>sortingRself</source>
+			</trans-unit>
+			<trans-unit id="sorting_relation.description" resname="sorting_relation.description">
+				<source>sortingRelation</source>
+			</trans-unit>
+			<trans-unit id="rself.description" resname="rself.description">
+				<source>rself</source>
+			</trans-unit>
+			<trans-unit id="further_relation.description" resname="further_relation.description">
+				<source>furtherRelation</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>
