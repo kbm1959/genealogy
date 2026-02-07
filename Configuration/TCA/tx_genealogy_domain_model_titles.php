@@ -102,7 +102,8 @@ return [
                 'type' => 'input',
                 'size' => 30,
                 'eval' => 'trim',
-                'default' => ''
+                'default' => '',
+                'multiple' => true
             ],
         ],
         'title_short' => [

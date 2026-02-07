@@ -331,19 +331,19 @@
 				<source>Title (in front of name)</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.title.description" resname="tx_genealogy_domain_model_person.title.description">
-				<source></source>
+				<source>Enter all titles in front of name</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.name_suffix" resname="tx_genealogy_domain_model_person.name_suffix">
 				<source>Name addition</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.name_suffix.description" resname="tx_genealogy_domain_model_person.name_suffix.description">
-				<source></source>
+				<source>Enter all name additions (e.g. Jr., Sr., III)</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.title_suffix" resname="tx_genealogy_domain_model_person.title_suffix">
 				<source>Title (behind name)</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.title_suffix.description" resname="tx_genealogy_domain_model_person.title_suffix.description">
-				<source></source>
+				<source>Enter all titles behind name</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.relation" resname="tx_genealogy_domain_model_person.relation">
 				<source>Relation</source>
@@ -770,6 +770,78 @@
 			</trans-unit>
 			<trans-unit id="location.tabs.coordinates" resname="location.tabs.coordinates">
 				<source>Coordinates</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.person" resname="person.tabs.person">
+				<source>Person</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.person.description" resname="person.tabs.person.description">
+				<source>Here you can register basic data of the person</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.images" resname="person.tabs.images">
+				<source>Images</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.images.description" resname="person.tabs.images.description">
+				<source>Here you can register up to 10 image files related to the person</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.birth" resname="person.tabs.birth">
+				<source>Birth</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.death" resname="person.tabs.death">
+				<source>Death</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.marriage" resname="person.tabs.marriage">
+				<source>Marriage</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.other" resname="person.tabs.other">
+				<source>Other</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.media" resname="person.tabs.media">
+				<source>Media</source>	
+			</trans-unit>
+			<trans-unit id="person.tabs.images" resname="person.tabs.images">
+				<source>Images</source>	
+			</trans-unit>
+			<trans-unit id="person.tabs.images.description" resname="person.tabs.images.description">
+				<source>Here you can register up to 10 image files related to the person</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.videos" resname="person.tabs.videos">
+				<source>Videos</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.documents" resname="person.tabs.documents">
+				<source>Documents</source>	
+			</trans-unit>	
+			<trans-unit id="person.tabs.life" resname="person.tabs.life">
+				<source>Life</source>	
+			</trans-unit>
+			<trans-unit id="person.tabs.life.birth.description" resname="person.tabs.life.birth.description">
+				<source>Please register here birth data of the person</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.life.death.description" resname="person.tabs.life.death.description">
+				<source>Please register here death data of the person</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.precision.I.0" resname="person.tabs.precision.I.0">
+				<source>exactly</source>
+			</trans-unit>	
+			<trans-unit id="person.tabs.precision.I.1" resname="person.tabs.precision.I.1">
+				<source>before</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.precision.I.2" resname="person.tabs.precision.I.2">
+				<source>after</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.precision.I.3" resname="person.tabs.precision.I.3">
+				<source>between</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.precision.I.4" resname="person.tabs.precision.I.4">
+				<source>about</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.precision.I.5" resname="person.tabs.precision.I.5">
+				<source>calculated</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.precision.I.6" resname="person.tabs.precision.I.6">
+				<source>estimated</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.precision.I.7" resname="person.tabs.precision.I.7">
+				<source>timespan</source>
 			</trans-unit>
 		</body>
 	</file>

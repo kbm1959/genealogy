@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace KBM\Genealogy\Domain\Model;
 
+use TYPO3\CMS\Extbase\Domain\Model\FileReference;
+use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
 
 /**
  * This file is part of the "Genealogical Table" Extension for TYPO3 CMS.
@@ -203,12 +205,6 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      */
     protected $media = null;
 
-    /**
-     * mediaTitle
-     *
-     * @var string
-     */
-    protected $mediaTitle = '';
 
     /**
      * mediaPoster
@@ -220,32 +216,18 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
 
     /**
      * image
-     *
-     * @var \TYPO3\CMS\Extbase\Domain\Model\FileReference
-     * @TYPO3\CMS\Extbase\Annotation\ORM\Cascade("remove")
+     * 
+     * @var ObjectStorage<FileReference>
      */
-    protected $image = null;
+    protected ?ObjectStorage $image = null;
 
-    /**
-     * imageCaption
-     *
-     * @var string
+        /**
+     * __construct
      */
-    protected $imageCaption = '';
-
-    /**
-     * imageTitletext
-     *
-     * @var string
-     */
-    protected $imageTitletext = '';
-
-    /**
-     * imageAlttext
-     *
-     * @var string
-     */
-    protected $imageAlttext = '';
+    public function __construct()
+    {
+        $this->image = new ObjectStorage();
+    }
 
     /**
      * email
@@ -253,13 +235,6 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      * @var string
      */
     protected $email = '';
-
-    /**
-     * labelName
-     *
-     * @var string
-     */
-    protected $labelName = '';
 
     /**
      * enter surname of that person
@@ -409,39 +384,6 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      * @TYPO3\CMS\Extbase\Annotation\ORM\Cascade("remove")
      */
     protected $partners = null;
-
-    /**
-     * __construct
-     */
-    public function __construct()
-    {
-
-        // Do not remove the next line: It would break the functionality
-        $this->initializeObject();
-    }
-
-    /**
-     * Initializes all ObjectStorage properties when model is reconstructed from DB (where __construct is not called)
-     * Do not modify this method!
-     * It will be rewritten on each save in the extension builder
-     * You may modify the constructor of this class instead
-     *
-     * @return void
-     */
-    public function initializeObject()
-    {
-        $this->firstName = $this->firstName ?: new \TYPO3\CMS\Extbase\Persistence\ObjectStorage();
-        $this->birthSource = $this->birthSource ?: new \TYPO3\CMS\Extbase\Persistence\ObjectStorage();
-        $this->profession = $this->profession ?: new \TYPO3\CMS\Extbase\Persistence\ObjectStorage();
-        $this->deathSource = $this->deathSource ?: new \TYPO3\CMS\Extbase\Persistence\ObjectStorage();
-        $this->burialSource = $this->burialSource ?: new \TYPO3\CMS\Extbase\Persistence\ObjectStorage();
-        $this->baptimsSource = $this->baptimsSource ?: new \TYPO3\CMS\Extbase\Persistence\ObjectStorage();
-        $this->title = $this->title ?: new \TYPO3\CMS\Extbase\Persistence\ObjectStorage();
-        $this->nameSuffix = $this->nameSuffix ?: new \TYPO3\CMS\Extbase\Persistence\ObjectStorage();
-        $this->titleSuffix = $this->titleSuffix ?: new \TYPO3\CMS\Extbase\Persistence\ObjectStorage();
-        $this->relation = $this->relation ?: new \TYPO3\CMS\Extbase\Persistence\ObjectStorage();
-        $this->partners = $this->partners ?: new \TYPO3\CMS\Extbase\Persistence\ObjectStorage();
-    }
 
     /**
      * Returns the birthDay
@@ -1108,27 +1050,6 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
-     * Returns the mediaTitle
-     *
-     * @return string
-     */
-    public function getMediaTitle()
-    {
-        return $this->mediaTitle;
-    }
-
-    /**
-     * Sets the mediaTitle
-     *
-     * @param string $mediaTitle
-     * @return void
-     */
-    public function setMediaTitle(string $mediaTitle)
-    {
-        $this->mediaTitle = $mediaTitle;
-    }
-
-    /**
      * Returns the mediaPoster
      *
      * @return \TYPO3\CMS\Extbase\Domain\Model\FileReference
@@ -1150,87 +1071,39 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
-     * Returns the image
-     *
-     * @return \TYPO3\CMS\Extbase\Domain\Model\FileReference
+     * Returns the images (collection)
+     * 
+     * @return ObjectStorage<FileReference>
      */
-    public function getImage()
+    public function getImage(): ObjectStorage
     {
         return $this->image;
     }
 
     /**
-     * Sets the image
-     *
-     * @param \TYPO3\CMS\Extbase\Domain\Model\FileReference $image
-     * @return void
+     * Adds a FileReference to images
      */
-    public function setImage(\TYPO3\CMS\Extbase\Domain\Model\FileReference $image)
+    public function addImage(FileReference $image): void
     {
-        $this->image = $image;
+        if (!$this->image->contains($image)) {
+            $this->image->attach($image);
+        }
     }
 
     /**
-     * Returns the imageCaption
-     *
-     * @return string
+     * Removes a FileReference from images
      */
-    public function getImageCaption()
+    public function removeImage(FileReference $imageToRemove): void
     {
-        return $this->imageCaption;
+        $this->image->detach($imageToRemove);
     }
-
+    
     /**
-     * Sets the imageCaption
-     *
-     * @param string $imageCaption
-     * @return void
+     * Replace all images
      */
-    public function setImageCaption(string $imageCaption)
+    public function setImage(ObjectStorage $images): void
     {
-        $this->imageCaption = $imageCaption;
-    }
-
-    /**
-     * Returns the imageTitletext
-     *
-     * @return string
-     */
-    public function getImageTitletext()
-    {
-        return $this->imageTitletext;
-    }
-
-    /**
-     * Sets the imageTitletext
-     *
-     * @param string $imageTitletext
-     * @return void
-     */
-    public function setImageTitletext(string $imageTitletext)
-    {
-        $this->imageTitletext = $imageTitletext;
-    }
-
-    /**
-     * Returns the imageAlttext
-     *
-     * @return string
-     */
-    public function getImageAlttext()
-    {
-        return $this->imageAlttext;
-    }
-
-    /**
-     * Sets the imageAlttext
-     *
-     * @param string $imageAlttext
-     * @return void
-     */
-    public function setImageAlttext(string $imageAlttext)
-    {
-        $this->imageAlttext = $imageAlttext;
+        $this->image = $images;
     }
 
     /**
@@ -1252,27 +1125,6 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     public function setEmail(string $email)
     {
         $this->email = $email;
-    }
-
-    /**
-     * Returns the labelName
-     *
-     * @return string
-     */
-    public function getLabelName()
-    {
-        return $this->labelName;
-    }
-
-    /**
-     * Sets the labelName
-     *
-     * @param string $labelName
-     * @return void
-     */
-    public function setLabelName(string $labelName)
-    {
-        $this->labelName = $labelName;
     }
 
     /**
