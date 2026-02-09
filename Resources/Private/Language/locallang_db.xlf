@@ -18,11 +18,17 @@
 			<trans-unit id="tx_genealogy_domain_model_person.birth_day.description" resname="tx_genealogy_domain_model_person.birth_day.description">
 				<source>Day Of Birth</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_day_two.description" resname="tx_genealogy_domain_model_person.birth_day_two.description">
+				<source>Day Of Birth (2.nd between or timespan)</source>
+			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.birth_month" resname="tx_genealogy_domain_model_person.birth_month">
 				<source>Birth Month</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.birth_month.description" resname="tx_genealogy_domain_model_person.birth_month.description">
 				<source>Month Of Birth</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_month_two.description" resname="tx_genealogy_domain_model_person.birth_month_two.description">
+				<source>Month Of Birth (2.nd between or timespan)</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.birth_year" resname="tx_genealogy_domain_model_person.birth_year">
 				<source>Birth Year</source>
@@ -30,11 +36,14 @@
 			<trans-unit id="tx_genealogy_domain_model_person.birth_year.description" resname="tx_genealogy_domain_model_person.birth_year.description">
 				<source>Year Of Birth</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_year_two.description" resname="tx_genealogy_domain_model_person.birth_year_two.description">
+				<source>Year Of Birth (2.nd between or timespan)</source>
+			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.birth_precision" resname="tx_genealogy_domain_model_person.birth_precision">
 				<source>Birth Precision</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.birth_precision.description" resname="tx_genealogy_domain_model_person.birth_precision.description">
-				<source>Birth Precision</source>
+				<source>Enter birth Precision. If you choose "between" or "timespan" you can enter a second date item.</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.death_day" resname="tx_genealogy_domain_model_person.death_day">
 				<source>Death Day</source>
@@ -42,11 +51,17 @@
 			<trans-unit id="tx_genealogy_domain_model_person.death_day.description" resname="tx_genealogy_domain_model_person.death_day.description">
 				<source>Death Day</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_day_two.description" resname="tx_genealogy_domain_model_person.death_day_two.description">
+				<source>Death Day (2.nd between or timespan)</source>
+			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.death_month" resname="tx_genealogy_domain_model_person.death_month">
 				<source>Death Month</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.death_month.description" resname="tx_genealogy_domain_model_person.death_month.description">
 				<source>Death Month</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_month_two.description" resname="tx_genealogy_domain_model_person.death_month_two.description">
+				<source>Death Month (2.nd between or timespan)</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.death_year" resname="tx_genealogy_domain_model_person.death_year">
 				<source>Death Year</source>
@@ -54,11 +69,14 @@
 			<trans-unit id="tx_genealogy_domain_model_person.death_year.description" resname="tx_genealogy_domain_model_person.death_year.description">
 				<source>Death Year</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_year_two.description" resname="tx_genealogy_domain_model_person.death_year_two.description">
+				<source>Death Year (2.nd between or timespan)</source>
+			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.death_precision" resname="tx_genealogy_domain_model_person.death_precision">
 				<source>Death Precision</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.death_precision.description" resname="tx_genealogy_domain_model_person.death_precision.description">
-				<source>Death Precision</source>
+				<source>Enter death precision. If you choose "between" or "timespan" you can enter a second date item.</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.burial_day" resname="tx_genealogy_domain_model_person.burial_day">
 				<source>Burial Day</source>
@@ -82,10 +100,13 @@
 				<source>Burial Precision</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.burial_precision.description" resname="tx_genealogy_domain_model_person.burial_precision.description">
-				<source>Burial Precision</source>
+				<source>Enter burial precision. If you choose "between" or "timespan" you can enter a second date item.</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.baptism_day" resname="tx_genealogy_domain_model_person.baptism_day">
 				<source>Baptism Day</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_day_two.description" resname="tx_genealogy_domain_model_person.baptism_day_two.description">
+				<source>Baptism Day (2.nd between or timespan)</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.baptism_day.description" resname="tx_genealogy_domain_model_person.baptism_day.description">
 				<source>Baptism Day</source>
@@ -93,11 +114,17 @@
 			<trans-unit id="tx_genealogy_domain_model_person.baptism_month" resname="tx_genealogy_domain_model_person.baptism_month">
 				<source>Baptism Month</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_month_two.description" resname="tx_genealogy_domain_model_person.baptism_month_two.description">
+				<source>Baptism Month (2.nd between or timespan)</source>
+			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.baptism_month.description" resname="tx_genealogy_domain_model_person.baptism_month.description">
 				<source>Baptism Month</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.baptism_year" resname="tx_genealogy_domain_model_person.baptism_year">
 				<source>Baptism Year</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_year_two.description" resname="tx_genealogy_domain_model_person.baptism_year_two.description">
+				<source>Baptism Year (2.nd between or timespan)</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.baptism_year.description" resname="tx_genealogy_domain_model_person.baptism_year.description">
 				<source>Baptism Year</source>
@@ -106,37 +133,37 @@
 				<source>Baptism Precision</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.baptism_precision.description" resname="tx_genealogy_domain_model_person.baptism_precision.description">
-				<source>Baptism Precision</source>
+				<source>Enter baptism precision. If you choose "between" or "timespan" you can enter a second date item.</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.comment" resname="tx_genealogy_domain_model_person.comment">
 				<source>Comment</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.comment.description" resname="tx_genealogy_domain_model_person.comment.description">
-				<source>Comment</source>
+				<source>Enter any additional information about the person</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.address" resname="tx_genealogy_domain_model_person.address">
 				<source>Address</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.address.description" resname="tx_genealogy_domain_model_person.address.description">
-				<source>Address</source>
+				<source>Enter street and house number</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.phone" resname="tx_genealogy_domain_model_person.phone">
 				<source>Phone</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.phone.description" resname="tx_genealogy_domain_model_person.phone.description">
-				<source>Phone</source>
+				<source>Enter phone number</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.mobile" resname="tx_genealogy_domain_model_person.mobile">
 				<source>Mobile</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.mobile.description" resname="tx_genealogy_domain_model_person.mobile.description">
-				<source>Mobile</source>
+				<source>Enter mobile phone number</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.address_in_use" resname="tx_genealogy_domain_model_person.address_in_use">
 				<source>Address In Use</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.address_in_use.description" resname="tx_genealogy_domain_model_person.address_in_use.description">
-				<source>Address In Use</source>
+				<source>Activate if address is still in use</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.gender" resname="tx_genealogy_domain_model_person.gender">
 				<source>Gender</source>
@@ -160,19 +187,19 @@
 				<source>Death Reason</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.death_reason.description" resname="tx_genealogy_domain_model_person.death_reason.description">
-				<source>Death Reason</source>
+				<source>Enter reason of death</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.education" resname="tx_genealogy_domain_model_person.education">
 				<source>Education</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.education.description" resname="tx_genealogy_domain_model_person.education.description">
-				<source>Education</source>
+				<source>Enter details to the education</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.source_general" resname="tx_genealogy_domain_model_person.source_general">
-				<source>Source General</source>
+				<source>Specific Source</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.source_general.description" resname="tx_genealogy_domain_model_person.source_general.description">
-				<source>Source General</source>
+				<source>Enter any specific source information for that person</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.media" resname="tx_genealogy_domain_model_person.media">
 				<source>Media</source>
@@ -220,7 +247,7 @@
 				<source>Email</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.email.description" resname="tx_genealogy_domain_model_person.email.description">
-				<source>Email</source>
+				<source>Enter email address</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.label_name" resname="tx_genealogy_domain_model_person.label_name">
 				<source>Label Name</source>
@@ -244,73 +271,73 @@
 				<source>Father</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.father.description" resname="tx_genealogy_domain_model_person.father.description">
-				<source>Select Father Of That Person</source>
+				<source>Select father of that person</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.mother" resname="tx_genealogy_domain_model_person.mother">
 				<source>Mother</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.mother.description" resname="tx_genealogy_domain_model_person.mother.description">
-				<source>Select Mother Of That Person</source>
+				<source>Select mother of that person</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.birth_location" resname="tx_genealogy_domain_model_person.birth_location">
 				<source>Birth Location</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.birth_location.description" resname="tx_genealogy_domain_model_person.birth_location.description">
-				<source>Select Birth Location</source>
+				<source>Select birth location</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.birth_source" resname="tx_genealogy_domain_model_person.birth_source">
 				<source>Birth Source</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.birth_source.description" resname="tx_genealogy_domain_model_person.birth_source.description">
-				<source>Select Source Of Birth Information</source>
+				<source>Select source(s) of birth information</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.profession" resname="tx_genealogy_domain_model_person.profession">
 				<source>Profession</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.profession.description" resname="tx_genealogy_domain_model_person.profession.description">
-				<source>Select Profession</source>
+				<source>Enter the person's occupations</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.death_location" resname="tx_genealogy_domain_model_person.death_location">
 				<source>Death Location</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.death_location.description" resname="tx_genealogy_domain_model_person.death_location.description">
-				<source>Select Profession</source>
+				<source>Select death location</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.death_source" resname="tx_genealogy_domain_model_person.death_source">
 				<source>Death Source</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.death_source.description" resname="tx_genealogy_domain_model_person.death_source.description">
-				<source>Select Profession</source>
+				<source>Select source(s) of death information</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.burial_location" resname="tx_genealogy_domain_model_person.burial_location">
 				<source>Burial Location</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.burial_location.description" resname="tx_genealogy_domain_model_person.burial_location.description">
-				<source>Select Profession</source>
+				<source>Select burial location</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.burial_source" resname="tx_genealogy_domain_model_person.burial_source">
 				<source>Burial Source</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.burial_source.description" resname="tx_genealogy_domain_model_person.burial_source.description">
-				<source>Select Profession</source>
+				<source>Select source(s) of burial information</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.baptism_location" resname="tx_genealogy_domain_model_person.baptism_location">
 				<source>Baptism Location</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.baptism_location.description" resname="tx_genealogy_domain_model_person.baptism_location.description">
-				<source>Select Profession</source>
+				<source>Select baptism location</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.baptism_source" resname="tx_genealogy_domain_model_person.baptism_source">
 				<source>Baptism Source</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.baptism_source.description" resname="tx_genealogy_domain_model_person.baptism_source.description">
-				<source>Select Profession</source>
+				<source>Select source(s) of baptism information</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.city" resname="tx_genealogy_domain_model_person.city">
 				<source>City</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.city.description" resname="tx_genealogy_domain_model_person.city.description">
-				<source>Select Profession</source>
+				<source>Select city</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.life_location" resname="tx_genealogy_domain_model_person.life_location">
 				<source>Life Location</source>
@@ -319,13 +346,13 @@
 				<source>Life</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.life_location.description" resname="tx_genealogy_domain_model_person.life_location.description">
-				<source>Select Profession</source>
+				<source>Enter locations where the person lived</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.denomination" resname="tx_genealogy_domain_model_person.denomination">
 				<source>Denomination</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.denomination.description" resname="tx_genealogy_domain_model_person.denomination.description">
-				<source>Select Profession</source>
+				<source>Select denomination</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.title" resname="tx_genealogy_domain_model_person.title">
 				<source>Title (in front of name)</source>
@@ -460,22 +487,22 @@
 				<source>Source</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_source.source" resname="tx_genealogy_domain_model_source.source">
-				<source>Source</source>
+				<source>Name of the source</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_source.source.description" resname="tx_genealogy_domain_model_source.source.description">
-				<source>Source</source>
+				<source>Description of the source</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_source.s_comment" resname="tx_genealogy_domain_model_source.s_comment">
-				<source>S Comment</source>
+				<source>Additional source comments</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_source.s_comment.description" resname="tx_genealogy_domain_model_source.s_comment.description">
-				<source>S Comment</source>
+				<source>Additional comments about the source</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_source.source_link" resname="tx_genealogy_domain_model_source.source_link">
 				<source>Source Link</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_source.source_link.description" resname="tx_genealogy_domain_model_source.source_link.description">
-				<source>Source Link</source>
+				<source>Link to the source</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_profession" resname="tx_genealogy_domain_model_profession">
 				<source>Profession</source>
@@ -786,8 +813,14 @@
 			<trans-unit id="person.tabs.birth" resname="person.tabs.birth">
 				<source>Birth</source>
 			</trans-unit>
+			<trans-unit id="person.tabs.baptism" resname="person.tabs.baptism">
+				<source>Baptism</source>
+			</trans-unit>
 			<trans-unit id="person.tabs.death" resname="person.tabs.death">
 				<source>Death</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.burial" resname="person.tabs.burial">
+				<source>Burial</source>
 			</trans-unit>
 			<trans-unit id="person.tabs.marriage" resname="person.tabs.marriage">
 				<source>Marriage</source>
@@ -813,11 +846,29 @@
 			<trans-unit id="person.tabs.life" resname="person.tabs.life">
 				<source>Life</source>	
 			</trans-unit>
-			<trans-unit id="person.tabs.life.birth.description" resname="person.tabs.life.birth.description">
+			<trans-unit id="person.tabs.address" resname="person.tabs.address">
+				<source>Address</source>	
+			</trans-unit>
+			<trans-unit id="person.tabs.details" resname="person.tabs.details">
+				<source>Details</source>	
+			</trans-unit>
+			<trans-unit id="person.tabs.address.description" resname="person.tabs.address.description">
+				<source>Please register here contact data if person is living</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.details.description" resname="person.tabs.details.description">
+				<source>Please register here further details of the person</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.birth.description" resname="person.tabs.birth.description">
 				<source>Please register here birth data of the person</source>
 			</trans-unit>
-			<trans-unit id="person.tabs.life.death.description" resname="person.tabs.life.death.description">
+			<trans-unit id="person.tabs.baptism.description" resname="person.tabs.baptism.description">
+				<source>Please register here baptism data of the person</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.death.description" resname="person.tabs.death.description">
 				<source>Please register here death data of the person</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.burial.description" resname="person.tabs.burial.description">
+				<source>Please register here burial data of the person</source>
 			</trans-unit>
 			<trans-unit id="person.tabs.precision.I.0" resname="person.tabs.precision.I.0">
 				<source>exactly</source>

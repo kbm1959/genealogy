@@ -99,9 +99,8 @@ return [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_source.source',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_source.source.description',
             'config' => [
-                'type' => 'text',
-                'cols' => 40,
-                'rows' => 15,
+                'type' => 'input',
+                'size' => 30,
                 'eval' => 'trim',
                 'default' => ''
             ]
@@ -111,8 +110,9 @@ return [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_source.s_comment',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_source.s_comment.description',
             'config' => [
-                'type' => 'input',
-                'size' => 30,
+                'type' => 'text',
+                'cols' => 30,
+                'rows' => 5,
                 'eval' => 'trim',
                 'default' => ''
             ],
@@ -122,10 +122,8 @@ return [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_source.source_link',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_source.source_link.description',
             'config' => [
-                'type' => 'input',
-                'size' => 30,
-                'eval' => 'trim',
-                'default' => ''
+                'type' => 'link',
+                'allowedTypes' => ['page', 'url', 'file', 'mail', 'telephone'],
             ],
         ],
     

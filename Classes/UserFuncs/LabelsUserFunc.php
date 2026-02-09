@@ -149,7 +149,7 @@ class LabelsUserFunc
             foreach ($firstNameRows as $fnRow) {
                 $firstNames[] = trim((string)$fnRow['gn_name']);
             }
-            $firstNames = implode(', ', $firstNames);
+            $firstNames = implode(' ', $firstNames);
         }
         // 3. Format birth date
         $birthDate = '';

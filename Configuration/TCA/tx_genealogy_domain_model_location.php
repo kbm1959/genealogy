@@ -106,7 +106,6 @@ return [
                 ]
             ],
         ],
-
         'city' => [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_location.city',

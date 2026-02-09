@@ -1,7 +1,10 @@
 CREATE TABLE tx_genealogy_domain_model_person (
 	birth_day int(11) NOT NULL DEFAULT '0',
+	birth_day_two int(11) NOT NULL DEFAULT '0',
 	birth_month int(11) NOT NULL DEFAULT '0',
+	birth_month_two int(11) NOT NULL DEFAULT '0',
 	birth_year int(11) NOT NULL DEFAULT '0',
+	birth_year_two int(11) NOT NULL DEFAULT '0',
 	birth_precision int(11) DEFAULT '0' NOT NULL,
 	death_day int(11) NOT NULL DEFAULT '0',
 	death_month int(11) NOT NULL DEFAULT '0',
@@ -28,7 +31,6 @@ CREATE TABLE tx_genealogy_domain_model_person (
 	media_poster int(11) unsigned NOT NULL DEFAULT '0',
 	image int(11) unsigned NOT NULL DEFAULT '0',
 	email text NOT NULL DEFAULT '',
-	label_name text NOT NULL DEFAULT '',
 	birth_name int(11) unsigned DEFAULT '0',
 	first_name int(11) unsigned NOT NULL DEFAULT '0',
 	father int(11) unsigned DEFAULT '0',

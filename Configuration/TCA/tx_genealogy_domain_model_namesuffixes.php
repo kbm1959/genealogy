@@ -2,7 +2,7 @@
 return [
     'ctrl' => [
         'title' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_namesuffixes',
-        'label' => 'name_suffix_short',
+        'label' => 'name_suffix_long',
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
         'cruser_id' => 'cruser_id',
@@ -16,11 +16,11 @@ return [
             'starttime' => 'starttime',
             'endtime' => 'endtime',
         ],
-        'searchFields' => 'name_suffix_short,name_suffix_long,bane_suffix_comment',
+        'searchFields' => 'name_suffix_short,name_suffix_long,name_suffix_comment',
         'iconfile' => 'EXT:genealogy/Resources/Public/Icons/tx_genealogy_domain_model_namesuffixes.gif'
     ],
     'types' => [
-        '1' => ['showitem' => 'name_suffix_short, name_suffix_long, bane_suffix_comment, --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:language, sys_language_uid, l10n_parent, l10n_diffsource, --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access, hidden, starttime, endtime'],
+        '1' => ['showitem' => 'name_suffix_long, name_suffix_short, name_suffix_comment, --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:language, sys_language_uid, l10n_parent, l10n_diffsource, --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access, hidden, starttime, endtime'],
     ],
     'columns' => [
         'sys_language_uid' => [

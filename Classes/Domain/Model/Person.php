@@ -30,6 +30,13 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     protected $birthDay = '';
 
     /**
+     * day of birth 2
+     *
+     * @var int
+     */
+    protected $birthDayTwo = '';
+
+    /**
      * month of birth
      *
      * @var int
@@ -37,11 +44,25 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     protected $birthMonth = '';
 
     /**
+     * month of birth 2
+     *
+     * @var int
+     */
+    protected $birthMonthTwo = '';
+
+    /**
      * year of birth
      *
      * @var int
      */
     protected $birthYear = 0;
+
+    /**
+     * year of birth 2
+     *
+     * @var int
+     */
+    protected $birthYearTwo = 0;
 
     /**
      * birthPrecision
@@ -58,11 +79,25 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     protected $deathDay = 0;
 
     /**
+     * deathDayTwo
+     *
+     * @var int
+     */
+    protected $deathDayTwo = 0;
+
+    /**
      * deathMonth
      *
      * @var int
      */
     protected $deathMonth = 0;
+
+    /**
+     * deathMonthTwo
+     *
+     * @var int
+     */
+    protected $deathMonthTwo = 0;
 
     /**
      * deathYear
@@ -71,6 +106,12 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      */
     protected $deathYear = 0;
 
+    /**
+     * deathYearTwo
+     *
+     * @var int
+     */
+    protected $deathYearTwo = 0;
     /**
      * deathPrecision
      *
@@ -86,6 +127,13 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     protected $burialDay = 0;
 
     /**
+     * burialDayTwo
+     *
+     * @var int
+     */
+    protected $burialDayTwo = 0;
+
+    /**
      * burialMonth
      *
      * @var int
@@ -93,11 +141,25 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     protected $burialMonth = 0;
 
     /**
+     * burialMonthTwo
+     *
+     * @var int
+     */
+    protected $burialMonthTwo = 0;
+
+    /**
      * burialYear
      *
      * @var int
      */
     protected $burialYear = 0;
+
+    /**
+     * burialYearTwo
+     *
+     * @var int
+     */
+    protected $burialYearTwo = 0;
 
     /**
      * burialPrecision
@@ -114,6 +176,13 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     protected $baptismDay = 0;
 
     /**
+     * baptismDayTwo
+     *
+     * @var int
+     */
+    protected $baptismDayTwo = 0;
+
+    /**
      * baptismMonth
      *
      * @var int
@@ -121,11 +190,25 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     protected $baptismMonth = 0;
 
     /**
+     * baptismMonthTwo
+     *
+     * @var int
+     */
+    protected $baptismMonthTwo = 0;
+
+    /**
      * baptimsYear
      *
      * @var int
      */
     protected $baptimsYear = 0;
+
+    /**
+     * baptimsYearTwo
+     *
+     * @var int
+     */
+    protected $baptismYearTwo = 0;
 
     /**
      * baptismPrecision
@@ -398,17 +481,38 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     /**
      * Sets the birthDay
      *
-     * @param string $birthDay
+     * @param int $birthDay
      * @return void
      */
-    public function setBirthDay(string $birthDay)
+    public function setBirthDay(int $birthDay)
     {
         $this->birthDay = $birthDay;
     }
 
     /**
-     * Returns the birthMonth
+     * Returns the birthDayTwo
      *
+     * @return int birthDayTwo
+     */
+    public function getBirthDayTwo()
+    {
+        return $this->birthDayTwo;
+    }
+
+    /**
+     * Sets the birthDayTwo
+     *
+     * @param int $birthDayTwo
+     * @return void
+     */
+    public function setBirthDayTwo(int $birthDayTwo)
+    {
+        $this->birthDayTwo = $birthDayTwo;
+    }
+    
+    /**
+     * Returns the birthMonth
+     * 
      * @return int birthMonth
      */
     public function getBirthMonth()
@@ -419,12 +523,33 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     /**
      * Sets the birthMonth
      *
-     * @param string $birthMonth
+     * @param int $birthMonth
      * @return void
      */
-    public function setBirthMonth(string $birthMonth)
+    public function setBirthMonth(int $birthMonth)
     {
         $this->birthMonth = $birthMonth;
+    }
+
+    /**
+     * Returns the birthMonthTwo
+     *
+     * @return int birthMonthTwo
+     */
+    public function getBirthMonthTwo()
+    {
+        return $this->birthMonthTwo;
+    }
+
+    /**
+     * Sets the birthMonthTwo
+     *
+     * @param int $birthMonthTwo
+     * @return void
+     */
+    public function setBirthMonthTwo(int $birthMonthTwo)
+    {
+        $this->birthMonthTwo = $birthMonthTwo;
     }
 
     /**
@@ -446,6 +571,27 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     public function setBirthYear(int $birthYear)
     {
         $this->birthYear = $birthYear;
+    }
+
+    /**
+     * Returns the birthYearTwo
+     *
+     * @return int birthYearTwo
+     */
+    public function getBirthYearTwo()
+    {
+        return $this->birthYearTwo;
+    }
+
+    /**
+     * Sets the birthYearTwo
+     *
+     * @param int $birthYearTwo
+     * @return void
+     */
+    public function setBirthYearTwo(int $birthYearTwo)
+    {
+        $this->birthYearTwo = $birthYearTwo;
     }
 
     /**
@@ -588,6 +734,16 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
+     * Returns the deathDayTwo
+     *
+     * @return int
+     */
+    public function getDeathDayTwo()
+    {
+        return $this->deathDayTwo;
+    }
+
+    /**
      * Sets the deathDay
      *
      * @param int $deathDay
@@ -599,6 +755,17 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
+     * Sets the deathDayTwo
+     *
+     * @param int $deathDayTwo
+     * @return void
+     */
+    public function setDeathDayTwo(int $deathDayTwo)
+    {
+        $this->deathDayTwo = $deathDayTwo;
+    }
+
+    /**
      * Returns the deathMonth
      *
      * @return int
@@ -606,6 +773,16 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     public function getDeathMonth()
     {
         return $this->deathMonth;
+    }
+
+    /**
+     * Returns the deathMonthTwo
+     *
+     * @return int
+     */
+    public function getDeathMonthTwo()
+    {
+        return $this->deathMonthTwo;
     }
 
     /**
@@ -620,6 +797,17 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
+     * Sets the deathMonthTwo
+     *
+     * @param int $deathMonthTwo
+     * @return void
+     */
+    public function setDeathMonthTwo(int $deathMonthTwo)
+    {
+        $this->deathMonthTwo = $deathMonthTwo;
+    }
+
+    /**
      * Returns the deathYear
      *
      * @return int
@@ -627,6 +815,16 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     public function getDeathYear()
     {
         return $this->deathYear;
+    }
+
+    /**
+     * Returns the deathYearTwo
+     *
+     * @return int
+     */
+    public function getDeathYearTwo()
+    {
+        return $this->deathYearTwo;
     }
 
     /**
@@ -638,6 +836,17 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     public function setDeathYear(int $deathYear)
     {
         $this->deathYear = $deathYear;
+    }
+
+    /**
+     * Sets the deathYearTwo
+     *
+     * @param int $deathYearTwo
+     * @return void
+     */
+    public function setDeathYearTwo(int $deathYearTwo)
+    {
+        $this->deathYearTwo = $deathYearTwo;
     }
 
     /**
@@ -672,6 +881,16 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
+     * Returns the burialDayTwo
+     *
+     * @return int
+     */
+    public function getBurialDayTwo()
+    {
+        return $this->burialDayTwo;
+    }
+
+    /**
      * Sets the burialDay
      *
      * @param int $burialDay
@@ -683,6 +902,17 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
+     * Sets the burialDayTwo
+     *
+     * @param int $burialDayTwo
+     * @return void
+     */
+    public function setBurialDayTwo(int $burialDayTwo)
+    {
+        $this->burialDayTwo = $burialDayTwo;
+    }
+
+    /**
      * Returns the burialMonth
      *
      * @return int
@@ -690,6 +920,16 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     public function getBurialMonth()
     {
         return $this->burialMonth;
+    }
+
+    /**
+     * Returns the burialMonthTwo
+     *
+     * @return int
+     */
+    public function getBurialMonthTwo()
+    {
+        return $this->burialMonthTwo;
     }
 
     /**
@@ -704,6 +944,17 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
+     * Sets the burialMonthTwo
+     *
+     * @param int $burialMonthTwo
+     * @return void
+     */
+    public function setBurialMonthTwo(int $burialMonthTwo)
+    {
+        $this->burialMonthTwo = $burialMonthTwo;
+    }
+
+    /**
      * Returns the burialYear
      *
      * @return int
@@ -711,6 +962,16 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     public function getBurialYear()
     {
         return $this->burialYear;
+    }
+
+    /**
+     * Returns the burialYearTwo
+     *
+     * @return int
+     */
+    public function getBurialYearTwo()
+    {
+        return $this->burialYearTwo;
     }
 
     /**
@@ -722,6 +983,17 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     public function setBurialYear(int $burialYear)
     {
         $this->burialYear = $burialYear;
+    }
+
+    /**
+     * Sets the burialYearTwo
+     *
+     * @param int $burialYearTwo
+     * @return void
+     */
+    public function setBurialYearTwo(int $burialYearTwo)
+    {
+        $this->burialYearTwo = $burialYearTwo;
     }
 
     /**
@@ -756,6 +1028,16 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
+     * Returns the baptismDayTwo
+     *
+     * @return int
+     */
+    public function getBaptismDayTwo()
+    {
+        return $this->baptismDayTwo;
+    }
+
+    /**
      * Sets the baptismDay
      *
      * @param int $baptismDay
@@ -767,6 +1049,17 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
+     * Sets the baptismDayTwo
+     *
+     * @param int $baptismDayTwo
+     * @return void
+     */
+    public function setBaptismDayTwo(int $baptismDayTwo)
+    {
+        $this->baptismDayTwo = $baptismDayTwo;
+    }
+
+    /**
      * Returns the baptismMonth
      *
      * @return int
@@ -774,6 +1067,16 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     public function getBaptismMonth()
     {
         return $this->baptismMonth;
+    }
+
+    /**
+     * Returns the baptismMonthTwo
+     *
+     * @return int
+     */
+    public function getBaptismMonthTwo()
+    {
+        return $this->baptismMonthTwo;
     }
 
     /**
@@ -798,6 +1101,16 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
+     * Returns the baptimsYearTwo
+     *
+     * @return int
+     */
+    public function getBaptimsYearTwo()
+    {
+        return $this->baptimsYearTwo;
+    }
+
+    /**
      * Sets the baptimsYear
      *
      * @param int $baptimsYear
@@ -806,6 +1119,17 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     public function setBaptimsYear(int $baptimsYear)
     {
         $this->baptimsYear = $baptimsYear;
+    }
+
+    /**
+     * Sets the baptimsYearTwo
+     *
+     * @param int $baptimsYearTwo
+     * @return void
+     */
+    public function setBaptimsYearTwo(int $baptimsYearTwo)
+    {
+        $this->baptimsYearTwo = $baptimsYearTwo;
     }
 
     /**

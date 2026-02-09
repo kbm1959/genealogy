@@ -2,7 +2,7 @@
 return [
     'ctrl' => [
         'title' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_denomination',
-        'label' => 'short_title',
+        'label' => 'long_title',
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
         'cruser_id' => 'cruser_id',
@@ -16,7 +16,7 @@ return [
             'starttime' => 'starttime',
             'endtime' => 'endtime',
         ],
-        'searchFields' => 'short_title,long_title,d_comment',
+        'searchFields' => 'long_title,short_title,d_comment',
         'iconfile' => 'EXT:genealogy/Resources/Public/Icons/tx_genealogy_domain_model_denomination.gif'
     ],
     'types' => [
