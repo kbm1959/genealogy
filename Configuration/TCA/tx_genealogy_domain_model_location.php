@@ -133,8 +133,9 @@ return [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_location.lo_comment',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_location.lo_comment.description',
             'config' => [
-                'type' => 'input',
-                'size' => 30,
+                'type' => 'text',
+                'cols' => 30,
+                'rows' => 5,
                 'eval' => 'trim',
                 'default' => ''
             ],
@@ -144,10 +145,9 @@ return [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_location.longitude',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_location.longitude.description',
             'config' => [
-                'type' => 'input',
+                'type' => 'number',
+                'format' => 'decimal',
                 'size' => 30,
-                'eval' => 'trim',
-                'default' => ''
             ],
         ],
         'latitude' => [
@@ -155,10 +155,9 @@ return [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_location.latitude',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_location.latitude.description',
             'config' => [
-                'type' => 'input',
+                'type' => 'number',
+                'format' => 'decimal',
                 'size' => 30,
-                'eval' => 'trim',
-                'default' => ''
             ],
         ],
         'location_link' => [
@@ -166,10 +165,9 @@ return [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_location.location_link',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_location.location_link.description',
             'config' => [
-                'type' => 'input',
+                'type' => 'link',
                 'size' => 30,
-                'eval' => 'trim',
-                'default' => ''
+                'allowedTypes' => ['url'],
             ],
         ],
         'country' => [
@@ -182,6 +180,14 @@ return [
                 'relationship' => 'manyToOne',
                 'foreign_table' => 'static_countries',
                 'foreign_table_where' => "ORDER BY static_countries.cn_short_en",
+                'fieldWizard' => [
+                    'tableList' => [
+                        'disabled' => true,
+                    ],
+                    'recordsOverview' => [
+                        'disabled' => true,
+                    ],
+                ],
                 'default' => 54,
                 'size' => 1,
                 'minitems' => 0,
@@ -197,6 +203,14 @@ return [
                 'allowed' => 'static_country_zones',
                 'foreign_table' => 'static_country_zones',
                 'foreign_table_where' => "AND static_country_zones.zn_country_iso_nr = (SELECT cn_iso_nr from static_countries WHERE static_countries.uid = ###REC_FIELD_country###) ORDER BY static_country_zones.zn_code",
+                'fieldWizard' => [
+                    'tableList' => [
+                        'disabled' => true,
+                    ],
+                    'recordsOverview' => [
+                        'disabled' => true,
+                    ],
+                ],
                 'default' => 89,
                 'size' => 1,
                 'minitems' => 0,    

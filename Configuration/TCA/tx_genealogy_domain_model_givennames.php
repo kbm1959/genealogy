@@ -17,10 +17,22 @@ return [
             'endtime' => 'endtime',
         ],
         'searchFields' => 'gn_name,gn_comment',
-        'iconfile' => 'EXT:genealogy/Resources/Public/Icons/tx_genealogy_domain_model_givennames.gif'
+        'typeicon_classes' => [
+            'default' => 'gy-givenname-icon',
+        ],
     ],
     'types' => [
-        '1' => ['showitem' => 'gn_name, gn_comment, --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:language, sys_language_uid, l10n_parent, l10n_diffsource, --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access, hidden, starttime, endtime'],
+        '1' => ['showitem' => '
+            gn_name, 
+            gn_comment, 
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:language, 
+            sys_language_uid, 
+            l10n_parent, 
+            l10n_diffsource,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access, 
+            hidden, 
+            starttime, 
+            endtime'],
     ],
     'columns' => [
         'sys_language_uid' => [

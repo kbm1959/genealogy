@@ -17,7 +17,9 @@ return [
             'endtime' => 'endtime',
         ],
         'searchFields' => 'sn_name,sn_comment',
-        'iconfile' => 'EXT:genealogy/Resources/Public/Icons/tx_genealogy_domain_model_surnames.gif'
+        'typeicon_classes' => [
+            'default' => 'gy-surname-icon',
+        ],
     ],
     'types' => [
         '1' => ['showitem' => 'sn_name, sn_comment, --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:language, sys_language_uid, l10n_parent, l10n_diffsource, --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access, hidden, starttime, endtime'],

@@ -17,10 +17,21 @@ return [
             'endtime' => 'endtime',
         ],
         'searchFields' => 'long_title,short_title,d_comment',
-        'iconfile' => 'EXT:genealogy/Resources/Public/Icons/tx_genealogy_domain_model_denomination.gif'
+        'typeicon_classes' => [
+            'default' => 'gy-denomination-icon',
+        ],
     ],
     'types' => [
-        '1' => ['showitem' => 'short_title, long_title, d_comment, --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:language, sys_language_uid, l10n_parent, l10n_diffsource, --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access, hidden, starttime, endtime'],
+        '1' => ['showitem' => '
+            --palette--;;default, 
+            --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:language, sys_language_uid, l10n_parent, l10n_diffsource, 
+            --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access, hidden, starttime, endtime,'],
+    ],
+    'palettes' => [
+        'default' => ['showitem' => '
+            short_title, long_title, 
+            --linebreak--,
+            d_comment,',],
     ],
     'columns' => [
         'sys_language_uid' => [
@@ -122,8 +133,8 @@ return [
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_denomination.d_comment.description',
             'config' => [
                 'type' => 'text',
-                'cols' => 40,
-                'rows' => 15,
+                'cols' => 30,
+                'rows' => 5,
                 'eval' => 'trim',
                 'default' => ''
             ]

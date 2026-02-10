@@ -17,10 +17,15 @@ return [
             'endtime' => 'endtime',
         ],
         'searchFields' => '',
-        'iconfile' => 'EXT:genealogy/Resources/Public/Icons/tx_genealogy_domain_model_furtherrelation.gif'
+        'typeicon_classes' => [
+            'default' => 'gy-furtherrelation-icon',
+        ],
     ],
     'types' => [
-        '1' => ['showitem' => 'sorting_person, sorting_relation, further_relation, --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:language, sys_language_uid, l10n_parent, l10n_diffsource, --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access, hidden, starttime, endtime'],
+        '1' => ['showitem' => '
+        sorting_person, sorting_relation, further_relation, 
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:language, sys_language_uid, l10n_parent, l10n_diffsource, 
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access, hidden, starttime, endtime'],
     ],
     'columns' => [
         'sys_language_uid' => [

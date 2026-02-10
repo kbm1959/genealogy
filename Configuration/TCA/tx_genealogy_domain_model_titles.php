@@ -17,10 +17,18 @@ return [
             'endtime' => 'endtime',
         ],
         'searchFields' => 'title_long,title_short,title_comment',
-        'iconfile' => 'EXT:genealogy/Resources/Public/Icons/tx_genealogy_domain_model_titles.gif'
+        'typeicon_classes' => [
+            'default' => 'gy-title-icon',
+        ],
     ],
     'types' => [
-        '1' => ['showitem' => 'title_long, title_short, title_comment, --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:language, sys_language_uid, l10n_parent, l10n_diffsource, --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access, hidden, starttime, endtime'],
+        '1' => ['showitem' => '
+        --palette--;;suffix, 
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:language, sys_language_uid, l10n_parent, l10n_diffsource, 
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access, hidden, starttime, endtime,',],
+    ],
+    'palettes' => [
+        'suffix' => ['showitem' => 'title_long, title_short, --linebreak--, title_comment,',],
     ],
     'columns' => [
         'sys_language_uid' => [
@@ -123,8 +131,8 @@ return [
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_titles.title_comment.description',
             'config' => [
                 'type' => 'text',
-                'cols' => 40,
-                'rows' => 15,
+                'cols' => 30,
+                'rows' => 5,
                 'eval' => 'trim',
                 'default' => ''
             ]
