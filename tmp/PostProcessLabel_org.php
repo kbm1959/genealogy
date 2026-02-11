@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace KBM\Genealogy\Hooks;
+namespace KBM\Genealogy\UserFuncs;
 
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -48,7 +48,8 @@ class PostProcessLabel
      */
     public function processDatamap_postProcessFieldArray($status, $table, $id, &$fieldArray, $pObj): void
     {
-        $person = $this->personRepository->findByUid($id);
+        //$person = $this->personRepository->findByUid($id);
+        $person = 1;
         DebugUtility::debug([
                      'person' => $person,
                      'status' => $status,
@@ -65,7 +66,7 @@ class PostProcessLabel
                 $person = $fieldArray;
             }
 
-            $format = '%s, %s - %s.%s.%s';
+            $format = '%s, %s (%s.%s.%s)';
 
             $newRecord = array_merge($person, $fieldArray);
             $first_name = $this->getFirstName($newRecord['first_name']);

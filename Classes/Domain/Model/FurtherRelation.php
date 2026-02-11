@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 namespace KBM\Genealogy\Domain\Model;
+use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 
 
 /**
@@ -17,50 +18,21 @@ namespace KBM\Genealogy\Domain\Model;
 /**
  * Relation
  */
-class FurtherRelation extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
+class FurtherRelation extends AbstractEntity
 {
 
     /**
-     * sortingPerson
-     *
-     * @var int
-     */
-    protected $sortingPerson = 0;
-
-    /**
-     * sortingRelation
-     *
-     * @var int
-     */
-    protected $sortingRelation = 0;
-
-    /**
-     * furtherRelation
+     * relation
      *
      * @var \KBM\Genealogy\Domain\Model\Person
      */
-    protected $furtherRelation = null;
+    protected $relation = null;
 
     /**
-     * Returns the sortingRelation
-     *
-     * @return int
+     * rself
+     * @var \KBM\Genealogy\Domain\Model\Person
      */
-    public function getSortingRelation()
-    {
-        return $this->sortingRelation;
-    }
-
-    /**
-     * Sets the sortingRelation
-     *
-     * @param int $sortingRelation
-     * @return void
-     */
-    public function setSortingRelation(int $sortingRelation)
-    {
-        $this->sortingRelation = $sortingRelation;
-    }
+    protected $rself = null;
 
     /**
      * __construct
@@ -85,44 +57,44 @@ class FurtherRelation extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
-     * Returns the sortingPerson
-     *
-     * @return int sortingPerson
+     * Returns the rself
+     * 
+     * @return \KBM\Genealogy\Domain\Model\Person
      */
-    public function getSortingPerson()
+    public function getRself()
     {
-        return $this->sortingPerson;
+        return $this->rself;
     }
 
     /**
-     * Sets the sortingPerson
+     * Sets the rself
      *
-     * @param int $sortingPerson
+     * @param \KBM\Genealogy\Domain\Model\Person $rself
      * @return void
      */
-    public function setSortingPerson(int $sortingPerson)
+    public function setRself(\KBM\Genealogy\Domain\Model\Person $rself)
     {
-        $this->sortingPerson = $sortingPerson;
+        $this->rself = $rself;
     }
 
     /**
-     * Returns the furtherRelation
+     * Returns the relation
      *
      * @return \KBM\Genealogy\Domain\Model\Person
      */
-    public function getFurtherRelation()
+    public function getRelation()
     {
-        return $this->furtherRelation;
+        return $this->relation;
     }
 
     /**
-     * Sets the furtherRelation
+     * Sets the relation
      *
-     * @param \KBM\Genealogy\Domain\Model\Person $furtherRelation
+     * @param \KBM\Genealogy\Domain\Model\Person $relation
      * @return void
      */
-    public function setFurtherRelation(\KBM\Genealogy\Domain\Model\Person $furtherRelation)
+    public function setRelation(\KBM\Genealogy\Domain\Model\Person $relation)
     {
-        $this->furtherRelation = $furtherRelation;
+        $this->relation = $relation;
     }
 }

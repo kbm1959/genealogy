@@ -39,7 +39,7 @@ class Surnames extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      *
      * @return string
      */
-    public function getSnName()
+    public function getSnName() : string
     {
         return $this->snName;
     }
@@ -60,7 +60,7 @@ class Surnames extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      *
      * @return string
      */
-    public function getSnComment()
+    public function getSnComment() : string
     {
         return $this->snComment;
     }

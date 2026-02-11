@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 namespace KBM\Genealogy\Domain\Model;
-
+use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 
 /**
  * This file is part of the "Genealogical Table" Extension for TYPO3 CMS.
@@ -17,7 +17,7 @@ namespace KBM\Genealogy\Domain\Model;
 /**
  * NameSuffixes
  */
-class NameSuffixes extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
+class NameSuffixes extends AbstractEntity
 {
 
     /**
@@ -90,17 +90,17 @@ class NameSuffixes extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      */
     public function getNameSuffixComment()
     {
-        return $this->baneSuffixComment;
+        return $this->nameSuffixComment;
     }
 
     /**
-     * Sets the baneSuffixComment
+     * Sets the nameSuffixComment
      *
-     * @param string $baneSuffixComment
+     * @param string $nameSuffixComment
      * @return void
      */
-    public function setNameSuffixComment(string $baneSuffixComment)
+    public function setNameSuffixComment(string $nameSuffixComment)
     {
-        $this->baneSuffixComment = $baneSuffixComment;
+        $this->nameSuffixComment = $nameSuffixComment;
     }
 }

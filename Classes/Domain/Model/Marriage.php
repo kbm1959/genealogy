@@ -3,7 +3,8 @@
 declare(strict_types=1);
 
 namespace KBM\Genealogy\Domain\Model;
-
+use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
+use \TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 
 /**
  * This file is part of the "Genealogical Table" Extension for TYPO3 CMS.
@@ -17,7 +18,7 @@ namespace KBM\Genealogy\Domain\Model;
 /**
  * Marriage
  */
-class Marriage extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
+class Marriage extends AbstractEntity
 {
 
     /**
@@ -91,20 +92,6 @@ class Marriage extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     protected $divorced = false;
 
     /**
-     * sortingPerson
-     *
-     * @var int
-     */
-    protected $sortingPerson = 0;
-
-    /**
-     * sortingSpouse
-     *
-     * @var int
-     */
-    protected $sortingSpouse = 0;
-
-    /**
      * mComment
      *
      * @var string
@@ -122,21 +109,21 @@ class Marriage extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     /**
      * mMarriageName
      *
-     * @var \KBM\Genealogy\Domain\Model\Surnames
+     * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Surnames>
      */
     protected $mMarriageName = null;
 
     /**
      * fMarriageName
      *
-     * @var \KBM\Genealogy\Domain\Model\Surnames
+     * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Surnames>
      */
     protected $fMarriageName = null;
 
     /**
      * marriageLocation
      *
-     * @var \KBM\Genealogy\Domain\Model\Location
+     * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Location>
      */
     protected $marriageLocation = null;
 
@@ -150,7 +137,7 @@ class Marriage extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     /**
      * divorceLocation
      *
-     * @var \KBM\Genealogy\Domain\Model\Location
+     * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Location>
      */
     protected $divorceLocation = null;
 
@@ -184,6 +171,11 @@ class Marriage extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
         $this->spouse = $this->spouse ?: new \TYPO3\CMS\Extbase\Persistence\ObjectStorage();
         $this->marriageSource = $this->marriageSource ?: new \TYPO3\CMS\Extbase\Persistence\ObjectStorage();
         $this->divorceSource = $this->divorceSource ?: new \TYPO3\CMS\Extbase\Persistence\ObjectStorage();
+        $this->mMarriageName = $this->mMarriageName ?: new \TYPO3\CMS\Extbase\Persistence\ObjectStorage();
+        $this->fMarriageName = $this->fMarriageName ?: new \TYPO3\CMS\Extbase\Persistence\ObjectStorage();
+        $this->marriageLocation = $this->marriageLocation ?: new \TYPO3\CMS\Extbase\Persistence\ObjectStorage();
+        $this->divorceLocation = $this->divorceLocation ?: new \TYPO3\CMS\Extbase\Persistence\ObjectStorage();
+        
     }
 
     /**
@@ -417,27 +409,6 @@ class Marriage extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
-     * Returns the sortingSpouse
-     *
-     * @return int
-     */
-    public function getSortingSpouse()
-    {
-        return $this->sortingSpouse;
-    }
-
-    /**
-     * Sets the sortingSpouse
-     *
-     * @param int $sortingSpouse
-     * @return void
-     */
-    public function setSortingSpouse(int $sortingSpouse)
-    {
-        $this->sortingSpouse = $sortingSpouse;
-    }
-
-    /**
      * Returns the mComment
      *
      * @return string
@@ -459,7 +430,7 @@ class Marriage extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
-     * Adds a Person
+     * Adds a Spouse
      *
      * @param \KBM\Genealogy\Domain\Model\Person $spouse
      * @return void
@@ -470,7 +441,7 @@ class Marriage extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
-     * Removes a Person
+     * Removes a Spouse
      *
      * @param \KBM\Genealogy\Domain\Model\Person $spouseToRemove The Person to be removed
      * @return void
@@ -671,24 +642,4 @@ class Marriage extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
         $this->divorceLocation = $divorceLocation;
     }
 
-    /**
-     * Returns the sortingPerson
-     *
-     * @return int sortingPerson
-     */
-    public function getSortingPerson()
-    {
-        return $this->sortingPerson;
-    }
-
-    /**
-     * Sets the sortingPerson
-     *
-     * @param int $sortingPerson
-     * @return void
-     */
-    public function setSortingPerson(int $sortingPerson)
-    {
-        $this->sortingPerson = $sortingPerson;
-    }
 }

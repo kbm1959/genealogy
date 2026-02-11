@@ -3,6 +3,7 @@ return [
     'ctrl' => [
         'title' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage',
         'label' => 'married',
+        //'hideTable' => true,
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
         'cruser_id' => 'cruser_id',
@@ -18,9 +19,6 @@ return [
         ],
         'searchFields' => 'm_comment',
         'iconfile' => 'EXT:genealogy/Resources/Public/Icons/tx_genealogy_domain_model_marriage.gif'
-    ],
-    'types' => [
-        '1' => ['showitem' => 'married, marriage_day, marriage_month, marriage_year, marriage_precision, divorce_day, divorce_month, divorce_year, divorce_precision, divorced, sorting_person, sorting_spouse, m_comment, spouse, m_marriage_name, f_marriage_name, marriage_location, marriage_source, divorce_location, divorce_source, --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:language, sys_language_uid, l10n_parent, l10n_diffsource, --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access, hidden, starttime, endtime'],
     ],
     'columns' => [
         'sys_language_uid' => [
@@ -93,11 +91,11 @@ return [
                 ]
             ],
         ],
-
         'married' => [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.married',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.married.description',
+            'onChange' => 'reload',
             'config' => [
                 'type' => 'check',
                 'renderType' => 'checkboxToggle',
@@ -114,6 +112,7 @@ return [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.marriage_day',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.marriage_day.description',
+            'displayCond' => 'FIELD:married:=:1',
             'config' => [
                 'type' => 'input',
                 'size' => 4,
@@ -125,6 +124,7 @@ return [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.marriage_month',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.marriage_month.description',
+            'displayCond' => 'FIELD:married:=:1',
             'config' => [
                 'type' => 'input',
                 'size' => 4,
@@ -136,6 +136,7 @@ return [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.marriage_year',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.marriage_year.description',
+            'displayCond' => 'FIELD:married:=:1',
             'config' => [
                 'type' => 'input',
                 'size' => 4,
@@ -147,11 +148,20 @@ return [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.marriage_precision',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.marriage_precision.description',
+            'onChange' => 'reload',
+            'displayCond' => 'FIELD:married:=:1',
             'config' => [
                 'type' => 'select',
                 'renderType' => 'selectSingle',
                 'items' => [
-                    ['-- Label --', 0],
+                    ['LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.precision.I.0', 0],
+                    ['LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.precision.I.1', 1],
+                    ['LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.precision.I.2', 2],
+                    ['LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.precision.I.3', 3],
+                    ['LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.precision.I.4', 4],
+                    ['LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.precision.I.5', 5],
+                    ['LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.precision.I.6', 6],
+                    ['LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.precision.I.7', 7],
                 ],
                 'size' => 1,
                 'maxitems' => 1,
@@ -162,6 +172,7 @@ return [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.divorce_day',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.divorce_day.description',
+            'displayCond' => 'FIELD:divorced:=:1',
             'config' => [
                 'type' => 'input',
                 'size' => 4,
@@ -173,6 +184,7 @@ return [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.divorce_month',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.divorce_month.description',
+            'displayCond' => 'FIELD:divorced:=:1',
             'config' => [
                 'type' => 'input',
                 'size' => 4,
@@ -184,6 +196,7 @@ return [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.divorce_year',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.divorce_year.description',
+            'displayCond' => 'FIELD:divorced:=:1',
             'config' => [
                 'type' => 'input',
                 'size' => 4,
@@ -195,11 +208,20 @@ return [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.divorce_precision',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.divorce_precision.description',
+            'displayCond' => 'FIELD:divorced:=:1',
+            'onChange' => 'reload',
             'config' => [
                 'type' => 'select',
                 'renderType' => 'selectSingle',
                 'items' => [
-                    ['-- Label --', 0],
+                    ['LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.precision.I.0', 0],
+                    ['LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.precision.I.1', 1],
+                    ['LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.precision.I.2', 2],
+                    ['LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.precision.I.3', 3],
+                    ['LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.precision.I.4', 4],
+                    ['LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.precision.I.5', 5],
+                    ['LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.precision.I.6', 6],
+                    ['LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.precision.I.7', 7],
                 ],
                 'size' => 1,
                 'maxitems' => 1,
@@ -210,6 +232,7 @@ return [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.divorced',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.divorced.description',
+            'onChange' => 'reload',
             'config' => [
                 'type' => 'check',
                 'renderType' => 'checkboxToggle',
@@ -222,26 +245,14 @@ return [
                 'default' => 0,
             ]
         ],
-        'sorting_person' => [
-            'exclude' => true,
-            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.sorting_person',
-            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.sorting_person.description',
+        'sorting_self' => [
             'config' => [
-                'type' => 'input',
-                'size' => 4,
-                'eval' => 'int',
-                'default' => 0
+                'type' => 'passthrough',
             ]
         ],
         'sorting_spouse' => [
-            'exclude' => true,
-            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.sorting_spouse',
-            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.sorting_spouse.description',
             'config' => [
-                'type' => 'input',
-                'size' => 4,
-                'eval' => 'int',
-                'default' => 0
+                'type' => 'passthrough',
             ]
         ],
         'm_comment' => [
@@ -250,50 +261,45 @@ return [
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.m_comment.description',
             'config' => [
                 'type' => 'text',
-                'cols' => 40,
-                'rows' => 15,
+                'cols' => 30,
+                'rows' => 5,
                 'eval' => 'trim',
                 'default' => ''
             ]
-        ],
-        'spouse' => [
-            'exclude' => true,
-            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.spouse',
-            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.spouse.description',
-            'config' => [
-                'type' => 'select',
-                'renderType' => 'selectMultipleSideBySide',
-                'foreign_table' => 'tx_genealogy_domain_model_person',
-                'default' => 0,
-                'size' => 10,
-                'autoSizeMax' => 30,
-                'maxitems' => 9999,
-                'multiple' => 0,
-                'fieldControl' => [
-                    'editPopup' => [
-                        'disabled' => false,
-                    ],
-                    'addRecord' => [
-                        'disabled' => false,
-                    ],
-                    'listModule' => [
-                        'disabled' => true,
-                    ],
-                ],
-            ],
-
         ],
         'm_marriage_name' => [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.m_marriage_name',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.m_marriage_name.description',
+            'displayCond' => 'FIELD:married:=:1',
             'config' => [
-                'type' => 'select',
-                'renderType' => 'selectSingle',
-                'foreign_table' => 'tx_genealogy_domain_model_surnames',
-                'default' => 0,
-                'minitems' => 0,
+                'type' => 'group',
+                'allowed' => 'tx_genealogy_domain_model_surnames',
+                'size' => 1,
                 'maxitems' => 1,
+                'fieldWizard' => [
+                    'tableList' => [
+                        'disabled' => true,
+                    ],
+                    'recordsOverview' => [
+                        'disabled' => true,
+                    ],
+                ],
+                'fieldControl' => [
+                    'editPopup' => [
+                        'disabled' => false,
+                        'windowOpenParameters' => 'height=500,width=800,status=0,menubar=0,scrollbars=1',
+                    ],
+                    'addRecord' => [
+                        'disabled' => false,
+                        'options' => [
+                            'pid' => '###PAGE_TSCONFIG_ID###',
+                        ],
+                    ],
+                    'listModule' => [
+                        'disabled' => true,
+                    ],
+                ],
             ],
             
         ],
@@ -301,13 +307,35 @@ return [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.f_marriage_name',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.f_marriage_name.description',
+            'displayCond' => 'FIELD:married:=:1',
             'config' => [
-                'type' => 'select',
-                'renderType' => 'selectSingle',
-                'foreign_table' => 'tx_genealogy_domain_model_surnames',
-                'default' => 0,
-                'minitems' => 0,
+                'type' => 'group',
+                'allowed' => 'tx_genealogy_domain_model_surnames',
+                'size' => 1,
                 'maxitems' => 1,
+                'fieldWizard' => [
+                    'tableList' => [
+                        'disabled' => true,
+                    ],
+                    'recordsOverview' => [
+                        'disabled' => true,
+                    ],
+                ],
+                'fieldControl' => [
+                    'editPopup' => [
+                        'disabled' => false,
+                        'windowOpenParameters' => 'height=500,width=800,status=0,menubar=0,scrollbars=1',
+                    ],
+                    'addRecord' => [
+                        'disabled' => false,
+                        'options' => [
+                            'pid' => '###PAGE_TSCONFIG_ID###',
+                        ],
+                    ],
+                    'listModule' => [
+                        'disabled' => true,
+                    ],
+                ],
             ],
             
         ],
@@ -315,6 +343,7 @@ return [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.marriage_location',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.marriage_location.description',
+            'displayCond' => 'FIELD:married:=:1',
             'config' => [
                 'type' => 'select',
                 'renderType' => 'selectSingle',
@@ -329,6 +358,7 @@ return [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.marriage_source',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.marriage_source.description',
+            'displayCond' => 'FIELD:married:=:1',
             'config' => [
                 'type' => 'select',
                 'renderType' => 'selectMultipleSideBySide',
@@ -356,6 +386,7 @@ return [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.divorce_location',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.divorce_location.description',
+            'displayCond' => 'FIELD:divorced:=:1',
             'config' => [
                 'type' => 'select',
                 'renderType' => 'selectMultipleSideBySide',
@@ -383,6 +414,7 @@ return [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.divorce_source',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.divorce_source.description',
+            'displayCond' => 'FIELD:divorced:=:1',
             'config' => [
                 'type' => 'select',
                 'renderType' => 'selectMultipleSideBySide',
@@ -406,11 +438,111 @@ return [
             ],
             
         ],
-    
-        'person' => [
+        'self' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.self',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.self.description',
             'config' => [
-                'type' => 'passthrough',
+                'type' => 'group',
+                'allowed' => 'tx_genealogy_domain_model_person',
+                'foreign_table' => 'tx_genealogy_domain_model_person',
+                'foreign_table_where' => 'AND {#tx_genealogy_domain_model_person}.pid=###CURRENT_PID### ORDER BY tx_genealogy_domain_model_person.label_name ASC',
+                'size' => 1,
+                'maxitems' => 1,
+                'fieldWizard' => [
+                    'tableList' => [
+                        'disabled' => true,
+                    ],
+                    'recordsOverview' => [
+                        'disabled' => true,
+                    ],
+                ],
+                'fieldControl' => [
+                    'editPopup' => [
+                        'disabled' => false,
+                    ],
+                    'addRecord' => [
+                        'disabled' => false,
+                    ],
+                    'listModule' => [
+                        'disabled' => false,
+                    ],
+                ],
             ],
         ],
+        'spouse' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.spouse',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.spouse.description',
+            'config' => [
+                'type' => 'group',
+                'allowed' => 'tx_genealogy_domain_model_person',
+                'foreign_table' => 'tx_genealogy_domain_model_person',
+                'foreign_table_where' => 'AND {#tx_genealogy_domain_model_person}.{#pid}=###CURRENT_PID### ORDER BY tx_genealogy_domain_model_person.label_name ASC',
+                'size' => 1,
+                'maxitems' => 1,
+                'fieldWizard' => [
+                    'tableList' => [
+                        'disabled' => true,
+                    ],
+                    'recordsOverview' => [
+                        'disabled' => true,
+                    ],
+                ],
+                'fieldControl' => [
+                    'editPopup' => [
+                        'disabled' => false,
+                    ],
+                    'addRecord' => [
+                        'disabled' => false,
+                    ],
+                    'listModule' => [
+                        'disabled' => false,
+                    ],
+                ],
+            ],
+
+        ],
+    ],
+    'palettes' => [
+        'parnership' => [
+            'showitem' => '
+            self, spouse,
+            --linebreak--,
+            m_comment,'
+            ],
+        'marriage' => [
+            'showitem' => '
+            married,
+            --linebreak--,
+            marriage_day, marriage_month, marriage_year, 
+            --linebreak--,
+            marriage_precision,
+            --linebreak--,
+            m_marriage_name, f_marriage_name, 
+            --linebreak--,
+            marriage_location, marriage_source,',
+            ],
+        'divorce' => [
+            'showitem' => '
+            divorced,
+            --linebreak--,
+            divorce_day, divorce_month, divorce_year,
+            --linebreak--,
+            divorce_precision,
+            --linebreak--,
+            divorce_location, divorce_source,',
+            ],
+    ],
+    'types' => [
+        '0' => [
+            'showitem' => '
+            --div--;LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:partners.tabs.partners,
+            --palette--;;parnership,
+            --div--;LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:partners.tabs.marriage,
+            --palette--;;marriage,
+            --div--;LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:partners.tabs.divorce,
+            --palette--;;divorce,',
+            ],
     ],
 ];

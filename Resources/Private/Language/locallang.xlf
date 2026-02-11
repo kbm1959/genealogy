@@ -241,8 +241,7 @@
 				<source>Birth Location</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.birth_location.description" resname="tx_genealogy_domain_model_person.birth_location.description">
-				<source>Select Birth Location
-</source>
+				<source>Select Birth Location</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.birth_source" resname="tx_genealogy_domain_model_person.birth_source">
 				<source>Birth Source</source>
@@ -735,6 +734,10 @@
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_source.description" resname="tx_genealogy_domain_model_marriage.divorce_source.description">
 				<source>Divorce Source</source>
+			</trans-unit>
+
+			<trans-unit id="tx_genealogy_domain_model.unknown" resname="tx_genealogy_domain_model.unknown">
+				<source>unknown</source>
 			</trans-unit>
 		</body>
 	</file>

@@ -2,7 +2,8 @@
 return [
     'ctrl' => [
         'title' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_furtherrelation',
-        'label' => 'sorting_person',
+        'label' => 'sorting_rself',
+        'hideTable' => true,
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
         'cruser_id' => 'cruser_id',
@@ -23,7 +24,7 @@ return [
     ],
     'types' => [
         '1' => ['showitem' => '
-        sorting_person, sorting_relation, further_relation, 
+        rself, relation, r_comment,
         --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:language, sys_language_uid, l10n_parent, l10n_diffsource, 
         --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access, hidden, starttime, endtime'],
     ],
@@ -46,7 +47,7 @@ return [
                     ['', 0],
                 ],
                 'foreign_table' => 'tx_genealogy_domain_model_furtherrelation',
-                'foreign_table_where' => 'AND {#tx_genealogy_domain_model_furtherrelation}.{#pid}=###CURRENT_PID### AND {#tx_genealogy_domain_model_furtherrelation}.{#sys_language_uid} IN (-1,0)',
+                'foreign_table_where' => 'AND {#tx_genealogy_domain_model_furtherrelation}.pid=###CURRENT_PID### AND {#tx_genealogy_domain_model_furtherrelation}.{#sys_language_uid} IN (-1,0)',
             ],
         ],
         'l10n_diffsource' => [
@@ -98,42 +99,17 @@ return [
                 ]
             ],
         ],
-
-        'sorting_person' => [
+        'rself' => [
             'exclude' => true,
-            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_furtherrelation.sorting_person',
-            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_furtherrelation.sorting_person.description',
-            'config' => [
-                'type' => 'input',
-                'size' => 4,
-                'eval' => 'int',
-                'default' => 0
-            ]
-        ],
-        'sorting_relation' => [
-            'exclude' => true,
-            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_furtherrelation.sorting_relation',
-            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_furtherrelation.sorting_relation.description',
-            'config' => [
-                'type' => 'input',
-                'size' => 4,
-                'eval' => 'int',
-                'default' => 0
-            ]
-        ],
-        'further_relation' => [
-            'exclude' => true,
-            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_furtherrelation.further_relation',
-            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_furtherrelation.further_relation.description',
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_furtherrelation.rself',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_furtherrelation.rself.description',
             'config' => [
                 'type' => 'select',
-                'renderType' => 'selectMultipleSideBySide',
+                'renderType' => 'selectSingle',
                 'foreign_table' => 'tx_genealogy_domain_model_person',
-                'default' => 0,
-                'size' => 10,
-                'autoSizeMax' => 30,
+                'foreign_table_where' => 'AND {#tx_genealogy_domain_model_person}.pid=###CURRENT_PID### ORDER BY tx_genealogy_domain_model_person.label_name ASC',
+                'size' => 1,
                 'maxitems' => 1,
-                'multiple' => 0,
                 'fieldControl' => [
                     'editPopup' => [
                         'disabled' => false,
@@ -142,14 +118,53 @@ return [
                         'disabled' => false,
                     ],
                     'listModule' => [
-                        'disabled' => true,
+                        'disabled' => false,
                     ],
                 ],
             ],
             
         ],
-    
-        'person' => [
+        'relation' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_furtherrelation.relation',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_furtherrelation.relation.description',
+            'config' => [
+                'type' => 'select',
+                'renderType' => 'selectSingle',
+                'foreign_table' => 'tx_genealogy_domain_model_person',
+                'foreign_table_where' => 'AND {#tx_genealogy_domain_model_person}.pid=###CURRENT_PID### ORDER BY tx_genealogy_domain_model_person.label_name ASC',
+                'size' => 1,
+                'maxitems' => 1,
+                'fieldControl' => [
+                    'editPopup' => [
+                        'disabled' => false,
+                    ],
+                    'addRecord' => [
+                        'disabled' => false,
+                    ],
+                    'listModule' => [
+                        'disabled' => false,
+                    ],
+                ],
+            ],
+            
+        ],
+        'r_comment' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_furtherrelation.r_comment',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_furtherrelation.r_comment.description',
+            'config' => [
+                'type' => 'text',
+                'cols' => 30,
+                'rows' => 5,
+            ],
+        ],
+        'sorting_rself' => [
+            'config' => [
+                'type' => 'passthrough',
+            ],
+        ],
+        'sorting_relation' => [
             'config' => [
                 'type' => 'passthrough',
             ],

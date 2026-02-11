@@ -382,7 +382,7 @@
 				<source>Partners</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.partners.description" resname="tx_genealogy_domain_model_person.partners.description">
-				<source>Select Partners</source>
+				<source>Configure partnerships and marriages of the person</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_surnames" resname="tx_genealogy_domain_model_surnames">
 				<source>Surnames</source>
@@ -636,10 +636,10 @@
 			<trans-unit id="tx_genealogy_domain_model_furtherrelation.description" resname="tx_genealogy_domain_model_furtherrelation.description">
 				<source>Further Relation</source>
 			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_furtherrelation.sorting_person" resname="tx_genealogy_domain_model_furtherrelation.sorting_person">
+			<trans-unit id="tx_genealogy_domain_model_furtherrelation.sorting_rself" resname="tx_genealogy_domain_model_furtherrelation.sorting_rself">
 				<source>Sorting Person</source>
 			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_furtherrelation.sorting_person.description" resname="tx_genealogy_domain_model_furtherrelation.sorting_person.description">
+			<trans-unit id="tx_genealogy_domain_model_furtherrelation.sorting_rself.description" resname="tx_genealogy_domain_model_furtherrelation.sorting_rself.description">
 				<source>Sorting Person</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_furtherrelation.sorting_relation" resname="tx_genealogy_domain_model_furtherrelation.sorting_relation">
@@ -648,11 +648,23 @@
 			<trans-unit id="tx_genealogy_domain_model_furtherrelation.sorting_relation.description" resname="tx_genealogy_domain_model_furtherrelation.sorting_relation.description">
 				<source>Sorting Relation</source>
 			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_furtherrelation.further_relation" resname="tx_genealogy_domain_model_furtherrelation.further_relation">
+			<trans-unit id="tx_genealogy_domain_model_furtherrelation.relation" resname="tx_genealogy_domain_model_furtherrelation.relation">
 				<source>Further Relation</source>
 			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_furtherrelation.further_relation.description" resname="tx_genealogy_domain_model_furtherrelation.further_relation.description">
+			<trans-unit id="tx_genealogy_domain_model_furtherrelation.relation.description" resname="tx_genealogy_domain_model_furtherrelation.relation.description">
 				<source>Further Relation</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furtherrelation.rself" resname="tx_genealogy_domain_model_furtherrelation.rself">
+				<source>Further Relation Person</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furtherrelation.rself.description" resname="tx_genealogy_domain_model_furtherrelation.rself.description">
+				<source>Further Relation Person itself</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furtherrelation.r_comment" resname="tx_genealogy_domain_model_furtherrelation.r_comment">
+				<source>Further Relation Comment</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furtherrelation.r_comment.description" resname="tx_genealogy_domain_model_furtherrelation.r_comment.description">
+				<source>Enter further relation comment</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage" resname="tx_genealogy_domain_model_marriage">
 				<source>Marriage</source>
@@ -670,49 +682,49 @@
 				<source>Marriage Day</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_day.description" resname="tx_genealogy_domain_model_marriage.marriage_day.description">
-				<source>Marriage Day</source>
+				<source>Enter marriage day</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_month" resname="tx_genealogy_domain_model_marriage.marriage_month">
 				<source>Marriage Month</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_month.description" resname="tx_genealogy_domain_model_marriage.marriage_month.description">
-				<source>Marriage Month</source>
+				<source>Enter marriage month</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_year" resname="tx_genealogy_domain_model_marriage.marriage_year">
 				<source>Marriage Year</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_year.description" resname="tx_genealogy_domain_model_marriage.marriage_year.description">
-				<source>Marriage Year</source>
+				<source>Enter marriage year</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_precision" resname="tx_genealogy_domain_model_marriage.marriage_precision">
 				<source>Marriage Precision</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_precision.description" resname="tx_genealogy_domain_model_marriage.marriage_precision.description">
-				<source>Marriage Precision</source>
+				<source>Select precision of marriage date</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_day" resname="tx_genealogy_domain_model_marriage.divorce_day">
 				<source>Divorce Day</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_day.description" resname="tx_genealogy_domain_model_marriage.divorce_day.description">
-				<source>Divorce Day</source>
+				<source>Enter divorce day</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_month" resname="tx_genealogy_domain_model_marriage.divorce_month">
 				<source>Divorce Month</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_month.description" resname="tx_genealogy_domain_model_marriage.divorce_month.description">
-				<source>Divorce Month</source>
+				<source>Enter divorce month</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_year" resname="tx_genealogy_domain_model_marriage.divorce_year">
 				<source>Divorce Year</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_year.description" resname="tx_genealogy_domain_model_marriage.divorce_year.description">
-				<source>Divorce Year</source>
+				<source>Enter divorce year</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_precision" resname="tx_genealogy_domain_model_marriage.divorce_precision">
 				<source>Divorce Precision</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_precision.description" resname="tx_genealogy_domain_model_marriage.divorce_precision.description">
-				<source>Divorce Precision</source>
+				<source>Select precision of divorce date</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.divorced" resname="tx_genealogy_domain_model_marriage.divorced">
 				<source>Divorced</source>
@@ -720,65 +732,53 @@
 			<trans-unit id="tx_genealogy_domain_model_marriage.divorced.description" resname="tx_genealogy_domain_model_marriage.divorced.description">
 				<source>Divorced</source>
 			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_marriage.sorting_person" resname="tx_genealogy_domain_model_marriage.sorting_person">
-				<source>Sorting Person</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_marriage.sorting_person.description" resname="tx_genealogy_domain_model_marriage.sorting_person.description">
-				<source>Sorting Person</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_marriage.sorting_spouse" resname="tx_genealogy_domain_model_marriage.sorting_spouse">
-				<source>Sorting Spouse</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_marriage.sorting_spouse.description" resname="tx_genealogy_domain_model_marriage.sorting_spouse.description">
-				<source>Sorting Spouse</source>
-			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.m_comment" resname="tx_genealogy_domain_model_marriage.m_comment">
-				<source>M Comment</source>
+				<source>Partnership Comment</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.m_comment.description" resname="tx_genealogy_domain_model_marriage.m_comment.description">
-				<source>M Comment</source>
+				<source>Enter comments regarding the partnership</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.spouse" resname="tx_genealogy_domain_model_marriage.spouse">
 				<source>Spouse</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.spouse.description" resname="tx_genealogy_domain_model_marriage.spouse.description">
-				<source>Spouse</source>
+				<source>Select Spouse</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.m_marriage_name" resname="tx_genealogy_domain_model_marriage.m_marriage_name">
-				<source>M Marriage Name</source>
+				<source>Marriage Name (male)</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.m_marriage_name.description" resname="tx_genealogy_domain_model_marriage.m_marriage_name.description">
-				<source>M Marriage Name</source>
+				<source>Select marriage name (male, if changed)</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.f_marriage_name" resname="tx_genealogy_domain_model_marriage.f_marriage_name">
-				<source>F Marriage Name</source>
+				<source>Marriage Name (female)</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.f_marriage_name.description" resname="tx_genealogy_domain_model_marriage.f_marriage_name.description">
-				<source>F Marriage Name</source>
+				<source>Select marriage name (female, if changed)</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_location" resname="tx_genealogy_domain_model_marriage.marriage_location">
 				<source>Marriage Location</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_location.description" resname="tx_genealogy_domain_model_marriage.marriage_location.description">
-				<source>Marriage Location</source>
+				<source>Select marriage location</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_source" resname="tx_genealogy_domain_model_marriage.marriage_source">
 				<source>Marriage Source</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_source.description" resname="tx_genealogy_domain_model_marriage.marriage_source.description">
-				<source>Marriage Source</source>
+				<source>Select marriage source(s)</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_location" resname="tx_genealogy_domain_model_marriage.divorce_location">
 				<source>Divorce Location</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_location.description" resname="tx_genealogy_domain_model_marriage.divorce_location.description">
-				<source>Divorce Location</source>
+				<source>Enter divorce location</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_source" resname="tx_genealogy_domain_model_marriage.divorce_source">
 				<source>Divorce Source</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_source.description" resname="tx_genealogy_domain_model_marriage.divorce_source.description">
-				<source>Divorce Source</source>
+				<source>Select divorce source(s)</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_person.name" resname="tx_genealogy_person.name">
 				<source>Genealogical Table</source>
@@ -804,94 +804,97 @@
 			<trans-unit id="person.tabs.person.description" resname="person.tabs.person.description">
 				<source>Here you can register basic data of the person</source>
 			</trans-unit>
+			<trans-unit id="person.tabs.parents" resname="person.tabs.parents">
+				<source>Parents</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.parents.description" resname="person.tabs.parents.description">
+				<source>Here you can register the parents of the person</source>
+			</trans-unit>
 			<trans-unit id="person.tabs.images" resname="person.tabs.images">
 				<source>Images</source>
 			</trans-unit>
 			<trans-unit id="person.tabs.images.description" resname="person.tabs.images.description">
-				<source>Here you can register up to 10 image files related to the person</source>
+				<source>Here you can register up to 15 image files related to the person</source>
 			</trans-unit>
 			<trans-unit id="person.tabs.birth" resname="person.tabs.birth">
 				<source>Birth</source>
 			</trans-unit>
-			<trans-unit id="person.tabs.baptism" resname="person.tabs.baptism">
-				<source>Baptism</source>
-			</trans-unit>
-			<trans-unit id="person.tabs.death" resname="person.tabs.death">
-				<source>Death</source>
-			</trans-unit>
-			<trans-unit id="person.tabs.burial" resname="person.tabs.burial">
-				<source>Burial</source>
-			</trans-unit>
-			<trans-unit id="person.tabs.marriage" resname="person.tabs.marriage">
-				<source>Marriage</source>
-			</trans-unit>
-			<trans-unit id="person.tabs.other" resname="person.tabs.other">
-				<source>Other</source>
-			</trans-unit>
-			<trans-unit id="person.tabs.media" resname="person.tabs.media">
-				<source>Media</source>	
-			</trans-unit>
-			<trans-unit id="person.tabs.images" resname="person.tabs.images">
-				<source>Images</source>	
-			</trans-unit>
-			<trans-unit id="person.tabs.images.description" resname="person.tabs.images.description">
-				<source>Here you can register up to 10 image files related to the person</source>
-			</trans-unit>
-			<trans-unit id="person.tabs.videos" resname="person.tabs.videos">
-				<source>Videos</source>
-			</trans-unit>
-			<trans-unit id="person.tabs.documents" resname="person.tabs.documents">
-				<source>Documents</source>	
-			</trans-unit>	
-			<trans-unit id="person.tabs.life" resname="person.tabs.life">
-				<source>Life</source>	
-			</trans-unit>
-			<trans-unit id="person.tabs.address" resname="person.tabs.address">
-				<source>Address</source>	
-			</trans-unit>
-			<trans-unit id="person.tabs.details" resname="person.tabs.details">
-				<source>Details</source>	
-			</trans-unit>
-			<trans-unit id="person.tabs.address.description" resname="person.tabs.address.description">
-				<source>Please register here contact data if person is living</source>
-			</trans-unit>
-			<trans-unit id="person.tabs.details.description" resname="person.tabs.details.description">
-				<source>Please register here further details of the person</source>
-			</trans-unit>
 			<trans-unit id="person.tabs.birth.description" resname="person.tabs.birth.description">
 				<source>Please register here birth data of the person</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.baptism" resname="person.tabs.baptism">
+				<source>Baptism</source>
 			</trans-unit>
 			<trans-unit id="person.tabs.baptism.description" resname="person.tabs.baptism.description">
 				<source>Please register here baptism data of the person</source>
 			</trans-unit>
+			<trans-unit id="person.tabs.death" resname="person.tabs.death">
+				<source>Death</source>
+			</trans-unit>
 			<trans-unit id="person.tabs.death.description" resname="person.tabs.death.description">
 				<source>Please register here death data of the person</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.burial" resname="person.tabs.burial">
+				<source>Burial</source>
 			</trans-unit>
 			<trans-unit id="person.tabs.burial.description" resname="person.tabs.burial.description">
 				<source>Please register here burial data of the person</source>
 			</trans-unit>
-			<trans-unit id="person.tabs.precision.I.0" resname="person.tabs.precision.I.0">
+			<trans-unit id="person.tabs.media" resname="person.tabs.media">
+				<source>Media</source>	
+			</trans-unit>
+			<trans-unit id="person.tabs.media.description" resname="person.tabs.media.description">
+				<source>Here you can register media files related to the person</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.partners" resname="person.tabs.partners">
+				<source>Partners</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.partners.description" resname="person.tabs.partners.description">
+				<source>Here you can register partnerships and marriages of the person</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.address" resname="person.tabs.address">
+				<source>Address</source>	
+			</trans-unit>
+			<trans-unit id="person.tabs.address.description" resname="person.tabs.address.description">
+				<source>Please register here contact data of the person</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.details" resname="person.tabs.details">
+				<source>Details</source>	
+			</trans-unit>
+			<trans-unit id="person.tabs.details.description" resname="person.tabs.details.description">
+				<source>Please register here further details of the person</source>
+			</trans-unit>
+			<trans-unit id="partners.tabs.partners" resname="partners.tabs.partners">
+				<source>Partners</source>
+			</trans-unit>
+			<trans-unit id="partners.tabs.marriage" resname="partners.tabs.marriage">
+				<source>Marriage</source>
+			</trans-unit>
+			<trans-unit id="partners.tabs.divorce" resname="partners.tabs.divorce">
+				<source>Divorce</source>
+			</trans-unit>
+			<trans-unit id="person.precision.I.0" resname="person.precision.I.0">
 				<source>exactly</source>
 			</trans-unit>	
-			<trans-unit id="person.tabs.precision.I.1" resname="person.tabs.precision.I.1">
+			<trans-unit id="person.precision.I.1" resname="person.precision.I.1">
 				<source>before</source>
 			</trans-unit>
-			<trans-unit id="person.tabs.precision.I.2" resname="person.tabs.precision.I.2">
+			<trans-unit id="person.precision.I.2" resname="person.precision.I.2">
 				<source>after</source>
 			</trans-unit>
-			<trans-unit id="person.tabs.precision.I.3" resname="person.tabs.precision.I.3">
+			<trans-unit id="person.precision.I.3" resname="person.precision.I.3">
 				<source>between</source>
 			</trans-unit>
-			<trans-unit id="person.tabs.precision.I.4" resname="person.tabs.precision.I.4">
+			<trans-unit id="person.precision.I.4" resname="person.precision.I.4">
 				<source>about</source>
 			</trans-unit>
-			<trans-unit id="person.tabs.precision.I.5" resname="person.tabs.precision.I.5">
+			<trans-unit id="person.precision.I.5" resname="person.precision.I.5">
 				<source>calculated</source>
 			</trans-unit>
-			<trans-unit id="person.tabs.precision.I.6" resname="person.tabs.precision.I.6">
+			<trans-unit id="person.precision.I.6" resname="person.precision.I.6">
 				<source>estimated</source>
 			</trans-unit>
-			<trans-unit id="person.tabs.precision.I.7" resname="person.tabs.precision.I.7">
+			<trans-unit id="person.precision.I.7" resname="person.precision.I.7">
 				<source>timespan</source>
 			</trans-unit>
 			<trans-unit id="tabs.general" resname="tabs.general">

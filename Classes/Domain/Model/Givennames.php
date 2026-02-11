@@ -39,7 +39,7 @@ class Givennames extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      *
      * @return string
      */
-    public function getGnName()
+    public function getGnName() : string
     {
         return $this->gnName;
     }
@@ -60,7 +60,7 @@ class Givennames extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      *
      * @return string
      */
-    public function getGnComment()
+    public function getGnComment() : string
     {
         return $this->gnComment;
     }

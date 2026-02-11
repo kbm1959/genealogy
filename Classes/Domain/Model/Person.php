@@ -197,14 +197,14 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     protected $baptismMonthTwo = 0;
 
     /**
-     * baptimsYear
+     * baptismYear
      *
      * @var int
      */
-    protected $baptimsYear = 0;
+    protected $baptismYear = 0;
 
     /**
-     * baptimsYearTwo
+     * baptismYearTwo
      *
      * @var int
      */
@@ -283,19 +283,17 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     /**
      * media
      *
-     * @var \TYPO3\CMS\Extbase\Domain\Model\FileReference
-     * @TYPO3\CMS\Extbase\Annotation\ORM\Cascade("remove")
+     * @var ObjectStorage<FileReference>
      */
-    protected $media = null;
+    protected ?ObjectStorage $media = null;
 
 
     /**
      * mediaPoster
      *
-     * @var \TYPO3\CMS\Extbase\Domain\Model\FileReference
-     * @TYPO3\CMS\Extbase\Annotation\ORM\Cascade("remove")
+     * @var ObjectStorage<FileReference>
      */
-    protected $mediaPoster = null;
+    protected ?ObjectStorage $mediaPoster = null;
 
     /**
      * image
@@ -304,12 +302,14 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      */
     protected ?ObjectStorage $image = null;
 
-        /**
+    /**
      * __construct
      */
     public function __construct()
     {
         $this->image = new ObjectStorage();
+        $this->media = new ObjectStorage();
+        $this->mediaPoster = new ObjectStorage();
     }
 
     /**
@@ -322,7 +322,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     /**
      * enter surname of that person
      *
-     * @var \KBM\Genealogy\Domain\Model\Surnames
+     * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Surnames>
      */
     protected $birthName = null;
 
@@ -336,21 +336,21 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     /**
      * select father of that person
      *
-     * @var \KBM\Genealogy\Domain\Model\Person
+     * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Person>
      */
     protected $father = null;
 
     /**
      * select mother of that person
      *
-     * @var \KBM\Genealogy\Domain\Model\Person
+     * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Person>
      */
     protected $mother = null;
 
     /**
      * select birth location
      *
-     * @var \KBM\Genealogy\Domain\Model\Location
+     * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Location>
      */
     protected $birthLocation = null;
 
@@ -369,91 +369,90 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     protected $profession = null;
 
     /**
-     * select profession
+     * select death location
      *
-     * @var \KBM\Genealogy\Domain\Model\Location
+     * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Location>
      */
     protected $deathLocation = null;
 
     /**
-     * select profession
+     * select deathSource
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Source>
      */
     protected $deathSource = null;
 
     /**
-     * select profession
+     * select burial location
      *
-     * @var \KBM\Genealogy\Domain\Model\Location
+     * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Location>
      */
     protected $burialLocation = null;
 
     /**
-     * select profession
+     * select burial source
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Source>
      */
     protected $burialSource = null;
 
     /**
-     * select profession
+     * select baptism location
      *
-     * @var \KBM\Genealogy\Domain\Model\Location
+     * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Location>
      */
-    protected $baptimsLocation = null;
-
+    protected $baptismLocation = null;
     /**
-     * select profession
+     * select baptism source
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Source>
      */
-    protected $baptimsSource = null;
+    protected $baptismSource = null;
 
     /**
-     * select profession
+     * select city 
      *
-     * @var \KBM\Genealogy\Domain\Model\Location
+     * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Location>
      */
     protected $city = null;
 
     /**
-     * select profession
+     * select life location
      *
-     * @var \KBM\Genealogy\Domain\Model\Location
+     * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Location>
      */
     protected $lifeLocation = null;
 
     /**
-     * select profession
+     * select denomination
      *
-     * @var \KBM\Genealogy\Domain\Model\Denomination
+     * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Denomination>
      */
     protected $denomination = null;
 
     /**
-     * select profession
+     * select title
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Titles>
      */
     protected $title = null;
 
     /**
-     * select profession
+     * select name suffix
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\NameSuffixes>
      */
     protected $nameSuffix = null;
 
     /**
-     * select profession
+     * select title suffix
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\TitleSuffixes>
      */
     protected $titleSuffix = null;
 
     /**
-     * select profession
+     * select relation
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\FurtherRelation>
      * @TYPO3\CMS\Extbase\Annotation\ORM\Cascade("remove")
@@ -461,7 +460,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     protected $relation = null;
 
     /**
-     * select profession
+     * select partners
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Marriage>
      * @TYPO3\CMS\Extbase\Annotation\ORM\Cascade("remove")
@@ -1095,9 +1094,9 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      *
      * @return int
      */
-    public function getBaptimsYear()
+    public function getBaptismYear()
     {
-        return $this->baptimsYear;
+        return $this->baptismYear;
     }
 
     /**
@@ -1105,31 +1104,31 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      *
      * @return int
      */
-    public function getBaptimsYearTwo()
+    public function getBaptismYearTwo()
     {
-        return $this->baptimsYearTwo;
+        return $this->baptismYearTwo;
     }
 
     /**
      * Sets the baptimsYear
      *
-     * @param int $baptimsYear
+     * @param int $baptismYear
      * @return void
      */
-    public function setBaptimsYear(int $baptimsYear)
+    public function setBaptismYear(int $baptismYear)
     {
-        $this->baptimsYear = $baptimsYear;
+        $this->baptismYear = $baptismYear;
     }
 
     /**
      * Sets the baptimsYearTwo
      *
-     * @param int $baptimsYearTwo
+     * @param int $baptismYearTwo
      * @return void
      */
-    public function setBaptimsYearTwo(int $baptimsYearTwo)
+    public function setBaptismYearTwo(int $baptismYearTwo)
     {
-        $this->baptimsYearTwo = $baptimsYearTwo;
+        $this->baptismYearTwo = $baptismYearTwo;
     }
 
     /**
@@ -1355,9 +1354,9 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     /**
      * Returns the media
      *
-     * @return \TYPO3\CMS\Extbase\Domain\Model\FileReference
+     * @return ObjectStorage<FileReference>
      */
-    public function getMedia()
+    public function getMedia() : ObjectStorage
     {
         return $this->media;
     }
@@ -1365,10 +1364,10 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     /**
      * Sets the media
      *
-     * @param \TYPO3\CMS\Extbase\Domain\Model\FileReference $media
+     * @param ObjectStorage<FileReference> $media
      * @return void
      */
-    public function setMedia(\TYPO3\CMS\Extbase\Domain\Model\FileReference $media)
+    public function setMedia(ObjectStorage $media)
     {
         $this->media = $media;
     }
@@ -1376,9 +1375,9 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     /**
      * Returns the mediaPoster
      *
-     * @return \TYPO3\CMS\Extbase\Domain\Model\FileReference
+     * @return ObjectStorage<FileReference>
      */
-    public function getMediaPoster()
+    public function getMediaPoster() : ObjectStorage
     {
         return $this->mediaPoster;
     }
@@ -1386,10 +1385,10 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     /**
      * Sets the mediaPoster
      *
-     * @param \TYPO3\CMS\Extbase\Domain\Model\FileReference $mediaPoster
+     * @param ObjectStorage<FileReference> $mediaPoster
      * @return void
      */
-    public function setMediaPoster(\TYPO3\CMS\Extbase\Domain\Model\FileReference $mediaPoster)
+    public function setMediaPoster(ObjectStorage $mediaPoster)
     {
         $this->mediaPoster = $mediaPoster;
     }
@@ -1543,41 +1542,41 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      * @param \KBM\Genealogy\Domain\Model\Source $baptimsSource
      * @return void
      */
-    public function addBaptimsSource(\KBM\Genealogy\Domain\Model\Source $baptimsSource)
+    public function addBaptismSource(\KBM\Genealogy\Domain\Model\Source $baptismSource)
     {
-        $this->baptimsSource->attach($baptimsSource);
+        $this->baptismSource->attach($baptismSource);
     }
 
     /**
      * Removes a Source
      *
-     * @param \KBM\Genealogy\Domain\Model\Source $baptimsSourceToRemove The Source to be removed
+     * @param \KBM\Genealogy\Domain\Model\Source $baptismSourceToRemove The Source to be removed
      * @return void
      */
-    public function removeBaptimsSource(\KBM\Genealogy\Domain\Model\Source $baptimsSourceToRemove)
+    public function removeBaptismSource(\KBM\Genealogy\Domain\Model\Source $baptismSourceToRemove)
     {
-        $this->baptimsSource->detach($baptimsSourceToRemove);
+        $this->baptismSource->detach($baptismSourceToRemove);
     }
 
     /**
-     * Returns the baptimsSource
+     * Returns the baptismSource
      *
      * @return \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Source>
      */
-    public function getBaptimsSource()
+    public function getBaptismSource()
     {
-        return $this->baptimsSource;
+        return $this->baptismSource;
     }
 
     /**
-     * Sets the baptimsSource
+     * Sets the baptismSource
      *
-     * @param \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Source> $baptimsSource
+     * @param \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Source> $baptismSource
      * @return void
      */
-    public function setBaptimsSource(\TYPO3\CMS\Extbase\Persistence\ObjectStorage $baptimsSource)
+    public function setBaptismSource(\TYPO3\CMS\Extbase\Persistence\ObjectStorage $baptismSource)
     {
-        $this->baptimsSource = $baptimsSource;
+        $this->baptismSource = $baptismSource;
     }
 
     /**
@@ -1947,20 +1946,20 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      *
      * @return \KBM\Genealogy\Domain\Model\Location
      */
-    public function getBaptimsLocation()
+    public function getBaptismLocation()
     {
-        return $this->baptimsLocation;
+        return $this->baptismLocation;
     }
 
     /**
      * Sets the baptimsLocation
      *
-     * @param \KBM\Genealogy\Domain\Model\Location $baptimsLocation
+     * @param \KBM\Genealogy\Domain\Model\Location $baptismLocation
      * @return void
      */
-    public function setBaptimsLocation(\KBM\Genealogy\Domain\Model\Location $baptimsLocation)
+    public function setBaptismLocation(\KBM\Genealogy\Domain\Model\Location $baptismLocation)
     {
-        $this->baptimsLocation = $baptimsLocation;
+        $this->baptismLocation = $baptismLocation;
     }
 
     /**

@@ -8,7 +8,8 @@ use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
 use KBM\Genealogy\Domain\Repository\PersonRepository;
-/*use TYPO3\CMS\Core\Utility\DebugUtility; */
+use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
+use TYPO3\CMS\Core\Utility\DebugUtility; 
 
 /**
  * Class to build a label for genealogical person records from givenname, birthname and birthyear
@@ -40,26 +41,30 @@ class PostProcessLabel
      */
     public function processDatamap_afterDatabaseOperations(string $status, string $table, string $id, array &$fieldArray, DataHandler $pObj): void
     {
+        // get the current language service to access localized labels
+        $languageService = GeneralUtility::makeInstance(LanguageServiceFactory::class)
+            ->createFromUserPreferences($GLOBALS['BE_USER']);
+        $unknown = $languageService->sL('LLL:EXT:genealogy/Resources/Private/Language/locallang.xlf:tx_genealogy_domain_model.unknown');
+        
         if ($table === 'tx_genealogy_domain_model_person') {
             if ($status === 'new' || $status === 'update') {
                 $person = $this->personRepository->findByUid($id);
                 if ($person !== null) {
                     // Build a label based on givenname, birthname, and birthyear
-                    $givenName = $this->processObjectStorage($person->getFirstName(), 'getGnName');
-                    /*DebugUtility::debug([
-                        'field array' => $fieldArray,
-                    ], 'genealogy');*/
-                    $birthName = $this->processObjectStorage($person->getBirthName(), 'getSnName');
+                    $givenName = $this->processObjectStorage($person->getFirstName(), 'getGnName') ?: $unknown;
+                    $birthName = $this->processObjectStorage($person->getBirthName(), 'getSnName') ?: $unknown;
                     $birthDay = $person->getBirthDay();
                     $birthMonth = $person->getBirthMonth();
                     $birthYear = $person->getBirthYear();
 
                     // Combine the values into a DateTime object
-                    if (is_int($birthDay) && is_int($birthMonth) && is_int($birthYear)) {
+                    if ($birthYear === 0 && $birthMonth === 0 && $birthDay === 0) {
+                        $formattedBirthDate = $unknown;
+                    } elseif ($birthYear === 0 || $birthMonth === 0 || $birthDay === 0) {
+                        $formattedBirthDate = sprintf('%d.%d.%d', $birthDay, $birthMonth, $birthYear);
+                    } else {
                         $birthDateTime = new \DateTime(sprintf('%04d-%02d-%02d', $birthYear, $birthMonth, $birthDay));
                         $formattedBirthDate = $birthDateTime->format('d.m.Y');
-                    } else {
-                        $formattedBirthDate = '';
                     }
                     $label = $birthName . ', ' . $givenName . ' (' . $formattedBirthDate . ')';
 
@@ -77,6 +82,7 @@ class PostProcessLabel
     
     public function processObjectStorage($objects, $getterMethod)
     {
+        DebugUtility::debug(['objects' => $objects, 'getterMethod' => $getterMethod], 'genealogy');
         if (method_exists($objects, $getterMethod)) {
             return $objects->$getterMethod();
         }
