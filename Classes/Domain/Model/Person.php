@@ -1090,7 +1090,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
-     * Returns the baptimsYear
+     * Returns the baptismYear
      *
      * @return int
      */
@@ -1100,7 +1100,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
-     * Returns the baptimsYearTwo
+     * Returns the baptismYearTwo
      *
      * @return int
      */
@@ -1110,7 +1110,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
-     * Sets the baptimsYear
+     * Sets the baptismYear
      *
      * @param int $baptismYear
      * @return void
@@ -1121,7 +1121,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
-     * Sets the baptimsYearTwo
+     * Sets the baptismYearTwo
      *
      * @param int $baptismYearTwo
      * @return void
@@ -1539,7 +1539,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     /**
      * Adds a Source
      *
-     * @param \KBM\Genealogy\Domain\Model\Source $baptimsSource
+     * @param \KBM\Genealogy\Domain\Model\Source $baptismSource
      * @return void
      */
     public function addBaptismSource(\KBM\Genealogy\Domain\Model\Source $baptismSource)
@@ -1942,7 +1942,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
-     * Returns the baptimsLocation
+     * Returns the baptismLocation
      *
      * @return \KBM\Genealogy\Domain\Model\Location
      */
@@ -1952,7 +1952,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
-     * Sets the baptimsLocation
+     * Sets the baptismLocation
      *
      * @param \KBM\Genealogy\Domain\Model\Location $baptismLocation
      * @return void

@@ -41,6 +41,8 @@ class PostProcessLabel
      */
     public function processDatamap_afterDatabaseOperations(string $status, string $table, string $id, array &$fieldArray, DataHandler $pObj): void
     {
+        //DebugUtility::debug(['status' => $status, 'table' => $table, 'id' => $id, 'fieldArray' => $fieldArray], 'genealogy');
+        //die('Debugging PostProcessLabel - remove die() after checking the debug output');
         // get the current language service to access localized labels
         $languageService = GeneralUtility::makeInstance(LanguageServiceFactory::class)
             ->createFromUserPreferences($GLOBALS['BE_USER']);
@@ -61,7 +63,10 @@ class PostProcessLabel
                     if ($birthYear === 0 && $birthMonth === 0 && $birthDay === 0) {
                         $formattedBirthDate = $unknown;
                     } elseif ($birthYear === 0 || $birthMonth === 0 || $birthDay === 0) {
-                        $formattedBirthDate = sprintf('%d.%d.%d', $birthDay, $birthMonth, $birthYear);
+                        $day = ($birthDay === 0) ? 'xx' : sprintf('%02d', $birthDay);
+                        $month = ($birthMonth === 0) ? 'xx' : sprintf('%02d', $birthMonth);
+                        $year = ($birthYear === 0) ? 'xxxx' : $birthYear;
+                        $formattedBirthDate = sprintf('%s.%s.%s', $day, $month, $year);
                     } else {
                         $birthDateTime = new \DateTime(sprintf('%04d-%02d-%02d', $birthYear, $birthMonth, $birthDay));
                         $formattedBirthDate = $birthDateTime->format('d.m.Y');
@@ -73,8 +78,6 @@ class PostProcessLabel
                     $connection = $connectionPool->getConnectionByName('Default');
                     $updateSql = 'UPDATE '.$table.' SET label_name = "'.$label.'" WHERE uid = '. $id;
                     $statement = $connection->executeQuery($updateSql);
-                    /**DebugUtility::debug([
-                        'statement' => $statement], 'genealogy');**/
                 }
             }
         }
@@ -82,7 +85,7 @@ class PostProcessLabel
     
     public function processObjectStorage($objects, $getterMethod)
     {
-        DebugUtility::debug(['objects' => $objects, 'getterMethod' => $getterMethod], 'genealogy');
+        //DebugUtility::debug(['objects' => $objects, 'getterMethod' => $getterMethod], 'genealogy');
         if (method_exists($objects, $getterMethod)) {
             return $objects->$getterMethod();
         }

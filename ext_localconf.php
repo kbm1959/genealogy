@@ -7,13 +7,23 @@ use KBM\Genealogy\Controller\PersonController;
 use KBM\Genealogy\Controller\LocationController;
 use KBM\Genealogy\UserFuncs\PostProcessLabel;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
+use Psr\Log\LogLevel;
+use TYPO3\CMS\Core\Log\Writer\FileWriter;
+use TYPO3\CMS\Core\Core\Environment;
 
 defined('TYPO3') || die();
 
-ExtensionManagementUtility::addUserTSConfig('
-    TCEMAIN.table.tx_kbmgy_person.ctrl.defaultValues.label_name = [unknown]
-    TCEMAIN.table.tx_kbmgy_location.ctrl.defaultValues.label_name = [unknown]
-');
+//ExtensionManagementUtility::addStaticFile('genealogy', 'Configuration/TypoScript', 'Genealogy');
+
+$GLOBALS['TYPO3_CONF_VARS']['LOG']['KBM']['Genealogy']['writerConfiguration'] = [
+    // include INFO and all higher levels (notice, warning, error, critical, alert, emergency)
+    LogLevel::INFO => [
+        FileWriter::class => [
+            // path is relative to the public web root; adjust if needed
+            'logFile' => Environment::getVarPath() . '/log/typo3-info-notice.log',
+        ],
+    ],
+];
 
 $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass'][] = PostProcessLabel::class;
 

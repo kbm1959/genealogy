@@ -3,7 +3,8 @@ return [
     'ctrl' => [
         'title' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_location',
         'label' => 'city',
-        'label_alt' => 'zip, country, region',
+        'default_sortby' => 'city',
+        'label_alt' => 'zip, city, country, region',
         'label_userFunc' => \KBM\Genealogy\UserFuncs\LabelsUserFunc::class . '->getLocationLabels',
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
@@ -21,18 +22,6 @@ return [
         'searchFields' => 'city,label_name,lo_comment,longitude,latitude,location_link',
         'typeicon_classes' => [
             'default' => 'gy-location-icon',
-        ],
-    ],
-    'types' => [
-        '1' => ['showitem' => 
-            'city, 
-            zip, 
-            lo_comment, 
-            longitude, 
-            latitude, 
-            location_link, 
-            country, 
-            region'
         ],
     ],
     'columns' => [
@@ -259,8 +248,15 @@ return [
                 --palette--;;addressRow3,
                 --div--;LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:location.tabs.references,
                 --palette--;;coordinates,
-                --palette--;;link
-            ',
+                --palette--;;link,
+                --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:language, 
+                    sys_language_uid, 
+                    l10n_parent, 
+                    l10n_diffsource,
+                --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access, 
+                    hidden, 
+                    starttime, 
+                    endtime,',
         ],
     ],
 

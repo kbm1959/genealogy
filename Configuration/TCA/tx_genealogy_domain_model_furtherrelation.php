@@ -104,15 +104,22 @@ return [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_furtherrelation.rself',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_furtherrelation.rself.description',
             'config' => [
-                'type' => 'select',
-                'renderType' => 'selectSingle',
-                'foreign_table' => 'tx_genealogy_domain_model_person',
-                'foreign_table_where' => 'AND {#tx_genealogy_domain_model_person}.pid=###CURRENT_PID### ORDER BY tx_genealogy_domain_model_person.label_name ASC',
+                'type' => 'group',
+                'allowed' => 'tx_genealogy_domain_model_person',
                 'size' => 1,
                 'maxitems' => 1,
+                'fieldWizard' => [
+                    'tableList' => [
+                        'disabled' => true,
+                    ],
+                    'recordsOverview' => [
+                        'disabled' => true,
+                    ],
+                ],
                 'fieldControl' => [
                     'editPopup' => [
                         'disabled' => false,
+                        'windowOpenParameters' => 'height=700,width=800,status=0,menubar=0,scrollbars=1',
                     ],
                     'addRecord' => [
                         'disabled' => false,
@@ -129,15 +136,23 @@ return [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_furtherrelation.relation',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_furtherrelation.relation.description',
             'config' => [
-                'type' => 'select',
-                'renderType' => 'selectSingle',
-                'foreign_table' => 'tx_genealogy_domain_model_person',
-                'foreign_table_where' => 'AND {#tx_genealogy_domain_model_person}.pid=###CURRENT_PID### ORDER BY tx_genealogy_domain_model_person.label_name ASC',
+                'type' => 'group',
+                'allowed' => 'tx_genealogy_domain_model_person',
                 'size' => 1,
                 'maxitems' => 1,
+                'fieldWizard' => [
+                    'tableList' => [
+                        'disabled' => true,
+                    ],
+                    'recordsOverview' => [
+                        'disabled' => true,
+                    ],
+                ],
+
                 'fieldControl' => [
                     'editPopup' => [
                         'disabled' => false,
+                        'windowOpenParameters' => 'height=700,width=800,status=0,menubar=0,scrollbars=1',
                     ],
                     'addRecord' => [
                         'disabled' => false,

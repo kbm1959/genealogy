@@ -16,8 +16,21 @@ class LabelsUserFunc
 
         $city    = (string)($row['city'] ?? '');
         $zip     = (string)($row['zip'] ?? '');
-        $countryUid = (int)($row['country'] ?? 0);
-        $regionUid  = (int)($row['region'] ?? 0);
+        
+        // Handle both plain UIDs (list view) and resolved arrays (edit view)
+        $countryUid = 0;
+        if (is_array($row['country'] ?? null) && isset($row['country'][0]['uid'])) {
+            $countryUid = (int)$row['country'][0]['uid'];
+        } else {
+            $countryUid = (int)($row['country'] ?? 0);
+        }
+        
+        $regionUid = 0;
+        if (is_array($row['region'] ?? null) && isset($row['region'][0]['uid'])) {
+            $regionUid = (int)$row['region'][0]['uid'];
+        } else {
+            $regionUid = (int)($row['region'] ?? 0);
+        }
 
         $countryName = '';
         $regionCode  = '';

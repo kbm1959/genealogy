@@ -376,7 +376,7 @@
 				<source>Relation</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.relation.description" resname="tx_genealogy_domain_model_person.relation.description">
-				<source>Select relation to main person</source>
+				<source>Select relation to main person (adopted or foster child / parents)</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.partners" resname="tx_genealogy_domain_model_person.partners">
 				<source>Partners</source>
@@ -679,49 +679,49 @@
 				<source>Married</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_day" resname="tx_genealogy_domain_model_marriage.marriage_day">
-				<source>Marriage Day</source>
+				<source>Wedding Day</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_day.description" resname="tx_genealogy_domain_model_marriage.marriage_day.description">
-				<source>Enter marriage day</source>
+				<source>Enter wedding day</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_month" resname="tx_genealogy_domain_model_marriage.marriage_month">
-				<source>Marriage Month</source>
+				<source>Wedding Month</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_month.description" resname="tx_genealogy_domain_model_marriage.marriage_month.description">
-				<source>Enter marriage month</source>
+				<source>Enter wedding month</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_year" resname="tx_genealogy_domain_model_marriage.marriage_year">
-				<source>Marriage Year</source>
+				<source>Wedding Year</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_year.description" resname="tx_genealogy_domain_model_marriage.marriage_year.description">
-				<source>Enter marriage year</source>
+				<source>Enter wedding year</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_precision" resname="tx_genealogy_domain_model_marriage.marriage_precision">
-				<source>Marriage Precision</source>
+				<source>Wedding Date Precision</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_precision.description" resname="tx_genealogy_domain_model_marriage.marriage_precision.description">
-				<source>Select precision of marriage date</source>
+				<source>Select precision of wedding date</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_day" resname="tx_genealogy_domain_model_marriage.divorce_day">
 				<source>Divorce Day</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_day.description" resname="tx_genealogy_domain_model_marriage.divorce_day.description">
-				<source>Enter divorce day</source>
+				<source>Enter day of divorce</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_month" resname="tx_genealogy_domain_model_marriage.divorce_month">
 				<source>Divorce Month</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_month.description" resname="tx_genealogy_domain_model_marriage.divorce_month.description">
-				<source>Enter divorce month</source>
+				<source>Enter month of divorce</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_year" resname="tx_genealogy_domain_model_marriage.divorce_year">
 				<source>Divorce Year</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_year.description" resname="tx_genealogy_domain_model_marriage.divorce_year.description">
-				<source>Enter divorce year</source>
+				<source>Enter year of divorce</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_precision" resname="tx_genealogy_domain_model_marriage.divorce_precision">
-				<source>Divorce Precision</source>
+				<source>Divorce Date Pecision</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_precision.description" resname="tx_genealogy_domain_model_marriage.divorce_precision.description">
 				<source>Select precision of divorce date</source>
@@ -739,10 +739,10 @@
 				<source>Enter comments regarding the partnership</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.spouse" resname="tx_genealogy_domain_model_marriage.spouse">
-				<source>Spouse</source>
+				<source>Partner</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.spouse.description" resname="tx_genealogy_domain_model_marriage.spouse.description">
-				<source>Select Spouse</source>
+				<source>Select partner (spouse)</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.m_marriage_name" resname="tx_genealogy_domain_model_marriage.m_marriage_name">
 				<source>Marriage Name (male)</source>

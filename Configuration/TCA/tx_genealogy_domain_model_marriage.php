@@ -3,7 +3,7 @@ return [
     'ctrl' => [
         'title' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage',
         'label' => 'married',
-        //'hideTable' => true,
+        'hideTable' => true,
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
         'cruser_id' => 'cruser_id',
@@ -292,9 +292,6 @@ return [
                     ],
                     'addRecord' => [
                         'disabled' => false,
-                        'options' => [
-                            'pid' => '###PAGE_TSCONFIG_ID###',
-                        ],
                     ],
                     'listModule' => [
                         'disabled' => true,
@@ -328,9 +325,6 @@ return [
                     ],
                     'addRecord' => [
                         'disabled' => false,
-                        'options' => [
-                            'pid' => '###PAGE_TSCONFIG_ID###',
-                        ],
                     ],
                     'listModule' => [
                         'disabled' => true,
@@ -345,12 +339,30 @@ return [
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.marriage_location.description',
             'displayCond' => 'FIELD:married:=:1',
             'config' => [
-                'type' => 'select',
-                'renderType' => 'selectSingle',
-                'foreign_table' => 'tx_genealogy_domain_model_location',
-                'default' => 0,
-                'minitems' => 0,
+                'type' => 'group',
+                'allowed' => 'tx_genealogy_domain_model_location',
+                'size' => 1,
                 'maxitems' => 1,
+                'fieldWizard' => [
+                    'tableList' => [
+                        'disabled' => true,
+                    ],
+                    'recordsOverview' => [
+                        'disabled' => true,
+                    ],
+                ],
+                'fieldControl' => [
+                    'editPopup' => [
+                        'disabled' => false,
+                        'windowOpenParameters' => 'height=500,width=800,status=0,menubar=0,scrollbars=1',
+                    ],
+                    'addRecord' => [
+                        'disabled' => false,
+                    ],
+                    'listModule' => [
+                        'disabled' => true,
+                    ],
+                ],
             ],
             
         ],
@@ -360,14 +372,19 @@ return [
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.marriage_source.description',
             'displayCond' => 'FIELD:married:=:1',
             'config' => [
-                'type' => 'select',
-                'renderType' => 'selectMultipleSideBySide',
-                'foreign_table' => 'tx_genealogy_domain_model_source',
-                'MM' => 'tx_genealogy_marriage_source_mm',
-                'size' => 10,
-                'autoSizeMax' => 30,
+                'type' => 'group',
+                'allowed' => 'tx_genealogy_domain_model_source',
+                'size' => 2,
                 'maxitems' => 9999,
-                'multiple' => 0,
+                'multiple' => false,
+                'fieldWizard' => [
+                    'tableList' => [
+                        'disabled' => true,
+                    ],
+                    'recordsOverview' => [
+                        'disabled' => true,
+                    ],
+                ],
                 'fieldControl' => [
                     'editPopup' => [
                         'disabled' => false,
@@ -388,17 +405,22 @@ return [
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.divorce_location.description',
             'displayCond' => 'FIELD:divorced:=:1',
             'config' => [
-                'type' => 'select',
-                'renderType' => 'selectMultipleSideBySide',
-                'foreign_table' => 'tx_genealogy_domain_model_location',
-                'default' => 0,
-                'size' => 10,
-                'autoSizeMax' => 30,
+                'type' => 'group',
+                'allowed' => 'tx_genealogy_domain_model_location',
+                'size' => 1,
                 'maxitems' => 1,
-                'multiple' => 0,
+                'fieldWizard' => [
+                    'tableList' => [
+                        'disabled' => true,
+                    ],
+                    'recordsOverview' => [
+                        'disabled' => true,
+                    ],
+                ],
                 'fieldControl' => [
                     'editPopup' => [
                         'disabled' => false,
+                        'windowOpenParameters' => 'height=500,width=800,status=0,menubar=0,scrollbars=1',
                     ],
                     'addRecord' => [
                         'disabled' => false,
@@ -416,17 +438,24 @@ return [
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.divorce_source.description',
             'displayCond' => 'FIELD:divorced:=:1',
             'config' => [
-                'type' => 'select',
-                'renderType' => 'selectMultipleSideBySide',
-                'foreign_table' => 'tx_genealogy_domain_model_source',
-                'MM' => 'tx_genealogy_marriage_divorcesource_source_mm',
-                'size' => 10,
+                'type' => 'group',
+                'allowed' => 'tx_genealogy_domain_model_source',
+                'size' => 12,
                 'autoSizeMax' => 30,
                 'maxitems' => 9999,
-                'multiple' => 0,
+                'multiple' => false,
+                'fieldWizard' => [
+                    'tableList' => [
+                        'disabled' => true,
+                    ],
+                    'recordsOverview' => [
+                        'disabled' => true,
+                    ],
+                ],
                 'fieldControl' => [
                     'editPopup' => [
                         'disabled' => false,
+                        'windowOpenParameters' => 'height=500,width=800,status=0,menubar=0,scrollbars=1',
                     ],
                     'addRecord' => [
                         'disabled' => false,
@@ -445,8 +474,6 @@ return [
             'config' => [
                 'type' => 'group',
                 'allowed' => 'tx_genealogy_domain_model_person',
-                'foreign_table' => 'tx_genealogy_domain_model_person',
-                'foreign_table_where' => 'AND {#tx_genealogy_domain_model_person}.pid=###CURRENT_PID### ORDER BY tx_genealogy_domain_model_person.label_name ASC',
                 'size' => 1,
                 'maxitems' => 1,
                 'fieldWizard' => [
@@ -460,12 +487,13 @@ return [
                 'fieldControl' => [
                     'editPopup' => [
                         'disabled' => false,
+                        'windowOpenParameters' => 'height=700,width=800,status=0,menubar=0,scrollbars=1',
                     ],
                     'addRecord' => [
                         'disabled' => false,
                     ],
                     'listModule' => [
-                        'disabled' => false,
+                        'disabled' => true,
                     ],
                 ],
             ],
@@ -477,8 +505,6 @@ return [
             'config' => [
                 'type' => 'group',
                 'allowed' => 'tx_genealogy_domain_model_person',
-                'foreign_table' => 'tx_genealogy_domain_model_person',
-                'foreign_table_where' => 'AND {#tx_genealogy_domain_model_person}.{#pid}=###CURRENT_PID### ORDER BY tx_genealogy_domain_model_person.label_name ASC',
                 'size' => 1,
                 'maxitems' => 1,
                 'fieldWizard' => [
@@ -492,12 +518,13 @@ return [
                 'fieldControl' => [
                     'editPopup' => [
                         'disabled' => false,
+                        'windowOpenParameters' => 'height=700,width=800,status=0,menubar=0,scrollbars=1',
                     ],
                     'addRecord' => [
                         'disabled' => false,
                     ],
                     'listModule' => [
-                        'disabled' => false,
+                        'disabled' => true,
                     ],
                 ],
             ],
