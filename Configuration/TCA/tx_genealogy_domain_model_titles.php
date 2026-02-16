@@ -17,7 +17,7 @@ return [
             'starttime' => 'starttime',
             'endtime' => 'endtime',
         ],
-        'searchFields' => 'title_long,title_short,title_comment',
+        'searchFields' => 'title_long, title_short, title_comment',
         'typeicon_classes' => [
             'default' => 'gy-title-icon',
         ],
@@ -123,7 +123,8 @@ return [
                 'type' => 'input',
                 'size' => 30,
                 'eval' => 'trim',
-                'default' => ''
+                'default' => '',
+                'multiple' => true
             ],
         ],
         'title_comment' => [

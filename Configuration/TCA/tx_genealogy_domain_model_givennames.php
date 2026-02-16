@@ -103,7 +103,6 @@ return [
                 ]
             ],
         ],
-
         'gn_name' => [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_givennames.gn_name',

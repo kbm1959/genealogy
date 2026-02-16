@@ -1,7 +1,6 @@
 <?php
 
 use KBM\Genealogy\UserFuncs\PersonSuggestReceiver;
-use KBM\Genealogy\UserFuncs\LabelsUserFunc;
 
 return [
     'ctrl' => [
@@ -1082,7 +1081,7 @@ return [
                         'createNewRelationLinkTitle' => 'LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:images.addFileReference'
                     ],
                     'maxitems' => 15,
-                    'allowed' => 'common-media-types',
+                    'allowed' => 'common-image-types',
                 ],
             
         ],
@@ -1278,6 +1277,7 @@ return [
             'config' => [
                 'type' => 'group',
                 'allowed' => 'tx_genealogy_domain_model_titles',
+                'MM' => 'tx_genealogy_person_titles_mm',
                 'size' => 2,
                 'maxitems' => 9999,
                 'multiple' => true,
@@ -1313,9 +1313,10 @@ return [
             'config' => [
                 'type' => 'group',
                 'allowed' => 'tx_genealogy_domain_model_namesuffixes',
+                'MM' => 'tx_genealogy_person_namesuffixes_mm',
                 'size' => 2,
                 'maxitems' => 9999,
-                'multiple' => false,
+                'multiple' => true,
                 'fieldWizard' => [
                     'tableList' => [
                         'disabled' => true,
@@ -1348,10 +1349,11 @@ return [
             'config' => [
                 'type' => 'group',
                 'allowed' => 'tx_genealogy_domain_model_titlesuffixes',
+                'MM' => 'tx_genealogy_person_titlesuffixes_mm',
                 'size' => 2,
                 'autoSizeMax' => 3,
                 'maxitems' => 9999,
-                'multiple' => false,
+                'multiple' => true,
                 'fieldWizard' => [
                     'tableList' => [
                         'disabled' => true,
@@ -1392,7 +1394,7 @@ return [
                 'symmetric_label' => 'rself',
                 'maxitems' => 10,
                 'appearance' => [
-                    'collapseAll' => true,
+                    'collapseAll' => false,
                     'expandSingle' => true,
                     'levelLinksPosition' => 'bottom',
                 ],
@@ -1414,7 +1416,7 @@ return [
                 'symmetric_label' => 'self',
                 'maxitems' => 15,
                 'appearance' => [
-                    'collapseAll' => true,
+                    'collapseAll' => false,
                     'expandSingle' => true,
                     'levelLinksPosition' => 'bottom',
                 ],
@@ -1497,10 +1499,10 @@ return [
         'address' => [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.address.description',
             'showitem' => '
-            address, city, 
-            --linebreak--,
             address_in_use,
             --linebreak--, 
+            address, city, 
+            --linebreak--,
             phone, mobile, 
             --linebreak--, 
             email',
@@ -1537,27 +1539,24 @@ return [
               --palette--;;person,
             --div--;LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.details,
               --palette--;;details,
+            --div--;LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.address,
+              --palette--;;address,
             --div--;LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.birth,
               --palette--;;birth_1,
               --palette--;;birth_2,
-            --div--;LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.baptism,
               --palette--;;baptism_1,
               --palette--;;baptism_2,
-            --div--;LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.death,
-              --palette--;;death_1,
-              --palette--;;death_2,
-            --div--;LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.burial,
-              --palette--;;burial_1,
-              --palette--;;burial_2,
-            --div--;LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.address,
-              --palette--;;address,
             --div--;LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.parents,
               --palette--;;parents,
             --div--;LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.partners,
               --palette--;;partners,
-            --div--;LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.images,
-              --palette--;;images,
+            --div--;LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.death,
+              --palette--;;death_1,
+              --palette--;;death_2,
+              --palette--;;burial_1,
+              --palette--;;burial_2,
             --div--;LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.media,
+              --palette--;;images,
               --palette--;;media,
             --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:language, 
                 sys_language_uid, 

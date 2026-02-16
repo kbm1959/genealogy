@@ -168,6 +168,42 @@ return [
                 'eval' => ''
             ],
         ],
+        'marriage_day_two' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.marriage_day',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.marriage_day_two.description',
+            'displayCond' => 'FIELD:marriage_precision:IN:3,7',
+            'config' => [
+                'type' => 'input',
+                'size' => 4,
+                'eval' => 'int',
+                'default' => 0
+            ]
+        ],
+        'marriage_month_two' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.marriage_month',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.marriage_month_two.description',
+            'displayCond' => 'FIELD:marriage_precision:IN:3,7',
+            'config' => [
+                'type' => 'input',
+                'size' => 4,
+                'eval' => 'int',
+                'default' => 0
+            ]
+        ],
+        'marriage_year_two' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.marriage_year',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.marriage_year_two.description',
+            'displayCond' => 'FIELD:marriage_precision:IN:3,7',
+            'config' => [
+                'type' => 'input',
+                'size' => 4,
+                'eval' => 'int',
+                'default' => 0
+            ]
+        ],
         'divorce_day' => [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.divorce_day',
@@ -227,6 +263,42 @@ return [
                 'maxitems' => 1,
                 'eval' => ''
             ],
+        ],
+        'divorce_day_two' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.divorce_day',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.divorce_day_two.description',
+            'displayCond' => 'FIELD:divorce_precision:IN:3,7',
+            'config' => [
+                'type' => 'input',
+                'size' => 4,
+                'eval' => 'int',
+                'default' => 0
+            ]
+        ],
+        'divorce_month_two' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.divorce_month',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.divorce_month_two.description',
+            'displayCond' => 'FIELD:divorce_precision:IN:3,7',
+            'config' => [
+                'type' => 'input',
+                'size' => 4,
+                'eval' => 'int',
+                'default' => 0
+            ]
+        ],
+        'divorce_year_two' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.divorce_year',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.divorce_year_two.description',
+            'displayCond' => 'FIELD:divorce_precision:IN:3,7',
+            'config' => [
+                'type' => 'input',
+                'size' => 4,
+                'eval' => 'int',
+                'default' => 0
+            ]
         ],
         'divorced' => [
             'exclude' => true,
@@ -546,6 +618,8 @@ return [
             --linebreak--,
             marriage_precision,
             --linebreak--,
+            marriage_day_two, marriage_month_two, marriage_year_two,
+            --linebreak--,
             m_marriage_name, f_marriage_name, 
             --linebreak--,
             marriage_location, marriage_source,',
@@ -558,6 +632,8 @@ return [
             --linebreak--,
             divorce_precision,
             --linebreak--,
+            divorce_day_two, divorce_month_two, divorce_year_two,
+            --linebreak--,
             divorce_location, divorce_source,',
             ],
     ],
@@ -569,7 +645,15 @@ return [
             --div--;LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:partners.tabs.marriage,
             --palette--;;marriage,
             --div--;LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:partners.tabs.divorce,
-            --palette--;;divorce,',
+            --palette--;;divorce,
+            --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:language, 
+                sys_language_uid, 
+                l10n_parent, 
+                l10n_diffsource,
+            --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access, 
+                hidden, 
+                starttime, 
+                endtime,',
             ],
     ],
 ];

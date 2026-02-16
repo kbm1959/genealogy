@@ -17,7 +17,7 @@ return [
             'starttime' => 'starttime',
             'endtime' => 'endtime',
         ],
-        'searchFields' => 'name_suffix_short,name_suffix_long,name_suffix_comment',
+        'searchFields' => 'name_suffix_short, name_suffix_long, name_suffix_comment',
         'typeicon_classes' => [
             'default' => 'gy-namesuffix-icon',
         ],

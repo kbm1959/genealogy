@@ -696,6 +696,15 @@
 			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_year.description" resname="tx_genealogy_domain_model_marriage.marriage_year.description">
 				<source>Enter wedding year</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_day_two.description" resname="tx_genealogy_domain_model_marriage.marriage_day_two.description">
+				<source>Wedding Day (2.nd between or timespan)</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_month_two.description" resname="tx_genealogy_domain_model_marriage.marriage_month_two.description">
+				<source>Wedding Month (2.nd between or timespan)</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_year_two.description" resname="tx_genealogy_domain_model_marriage.marriage_year_two.description">
+				<source>Wedding Year (2.nd between or timespan)</source>
+			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_precision" resname="tx_genealogy_domain_model_marriage.marriage_precision">
 				<source>Wedding Date Precision</source>
 			</trans-unit>
@@ -719,6 +728,15 @@
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_year.description" resname="tx_genealogy_domain_model_marriage.divorce_year.description">
 				<source>Enter year of divorce</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_day_two.description" resname="tx_genealogy_domain_model_marriage.divorce_day_two.description">
+				<source>Divorce Day (2.nd between or timespan)</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_month_two.description" resname="tx_genealogy_domain_model_marriage.divorce_month_two.description">
+				<source>Divorce Month (2.nd between or timespan)</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_year_two.description" resname="tx_genealogy_domain_model_marriage.divorce_year_two.description">
+				<source>Divorce Year (2.nd between or timespan)</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_precision" resname="tx_genealogy_domain_model_marriage.divorce_precision">
 				<source>Divorce Date Pecision</source>
@@ -814,7 +832,7 @@
 				<source>Images</source>
 			</trans-unit>
 			<trans-unit id="person.tabs.images.description" resname="person.tabs.images.description">
-				<source>Here you can register up to 15 image files related to the person</source>
+				<source>Register up to 15 image files related to the person (visible in the frontend)</source>
 			</trans-unit>
 			<trans-unit id="person.tabs.birth" resname="person.tabs.birth">
 				<source>Birth</source>
@@ -844,7 +862,7 @@
 				<source>Media</source>	
 			</trans-unit>
 			<trans-unit id="person.tabs.media.description" resname="person.tabs.media.description">
-				<source>Here you can register media files related to the person</source>
+				<source>Register additional media files related to the person (for download)</source>
 			</trans-unit>
 			<trans-unit id="person.tabs.partners" resname="person.tabs.partners">
 				<source>Partners</source>
