@@ -2,11 +2,12 @@
 
 declare(strict_types=1);
 
-use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
 use KBM\Genealogy\Controller\PersonController;
 use KBM\Genealogy\Controller\LocationController;
+use KBM\Genealogy\Controller\SurnamesController;
+
+use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
 use KBM\Genealogy\UserFuncs\PostProcessLabel;
-use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use Psr\Log\LogLevel;
 use TYPO3\CMS\Core\Log\Writer\FileWriter;
 use TYPO3\CMS\Core\Core\Environment;
@@ -37,6 +38,17 @@ ExtensionUtility::configurePlugin(
 // non-cacheable actions
 [
 ],        
+ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT,        
+);
+
+ExtensionUtility::configurePlugin(
+'genealogy',
+'Surnames',
+[
+    SurnamesController::class => 'list',
+],
+// non-cacheable actions
+[],        
 ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT,        
 );
 

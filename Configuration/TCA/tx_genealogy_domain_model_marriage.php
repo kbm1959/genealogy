@@ -2,7 +2,7 @@
 return [
     'ctrl' => [
         'title' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage',
-        'label' => 'married',
+        'label' => 'uid',
         'hideTable' => true,
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',

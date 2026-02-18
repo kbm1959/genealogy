@@ -15,6 +15,15 @@ ExtensionUtility::registerPlugin(
 
 ExtensionUtility::registerPlugin(
     'genealogy',
+    'Surnames',
+    'Genealogical Surnames Table',
+    'gy-surname-icon',
+    'plugins',
+    'description Surnames Plugin tbd.'
+);
+
+ExtensionUtility::registerPlugin(
+    'genealogy',
     'Location',
     'Genealogical Location Table',
     'gy-location-icon',
@@ -25,6 +34,6 @@ ExtensionUtility::registerPlugin(
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addToAllTCAtypes(
     'tt_content',
     'pages',
-    'genealogy_person,genealogy_location',
+    'genealogy_person,genealogy_surnames,genealogy_location',
     'after:subheader'
 );

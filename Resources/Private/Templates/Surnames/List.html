@@ -14,27 +14,14 @@ in /Configuration/ExtensionBuilder/settings.yaml:
 Otherwise your changes will be overwritten the next time you save the extension in the extension builder
 
 <f:section name="content">
-    <h1>Listing for Surnames</h1>
+  <h1>Surnames</h1>
 
-    <f:flashMessages />
+  <f:flashMessages />
 
-    <table class="tx_genealogy">
-        <tr>
-            <th><f:translate key="tx_genealogy_domain_model_surnames.sn_name" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_surnames.sn_comment" /></th>
-            <th></th>
-            <th></th>
-        </tr>
-        <f:for each="{surnames}" as="surnames">
-            <tr>
-                <td><f:link.action action="show" arguments="{surnames : surnames}">{surnames.snName}</f:link.action></td>
-                <td><f:link.action action="show" arguments="{surnames : surnames}">{surnames.snComment}</f:link.action></td>
-                <td><f:link.action action="edit" arguments="{surnames : surnames}">Edit</f:link.action></td>
-                <td><f:link.action action="delete" arguments="{surnames : surnames}">Delete</f:link.action></td>
-            </tr>
-        </f:for>
-    </table>
-
-    <f:link.action action="new">New Surnames</f:link.action>
+  <ul>
+    <f:for each="{surnames}" as="surname">
+      <li>{surname.snName}({surname.personCount})</li>
+    </f:for>
+  </ul>
 </f:section>
 </html>

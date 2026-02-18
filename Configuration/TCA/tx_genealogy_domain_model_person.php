@@ -23,15 +23,7 @@ return [
             'endtime' => 'endtime',
         ],
         'searchFields' => 
-            'comment,
-            address,
-            phone,
-            mobile,
-            death_reason,
-            education,
-            source_general,
-            email,
-            birth_name,',
+            'label_name',
         'typeicon_classes' => [
             'default' => 'gy-person-icon',
         ],

@@ -17,7 +17,7 @@ return [
             'starttime' => 'starttime',
             'endtime' => 'endtime',
         ],
-        'searchFields' => 'gn_name,gn_comment',
+        'searchFields' => 'gn_name',
         'typeicon_classes' => [
             'default' => 'gy-givenname-icon',
         ],

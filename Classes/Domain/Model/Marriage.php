@@ -50,6 +50,27 @@ class Marriage extends AbstractEntity
     protected $marriageYear = 0;
 
     /**
+     * marriageDayTwo
+     *
+     * @var int
+     */
+    protected $marriageDayTwo = 0;
+
+    /**
+     * marriageMonthTwo
+     *
+     * @var int
+     */
+    protected $marriageMonthTwo = 0;
+
+    /**
+     * marriageYearTwo
+     *
+     * @var int
+     */
+    protected $marriageYearTwo = 0;
+
+    /**
      * marriagePrecision
      *
      * @var int
@@ -76,6 +97,27 @@ class Marriage extends AbstractEntity
      * @var int
      */
     protected $divorceYear = 0;
+
+    /**
+     * divorceDayTwo
+     *
+     * @var int
+     */
+    protected $divorceDayTwo = 0;
+
+    /**
+     * divorceMonthTwo
+     *
+     * @var int
+     */
+    protected $divorceMonthTwo = 0;
+
+    /**
+     * divorceYearTwo
+     *
+     * @var int
+     */
+    protected $divorceYearTwo = 0;
 
     /**
      * divorcePrecision
@@ -273,6 +315,69 @@ class Marriage extends AbstractEntity
     }
 
     /**
+     * Returns the marriageDayTwo
+     *
+     * @return int
+     */
+    public function getMarriageDayTwo()
+    {
+        return $this->marriageDayTwo;
+    }
+
+    /**
+     * Sets the marriageDayTwo
+     *
+     * @param int $marriageDayTwo
+     * @return void
+     */
+    public function setMarriageDayTwo(int $marriageDayTwo)
+    {
+        $this->marriageDayTwo = $marriageDayTwo;
+    }
+
+    /**
+     * Returns the marriageMonthTwo
+     *
+     * @return int
+     */
+    public function getMarriageMonthTwo()
+    {
+        return $this->marriageMonthTwo;
+    }
+
+    /**
+     * Sets the marriageMonthTwo
+     *
+     * @param int $marriageMonthTwo
+     * @return void
+     */
+    public function setMarriageMonthTwo(int $marriageMonthTwo)
+    {
+        $this->marriageMonthTwo = $marriageMonthTwo;
+    }
+
+    /**
+     * Returns the marriageYearTwo
+     *
+     * @return int
+     */
+    public function getMarriageYearTwo()
+    {
+        return $this->marriageYearTwo;
+    }
+
+    /**
+     * Sets the marriageYearTwo
+     *
+     * @param int $marriageYearTwo
+     * @return void
+     */
+    public function setMarriageYearTwo(int $marriageYearTwo)
+    {
+        $this->marriageYearTwo = $marriageYearTwo;
+    }
+
+    /**
      * Returns the marriagePrecision
      *
      * @return int
@@ -354,6 +459,69 @@ class Marriage extends AbstractEntity
     public function setDivorceYear(int $divorceYear)
     {
         $this->divorceYear = $divorceYear;
+    }
+
+    /**
+     * Returns the divorceDayTwo
+     *
+     * @return int
+     */
+    public function getDivorceDayTwo()
+    {
+        return $this->divorceDayTwo;
+    }
+
+    /**
+     * Sets the divorceDayTwo
+     *
+     * @param int $divorceDayTwo
+     * @return void
+     */
+    public function setDivorceDayTwo(int $divorceDayTwo)
+    {
+        $this->divorceDayTwo = $divorceDayTwo;
+    }
+
+    /**
+     * Returns the divorceMonthTwo
+     *
+     * @return int
+     */
+    public function getDivorceMonthTwo()
+    {
+        return $this->divorceMonthTwo;
+    }
+
+    /**
+     * Sets the divorceMonthTwo
+     *
+     * @param int $divorceMonthTwo
+     * @return void
+     */
+    public function setDivorceMonthTwo(int $divorceMonthTwo)
+    {
+        $this->divorceMonthTwo = $divorceMonthTwo;
+    }
+
+    /**
+     * Returns the divorceYearTwo
+     *
+     * @return int
+     */
+    public function getDivorceYearTwo()
+    {
+        return $this->divorceYearTwo;
+    }
+
+    /**
+     * Sets the divorceYearTwo
+     *
+     * @param int $divorceYearTwo
+     * @return void
+     */
+    public function setDivorceYearTwo(int $divorceYearTwo)
+    {
+        $this->divorceYearTwo = $divorceYearTwo;
     }
 
     /**
