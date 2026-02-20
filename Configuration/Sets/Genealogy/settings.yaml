@@ -1,0 +1,8 @@
+Genealogy:
+  templateRootPath: 'EXT:genealogy/Resources/Private/Templates/'
+  partialRootPath: 'EXT:genealogy/Resources/Private/Partials/'
+  layoutRootPath: 'EXT:genealogy/Resources/Private/Layouts/'
+  storagePid: 0
+  searchBoxMinItemsToDisplay: 26
+  listTopicsPerPage: 50
+  pagerMaxPageLinks: 9

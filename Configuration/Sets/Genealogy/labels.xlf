@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+    <file source-language="en" datatype="plaintext" original="EXT:genealogy/Configuration/Sets/Genealogy/labels.xlf" product-name="genealogy">
+        <header/>
+        <body>
+            <trans-unit id="category.genealogy" resname="category.genealogy">
+                <source>Genealogy</source>
+            </trans-unit>
+            <trans-unit id="category.templates" resname="category.templates">
+                <source>Templates</source>
+            </trans-unit>
+            <trans-unit id="category.persistence" resname="category.persistence">
+                <source>Persistence</source>
+            </trans-unit>
+            <trans-unit id="category.frontendSettings" resname="category.frontendSettings">
+                 <source>Frontend settings</source>
+            </trans-unit>
+
+            <trans-unit id="setting.templateRootPath" resname="setting.templateRootPath">
+                <source>Template root path</source>
+            </trans-unit>
+            <trans-unit id="setting.partialRootPath" resname="setting.partialRootPath">
+                <source>Partial root path</source>
+            </trans-unit>
+            <trans-unit id="setting.layoutRootPath" resname="setting.layoutRootPath">
+                <source>Layout root path</source>
+            </trans-unit>
+            <trans-unit id="setting.storagePid" resname="setting.storagePid">
+                <source>Default storage PID</source>
+            </trans-unit>
+            <trans-unit id="setting.searchBoxMinItemsToDisplay" resname="setting.searchBoxMinItemsToDisplay">
+                <source>Minimum list size to show search box</source>
+            </trans-unit>
+            <trans-unit id="setting.listTopicsPerPage" resname="setting.listTopicsPerPage">
+                <source>Topics per page</source>
+            </trans-unit>
+            <trans-unit id="setting.pagerMaxPageLinks" resname="setting.pagerMaxPageLinks">
+                <source>Maximum page links in pager</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

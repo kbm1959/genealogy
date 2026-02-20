@@ -22,12 +22,10 @@ use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
  */
 
 /**
- * SurnamesController
+ * ListTopicsController
  */
-class SurnamesController extends ActionController
+class ListTopicsController extends ActionController
 {
-    private const TOPICS_PER_PAGE = 50;
-
     public function __construct(
         protected readonly ListAggregationService $listAggregationService,
         protected readonly PersonRepository $personRepository
@@ -103,12 +101,16 @@ class SurnamesController extends ActionController
             $enrichedTopics[] = $topic;
         }
 
-        $currentPage = max(1, $this->request->hasArgument('page') ? (int)$this->request->getArgument('page') : 1);
+        $topicsPerPage = $this->resolveListTopicsPerPage();
+        $requestedPage = max(1, $this->request->hasArgument('page') ? (int)$this->request->getArgument('page') : 1);
         $totalCount = count($enrichedTopics);
-        $totalPages = max(1, (int)ceil($totalCount / self::TOPICS_PER_PAGE));
+        $totalPages = max(1, (int)ceil($totalCount / $topicsPerPage));
+        $currentPage = min($requestedPage, $totalPages);
+        $showPager = $totalPages > 1;
         $showSearchBox = $totalCount > $this->resolveSearchBoxMinItemsToDisplay();
-        $offset = ($currentPage - 1) * self::TOPICS_PER_PAGE;
-        $pagedTopics = array_slice($enrichedTopics, $offset, self::TOPICS_PER_PAGE);
+        $offset = ($currentPage - 1) * $topicsPerPage;
+        $pagedTopics = array_slice($enrichedTopics, $offset, $topicsPerPage);
+        $pager = $this->buildPager($currentPage, $totalPages, $this->resolvePagerMaxPageLinks());
 
         $this->view->assignMultiple([
             'displayMode' => $displayMode,
@@ -117,15 +119,11 @@ class SurnamesController extends ActionController
             'destinationPage' => $destinationPage,
             'familyDetailPage' => $familyDetailPage,
             'search' => $search,
+            'showPager' => $showPager,
             'showSearchBox' => $showSearchBox,
-            'pager' => [
-                'currentPage' => $currentPage,
-                'totalPages' => $totalPages,
-                'hasPrevious' => $currentPage > 1,
-                'hasNext' => $currentPage < $totalPages,
-                'previousPage' => max(1, $currentPage - 1),
-                'nextPage' => min($totalPages, $currentPage + 1),
-            ],
+            'totalCount' => $totalCount,
+            'displayedCount' => count($pagedTopics),
+            'pager' => $pager,
         ]);
 
         return $this->htmlResponse();
@@ -323,5 +321,62 @@ class SurnamesController extends ActionController
         $value = $this->resolveSettingValue('searchBoxMinItemsToDisplay', 26);
 
         return max(0, (int)$value);
+    }
+
+    /**
+     * Resolves topic list page size from settings.
+     */
+    private function resolveListTopicsPerPage(): int
+    {
+        $value = $this->resolveSettingValue('listTopicsPerPage', 50);
+
+        return max(1, (int)$value);
+    }
+
+    /**
+     * Resolves max count of numeric page links shown in the pager.
+     */
+    private function resolvePagerMaxPageLinks(): int
+    {
+        $value = $this->resolveSettingValue('pagerMaxPageLinks', 9);
+
+        return max(1, (int)$value);
+    }
+
+    /**
+     * Builds pager metadata including centered numeric page links.
+     *
+     * @return array<string, mixed>
+     */
+    private function buildPager(int $currentPage, int $totalPages, int $maxPageLinks): array
+    {
+        $windowStart = 1;
+        $windowEnd = $totalPages;
+
+        if ($totalPages > $maxPageLinks) {
+            $halfWindow = (int)floor($maxPageLinks / 2);
+            $windowStart = $currentPage - $halfWindow;
+            $windowEnd = $windowStart + $maxPageLinks - 1;
+
+            if ($windowStart < 1) {
+                $windowStart = 1;
+                $windowEnd = $maxPageLinks;
+            }
+
+            if ($windowEnd > $totalPages) {
+                $windowEnd = $totalPages;
+                $windowStart = max(1, $windowEnd - $maxPageLinks + 1);
+            }
+        }
+
+        return [
+            'currentPage' => $currentPage,
+            'totalPages' => $totalPages,
+            'hasPrevious' => $currentPage > 1,
+            'hasNext' => $currentPage < $totalPages,
+            'previousPage' => max(1, $currentPage - 1),
+            'nextPage' => min($totalPages, $currentPage + 1),
+            'pageLinks' => range($windowStart, $windowEnd),
+        ];
     }
 }

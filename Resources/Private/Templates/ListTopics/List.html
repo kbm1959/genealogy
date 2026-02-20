@@ -3,17 +3,6 @@
 <f:section name="content">
   <h2>{topicTitle}</h2>
 
-  <div class="tx-genealogy-search">
-      <f:if condition="{showSearchBox}">
-        <f:form action="list" method="post" class="genealogy-search" style="margin-bottom:1rem;">
-          <label for="genealogy-search">Search</label>
-          <f:form.textfield id="genealogy-search" name="search" value="{search}" placeholder="Name, place, profession..." />
-          <f:form.hidden name="displayMode" value="{displayMode}" />
-          <f:form.submit value="Search" />
-        </f:form>
-      </f:if>
-  </div>
-
   <f:flashMessages />
 
   <f:if condition="{topics}">
@@ -78,23 +67,49 @@
         </f:for>
       </ul>
 
-      <div class="tx-genealogy-pager-placeholder">
-        Page {pager.currentPage} / {pager.totalPages}
-        <f:if condition="{pager.hasPrevious}">
-          <span>
-            <f:link.action action="list" arguments="{displayMode: displayMode, search: search, page: pager.previousPage}">Previous</f:link.action>
-          </span>
-        </f:if>
-        <f:if condition="{pager.hasNext}">
-          <span>
-            <f:link.action action="list" arguments="{displayMode: displayMode, search: search, page: pager.nextPage}">Next</f:link.action>
-          </span>
-        </f:if>
-      </div>
     </f:then>
     <f:else>
       <p>No topics found.</p>
     </f:else>
   </f:if>
+
+  <p><f:translate key="tx_genealogy.list.summary.totalItems" />: {totalCount}</p>
+
+  <f:if condition="{showPager}">
+    <div class="tx-genealogy-pager-placeholder">
+      <f:if condition="{pager.hasPrevious}">
+        <span>
+          <f:link.action action="list" arguments="{displayMode: displayMode, search: search, page: pager.previousPage}">&lt;&lt;</f:link.action>
+        </span>
+      </f:if>
+      <f:for each="{pager.pageLinks}" as="pageNumber">
+        <span>
+          <f:if condition="{pageNumber} == {pager.currentPage}">
+            <f:then>{pageNumber}</f:then>
+            <f:else>
+              <f:link.action action="list" arguments="{displayMode: displayMode, search: search, page: pageNumber}">{pageNumber}</f:link.action>
+            </f:else>
+          </f:if>
+        </span>
+      </f:for>
+      <f:if condition="{pager.hasNext}">
+        <span>
+          <f:link.action action="list" arguments="{displayMode: displayMode, search: search, page: pager.nextPage}">&gt;&gt;</f:link.action>
+        </span>
+      </f:if>
+    </div>
+  </f:if>
+
+  <div class="tx-genealogy-search">
+    <f:if condition="{showSearchBox}">
+      <f:form action="list" method="post" class="genealogy-search" style="margin-bottom:1rem;">
+        <label for="genealogy-search">Search</label>
+        <f:form.textfield id="genealogy-search" name="search" value="{search}" placeholder="Name, place, profession..." />
+        <f:form.hidden name="displayMode" value="{displayMode}" />
+        <f:form.submit value="Search" />
+      </f:form>
+      <p><f:translate key="tx_genealogy.search.wildcardHelp" /></p>
+    </f:if>
+  </div>
 </f:section>
 </html>

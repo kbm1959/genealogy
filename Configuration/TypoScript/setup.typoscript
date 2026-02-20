@@ -1,22 +1,17 @@
 plugin.tx_genealogy {
-    SearchBox {
-        minItemsToDisplay = 26
-    }
     view {
-        templateRootPaths.0 = EXT:genealogy/Resources/Private/Templates/
-        templateRootPaths.1 = {$plugin.tx_genealogy_person.view.templateRootPath}
-        partialRootPaths.0 = EXT:genealogy/Resources/Private/Partials/
-        partialRootPaths.1 = {$plugin.tx_genealogy_person.view.partialRootPath}
-        layoutRootPaths.0 = EXT:genealogy/Resources/Private/Layouts/
-        layoutRootPaths.1 = {$plugin.tx_genealogy_person.view.layoutRootPath}
+        templateRootPaths.0 = {$Genealogy.templateRootPath}
+        partialRootPaths.0 = {$Genealogy.partialRootPath}
+        layoutRootPaths.0 = {$Genealogy.layoutRootPath}
     }
     persistence {
-        #storagePid = {$plugin.tx_genealogy_person.persistence.storagePid}
         #recursive = 1
-        storagePid =
+        storagePid = {$Genealogy.storagePid}
     }
     settings {
-        searchBoxMinItemsToDisplay < plugin.tx_genealogy.SearchBox.minItemsToDisplay
+        searchBoxMinItemsToDisplay = {$Genealogy.searchBoxMinItemsToDisplay}
+        listTopicsPerPage = {$Genealogy.listTopicsPerPage}
+        pagerMaxPageLinks = {$Genealogy.pagerMaxPageLinks}
         storagePid =
         recursive = 0
         destinationPage =
@@ -61,9 +56,6 @@ plugin.tx_genealogy_lineage {
         displayMode = single_person
     }
 }
-
-# Backward-compatible plugin key from the initial extension-builder setup.
-plugin.tx_genealogy_person < plugin.tx_genealogy
 
 # these classes are only used in auto-generated templates
 plugin.tx_genealogy._CSS_DEFAULT_STYLE (

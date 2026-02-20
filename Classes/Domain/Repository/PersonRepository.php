@@ -314,9 +314,10 @@ class PersonRepository extends Repository
 		string $searchTerm = '',
 		int $limit = 0,
 		int $offset = 0,
-		?array $storagePageIds = null
+		?array $storagePageIds = null,
+		bool $searchInLabelNameOnly = false
 	): array {
-		$queryBuilder = $this->buildListModeBaseQuery($displayMode, $topicUid, $searchTerm, $storagePageIds);
+		$queryBuilder = $this->buildListModeBaseQuery($displayMode, $topicUid, $searchTerm, $storagePageIds, $searchInLabelNameOnly);
 
 		$queryBuilder
 			->select('p.uid')
@@ -346,10 +347,11 @@ class PersonRepository extends Repository
 		string $displayMode,
 		int $topicUid,
 		string $searchTerm = '',
-		?array $storagePageIds = null
+		?array $storagePageIds = null,
+		bool $searchInLabelNameOnly = false
 	): int
 	{
-		$queryBuilder = $this->buildListModeBaseQuery($displayMode, $topicUid, $searchTerm, $storagePageIds);
+		$queryBuilder = $this->buildListModeBaseQuery($displayMode, $topicUid, $searchTerm, $storagePageIds, $searchInLabelNameOnly);
 		$row = $queryBuilder
 			->selectLiteral('COUNT(DISTINCT p.uid) AS cnt')
 			->executeQuery()
@@ -639,11 +641,34 @@ class PersonRepository extends Repository
 		string $displayMode,
 		int $topicUid,
 		string $searchTerm,
-		?array $storagePageIds = null
+		?array $storagePageIds = null,
+		bool $searchInLabelNameOnly = false
 	): QueryBuilder
 	{
 		$queryBuilder = $this->getQueryBuilderForPersonTable();
 		$queryBuilder->from('tx_genealogy_domain_model_person', 'p');
+
+		switch ($displayMode) {
+			case 'surnames':
+				$queryBuilder->innerJoin('p', 'tx_genealogy_domain_model_surnames', 's', 'p.birth_name = s.uid');
+				break;
+			case 'givennames':
+				$queryBuilder->innerJoin('p', 'tx_genealogy_person_givennames_mm', 'mm', 'mm.uid_local = p.uid');
+				$queryBuilder->innerJoin('mm', 'tx_genealogy_domain_model_givennames', 'g', 'mm.uid_foreign = g.uid');
+				break;
+			case 'birthplaces':
+				$queryBuilder->innerJoin('p', 'tx_genealogy_domain_model_location', 'bl', 'p.birth_location = bl.uid');
+				break;
+			case 'livingplaces':
+				$queryBuilder->innerJoin('p', 'tx_genealogy_domain_model_location', 'll', 'p.life_location = ll.uid');
+				break;
+			case 'professions':
+				$queryBuilder->innerJoin('p', 'tx_genealogy_domain_model_profession', 'pr', 'p.profession = pr.uid');
+				break;
+			case 'birthyears':
+			default:
+				break;
+		}
 
 		$storagePageIds = $this->normalizeStoragePageIds($storagePageIds ?? $this->getStoragePageIdsForPersonQueries());
 		$constraints = [];
@@ -659,32 +684,31 @@ class PersonRepository extends Repository
 			switch ($displayMode) {
 				case 'surnames':
 					$constraints[] = $queryBuilder->expr()->eq(
-						'p.birth_name',
+						's.uid',
 						$queryBuilder->createNamedParameter($topicUid, ParameterType::INTEGER)
 					);
 					break;
 				case 'givennames':
-					$queryBuilder->innerJoin('p', 'tx_genealogy_person_givennames_mm', 'mm', 'mm.uid_local = p.uid');
 					$constraints[] = $queryBuilder->expr()->eq(
-						'mm.uid_foreign',
+						'g.uid',
 						$queryBuilder->createNamedParameter($topicUid, ParameterType::INTEGER)
 					);
 					break;
 				case 'birthplaces':
 					$constraints[] = $queryBuilder->expr()->eq(
-						'p.birth_location',
+						'bl.uid',
 						$queryBuilder->createNamedParameter($topicUid, ParameterType::INTEGER)
 					);
 					break;
 				case 'livingplaces':
 					$constraints[] = $queryBuilder->expr()->eq(
-						'p.life_location',
+						'll.uid',
 						$queryBuilder->createNamedParameter($topicUid, ParameterType::INTEGER)
 					);
 					break;
 				case 'professions':
 					$constraints[] = $queryBuilder->expr()->eq(
-						'p.profession',
+						'pr.uid',
 						$queryBuilder->createNamedParameter($topicUid, ParameterType::INTEGER)
 					);
 					break;
@@ -701,10 +725,60 @@ class PersonRepository extends Repository
 
 		$searchTerm = trim($searchTerm);
 		if ($searchTerm !== '') {
-			$constraints[] = $queryBuilder->expr()->like(
-				'p.label_name',
-				$queryBuilder->createNamedParameter('%' . $searchTerm . '%', ParameterType::STRING)
-			);
+			$searchPattern = $this->buildWildcardSearchPattern($searchTerm);
+
+			if ($searchInLabelNameOnly) {
+				$constraints[] = $queryBuilder->expr()->like(
+					'p.label_name',
+					$queryBuilder->createNamedParameter($searchPattern, ParameterType::STRING)
+				);
+			} else {
+
+				switch ($displayMode) {
+					case 'surnames':
+						$constraints[] = $queryBuilder->expr()->like(
+							's.sn_name',
+							$queryBuilder->createNamedParameter($searchPattern, ParameterType::STRING)
+						);
+						break;
+					case 'givennames':
+						$constraints[] = $queryBuilder->expr()->like(
+							'g.gn_name',
+							$queryBuilder->createNamedParameter($searchPattern, ParameterType::STRING)
+						);
+						break;
+					case 'birthplaces':
+						$constraints[] = $queryBuilder->expr()->like(
+							'bl.label_name',
+							$queryBuilder->createNamedParameter($searchPattern, ParameterType::STRING)
+						);
+						break;
+					case 'livingplaces':
+						$constraints[] = $queryBuilder->expr()->like(
+							'll.label_name',
+							$queryBuilder->createNamedParameter($searchPattern, ParameterType::STRING)
+						);
+						break;
+					case 'professions':
+						$constraints[] = $queryBuilder->expr()->like(
+							'pr.profession',
+							$queryBuilder->createNamedParameter($searchPattern, ParameterType::STRING)
+						);
+						break;
+					case 'birthyears':
+						$constraints[] = $queryBuilder->expr()->like(
+							'p.birth_year',
+							$queryBuilder->createNamedParameter($searchPattern, ParameterType::STRING)
+						);
+						break;
+					default:
+						$constraints[] = $queryBuilder->expr()->like(
+							'p.label_name',
+							$queryBuilder->createNamedParameter($searchPattern, ParameterType::STRING)
+						);
+						break;
+				}
+			}
 		}
 
 		if ($constraints !== []) {
@@ -712,6 +786,32 @@ class PersonRepository extends Repository
 		}
 
 		return $queryBuilder;
+	}
+
+	/**
+	 * Converts user wildcard syntax to SQL LIKE pattern.
+	 *
+	 * Supported user wildcards:
+	 * - * => arbitrary number of characters
+	 * - ? => exactly one arbitrary character
+	 */
+	private function buildWildcardSearchPattern(string $searchTerm): string
+	{
+		$searchTerm = trim($searchTerm);
+		if ($searchTerm === '') {
+			return '%';
+		}
+
+		$containsWildcard = str_contains($searchTerm, '*') || str_contains($searchTerm, '?');
+		$escaped = str_replace('\\', '\\\\', $searchTerm);
+		$escaped = str_replace(['%', '_'], ['\\%', '\\_'], $escaped);
+		$pattern = str_replace(['*', '?'], ['%', '_'], $escaped);
+
+		if (!$containsWildcard) {
+			$pattern = '%' . $pattern . '%';
+		}
+
+		return $pattern;
 	}
 
 	/**

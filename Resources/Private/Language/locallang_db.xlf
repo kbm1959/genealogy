@@ -3,6 +3,30 @@
 	<file source-language="en" datatype="plaintext" original="EXT:genealogy/Resources/Private/Language/locallang_db.xlf" date="2023-12-25T14:42:49Z" product-name="genealogy">
 		<header/>
 		<body>
+			<trans-unit id="plugin.topicIndex.title" resname="plugin.topicIndex.title">
+				<source>Genealogy Topic List</source>
+			</trans-unit>
+			<trans-unit id="plugin.topicIndex.description" resname="plugin.topicIndex.description">
+				<source>Dedicated FE entry point for surname/topic index views.</source>
+			</trans-unit>
+			<trans-unit id="plugin.personList.title" resname="plugin.personList.title">
+				<source>Genealogy Person List</source>
+			</trans-unit>
+			<trans-unit id="plugin.personList.description" resname="plugin.personList.description">
+				<source>Dedicated FE entry point for filtered person list views.</source>
+			</trans-unit>
+			<trans-unit id="plugin.familyDetail.title" resname="plugin.familyDetail.title">
+				<source>Genealogy Family Detail</source>
+			</trans-unit>
+			<trans-unit id="plugin.familyDetail.description" resname="plugin.familyDetail.description">
+				<source>Dedicated FE entry point for person family detail rendering.</source>
+			</trans-unit>
+			<trans-unit id="plugin.lineage.title" resname="plugin.lineage.title">
+				<source>Genealogy Lineage Views</source>
+			</trans-unit>
+			<trans-unit id="plugin.lineage.description" resname="plugin.lineage.description">
+				<source>Dedicated FE entry point for lineage/progeny/ancestor rendering.</source>
+			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person" resname="tx_genealogy_domain_model_person">
 				<source>Person</source>
 			</trans-unit>

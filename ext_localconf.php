@@ -2,9 +2,8 @@
 
 declare(strict_types=1);
 
-use KBM\Genealogy\Controller\LocationController;
 use KBM\Genealogy\Controller\PersonController;
-use KBM\Genealogy\Controller\SurnamesController;
+use KBM\Genealogy\Controller\ListTopicsController;
 use KBM\Genealogy\UserFuncs\PostProcessLabel;
 use Psr\Log\LogLevel;
 use TYPO3\CMS\Core\Core\Environment;
@@ -23,6 +22,7 @@ $GLOBALS['TYPO3_CONF_VARS']['LOG']['KBM']['Genealogy']['writerConfiguration'] = 
     ],
 ];
 
+// Register a hook to post-process labels after TCA processing.
 $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass'][] = PostProcessLabel::class;
 
 (static function (): void {
@@ -48,13 +48,9 @@ $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['proc
     };
 
     // Milestone 1A: dedicated frontend entry points.
-    $registerFrontendPlugin('TopicIndex', [SurnamesController::class => 'list']);
+    $registerFrontendPlugin('TopicIndex', [ListTopicsController::class => 'list']);
     $registerFrontendPlugin('PersonList', [PersonController::class => 'list']);
     $registerFrontendPlugin('FamilyDetail', [PersonController::class => 'show']);
     $registerFrontendPlugin('Lineage', [PersonController::class => 'list']);
 
-    // Backward-compatible plugin registrations.
-    $registerFrontendPlugin('Person', [PersonController::class => 'list, show']);
-    $registerFrontendPlugin('Surnames', [SurnamesController::class => 'list']);
-    $registerFrontendPlugin('Location', [LocationController::class => 'list']);
 })();

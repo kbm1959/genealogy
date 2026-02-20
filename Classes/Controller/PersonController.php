@@ -25,8 +25,6 @@ use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
  */
 class PersonController extends ActionController
 {
-    private const DEFAULT_ITEMS_PER_PAGE = 25;
-
     public function __construct(
         protected readonly PersonRepository $personRepository,
         protected readonly ListAggregationService $listAggregationService
@@ -43,8 +41,8 @@ class PersonController extends ActionController
         $displayMode = $this->resolveDisplayMode();
         $topicUid = $this->resolveIntArgument('topicUid');
         $search = $this->resolveStringArgument('search');
-        $page = max(1, $this->resolveIntArgument('page', 1));
-        $offset = ($page - 1) * self::DEFAULT_ITEMS_PER_PAGE;
+        $itemsPerPage = $this->resolveListTopicsPerPage();
+        $requestedPage = max(1, $this->resolveIntArgument('page', 1));
         $storagePageIds = $this->resolveStoragePageIds();
         $destinationPage = (int)$this->resolveSettingValue('destinationPage', 0);
         $familyDetailPage = (int)$this->resolveSettingValue('familyDetailPage', 0);
@@ -53,14 +51,18 @@ class PersonController extends ActionController
             $familyDetailPage = $destinationPage;
         }
 
-        $totalCount = $this->personRepository->countPersonsForListMode($displayMode, $topicUid, $search, $storagePageIds);
+        $totalCount = $this->personRepository->countPersonsForListMode($displayMode, $topicUid, $search, $storagePageIds, true);
         if ($totalCount === 0 && is_array($storagePageIds)) {
             $storagePageIds = null;
-            $totalCount = $this->personRepository->countPersonsForListMode($displayMode, $topicUid, $search, $storagePageIds);
+            $totalCount = $this->personRepository->countPersonsForListMode($displayMode, $topicUid, $search, $storagePageIds, true);
         }
 
+        $totalPages = max(1, (int)ceil($totalCount / $itemsPerPage));
+        $currentPage = min($requestedPage, $totalPages);
+        $offset = ($currentPage - 1) * $itemsPerPage;
+
         if ($search !== '' && $totalCount === 1) {
-            $personUids = $this->personRepository->findPersonUidsForListMode($displayMode, $topicUid, $search, 1, 0, $storagePageIds);
+            $personUids = $this->personRepository->findPersonUidsForListMode($displayMode, $topicUid, $search, 1, 0, $storagePageIds, true);
             $personUid = $personUids[0] ?? 0;
             if ($personUid > 0) {
                 $uriBuilder = $this->uriBuilder->reset();
@@ -84,9 +86,10 @@ class PersonController extends ActionController
             $displayMode,
             $topicUid,
             $search,
-            self::DEFAULT_ITEMS_PER_PAGE,
+            $itemsPerPage,
             $offset,
-            $storagePageIds
+            $storagePageIds,
+            true
         );
         $people = $this->personRepository->findByUidListInOrder($personUids);
 
@@ -99,8 +102,9 @@ class PersonController extends ActionController
             }
         }
 
-        $totalPages = max(1, (int)ceil($totalCount / self::DEFAULT_ITEMS_PER_PAGE));
+        $showPager = $totalPages > 1;
         $showSearchBox = $totalCount > $this->resolveSearchBoxMinItemsToDisplay();
+        $pager = $this->buildPager($currentPage, $totalPages, $this->resolvePagerMaxPageLinks());
 
         $this->view->assignMultiple([
             'people' => $people,
@@ -112,16 +116,10 @@ class PersonController extends ActionController
             'selectedTopic' => $selectedTopic,
             'search' => $search,
             'showSearchBox' => $showSearchBox,
+            'showPager' => $showPager,
             'totalCount' => $totalCount,
-            'pager' => [
-                'currentPage' => $page,
-                'totalPages' => $totalPages,
-                'hasPrevious' => $page > 1,
-                'hasNext' => $page < $totalPages,
-                'itemsPerPage' => self::DEFAULT_ITEMS_PER_PAGE,
-                'previousPage' => max(1, $page - 1),
-                'nextPage' => min($totalPages, $page + 1),
-            ],
+            'displayedCount' => count($people),
+            'pager' => $pager,
         ]);
 
         return $this->htmlResponse();
@@ -349,5 +347,62 @@ class PersonController extends ActionController
         $value = $this->resolveSettingValue('searchBoxMinItemsToDisplay', 26);
 
         return max(0, (int)$value);
+    }
+
+    /**
+     * Resolves list page size from settings.
+     */
+    private function resolveListTopicsPerPage(): int
+    {
+        $value = $this->resolveSettingValue('listTopicsPerPage', 50);
+
+        return max(1, (int)$value);
+    }
+
+    /**
+     * Resolves max count of numeric page links shown in the pager.
+     */
+    private function resolvePagerMaxPageLinks(): int
+    {
+        $value = $this->resolveSettingValue('pagerMaxPageLinks', 9);
+
+        return max(1, (int)$value);
+    }
+
+    /**
+     * Builds pager metadata including centered numeric page links.
+     *
+     * @return array<string, mixed>
+     */
+    private function buildPager(int $currentPage, int $totalPages, int $maxPageLinks): array
+    {
+        $windowStart = 1;
+        $windowEnd = $totalPages;
+
+        if ($totalPages > $maxPageLinks) {
+            $halfWindow = (int)floor($maxPageLinks / 2);
+            $windowStart = $currentPage - $halfWindow;
+            $windowEnd = $windowStart + $maxPageLinks - 1;
+
+            if ($windowStart < 1) {
+                $windowStart = 1;
+                $windowEnd = $maxPageLinks;
+            }
+
+            if ($windowEnd > $totalPages) {
+                $windowEnd = $totalPages;
+                $windowStart = max(1, $windowEnd - $maxPageLinks + 1);
+            }
+        }
+
+        return [
+            'currentPage' => $currentPage,
+            'totalPages' => $totalPages,
+            'hasPrevious' => $currentPage > 1,
+            'hasNext' => $currentPage < $totalPages,
+            'previousPage' => max(1, $currentPage - 1),
+            'nextPage' => min($totalPages, $currentPage + 1),
+            'pageLinks' => range($windowStart, $windowEnd),
+        ];
     }
 }

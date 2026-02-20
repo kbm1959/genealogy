@@ -1,0 +1,55 @@
+categories:
+  Genealogy:
+    label: 'LLL:EXT:genealogy/Configuration/Sets/Genealogy/labels.xlf:category.genealogy'
+  Genealogy.templates:
+    label: 'LLL:EXT:genealogy/Configuration/Sets/Genealogy/labels.xlf:category.templates'
+    parent: Genealogy
+  Genealogy.persistence:
+    label: 'LLL:EXT:genealogy/Configuration/Sets/Genealogy/labels.xlf:category.persistence'
+    parent: Genealogy
+  Genealogy.frontendSettings:
+    label: 'LLL:EXT:genealogy/Configuration/Sets/Genealogy/labels.xlf:category.frontendSettings'
+    parent: Genealogy
+
+settings:
+  Genealogy.templateRootPath:
+    label: 'LLL:EXT:genealogy/Configuration/Sets/Genealogy/labels.xlf:setting.templateRootPath'
+    category: Genealogy.templates
+    type: string
+    default: 'EXT:genealogy/Resources/Private/Templates/'
+
+  Genealogy.partialRootPath:
+    label: 'LLL:EXT:genealogy/Configuration/Sets/Genealogy/labels.xlf:setting.partialRootPath'
+    category: Genealogy.templates
+    type: string
+    default: 'EXT:genealogy/Resources/Private/Partials/'
+
+  Genealogy.layoutRootPath:
+    label: 'LLL:EXT:genealogy/Configuration/Sets/Genealogy/labels.xlf:setting.layoutRootPath'
+    category: Genealogy.templates
+    type: string
+    default: 'EXT:genealogy/Resources/Private/Layouts/'
+
+  Genealogy.storagePid:
+    label: 'LLL:EXT:genealogy/Configuration/Sets/Genealogy/labels.xlf:setting.storagePid'
+    category: Genealogy.persistence
+    type: int
+    default: 0
+
+  Genealogy.searchBoxMinItemsToDisplay:
+    label: 'LLL:EXT:genealogy/Configuration/Sets/Genealogy/labels.xlf:setting.searchBoxMinItemsToDisplay'
+    category: Genealogy.frontendSettings
+    type: int
+    default: 26
+
+  Genealogy.listTopicsPerPage:
+    label: 'LLL:EXT:genealogy/Configuration/Sets/Genealogy/labels.xlf:setting.listTopicsPerPage'
+    category: Genealogy.frontendSettings
+    type: int
+    default: 50
+
+  Genealogy.pagerMaxPageLinks:
+    label: 'LLL:EXT:genealogy/Configuration/Sets/Genealogy/labels.xlf:setting.pagerMaxPageLinks'
+    category: Genealogy.frontendSettings
+    type: int
+    default: 9

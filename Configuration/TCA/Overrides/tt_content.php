@@ -15,7 +15,7 @@ $frontendContractFlexForm = 'FILE:EXT:genealogy/Configuration/FlexForms/Frontend
 /**
  * CType list used by genealogy frontend plugins.
  */
-$genealogyPluginCTypes = 'genealogy_topicindex,genealogy_personlist,genealogy_familydetail,genealogy_lineage,genealogy_person,genealogy_surnames,genealogy_location';
+$genealogyPluginCTypes = 'genealogy_topicindex,genealogy_personlist,genealogy_familydetail,genealogy_lineage';
 
 /**
  * Internal list of all genealogy plugin CTypes.
@@ -27,9 +27,6 @@ $genealogyPluginCTypeList = [
     'genealogy_personlist',
     'genealogy_familydetail',
     'genealogy_lineage',
-    'genealogy_person',
-    'genealogy_surnames',
-    'genealogy_location',
 ];
 
 // Milestone 1A: dedicated frontend entry points.
@@ -37,10 +34,10 @@ $genealogyPluginCTypeList = [
 ExtensionUtility::registerPlugin(
     'genealogy',
     'TopicIndex',
-    'Genealogy Topic Index',
+    'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:plugin.topicIndex.title',
     'gy-surname-icon',
     'plugins',
-    'Dedicated FE entry point for surname/topic index views.'
+    'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:plugin.topicIndex.description'
 );
 ExtensionManagementUtility::addPiFlexFormValue('*', $frontendContractFlexForm, 'genealogy_topicindex');
 
@@ -48,10 +45,10 @@ ExtensionManagementUtility::addPiFlexFormValue('*', $frontendContractFlexForm, '
 ExtensionUtility::registerPlugin(
     'genealogy',
     'PersonList',
-    'Genealogy Person List',
+    'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:plugin.personList.title',
     'gy-person-icon',
     'plugins',
-    'Dedicated FE entry point for filtered person list views.'
+    'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:plugin.personList.description'
 );
 ExtensionManagementUtility::addPiFlexFormValue('*', $frontendContractFlexForm, 'genealogy_personlist');
 
@@ -59,10 +56,10 @@ ExtensionManagementUtility::addPiFlexFormValue('*', $frontendContractFlexForm, '
 ExtensionUtility::registerPlugin(
     'genealogy',
     'FamilyDetail',
-    'Genealogy Family Detail',
+    'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:plugin.familyDetail.title',
     'gy-person-icon',
     'plugins',
-    'Dedicated FE entry point for person family detail rendering.'
+    'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:plugin.familyDetail.description'
 );
 ExtensionManagementUtility::addPiFlexFormValue('*', $frontendContractFlexForm, 'genealogy_familydetail');
 
@@ -70,43 +67,12 @@ ExtensionManagementUtility::addPiFlexFormValue('*', $frontendContractFlexForm, '
 ExtensionUtility::registerPlugin(
     'genealogy',
     'Lineage',
-    'Genealogy Lineage Views',
+    'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:plugin.lineage.title',
     'gy-person-icon',
     'plugins',
-    'Dedicated FE entry point for lineage/progeny/ancestor rendering.'
+    'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:plugin.lineage.description'
 );
 ExtensionManagementUtility::addPiFlexFormValue('*', $frontendContractFlexForm, 'genealogy_lineage');
-
-// Existing plugin registrations are kept for backward compatibility.
-ExtensionUtility::registerPlugin(
-    'genealogy',
-    'Person',
-    'Genealogical Table',
-    'gy-person-icon',
-    'plugins',
-    'description Person Plugin tbd.'
-);
-ExtensionManagementUtility::addPiFlexFormValue('*', $frontendContractFlexForm, 'genealogy_person');
-
-ExtensionUtility::registerPlugin(
-    'genealogy',
-    'Surnames',
-    'Genealogical Surnames Table',
-    'gy-surname-icon',
-    'plugins',
-    'description Surnames Plugin tbd.'
-);
-ExtensionManagementUtility::addPiFlexFormValue('*', $frontendContractFlexForm, 'genealogy_surnames');
-
-ExtensionUtility::registerPlugin(
-    'genealogy',
-    'Location',
-    'Genealogical Location Table',
-    'gy-location-icon',
-    'plugins',
-    'description Location Plugin tbd.'
-);
-ExtensionManagementUtility::addPiFlexFormValue('*', $frontendContractFlexForm, 'genealogy_location');
 
 ExtensionManagementUtility::addToAllTCAtypes(
     'tt_content',

@@ -739,6 +739,15 @@
 			<trans-unit id="tx_genealogy_domain_model.unknown" resname="tx_genealogy_domain_model.unknown">
 				<source>unknown</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy.search.wildcardHelp" resname="tx_genealogy.search.wildcardHelp">
+				<source>Wildcards: * = any number of characters, ? = exactly one character.</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.list.summary.itemsDisplayed" resname="tx_genealogy.list.summary.itemsDisplayed">
+				<source>Items displayed</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.list.summary.totalItems" resname="tx_genealogy.list.summary.totalItems">
+				<source>Total items</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>
