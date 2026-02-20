@@ -103,8 +103,12 @@
 	<tr>
 		<td><f:translate key="tx_genealogy_domain_model_person.media" /></td>
 		<td>
-				<f:image src="{person.media.originalResource.publicUrl}" width="200"/>
-            </td>
+			<f:for each="{person.media}" as="mediaItem" iteration="mediaItemIterator">
+				<f:if condition="{mediaItemIterator.isFirst}">
+					<f:image image="{mediaItem}" width="200" />
+				</f:if>
+			</f:for>
+		</td>
 	</tr>
 	<tr>
 		<td><f:translate key="tx_genealogy_domain_model_person.media_title" /></td>
@@ -113,14 +117,22 @@
 	<tr>
 		<td><f:translate key="tx_genealogy_domain_model_person.media_poster" /></td>
 		<td>
-				<f:image src="{person.mediaPoster.originalResource.publicUrl}" width="200"/>
-            </td>
+			<f:for each="{person.mediaPoster}" as="posterItem" iteration="posterItemIterator">
+				<f:if condition="{posterItemIterator.isFirst}">
+					<f:image image="{posterItem}" width="200" />
+				</f:if>
+			</f:for>
+		</td>
 	</tr>
 	<tr>
 		<td><f:translate key="tx_genealogy_domain_model_person.image" /></td>
 		<td>
-				<f:image src="{person.image.originalResource.originalFile.identifier}" width="200"/>
-            </td>
+			<f:for each="{person.image}" as="imageItem" iteration="imageItemIterator">
+				<f:if condition="{imageItemIterator.isFirst}">
+					<f:image image="{imageItem}" width="200" />
+				</f:if>
+			</f:for>
+		</td>
 	</tr>
 	<tr>
 		<td><f:translate key="tx_genealogy_domain_model_person.image_caption" /></td>

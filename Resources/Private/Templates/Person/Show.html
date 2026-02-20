@@ -18,7 +18,24 @@ Otherwise your changes will be overwritten the next time you save the extension 
 
     <f:flashMessages />
     <f:render partial="Person/Properties" arguments="{person:person}" />
-    <f:link.action action="list">Back to list</f:link.action><br />
-    <f:link.action action="new">New Person</f:link.action>
+  <f:if condition="{backPageUid} > 0">
+    <f:then>
+      <f:link.action
+        pageUid="{backPageUid}"
+        extensionName="Genealogy"
+        pluginName="PersonList"
+        controller="Person"
+        action="list"
+        arguments="{displayMode: backArguments.displayMode, topicUid: backArguments.topicUid, search: backArguments.search, page: backArguments.page}">Back to list</f:link.action>
+    </f:then>
+    <f:else>
+      <f:link.action
+        extensionName="Genealogy"
+        pluginName="PersonList"
+        controller="Person"
+        action="list"
+        arguments="{displayMode: backArguments.displayMode, topicUid: backArguments.topicUid, search: backArguments.search, page: backArguments.page}">Back to list</f:link.action>
+    </f:else>
+  </f:if>
 </f:section>
 </html>

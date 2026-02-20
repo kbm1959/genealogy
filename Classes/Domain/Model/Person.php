@@ -2024,4 +2024,198 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     {
         $this->denomination = $denomination;
     }
+
+    /**
+     * Returns a frontend-ready display name.
+     *
+     * @return string
+     */
+    public function getDisplayName(): string
+    {
+        $givenNames = $this->getDisplayGivenNames();
+        $surname = $this->getDisplaySurname();
+
+        $displayName = trim($givenNames . ' ' . $surname);
+        if ($displayName !== '') {
+            return $displayName;
+        }
+
+        return 'Person #' . (int)$this->getUid();
+    }
+
+    /**
+     * Returns all given names separated by spaces.
+     *
+     * @return string
+     */
+    public function getDisplayGivenNames(): string
+    {
+        $firstNameRelation = $this->getFirstName();
+        $items = [];
+
+        if ($firstNameRelation instanceof ObjectStorage) {
+            foreach ($firstNameRelation as $givenName) {
+                if (is_object($givenName) && method_exists($givenName, 'getGnName')) {
+                    $value = trim((string)$givenName->getGnName());
+                    if ($value !== '') {
+                        $items[] = $value;
+                    }
+                }
+            }
+        } elseif (is_iterable($firstNameRelation)) {
+            foreach ($firstNameRelation as $givenName) {
+                if (is_object($givenName) && method_exists($givenName, 'getGnName')) {
+                    $value = trim((string)$givenName->getGnName());
+                    if ($value !== '') {
+                        $items[] = $value;
+                    }
+                }
+            }
+        } elseif (is_object($firstNameRelation) && method_exists($firstNameRelation, 'getGnName')) {
+            $value = trim((string)$firstNameRelation->getGnName());
+            if ($value !== '') {
+                $items[] = $value;
+            }
+        }
+
+        return implode(' ', $items);
+    }
+
+    /**
+     * Returns the surname from relation data.
+     *
+     * @return string
+     */
+    public function getDisplaySurname(): string
+    {
+        $birthNameRelation = $this->getBirthName();
+
+        if ($birthNameRelation instanceof ObjectStorage) {
+            foreach ($birthNameRelation as $surname) {
+                if (is_object($surname) && method_exists($surname, 'getSnName')) {
+                    return trim((string)$surname->getSnName());
+                }
+            }
+
+            return '';
+        }
+
+        if (is_object($birthNameRelation) && method_exists($birthNameRelation, 'getSnName')) {
+            return trim((string)$birthNameRelation->getSnName());
+        }
+
+        return '';
+    }
+
+    /**
+     * Returns the birth date in refined partial-date format.
+     *
+     * @return string
+     */
+    public function getFormattedBirthDate(): string
+    {
+        return $this->formatPartialDate((int)$this->birthDay, (int)$this->birthMonth, (int)$this->birthYear);
+    }
+
+    /**
+     * Returns the death date in refined partial-date format.
+     *
+     * @return string
+     */
+    public function getFormattedDeathDate(): string
+    {
+        return $this->formatPartialDate((int)$this->deathDay, (int)$this->deathMonth, (int)$this->deathYear);
+    }
+
+    /**
+     * Returns birth location label.
+     *
+     * @return string
+     */
+    public function getBirthLocationLabel(): string
+    {
+        return $this->extractLocationLabel($this->birthLocation);
+    }
+
+    /**
+     * Returns death location label.
+     *
+     * @return string
+     */
+    public function getDeathLocationLabel(): string
+    {
+        return $this->extractLocationLabel($this->deathLocation);
+    }
+
+    /**
+     * Returns living location label.
+     *
+     * @return string
+     */
+    public function getLifeLocationLabel(): string
+    {
+        return $this->extractLocationLabel($this->lifeLocation);
+    }
+
+    /**
+     * Formats a partial date using available components.
+     *
+     * @param int $day
+     * @param int $month
+     * @param int $year
+     * @return string
+     */
+    private function formatPartialDate(int $day, int $month, int $year): string
+    {
+        if ($day <= 0 && $month <= 0 && $year <= 0) {
+            return '';
+        }
+
+        if ($day > 0 && $month > 0 && $year > 0) {
+            return sprintf('%02d.%02d.%04d', $day, $month, $year);
+        }
+
+        if ($month > 0 && $year > 0) {
+            return sprintf('%02d.%04d', $month, $year);
+        }
+
+        if ($year > 0) {
+            return sprintf('%04d', $year);
+        }
+
+        if ($day > 0 && $month > 0) {
+            return sprintf('%02d.%02d', $day, $month);
+        }
+
+        if ($month > 0) {
+            return sprintf('%02d', $month);
+        }
+
+        return sprintf('%02d', $day);
+    }
+
+    /**
+     * Extracts location label from relation value.
+     *
+     * @param mixed $relation
+     * @return string
+     */
+    private function extractLocationLabel(mixed $relation): string
+    {
+        if ($relation instanceof ObjectStorage) {
+            foreach ($relation as $location) {
+                if (is_object($location) && method_exists($location, 'getLabelName')) {
+                    return trim((string)$location->getLabelName());
+                }
+            }
+
+            return '';
+        }
+
+        if (is_object($relation) && method_exists($relation, 'getLabelName')) {
+            return trim((string)$relation->getLabelName());
+        }
+
+        return '';
+    }
 }

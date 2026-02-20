@@ -1,4 +1,7 @@
-plugin.tx_genealogy_person {
+plugin.tx_genealogy {
+    SearchBox {
+        minItemsToDisplay = 26
+    }
     view {
         templateRootPaths.0 = EXT:genealogy/Resources/Private/Templates/
         templateRootPaths.1 = {$plugin.tx_genealogy_person.view.templateRootPath}
@@ -10,6 +13,16 @@ plugin.tx_genealogy_person {
     persistence {
         #storagePid = {$plugin.tx_genealogy_person.persistence.storagePid}
         #recursive = 1
+        storagePid =
+    }
+    settings {
+        searchBoxMinItemsToDisplay < plugin.tx_genealogy.SearchBox.minItemsToDisplay
+        storagePid =
+        recursive = 0
+        destinationPage =
+        familyDetailPage =
+        displayMode = surnames
+        singlePerson =
     }
     features {
         #skipDefaultArguments = 1
@@ -20,6 +33,37 @@ plugin.tx_genealogy_person {
         #callDefaultActionIfActionCantBeResolved = 1
     }
 }
+
+plugin.tx_genealogy_topicindex < plugin.tx_genealogy
+plugin.tx_genealogy_topicindex {
+    settings {
+        displayMode = surnames
+    }
+}
+
+plugin.tx_genealogy_personlist < plugin.tx_genealogy
+plugin.tx_genealogy_personlist {
+    settings {
+        displayMode = surnames
+    }
+}
+
+plugin.tx_genealogy_familydetail < plugin.tx_genealogy
+plugin.tx_genealogy_familydetail {
+    settings {
+        displayMode = single_person
+    }
+}
+
+plugin.tx_genealogy_lineage < plugin.tx_genealogy
+plugin.tx_genealogy_lineage {
+    settings {
+        displayMode = single_person
+    }
+}
+
+# Backward-compatible plugin key from the initial extension-builder setup.
+plugin.tx_genealogy_person < plugin.tx_genealogy
 
 # these classes are only used in auto-generated templates
 plugin.tx_genealogy._CSS_DEFAULT_STYLE (

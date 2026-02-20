@@ -3,7 +3,15 @@
 declare(strict_types=1);
 
 namespace KBM\Genealogy\Domain\Repository;
+
+use Doctrine\DBAL\ArrayParameterType;
+use Doctrine\DBAL\ParameterType;
+use KBM\Genealogy\Domain\Model\Person;
+use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Database\Query\QueryBuilder;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Persistence\Repository;
+use TYPO3\CMS\Extbase\Persistence\QueryInterface;
 
 /**
  * This file is part of the "Genealogical Table" Extension for TYPO3 CMS.
@@ -19,4 +27,707 @@ use TYPO3\CMS\Extbase\Persistence\Repository;
  */
 class PersonRepository extends Repository
 {
+	/**
+	 * Returns topic aggregates for list modes used by the frontend migration.
+	 *
+	 * Supported display modes:
+	 * - surnames
+	 * - givennames
+	 * - birthplaces
+	 * - livingplaces
+	 * - professions
+	 * - birthyears
+	 *
+	 * @param string $displayMode Requested aggregation mode.
+	 * @return array<int, array{topicUid:int,topicLabel:string,personCount:int}>
+	 */
+	public function findTopicAggregates(string $displayMode, ?array $storagePageIds = null): array
+	{
+		$resolvedStoragePageIds = $this->normalizeStoragePageIds(
+			$storagePageIds ?? $this->getStoragePageIdsForPersonQueries()
+		);
+
+		return match ($displayMode) {
+			'surnames' => $this->aggregateSurnames($resolvedStoragePageIds),
+			'givennames' => $this->aggregateGivennames($resolvedStoragePageIds),
+			'birthplaces' => $this->aggregateBirthPlaces($resolvedStoragePageIds),
+			'livingplaces' => $this->aggregateLivingPlaces($resolvedStoragePageIds),
+			'professions' => $this->aggregateProfessions($resolvedStoragePageIds),
+			'birthyears' => $this->aggregateBirthYears($resolvedStoragePageIds),
+			default => [],
+		};
+	}
+
+	/**
+	 * Returns children where person is either father or mother.
+	 *
+	 * @param int $personUid Person uid.
+	 * @return array<int, Person>
+	 */
+	public function findChildrenOfPerson(int $personUid): array
+	{
+		$query = $this->createQuery();
+		$query->matching(
+			$query->logicalOr(
+				$query->equals('father', $personUid),
+				$query->equals('mother', $personUid)
+			)
+		);
+		$query->setOrderings([
+			'birthYear' => QueryInterface::ORDER_ASCENDING,
+		]);
+
+		return iterator_to_array($query->execute(), false);
+	}
+
+	/**
+	 * Returns siblings of the person based on shared mother or father.
+	 *
+	 * @param int $personUid Person uid.
+	 * @return array<int, Person>
+	 */
+	public function findSiblingsOfPerson(int $personUid): array
+	{
+		$parentIds = $this->findParentIds($personUid);
+		$query = $this->createQuery();
+		$constraints = [];
+
+		if ($parentIds['father'] !== null) {
+			$constraints[] = $query->equals('father', $parentIds['father']);
+		}
+		if ($parentIds['mother'] !== null) {
+			$constraints[] = $query->equals('mother', $parentIds['mother']);
+		}
+
+		if ($constraints === []) {
+			return [];
+		}
+
+		$query->matching(
+			$query->logicalAnd(
+				$query->logicalOr(...$constraints),
+				$query->logicalNot($query->equals('uid', $personUid))
+			)
+		);
+		$query->setOrderings([
+			'birthYear' => QueryInterface::ORDER_ASCENDING,
+		]);
+
+		return iterator_to_array($query->execute(), false);
+	}
+
+	/**
+	 * Returns parent uid references for a person.
+	 *
+	 * @param int $personUid Person uid.
+	 * @return array{father:int|null,mother:int|null}
+	 */
+	public function findParentIds(int $personUid): array
+	{
+		$queryBuilder = $this->getQueryBuilderForPersonTable();
+		$row = $queryBuilder
+			->select('father', 'mother')
+			->from('tx_genealogy_domain_model_person')
+			->where(
+				$queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($personUid, ParameterType::INTEGER))
+			)
+			->executeQuery()
+			->fetchAssociative();
+
+		if (!is_array($row)) {
+			return ['father' => null, 'mother' => null];
+		}
+
+		$father = (int)($row['father'] ?? 0);
+		$mother = (int)($row['mother'] ?? 0);
+
+		return [
+			'father' => $father > 0 ? $father : null,
+			'mother' => $mother > 0 ? $mother : null,
+		];
+	}
+
+	/**
+	 * Returns spouse ids from marriage relations for a person.
+	 *
+	 * @param int $personUid Person uid.
+	 * @return array<int, int>
+	 */
+	public function findSpouseIds(int $personUid): array
+	{
+		$queryBuilder = $this->getQueryBuilderForMarriageTable();
+		$directRows = $queryBuilder
+			->select('spouse')
+			->from('tx_genealogy_domain_model_marriage')
+			->where(
+				$queryBuilder->expr()->eq('self', $queryBuilder->createNamedParameter($personUid, ParameterType::INTEGER))
+			)
+			->executeQuery()
+			->fetchFirstColumn();
+
+		$reverseQueryBuilder = $this->getQueryBuilderForMarriageTable();
+		$reverseRows = $reverseQueryBuilder
+			->select('self')
+			->from('tx_genealogy_domain_model_marriage')
+			->where(
+				$reverseQueryBuilder->expr()->eq('spouse', $reverseQueryBuilder->createNamedParameter($personUid, ParameterType::INTEGER))
+			)
+			->executeQuery()
+			->fetchFirstColumn();
+
+		$uids = [];
+		foreach (array_merge($directRows, $reverseRows) as $value) {
+			$uid = (int)$value;
+			if ($uid > 0) {
+				$uids[$uid] = $uid;
+			}
+		}
+		ksort($uids);
+
+		return array_values($uids);
+	}
+
+	/**
+	 * Returns ids of explicitly configured further relations.
+	 *
+	 * @param int $personUid Person uid.
+	 * @return array<int, int>
+	 */
+	public function findFurtherRelationIds(int $personUid): array
+	{
+		$queryBuilder = $this->getQueryBuilderForFurtherRelationTable();
+		$directRows = $queryBuilder
+			->select('relation')
+			->from('tx_genealogy_domain_model_furtherrelation')
+			->where(
+				$queryBuilder->expr()->eq('rself', $queryBuilder->createNamedParameter($personUid, ParameterType::INTEGER))
+			)
+			->executeQuery()
+			->fetchFirstColumn();
+
+		$reverseQueryBuilder = $this->getQueryBuilderForFurtherRelationTable();
+		$reverseRows = $reverseQueryBuilder
+			->select('rself')
+			->from('tx_genealogy_domain_model_furtherrelation')
+			->where(
+				$reverseQueryBuilder->expr()->eq('relation', $reverseQueryBuilder->createNamedParameter($personUid, ParameterType::INTEGER))
+			)
+			->executeQuery()
+			->fetchFirstColumn();
+
+		$uids = [];
+		foreach (array_merge($directRows, $reverseRows) as $value) {
+			$uid = (int)$value;
+			if ($uid > 0) {
+				$uids[$uid] = $uid;
+			}
+		}
+		ksort($uids);
+
+		return array_values($uids);
+	}
+
+	/**
+	 * Returns person entities by uid list in deterministic uid order.
+	 *
+	 * @param array<int, int> $uids
+	 * @return array<int, Person>
+	 */
+	public function findByUidList(array $uids): array
+	{
+		$uids = array_values(array_unique(array_map('intval', $uids)));
+		$uids = array_filter($uids, static fn (int $uid): bool => $uid > 0);
+		if ($uids === []) {
+			return [];
+		}
+
+		$query = $this->createQuery();
+		$query->getQuerySettings()->setRespectStoragePage(false);
+		$query->matching($query->in('uid', $uids));
+
+		/** @var array<int, Person> $people */
+		$people = iterator_to_array($query->execute(), false);
+		usort(
+			$people,
+			static fn (Person $left, Person $right): int => $left->getUid() <=> $right->getUid()
+		);
+
+		return $people;
+	}
+
+	/**
+	 * Returns lightweight person rows for traversal input enrichment.
+	 *
+	 * @param array<int, int> $uids
+	 * @return array<int, array{uid:int,labelName:string,birthYear:int,father:int,mother:int}>
+	 */
+	public function findIdentityRowsByUidList(array $uids): array
+	{
+		$uids = array_values(array_unique(array_map('intval', $uids)));
+		$uids = array_filter($uids, static fn (int $uid): bool => $uid > 0);
+		if ($uids === []) {
+			return [];
+		}
+
+		$queryBuilder = $this->getQueryBuilderForPersonTable();
+		$rows = $queryBuilder
+			->select('uid', 'label_name', 'birth_year', 'father', 'mother')
+			->from('tx_genealogy_domain_model_person')
+			->where(
+				$queryBuilder->expr()->in(
+					'uid',
+					$queryBuilder->createNamedParameter($uids, ArrayParameterType::INTEGER)
+				)
+			)
+			->orderBy('uid', 'ASC')
+			->executeQuery()
+			->fetchAllAssociative();
+
+		$result = [];
+		foreach ($rows as $row) {
+			$uid = (int)$row['uid'];
+			$result[$uid] = [
+				'uid' => $uid,
+				'labelName' => (string)($row['label_name'] ?? ''),
+				'birthYear' => (int)($row['birth_year'] ?? 0),
+				'father' => (int)($row['father'] ?? 0),
+				'mother' => (int)($row['mother'] ?? 0),
+			];
+		}
+
+		return $result;
+	}
+
+	/**
+	 * Returns ordered person uid list for a list mode filter.
+	 *
+	 * @param string $displayMode
+	 * @param int $topicUid
+	 * @param string $searchTerm
+	 * @param int $limit
+	 * @param int $offset
+	 * @return array<int, int>
+	 */
+	public function findPersonUidsForListMode(
+		string $displayMode,
+		int $topicUid,
+		string $searchTerm = '',
+		int $limit = 0,
+		int $offset = 0,
+		?array $storagePageIds = null
+	): array {
+		$queryBuilder = $this->buildListModeBaseQuery($displayMode, $topicUid, $searchTerm, $storagePageIds);
+
+		$queryBuilder
+			->select('p.uid')
+			->groupBy('p.uid', 'p.label_name', 'p.birth_year')
+			->orderBy('p.label_name', 'ASC')
+			->addOrderBy('p.birth_year', 'ASC')
+			->addOrderBy('p.uid', 'ASC');
+
+		if ($limit > 0) {
+			$queryBuilder->setMaxResults($limit);
+			$queryBuilder->setFirstResult(max(0, $offset));
+		}
+
+		$rows = $queryBuilder->executeQuery()->fetchFirstColumn();
+
+		return array_values(array_map('intval', $rows));
+	}
+
+	/**
+	 * Counts matching persons for a list mode filter.
+	 *
+	 * @param string $displayMode
+	 * @param int $topicUid
+	 * @param string $searchTerm
+	 */
+	public function countPersonsForListMode(
+		string $displayMode,
+		int $topicUid,
+		string $searchTerm = '',
+		?array $storagePageIds = null
+	): int
+	{
+		$queryBuilder = $this->buildListModeBaseQuery($displayMode, $topicUid, $searchTerm, $storagePageIds);
+		$row = $queryBuilder
+			->selectLiteral('COUNT(DISTINCT p.uid) AS cnt')
+			->executeQuery()
+			->fetchAssociative();
+
+		return (int)($row['cnt'] ?? 0);
+	}
+
+	/**
+	 * Returns person entities preserving the uid order from input.
+	 *
+	 * @param array<int, int> $uids
+	 * @return array<int, Person>
+	 */
+	public function findByUidListInOrder(array $uids): array
+	{
+		$uids = array_values(array_unique(array_map('intval', $uids)));
+		$uids = array_filter($uids, static fn (int $uid): bool => $uid > 0);
+		if ($uids === []) {
+			return [];
+		}
+
+		$orderedPositions = [];
+		foreach ($uids as $position => $uid) {
+			$orderedPositions[$uid] = $position;
+		}
+
+		$query = $this->createQuery();
+		$query->getQuerySettings()->setRespectStoragePage(false);
+		$query->matching($query->in('uid', $uids));
+
+		/** @var array<int, Person> $people */
+		$people = iterator_to_array($query->execute(), false);
+		usort(
+			$people,
+			static fn (Person $left, Person $right): int => ($orderedPositions[$left->getUid()] ?? PHP_INT_MAX)
+				<=> ($orderedPositions[$right->getUid()] ?? PHP_INT_MAX)
+		);
+
+		return $people;
+	}
+
+	/**
+	 * @param array<int, int>|null $storagePageIds
+	 * @return array<int, array{topicUid:int,topicLabel:string,personCount:int}>
+	 */
+	private function aggregateSurnames(?array $storagePageIds): array
+	{
+		$queryBuilder = $this->getQueryBuilderForPersonTable();
+		$statement = $queryBuilder
+			->select('s.uid')
+			->addSelect('s.sn_name AS topic_label')
+			->addSelectLiteral('COUNT(p.uid) AS person_count')
+			->from('tx_genealogy_domain_model_person', 'p')
+			->innerJoin('p', 'tx_genealogy_domain_model_surnames', 's', 'p.birth_name = s.uid')
+			->groupBy('s.uid', 's.sn_name')
+			->orderBy('s.sn_name', 'ASC');
+
+		if (is_array($storagePageIds)) {
+			$statement->where(
+				$queryBuilder->expr()->in('p.pid', $queryBuilder->createNamedParameter($storagePageIds, ArrayParameterType::INTEGER))
+			);
+		}
+
+		$rows = $statement->executeQuery()->fetchAllAssociative();
+
+		return $this->normalizeAggregateRows($rows);
+	}
+
+	/**
+	 * @param array<int, int>|null $storagePageIds
+	 * @return array<int, array{topicUid:int,topicLabel:string,personCount:int}>
+	 */
+	private function aggregateGivennames(?array $storagePageIds): array
+	{
+		$queryBuilder = $this->getQueryBuilderForPersonTable();
+		$statement = $queryBuilder
+			->select('g.uid')
+			->addSelect('g.gn_name AS topic_label')
+			->addSelectLiteral('COUNT(DISTINCT p.uid) AS person_count')
+			->from('tx_genealogy_domain_model_person', 'p')
+			->innerJoin('p', 'tx_genealogy_person_givennames_mm', 'mm', 'mm.uid_local = p.uid')
+			->innerJoin('mm', 'tx_genealogy_domain_model_givennames', 'g', 'mm.uid_foreign = g.uid')
+			->groupBy('g.uid', 'g.gn_name')
+			->orderBy('g.gn_name', 'ASC');
+
+		if (is_array($storagePageIds)) {
+			$statement->where(
+				$queryBuilder->expr()->in('p.pid', $queryBuilder->createNamedParameter($storagePageIds, ArrayParameterType::INTEGER))
+			);
+		}
+
+		$rows = $statement->executeQuery()->fetchAllAssociative();
+
+		return $this->normalizeAggregateRows($rows);
+	}
+
+	/**
+	 * @param array<int, int>|null $storagePageIds
+	 * @return array<int, array{topicUid:int,topicLabel:string,personCount:int}>
+	 */
+	private function aggregateBirthPlaces(?array $storagePageIds): array
+	{
+		$queryBuilder = $this->getQueryBuilderForPersonTable();
+		$statement = $queryBuilder
+			->select('l.uid')
+			->addSelect('l.label_name AS topic_label')
+			->addSelectLiteral('COUNT(p.uid) AS person_count')
+			->from('tx_genealogy_domain_model_person', 'p')
+			->innerJoin('p', 'tx_genealogy_domain_model_location', 'l', 'p.birth_location = l.uid')
+			->groupBy('l.uid', 'l.label_name')
+			->orderBy('l.label_name', 'ASC');
+
+		if (is_array($storagePageIds)) {
+			$statement->where(
+				$queryBuilder->expr()->in('p.pid', $queryBuilder->createNamedParameter($storagePageIds, ArrayParameterType::INTEGER))
+			);
+		}
+
+		$rows = $statement->executeQuery()->fetchAllAssociative();
+
+		return $this->normalizeAggregateRows($rows);
+	}
+
+	/**
+	 * @param array<int, int>|null $storagePageIds
+	 * @return array<int, array{topicUid:int,topicLabel:string,personCount:int}>
+	 */
+	private function aggregateLivingPlaces(?array $storagePageIds): array
+	{
+		$queryBuilder = $this->getQueryBuilderForPersonTable();
+		$statement = $queryBuilder
+			->select('l.uid')
+			->addSelect('l.label_name AS topic_label')
+			->addSelectLiteral('COUNT(p.uid) AS person_count')
+			->from('tx_genealogy_domain_model_person', 'p')
+			->innerJoin('p', 'tx_genealogy_domain_model_location', 'l', 'p.life_location = l.uid')
+			->groupBy('l.uid', 'l.label_name')
+			->orderBy('l.label_name', 'ASC');
+
+		if (is_array($storagePageIds)) {
+			$statement->where(
+				$queryBuilder->expr()->in('p.pid', $queryBuilder->createNamedParameter($storagePageIds, ArrayParameterType::INTEGER))
+			);
+		}
+
+		$rows = $statement->executeQuery()->fetchAllAssociative();
+
+		return $this->normalizeAggregateRows($rows);
+	}
+
+	/**
+	 * @param array<int, int>|null $storagePageIds
+	 * @return array<int, array{topicUid:int,topicLabel:string,personCount:int}>
+	 */
+	private function aggregateProfessions(?array $storagePageIds): array
+	{
+		$queryBuilder = $this->getQueryBuilderForPersonTable();
+		$statement = $queryBuilder
+			->select('pr.uid')
+			->addSelect('pr.profession AS topic_label')
+			->addSelectLiteral('COUNT(p.uid) AS person_count')
+			->from('tx_genealogy_domain_model_person', 'p')
+			->innerJoin('p', 'tx_genealogy_domain_model_profession', 'pr', 'p.profession = pr.uid')
+			->groupBy('pr.uid', 'pr.profession')
+			->orderBy('pr.profession', 'ASC');
+
+		if (is_array($storagePageIds)) {
+			$statement->where(
+				$queryBuilder->expr()->in('p.pid', $queryBuilder->createNamedParameter($storagePageIds, ArrayParameterType::INTEGER))
+			);
+		}
+
+		$rows = $statement->executeQuery()->fetchAllAssociative();
+
+		return $this->normalizeAggregateRows($rows);
+	}
+
+	/**
+	 * @param array<int, int>|null $storagePageIds
+	 * @return array<int, array{topicUid:int,topicLabel:string,personCount:int}>
+	 */
+	private function aggregateBirthYears(?array $storagePageIds): array
+	{
+		$queryBuilder = $this->getQueryBuilderForPersonTable();
+		$statement = $queryBuilder
+			->select('p.birth_year AS uid')
+			->addSelect('p.birth_year AS topic_label')
+			->addSelectLiteral('COUNT(p.uid) AS person_count')
+			->from('tx_genealogy_domain_model_person', 'p')
+			->where($queryBuilder->expr()->gt('p.birth_year', '0'))
+			->groupBy('p.birth_year')
+			->orderBy('p.birth_year', 'ASC');
+
+		if (is_array($storagePageIds)) {
+			$statement->andWhere(
+				$queryBuilder->expr()->in('p.pid', $queryBuilder->createNamedParameter($storagePageIds, ArrayParameterType::INTEGER))
+			);
+		}
+
+		$rows = $statement->executeQuery()->fetchAllAssociative();
+
+		return $this->normalizeAggregateRows($rows);
+	}
+
+	/**
+	 * @param array<int, array<string, mixed>> $rows
+	 * @return array<int, array{topicUid:int,topicLabel:string,personCount:int}>
+	 */
+	private function normalizeAggregateRows(array $rows): array
+	{
+		$result = [];
+		foreach ($rows as $row) {
+			$topicUid = (int)($row['uid'] ?? 0);
+			$topicLabel = trim((string)($row['topic_label'] ?? ''));
+			$personCount = (int)($row['person_count'] ?? 0);
+
+			if ($topicUid <= 0 || $topicLabel === '' || $personCount <= 0) {
+				continue;
+			}
+
+			$result[] = [
+				'topicUid' => $topicUid,
+				'topicLabel' => $topicLabel,
+				'personCount' => $personCount,
+			];
+		}
+
+		return $result;
+	}
+
+	/**
+	 * Resolves storage page ids configured for Extbase queries.
+	 *
+	 * Returns all non-empty, positive page ids. If storage page restriction is
+	 * active but no pid is configured, an empty array is returned.
+	 *
+	 * @return array<int, int>|null
+	 */
+	private function getStoragePageIdsForPersonQueries(): ?array
+	{
+		$querySettings = $this->createQuery()->getQuerySettings();
+		if (!$querySettings->getRespectStoragePage()) {
+			return null;
+		}
+
+		$storagePageIds = array_values(array_filter(array_map('intval', $querySettings->getStoragePageIds())));
+
+		return $this->normalizeStoragePageIds($storagePageIds);
+	}
+
+	/**
+	 * @return QueryBuilder
+	 */
+	private function getQueryBuilderForPersonTable(): QueryBuilder
+	{
+		return GeneralUtility::makeInstance(ConnectionPool::class)
+			->getQueryBuilderForTable('tx_genealogy_domain_model_person');
+	}
+
+	/**
+	 * @return QueryBuilder
+	 */
+	private function getQueryBuilderForMarriageTable(): QueryBuilder
+	{
+		return GeneralUtility::makeInstance(ConnectionPool::class)
+			->getQueryBuilderForTable('tx_genealogy_domain_model_marriage');
+	}
+
+	/**
+	 * @return QueryBuilder
+	 */
+	private function getQueryBuilderForFurtherRelationTable(): QueryBuilder
+	{
+		return GeneralUtility::makeInstance(ConnectionPool::class)
+			->getQueryBuilderForTable('tx_genealogy_domain_model_furtherrelation');
+	}
+
+	/**
+	 * Builds shared query constraints for list-mode person filtering.
+	 *
+	 * @param string $displayMode
+	 * @param int $topicUid
+	 * @param string $searchTerm
+	 */
+	private function buildListModeBaseQuery(
+		string $displayMode,
+		int $topicUid,
+		string $searchTerm,
+		?array $storagePageIds = null
+	): QueryBuilder
+	{
+		$queryBuilder = $this->getQueryBuilderForPersonTable();
+		$queryBuilder->from('tx_genealogy_domain_model_person', 'p');
+
+		$storagePageIds = $this->normalizeStoragePageIds($storagePageIds ?? $this->getStoragePageIdsForPersonQueries());
+		$constraints = [];
+
+		if (is_array($storagePageIds)) {
+			$constraints[] = $queryBuilder->expr()->in(
+				'p.pid',
+				$queryBuilder->createNamedParameter($storagePageIds, ArrayParameterType::INTEGER)
+			);
+		}
+
+		if ($topicUid > 0) {
+			switch ($displayMode) {
+				case 'surnames':
+					$constraints[] = $queryBuilder->expr()->eq(
+						'p.birth_name',
+						$queryBuilder->createNamedParameter($topicUid, ParameterType::INTEGER)
+					);
+					break;
+				case 'givennames':
+					$queryBuilder->innerJoin('p', 'tx_genealogy_person_givennames_mm', 'mm', 'mm.uid_local = p.uid');
+					$constraints[] = $queryBuilder->expr()->eq(
+						'mm.uid_foreign',
+						$queryBuilder->createNamedParameter($topicUid, ParameterType::INTEGER)
+					);
+					break;
+				case 'birthplaces':
+					$constraints[] = $queryBuilder->expr()->eq(
+						'p.birth_location',
+						$queryBuilder->createNamedParameter($topicUid, ParameterType::INTEGER)
+					);
+					break;
+				case 'livingplaces':
+					$constraints[] = $queryBuilder->expr()->eq(
+						'p.life_location',
+						$queryBuilder->createNamedParameter($topicUid, ParameterType::INTEGER)
+					);
+					break;
+				case 'professions':
+					$constraints[] = $queryBuilder->expr()->eq(
+						'p.profession',
+						$queryBuilder->createNamedParameter($topicUid, ParameterType::INTEGER)
+					);
+					break;
+				case 'birthyears':
+					$constraints[] = $queryBuilder->expr()->eq(
+						'p.birth_year',
+						$queryBuilder->createNamedParameter($topicUid, ParameterType::INTEGER)
+					);
+					break;
+				default:
+					break;
+			}
+		}
+
+		$searchTerm = trim($searchTerm);
+		if ($searchTerm !== '') {
+			$constraints[] = $queryBuilder->expr()->like(
+				'p.label_name',
+				$queryBuilder->createNamedParameter('%' . $searchTerm . '%', ParameterType::STRING)
+			);
+		}
+
+		if ($constraints !== []) {
+			$queryBuilder->where(...$constraints);
+		}
+
+		return $queryBuilder;
+	}
+
+	/**
+	 * Normalizes storage page ids and converts empty sets to null (no restriction).
+	 *
+	 * @param array<int, int>|null $storagePageIds
+	 * @return array<int, int>|null
+	 */
+	private function normalizeStoragePageIds(?array $storagePageIds): ?array
+	{
+		if ($storagePageIds === null) {
+			return null;
+		}
+
+		$normalized = array_values(array_filter(array_map('intval', $storagePageIds), static fn (int $pid): bool => $pid > 0));
+
+		return $normalized === [] ? null : $normalized;
+	}
 }

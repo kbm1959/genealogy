@@ -1,27 +1,100 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:layout name="Default" />
-
-This template is responsible for creating a table of domain objects.
-
-If you modify this template, do not forget to change the overwrite settings
-in /Configuration/ExtensionBuilder/settings.yaml:
-  Resources:
-    Private:
-      Templates:
-        Surnames:
-          List.html: keep
-
-Otherwise your changes will be overwritten the next time you save the extension in the extension builder
-
 <f:section name="content">
-  <h1>Surnames</h1>
+  <h2>{topicTitle}</h2>
+
+  <div class="tx-genealogy-search">
+      <f:if condition="{showSearchBox}">
+        <f:form action="list" method="post" class="genealogy-search" style="margin-bottom:1rem;">
+          <label for="genealogy-search">Search</label>
+          <f:form.textfield id="genealogy-search" name="search" value="{search}" placeholder="Name, place, profession..." />
+          <f:form.hidden name="displayMode" value="{displayMode}" />
+          <f:form.submit value="Search" />
+        </f:form>
+      </f:if>
+  </div>
 
   <f:flashMessages />
 
-  <ul>
-    <f:for each="{surnames}" as="surname">
-      <li>{surname.snName}({surname.personCount})</li>
-    </f:for>
-  </ul>
+  <f:if condition="{topics}">
+    <f:then>
+      <ul class="tx-genealogy-topic-list">
+        <f:for each="{topics}" as="topic">
+          <li>
+            <f:if condition="{topic.personCount} == 1 && {topic.singlePersonUid} > 0">
+              <f:then>
+                <f:if condition="{familyDetailPage} > 0">
+                  <f:then>
+                    <f:link.action
+                      pageUid="{familyDetailPage}"
+                      extensionName="Genealogy"
+                      pluginName="FamilyDetail"
+                      controller="Person"
+                      action="show"
+                      arguments="{person: topic.singlePersonUid}">
+                      {topic.topicLabel}
+                    </f:link.action>
+                  </f:then>
+                  <f:else>
+                    <f:link.action
+                      extensionName="Genealogy"
+                      pluginName="FamilyDetail"
+                      controller="Person"
+                      action="show"
+                      arguments="{person: topic.singlePersonUid}">
+                      {topic.topicLabel}
+                    </f:link.action>
+                  </f:else>
+                </f:if>
+              </f:then>
+              <f:else>
+                <f:if condition="{destinationPage} > 0">
+                  <f:then>
+                    <f:link.action
+                      pageUid="{destinationPage}"
+                      extensionName="Genealogy"
+                      pluginName="PersonList"
+                      controller="Person"
+                      action="list"
+                      arguments="{displayMode: displayMode, topicUid: topic.topicUid, search: search}">
+                      {topic.topicLabel}
+                    </f:link.action>
+                  </f:then>
+                  <f:else>
+                    <f:link.action
+                      extensionName="Genealogy"
+                      pluginName="PersonList"
+                      controller="Person"
+                      action="list"
+                      arguments="{displayMode: displayMode, topicUid: topic.topicUid, search: search}">
+                      {topic.topicLabel}
+                    </f:link.action>
+                  </f:else>
+                </f:if>
+              </f:else>
+            </f:if>
+            <span>&nbsp;[{topic.personCount}]</span>
+          </li>
+        </f:for>
+      </ul>
+
+      <div class="tx-genealogy-pager-placeholder">
+        Page {pager.currentPage} / {pager.totalPages}
+        <f:if condition="{pager.hasPrevious}">
+          <span>
+            <f:link.action action="list" arguments="{displayMode: displayMode, search: search, page: pager.previousPage}">Previous</f:link.action>
+          </span>
+        </f:if>
+        <f:if condition="{pager.hasNext}">
+          <span>
+            <f:link.action action="list" arguments="{displayMode: displayMode, search: search, page: pager.nextPage}">Next</f:link.action>
+          </span>
+        </f:if>
+      </div>
+    </f:then>
+    <f:else>
+      <p>No topics found.</p>
+    </f:else>
+  </f:if>
 </f:section>
 </html>

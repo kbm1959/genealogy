@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+    <file source-language="en" datatype="plaintext" original="EXT:genealogy/Resources/Private/Language/locallang_flexform.xlf" product-name="genealogy">
+        <header/>
+        <body>
+            <trans-unit id="flexform.sheet.general" resname="flexform.sheet.general">
+                <source>Genealogy frontend settings</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.storagePid" resname="flexform.settings.storagePid">
+                <source>Storage folder(s)</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.recursive" resname="flexform.settings.recursive">
+                <source>Recursive depth</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.recursive.0" resname="flexform.settings.recursive.0">
+                <source>0</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.recursive.1" resname="flexform.settings.recursive.1">
+                <source>1</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.recursive.2" resname="flexform.settings.recursive.2">
+                <source>2</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.recursive.3" resname="flexform.settings.recursive.3">
+                <source>3</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.recursive.4" resname="flexform.settings.recursive.4">
+                <source>4</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.recursive.all" resname="flexform.settings.recursive.all">
+                <source>All levels</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.destinationPage" resname="flexform.settings.destinationPage">
+                <source>Destination detail page</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.familyDetailPage" resname="flexform.settings.familyDetailPage">
+                <source>Family detail page</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.displayMode" resname="flexform.settings.displayMode">
+                <source>Display mode</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.displayMode.surnames" resname="flexform.settings.displayMode.surnames">
+                <source>Surnames</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.displayMode.givennames" resname="flexform.settings.displayMode.givennames">
+                <source>Given names</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.displayMode.birthplaces" resname="flexform.settings.displayMode.birthplaces">
+                <source>Birthplaces</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.displayMode.livingplaces" resname="flexform.settings.displayMode.livingplaces">
+                <source>Living places</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.displayMode.professions" resname="flexform.settings.displayMode.professions">
+                <source>Professions</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.displayMode.birthyears" resname="flexform.settings.displayMode.birthyears">
+                <source>Birth years</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.displayMode.singlePerson" resname="flexform.settings.displayMode.singlePerson">
+                <source>Single person</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.singlePerson" resname="flexform.settings.singlePerson">
+                <source>Single person target</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

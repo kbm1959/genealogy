@@ -1,0 +1,2 @@
+@import 'EXT:genealogy/Configuration/TypoScript/constants.typoscript'
+@import 'EXT:genealogy/Configuration/TypoScript/setup.typoscript'

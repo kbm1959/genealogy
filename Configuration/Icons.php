@@ -70,4 +70,14 @@ return [
         'provider' => SvgIconProvider::class,
         'source' => 'EXT:genealogy/Resources/Public/Icons/user_plugin_person.svg'
     ],
+    'genealogy-female-icon' => [
+        'provider' => BitmapIconProvider::class,
+        // The source bitmap file
+        'source' => 'EXT:genealogy/Resources/Public/Icons/female.gif',
+    ],
+    'genealogy-male-icon' => [
+        'provider' => BitmapIconProvider::class,
+        // The source bitmap file
+        'source' => 'EXT:genealogy/Resources/Public/Icons/male.gif',
+    ],
 ];

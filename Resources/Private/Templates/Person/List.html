@@ -1,123 +1,106 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:layout name="Default" />
-
-This template is responsible for creating a table of domain objects.
-
-If you modify this template, do not forget to change the overwrite settings
-in /Configuration/ExtensionBuilder/settings.yaml:
-  Resources:
-    Private:
-      Templates:
-        Person:
-          List.html: keep
-
-Otherwise your changes will be overwritten the next time you save the extension in the extension builder
 <f:section name="content">
-    <f:debug title="Debug">{people}</f:debug>
-    <h1>Listing for Person</h1>
+    <f:if condition="{selectedTopic}">
+        <f:then>
+            <h2>{selectedTopic.topicLabel} [{selectedTopic.personCount}]</h2>
+        </f:then>
+        <f:else>
+            <h2>Person List</h2>
+        </f:else>
+    </f:if>
+
+    <div class="tx-genealogy-search">
+            <f:if condition="{showSearchBox}">
+                <f:form action="list" method="post">
+                    <f:form.hidden name="displayMode" value="{displayMode}" />
+                    <f:form.hidden name="topicUid" value="{topicUid}" />
+                    <f:form.textfield name="search" value="{search}" placeholder="Search people" />
+                    <f:form.submit value="Search" />
+                </f:form>
+            </f:if>
+    </div>
 
     <f:flashMessages />
 
-    <table class="tx_genealogy">
-        <tr>
-            <th><f:translate key="tx_genealogy_domain_model_person.first_name" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.birth_name" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.birth_day" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.birth_month" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.birth_year" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.birth_precision" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.death_day" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.death_month" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.death_year" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.death_precision" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.burial_day" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.burial_month" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.burial_year" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.burial_precision" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.baptism_day" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.baptism_month" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.baptism_year" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.baptism_precision" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.comment" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.address" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.phone" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.mobile" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.address_in_use" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.gender" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.death_reason" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.education" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.source_general" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.media" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.media_title" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.media_poster" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.image" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.image_caption" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.image_titletext" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.image_alttext" /></th>
-            <th><f:translate key="tx_genealogy_domain_model_person.email" /></th>
-            <th></th>
-            <th></th>
-        </tr>
-        <f:for each="{people}" as="person">
-            <tr>
-                <th>
-            <f:for each="{person.firstName}" as="fname">{fname.gnName} </f:for>
-                </th>
-                <td><f:link.action action="show" arguments="{person : person}">{person.birthName.snName}</f:link.action></td>
-                <td>{person.birthDay}</td>
-                <td>{person.birthMonth}</td>
-                <td>{person.birthYear}</td>
-                <td>{person.birthPrecision}</td>
-                <td>{person.deathDay}</td>
-                <td>{person.deathMonth}</td>
-                <td>{person.deathYear}</td>
-                <td>{person.deathPrecision}</td>
-                <td>{person.burialDay}</td>
-                <td>{person.burialMonth}</td>
-                <td>{person.burialYear}</td>
-                <td>{person.burialPrecision}</td>
-                <td>{person.baptismDay}</td>
-                <td>{person.baptismMonth}</td>
-                <td>{person.baptimsYear}</td>
-                <td>{person.baptismPrecision}</td>
-                <td>{person.comment}</td>
-                <td>{person.address}</td>
-                <td>{person.phone}</td>
-                <td>{person.mobile}</td>
-                <td>{person.addressInUse}</td>
-                <td>{person.gender}</td>
-                <td>{person.deathReason}</td>
-                <td>{person.education}</td>
-                <td>{person.sourceGeneral}</td>
-                <td>{person.media.originalResource.name}</td>
-                <td>{person.mediaTitle}</td>
-                <td>{person.mediaPoster.originalResource.name}</td>
-                <td>{person.image.originalResource.properties.title}</td>
-                <td>{person.imageCaption}</td>
-                <td>{person.imageTitletext}</td>
-                <td>{person.imageAlttext}</td>
-                <td>{person.email}</td>
-                <td><f:link.action action="edit" arguments="{person : person}">Edit</f:link.action></td>
-                <td><f:link.action action="delete" arguments="{person : person}">Delete</f:link.action></td>
-            </tr>
-            <f:for each="{person.image}" as="image">
-                <!-- 1. Access image props FIRST (triggers full load) -->
-                <p>Title: {image.originalResource.description}</p>
-                <p>Alt: {image.originalResource.alternative}</p>
-                
-                <!-- 2. THEN render image -->
-                <f:image image="{image}" width="200" height="200" />
-                
-                <!-- 3. File metadata -->
-                <p>File: {image.originalResource.title} ({image.originalResource.extension})</p>
-            </f:for>
-       
-        </f:for>
-    </table>
+    <f:if condition="{people}">
+        <f:then>
+            <table class="tx_genealogy">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Birth</th>
+                        <th>Death</th>
+                        <th>Living location</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <f:for each="{people}" as="person">
+                        <tr>
+                            <td>
+                                <f:if condition="{familyDetailPage} > 0">
+                                    <f:then>
+                                        <f:link.action
+                                            pageUid="{familyDetailPage}"
+                                            extensionName="Genealogy"
+                                            pluginName="FamilyDetail"
+                                            controller="Person"
+                                            action="show"
+                                            arguments="{person: person, returnPageUid: listPageUid, returnDisplayMode: displayMode, returnTopicUid: topicUid, returnSearch: search, returnListPage: pager.currentPage}">
+                                            {person.displayName}
+                                        </f:link.action>
+                                    </f:then>
+                                    <f:else>
+                                        {person.displayName}
+                                    </f:else>
+                                </f:if>
+                            </td>
+                            <td>
+                                <f:if condition="{person.formattedBirthDate}">
+                                    <f:then>
+                                        {person.formattedBirthDate}
+                                    </f:then>
+                                    <f:else><f:translate key="tx_genealogy_domain_model.unknown" /></f:else>
+                                </f:if>
+                                <f:if condition="{person.birthLocationLabel}">
+                                    <br />{person.birthLocationLabel}
+                                </f:if>
+                            </td>
+                            <td>
+                                <f:if condition="{person.formattedDeathDate}">
+                                    <f:then>
+                                        {person.formattedDeathDate}
+                                    </f:then>
+                                    <f:else><f:translate key="tx_genealogy_domain_model.unknown" /></f:else>
+                                </f:if>
+                                <f:if condition="{person.deathLocationLabel}">
+                                    <br />{person.deathLocationLabel}
+                                </f:if>
+                            </td>
+                            <td>{person.lifeLocationLabel}</td>
+                        </tr>
+                    </f:for>
+                </tbody>
+            </table>
 
-    <f:link.action action="new">New Person</f:link.action>
-    
-    
+            <div class="tx-genealogy-pager-placeholder">
+                Page {pager.currentPage} / {pager.totalPages}
+                <f:if condition="{pager.hasPrevious}">
+                    <span>
+                        <f:link.action action="list" arguments="{displayMode: displayMode, topicUid: topicUid, search: search, page: pager.previousPage}">Previous</f:link.action>
+                    </span>
+                </f:if>
+                <f:if condition="{pager.hasNext}">
+                    <span>
+                        <f:link.action action="list" arguments="{displayMode: displayMode, topicUid: topicUid, search: search, page: pager.nextPage}">Next</f:link.action>
+                    </span>
+                </f:if>
+            </div>
+        </f:then>
+        <f:else>
+            <p>No persons found.</p>
+        </f:else>
+    </f:if>
 
 </f:section>
 </html>
