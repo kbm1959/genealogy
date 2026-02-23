@@ -361,6 +361,48 @@ class PersonRepository extends Repository
 	}
 
 	/**
+	 * Filters a fixed uid universe by label_name search and returns ordered uids.
+	 *
+	 * @param array<int, int> $uidUniverse
+	 * @return array<int, int>
+	 */
+	public function findPersonUidsInUniverseByLabelSearch(array $uidUniverse, string $searchTerm): array
+	{
+		$uidUniverse = array_values(array_unique(array_map('intval', $uidUniverse)));
+		$uidUniverse = array_values(array_filter($uidUniverse, static fn (int $uid): bool => $uid > 0));
+		if ($uidUniverse === []) {
+			return [];
+		}
+
+		$searchTerm = trim($searchTerm);
+		if ($searchTerm === '') {
+			return $uidUniverse;
+		}
+
+		$queryBuilder = $this->getQueryBuilderForPersonTable();
+		$rows = $queryBuilder
+			->select('p.uid')
+			->from('tx_genealogy_domain_model_person', 'p')
+			->where(
+				$queryBuilder->expr()->and(
+					$queryBuilder->expr()->in('p.uid', $queryBuilder->createNamedParameter($uidUniverse, ArrayParameterType::INTEGER)),
+					$queryBuilder->expr()->like(
+						'p.label_name',
+						$queryBuilder->createNamedParameter($this->buildWildcardSearchPattern($searchTerm), ParameterType::STRING)
+					)
+				)
+			)
+			->groupBy('p.uid', 'p.label_name', 'p.birth_year')
+			->orderBy('p.label_name', 'ASC')
+			->addOrderBy('p.birth_year', 'ASC')
+			->addOrderBy('p.uid', 'ASC')
+			->executeQuery()
+			->fetchFirstColumn();
+
+		return array_values(array_map('intval', $rows));
+	}
+
+	/**
 	 * Returns person entities preserving the uid order from input.
 	 *
 	 * @param array<int, int> $uids

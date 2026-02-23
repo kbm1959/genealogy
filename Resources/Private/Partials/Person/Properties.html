@@ -101,52 +101,6 @@
 		<td>{person.sourceGeneral}</td>
 	</tr>
 	<tr>
-		<td><f:translate key="tx_genealogy_domain_model_person.media" /></td>
-		<td>
-			<f:for each="{person.media}" as="mediaItem" iteration="mediaItemIterator">
-				<f:if condition="{mediaItemIterator.isFirst}">
-					<f:image image="{mediaItem}" width="200" />
-				</f:if>
-			</f:for>
-		</td>
-	</tr>
-	<tr>
-		<td><f:translate key="tx_genealogy_domain_model_person.media_title" /></td>
-		<td>{person.mediaTitle}</td>
-	</tr>
-	<tr>
-		<td><f:translate key="tx_genealogy_domain_model_person.media_poster" /></td>
-		<td>
-			<f:for each="{person.mediaPoster}" as="posterItem" iteration="posterItemIterator">
-				<f:if condition="{posterItemIterator.isFirst}">
-					<f:image image="{posterItem}" width="200" />
-				</f:if>
-			</f:for>
-		</td>
-	</tr>
-	<tr>
-		<td><f:translate key="tx_genealogy_domain_model_person.image" /></td>
-		<td>
-			<f:for each="{person.image}" as="imageItem" iteration="imageItemIterator">
-				<f:if condition="{imageItemIterator.isFirst}">
-					<f:image image="{imageItem}" width="200" />
-				</f:if>
-			</f:for>
-		</td>
-	</tr>
-	<tr>
-		<td><f:translate key="tx_genealogy_domain_model_person.image_caption" /></td>
-		<td>{person.imageCaption}</td>
-	</tr>
-	<tr>
-		<td><f:translate key="tx_genealogy_domain_model_person.image_titletext" /></td>
-		<td>{person.imageTitletext}</td>
-	</tr>
-	<tr>
-		<td><f:translate key="tx_genealogy_domain_model_person.image_alttext" /></td>
-		<td>{person.imageAlttext}</td>
-	</tr>
-	<tr>
 		<td><f:translate key="tx_genealogy_domain_model_person.email" /></td>
 		<td>{person.email}</td>
 	</tr>

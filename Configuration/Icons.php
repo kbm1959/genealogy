@@ -66,9 +66,9 @@ return [
         // The source bitmap file
         'source' => 'EXT:genealogy/Resources/Public/Icons/tx_genealogy_domain_model_furtherrelation.gif',
     ],
-    'genealogy-plugin-person' => [
-        'provider' => SvgIconProvider::class,
-        'source' => 'EXT:genealogy/Resources/Public/Icons/user_plugin_person.svg'
+    'gy-plugin-icon' => [
+        'provider' => BitmapIconProvider::class,
+        'source' => 'EXT:genealogy/Resources/Public/Icons/plugin_icon.png'
     ],
     'genealogy-female-icon' => [
         'provider' => BitmapIconProvider::class,

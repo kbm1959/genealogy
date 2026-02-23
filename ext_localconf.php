@@ -48,9 +48,16 @@ $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['proc
     };
 
     // Milestone 1A: dedicated frontend entry points.
-    $registerFrontendPlugin('TopicIndex', [ListTopicsController::class => 'list']);
-    $registerFrontendPlugin('PersonList', [PersonController::class => 'list']);
-    $registerFrontendPlugin('FamilyDetail', [PersonController::class => 'show']);
-    $registerFrontendPlugin('Lineage', [PersonController::class => 'list']);
+    $registerFrontendPlugin(
+        'TopicIndex',
+        [
+            ListTopicsController::class => 'list',
+            PersonController::class => 'list,show',
+        ],
+        [
+            ListTopicsController::class => 'list',
+            PersonController::class => 'list',
+        ]
+    );
 
 })();

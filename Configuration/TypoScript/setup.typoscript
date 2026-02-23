@@ -15,7 +15,6 @@ plugin.tx_genealogy {
         storagePid =
         recursive = 0
         destinationPage =
-        familyDetailPage =
         displayMode = surnames
         singlePerson =
     }
@@ -33,27 +32,6 @@ plugin.tx_genealogy_topicindex < plugin.tx_genealogy
 plugin.tx_genealogy_topicindex {
     settings {
         displayMode = surnames
-    }
-}
-
-plugin.tx_genealogy_personlist < plugin.tx_genealogy
-plugin.tx_genealogy_personlist {
-    settings {
-        displayMode = surnames
-    }
-}
-
-plugin.tx_genealogy_familydetail < plugin.tx_genealogy
-plugin.tx_genealogy_familydetail {
-    settings {
-        displayMode = single_person
-    }
-}
-
-plugin.tx_genealogy_lineage < plugin.tx_genealogy
-plugin.tx_genealogy_lineage {
-    settings {
-        displayMode = single_person
     }
 }
 

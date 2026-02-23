@@ -27,12 +27,12 @@
                     <f:for each="{people}" as="person">
                         <tr>
                             <td>
-                                <f:if condition="{familyDetailPage} > 0">
+                                <f:if condition="{destinationPage} > 0">
                                     <f:then>
                                         <f:link.action
-                                            pageUid="{familyDetailPage}"
+                                            pageUid="{destinationPage}"
                                             extensionName="Genealogy"
-                                            pluginName="FamilyDetail"
+                                            pluginName="TopicIndex"
                                             controller="Person"
                                             action="show"
                                             arguments="{person: person, returnPageUid: listPageUid, returnDisplayMode: displayMode, returnTopicUid: topicUid, returnSearch: search, returnListPage: pager.currentPage}">

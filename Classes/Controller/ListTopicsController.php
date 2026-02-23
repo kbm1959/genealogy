@@ -4,12 +4,9 @@ declare(strict_types=1);
 
 namespace KBM\Genealogy\Controller;
 
-use Doctrine\DBAL\ParameterType;
 use KBM\Genealogy\Domain\Repository\PersonRepository;
 use KBM\Genealogy\Service\ListAggregationService;
 use Psr\Http\Message\ResponseInterface;
-use TYPO3\CMS\Core\Database\ConnectionPool;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 
 /**
@@ -40,32 +37,36 @@ class ListTopicsController extends ActionController
     public function listAction(): ResponseInterface
     {
         $displayMode = trim((string)$this->resolveSettingValue('displayMode', 'surnames'));
+        if ($displayMode === 'single_person') {
+            return $this->redirectToSinglePerson();
+        }
+
         if (!$this->listAggregationService->isSupportedMode($displayMode)) {
             $displayMode = 'surnames';
         }
 
         $destinationPage = (int)$this->resolveSettingValue('destinationPage', 0);
-        $configuredFamilyDetailPage = (int)$this->resolveSettingValue('familyDetailPage', 0);
-        $familyDetailPage = $configuredFamilyDetailPage > 0
-            ? $configuredFamilyDetailPage
-            : $this->resolveFamilyDetailPageUid($destinationPage);
+        if ($destinationPage <= 0) {
+            $destinationPage = $this->resolveCurrentPageUid();
+        }
 
         $search = $this->request->hasArgument('search') ? trim((string)$this->request->getArgument('search')) : '';
 
         $storagePageIds = $this->resolveStoragePageIds();
 
         if ($search !== '') {
-            $totalCount = $this->personRepository->countPersonsForListMode($displayMode, 0, $search, $storagePageIds);
-            if ($totalCount === 0 && is_array($storagePageIds)) {
-                $storagePageIds = null;
-                $totalCount = $this->personRepository->countPersonsForListMode($displayMode, 0, $search, $storagePageIds);
+            $matchedTopicUid = $this->resolveTopicUidByExactLabel($displayMode, $search, $storagePageIds);
+            if ($matchedTopicUid > 0) {
+                return $this->redirectToPersonList($displayMode, '', $destinationPage, $matchedTopicUid);
             }
+
+            $totalCount = $this->personRepository->countPersonsForListMode($displayMode, 0, $search, $storagePageIds);
 
             if ($totalCount === 1) {
                 $personUids = $this->personRepository->findPersonUidsForListMode($displayMode, 0, $search, 1, 0, $storagePageIds);
                 $personUid = $personUids[0] ?? 0;
                 if ($personUid > 0) {
-                    return $this->redirectToFamilyDetail($personUid, $familyDetailPage);
+                    return $this->redirectToFamilyDetail($personUid, $destinationPage);
                 }
             }
 
@@ -117,7 +118,6 @@ class ListTopicsController extends ActionController
             'topics' => $pagedTopics,
             'topicTitle' => $this->resolveTopicTitle($displayMode),
             'destinationPage' => $destinationPage,
-            'familyDetailPage' => $familyDetailPage,
             'search' => $search,
             'showPager' => $showPager,
             'showSearchBox' => $showSearchBox,
@@ -211,71 +211,13 @@ class ListTopicsController extends ActionController
     }
 
     /**
-     * Resolves a page uid that contains the FamilyDetail plugin CType.
-     *
-     * If the configured destination page already contains a FamilyDetail content
-     * element, it is used. Otherwise the first available FamilyDetail page is
-     * used as fallback.
-     */
-    private function resolveFamilyDetailPageUid(int $destinationPage): int
-    {
-        $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)
-            ->getQueryBuilderForTable('tt_content');
-
-        if ($destinationPage > 0) {
-            $configuredRow = $queryBuilder
-                ->select('uid')
-                ->from('tt_content')
-                ->where(
-                    $queryBuilder->expr()->and(
-                        $queryBuilder->expr()->eq('pid', $queryBuilder->createNamedParameter($destinationPage, ParameterType::INTEGER)),
-                        $queryBuilder->expr()->eq('CType', $queryBuilder->createNamedParameter('genealogy_familydetail')),
-                        $queryBuilder->expr()->eq('deleted', 0),
-                        $queryBuilder->expr()->eq('hidden', 0)
-                    )
-                )
-                ->setMaxResults(1)
-                ->executeQuery()
-                ->fetchAssociative();
-
-            if (is_array($configuredRow)) {
-                return $destinationPage;
-            }
-        }
-
-        $fallbackQueryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)
-            ->getQueryBuilderForTable('tt_content');
-
-        $fallbackRow = $fallbackQueryBuilder
-            ->select('pid')
-            ->from('tt_content')
-            ->where(
-                $fallbackQueryBuilder->expr()->and(
-                    $fallbackQueryBuilder->expr()->eq('CType', $fallbackQueryBuilder->createNamedParameter('genealogy_familydetail')),
-                    $fallbackQueryBuilder->expr()->eq('deleted', 0),
-                    $fallbackQueryBuilder->expr()->eq('hidden', 0)
-                )
-            )
-            ->orderBy('pid', 'ASC')
-            ->setMaxResults(1)
-            ->executeQuery()
-            ->fetchAssociative();
-
-        if (is_array($fallbackRow)) {
-            return (int)$fallbackRow['pid'];
-        }
-
-        return max(0, $destinationPage);
-    }
-
-    /**
      * Redirects search results to FamilyDetail show action.
      */
-    private function redirectToFamilyDetail(int $personUid, int $familyDetailPage): ResponseInterface
+    private function redirectToFamilyDetail(int $personUid, int $destinationPage): ResponseInterface
     {
         $uriBuilder = $this->uriBuilder->reset();
-        if ($familyDetailPage > 0) {
-            $uriBuilder->setTargetPageUid($familyDetailPage);
+        if ($destinationPage > 0) {
+            $uriBuilder->setTargetPageUid($destinationPage);
         }
 
         $uri = $uriBuilder->uriFor(
@@ -283,7 +225,7 @@ class ListTopicsController extends ActionController
             ['person' => $personUid],
             'Person',
             'Genealogy',
-            'FamilyDetail'
+            'TopicIndex'
         );
 
         return $this->redirectToUri($uri, 303);
@@ -292,25 +234,132 @@ class ListTopicsController extends ActionController
     /**
      * Redirects search results to PersonList list action.
      */
-    private function redirectToPersonList(string $displayMode, string $search, int $destinationPage): ResponseInterface
+    private function redirectToPersonList(string $displayMode, string $search, int $destinationPage, int $topicUid = 0): ResponseInterface
     {
         $uriBuilder = $this->uriBuilder->reset();
         if ($destinationPage > 0) {
             $uriBuilder->setTargetPageUid($destinationPage);
         }
 
+        $arguments = [
+            'displayMode' => $displayMode,
+            'search' => $search,
+        ];
+        if ($topicUid > 0) {
+            $arguments['topicUid'] = $topicUid;
+        }
+
         $uri = $uriBuilder->uriFor(
             'list',
-            [
-                'displayMode' => $displayMode,
-                'search' => $search,
-            ],
+            $arguments,
             'Person',
             'Genealogy',
-            'PersonList'
+            'TopicIndex'
         );
 
         return $this->redirectToUri($uri, 303);
+    }
+
+    /**
+     * Resolves topic uid by exact topic label match for current mode.
+     */
+    private function resolveTopicUidByExactLabel(string $displayMode, string $search, ?array $storagePageIds): int
+    {
+        $needle = trim($search);
+        if ($needle === '') {
+            return 0;
+        }
+
+        $topics = $this->listAggregationService->getTopicAggregates($displayMode, $storagePageIds);
+        if ($topics === [] && is_array($storagePageIds)) {
+            $topics = $this->listAggregationService->getTopicAggregates($displayMode, null);
+        }
+
+        $normalizedNeedle = mb_strtolower($needle);
+        $matchedTopicUid = 0;
+        foreach ($topics as $topic) {
+            $label = trim((string)($topic['topicLabel'] ?? ''));
+            if ($label === '' || mb_strtolower($label) !== $normalizedNeedle) {
+                continue;
+            }
+
+            $topicUid = (int)($topic['topicUid'] ?? 0);
+            if ($topicUid <= 0) {
+                continue;
+            }
+
+            if ($matchedTopicUid > 0 && $matchedTopicUid !== $topicUid) {
+                return 0;
+            }
+
+            $matchedTopicUid = $topicUid;
+        }
+
+        return $matchedTopicUid;
+    }
+
+    /**
+     * Redirects single_person display mode to person show action.
+     */
+    private function redirectToSinglePerson(): ResponseInterface
+    {
+        $personUid = $this->resolveSinglePersonUid();
+        if ($personUid <= 0) {
+            return $this->htmlResponse();
+        }
+
+        $destinationPage = (int)$this->resolveSettingValue('destinationPage', 0);
+        if ($destinationPage <= 0) {
+            $destinationPage = $this->resolveCurrentPageUid();
+        }
+        $uriBuilder = $this->uriBuilder->reset();
+        if ($destinationPage > 0) {
+            $uriBuilder->setTargetPageUid($destinationPage);
+        }
+
+        $uri = $uriBuilder->uriFor(
+            'show',
+            ['person' => $personUid],
+            'Person',
+            'Genealogy',
+            'TopicIndex'
+        );
+
+        return $this->redirectToUri($uri, 303);
+    }
+
+    /**
+     * Resolves single person uid from FlexForm value.
+     */
+    private function resolveSinglePersonUid(): int
+    {
+        $value = $this->resolveSettingValue('singlePerson', 0);
+        if (is_int($value) || is_float($value)) {
+            return max(0, (int)$value);
+        }
+
+        $value = trim((string)$value);
+        if ($value === '') {
+            return 0;
+        }
+
+        if (str_contains($value, '_')) {
+            [, $value] = explode('_', $value, 2);
+        }
+
+        return max(0, (int)$value);
+    }
+
+    /**
+     * Resolves current frontend page uid.
+     */
+    private function resolveCurrentPageUid(): int
+    {
+        if (isset($GLOBALS['TSFE']) && is_object($GLOBALS['TSFE']) && isset($GLOBALS['TSFE']->id)) {
+            return (int)$GLOBALS['TSFE']->id;
+        }
+
+        return 0;
     }
 
     /**

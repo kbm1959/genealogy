@@ -4,7 +4,7 @@
 		<header/>
 		<body>
 			<trans-unit id="plugin.topicIndex.title" resname="plugin.topicIndex.title">
-				<source>Genealogy Topic List</source>
+				<source>Genealogical Table</source>
 			</trans-unit>
 			<trans-unit id="plugin.topicIndex.description" resname="plugin.topicIndex.description">
 				<source>Dedicated FE entry point for surname/topic index views.</source>

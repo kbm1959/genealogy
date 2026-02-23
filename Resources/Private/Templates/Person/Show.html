@@ -14,16 +14,131 @@ in /Configuration/ExtensionBuilder/settings.yaml:
 Otherwise your changes will be overwritten the next time you save the extension in the extension builder
 
 <f:section name="content">
-    <h1>Single View for Person</h1>
+  <h1>{person.displayName}</h1>
 
-    <f:flashMessages />
-    <f:render partial="Person/Properties" arguments="{person:person}" />
+  <f:flashMessages />
+
+  <table class="tx_genealogy">
+    <tbody>
+      <tr>
+        <th>Birth location</th>
+        <td>
+          <f:if condition="{person.birthLocationDetails}">
+            <f:then>{person.birthLocationDetails}</f:then>
+            <f:else><f:translate key="tx_genealogy_domain_model.unknown" /></f:else>
+          </f:if>
+        </td>
+      </tr>
+      <tr>
+        <th>Living location</th>
+        <td>
+          <f:if condition="{person.lifeLocationDetails}">
+            <f:then>{person.lifeLocationDetails}</f:then>
+            <f:else><f:translate key="tx_genealogy_domain_model.unknown" /></f:else>
+          </f:if>
+        </td>
+      </tr>
+      <tr>
+        <th>Death location</th>
+        <td>
+          <f:if condition="{person.deathLocationDetails}">
+            <f:then>{person.deathLocationDetails}</f:then>
+            <f:else><f:translate key="tx_genealogy_domain_model.unknown" /></f:else>
+          </f:if>
+        </td>
+      </tr>
+      <tr>
+        <th>Baptism location</th>
+        <td>
+          <f:if condition="{person.baptismLocationDetails}">
+            <f:then>{person.baptismLocationDetails}</f:then>
+            <f:else><f:translate key="tx_genealogy_domain_model.unknown" /></f:else>
+          </f:if>
+        </td>
+      </tr>
+      <tr>
+        <th>Burial location</th>
+        <td>
+          <f:if condition="{person.burialLocationDetails}">
+            <f:then>{person.burialLocationDetails}</f:then>
+            <f:else><f:translate key="tx_genealogy_domain_model.unknown" /></f:else>
+          </f:if>
+        </td>
+      </tr>
+      <tr>
+        <th>Profession</th>
+        <td>
+          <f:if condition="{person.professionLabel}">
+            <f:then>{person.professionLabel}</f:then>
+            <f:else><f:translate key="tx_genealogy_domain_model.unknown" /></f:else>
+          </f:if>
+        </td>
+      </tr>
+      <tr>
+        <th>Address</th>
+        <td>
+          <f:if condition="{person.addressWithLifeLocation}">
+            <f:then>{person.addressWithLifeLocation}</f:then>
+            <f:else><f:translate key="tx_genealogy_domain_model.unknown" /></f:else>
+          </f:if>
+        </td>
+      </tr>
+      <tr>
+        <th>Denomination</th>
+        <td>
+          <f:if condition="{person.denominationLabel}">
+            <f:then>{person.denominationLabel}</f:then>
+            <f:else><f:translate key="tx_genealogy_domain_model.unknown" /></f:else>
+          </f:if>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <f:if condition="{person.image}">
+    <h2>Images</h2>
+    <f:for each="{person.image}" as="imageItem">
+      <div class="tx-genealogy-image-item">
+        <f:image image="{imageItem}" />
+        <f:if condition="{imageItem.originalResource.properties.title}">
+          <div><strong>Title:</strong> {imageItem.originalResource.properties.title}</div>
+        </f:if>
+        <f:if condition="{imageItem.originalResource.properties.alternative}">
+          <div><strong>Alt text:</strong> {imageItem.originalResource.properties.alternative}</div>
+        </f:if>
+        <f:if condition="{imageItem.originalResource.properties.description}">
+          <div><strong>Description:</strong> {imageItem.originalResource.properties.description}</div>
+        </f:if>
+      </div>
+    </f:for>
+  </f:if>
+
+  <f:if condition="{person.media}">
+    <h2>Media</h2>
+    <f:for each="{person.media}" as="mediaItem">
+      <div class="tx-genealogy-media-item">
+        <f:media file="{mediaItem.originalResource}" />
+        <f:if condition="{mediaItem.originalResource.properties.title}">
+          <div><strong>Title:</strong> {mediaItem.originalResource.properties.title}</div>
+        </f:if>
+        <f:if condition="{mediaItem.originalResource.properties.alternative}">
+          <div><strong>Alt text:</strong> {mediaItem.originalResource.properties.alternative}</div>
+        </f:if>
+        <f:if condition="{mediaItem.originalResource.properties.description}">
+          <div><strong>Description:</strong> {mediaItem.originalResource.properties.description}</div>
+        </f:if>
+      </div>
+    </f:for>
+  </f:if>
+
+  <f:render partial="Person/Properties" arguments="{person:person}" />
+
   <f:if condition="{backPageUid} > 0">
     <f:then>
       <f:link.action
         pageUid="{backPageUid}"
         extensionName="Genealogy"
-        pluginName="PersonList"
+        pluginName="TopicIndex"
         controller="Person"
         action="list"
         arguments="{displayMode: backArguments.displayMode, topicUid: backArguments.topicUid, search: backArguments.search, page: backArguments.page}">Back to list</f:link.action>
@@ -31,7 +146,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
     <f:else>
       <f:link.action
         extensionName="Genealogy"
-        pluginName="PersonList"
+        pluginName="TopicIndex"
         controller="Person"
         action="list"
         arguments="{displayMode: backArguments.displayMode, topicUid: backArguments.topicUid, search: backArguments.search, page: backArguments.page}">Back to list</f:link.action>

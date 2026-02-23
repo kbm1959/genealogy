@@ -15,7 +15,7 @@ $frontendContractFlexForm = 'FILE:EXT:genealogy/Configuration/FlexForms/Frontend
 /**
  * CType list used by genealogy frontend plugins.
  */
-$genealogyPluginCTypes = 'genealogy_topicindex,genealogy_personlist,genealogy_familydetail,genealogy_lineage';
+$genealogyPluginCTypes = 'genealogy_topicindex';
 
 /**
  * Internal list of all genealogy plugin CTypes.
@@ -24,9 +24,6 @@ $genealogyPluginCTypes = 'genealogy_topicindex,genealogy_personlist,genealogy_fa
  */
 $genealogyPluginCTypeList = [
     'genealogy_topicindex',
-    'genealogy_personlist',
-    'genealogy_familydetail',
-    'genealogy_lineage',
 ];
 
 // Milestone 1A: dedicated frontend entry points.
@@ -35,44 +32,11 @@ ExtensionUtility::registerPlugin(
     'genealogy',
     'TopicIndex',
     'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:plugin.topicIndex.title',
-    'gy-surname-icon',
+    'gy-plugin-icon',
     'plugins',
     'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:plugin.topicIndex.description'
 );
 ExtensionManagementUtility::addPiFlexFormValue('*', $frontendContractFlexForm, 'genealogy_topicindex');
-
-// Filtered person list entry point.
-ExtensionUtility::registerPlugin(
-    'genealogy',
-    'PersonList',
-    'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:plugin.personList.title',
-    'gy-person-icon',
-    'plugins',
-    'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:plugin.personList.description'
-);
-ExtensionManagementUtility::addPiFlexFormValue('*', $frontendContractFlexForm, 'genealogy_personlist');
-
-// Person family detail entry point.
-ExtensionUtility::registerPlugin(
-    'genealogy',
-    'FamilyDetail',
-    'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:plugin.familyDetail.title',
-    'gy-person-icon',
-    'plugins',
-    'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:plugin.familyDetail.description'
-);
-ExtensionManagementUtility::addPiFlexFormValue('*', $frontendContractFlexForm, 'genealogy_familydetail');
-
-// Lineage views entry point.
-ExtensionUtility::registerPlugin(
-    'genealogy',
-    'Lineage',
-    'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:plugin.lineage.title',
-    'gy-person-icon',
-    'plugins',
-    'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:plugin.lineage.description'
-);
-ExtensionManagementUtility::addPiFlexFormValue('*', $frontendContractFlexForm, 'genealogy_lineage');
 
 ExtensionManagementUtility::addToAllTCAtypes(
     'tt_content',

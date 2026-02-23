@@ -44,16 +44,26 @@ class PersonController extends ActionController
         $itemsPerPage = $this->resolveListTopicsPerPage();
         $requestedPage = max(1, $this->resolveIntArgument('page', 1));
         $storagePageIds = $this->resolveStoragePageIds();
-        $destinationPage = (int)$this->resolveSettingValue('destinationPage', 0);
-        $familyDetailPage = (int)$this->resolveSettingValue('familyDetailPage', 0);
         $listPageUid = $this->resolveCurrentPageUid();
-        if ($familyDetailPage <= 0) {
-            $familyDetailPage = $destinationPage;
+        $destinationPage = (int)$this->resolveSettingValue('destinationPage', 0);
+        if ($destinationPage <= 0) {
+            $destinationPage = $listPageUid;
         }
 
-        $totalCount = $this->personRepository->countPersonsForListMode($displayMode, $topicUid, $search, $storagePageIds, true);
-        if ($totalCount === 0 && is_array($storagePageIds)) {
-            $storagePageIds = null;
+        $isScopedSearch = $search !== '';
+        if ($isScopedSearch) {
+            $baseUids = $this->personRepository->findPersonUidsForListMode(
+                $displayMode,
+                $topicUid,
+                '',
+                0,
+                0,
+                $storagePageIds,
+                true
+            );
+            $matchingScopedUids = $this->personRepository->findPersonUidsInUniverseByLabelSearch($baseUids, $search);
+            $totalCount = count($matchingScopedUids);
+        } else {
             $totalCount = $this->personRepository->countPersonsForListMode($displayMode, $topicUid, $search, $storagePageIds, true);
         }
 
@@ -62,12 +72,13 @@ class PersonController extends ActionController
         $offset = ($currentPage - 1) * $itemsPerPage;
 
         if ($search !== '' && $totalCount === 1) {
-            $personUids = $this->personRepository->findPersonUidsForListMode($displayMode, $topicUid, $search, 1, 0, $storagePageIds, true);
-            $personUid = $personUids[0] ?? 0;
+            $personUid = $isScopedSearch
+                ? (int)($matchingScopedUids[0] ?? 0)
+                : (int)(($this->personRepository->findPersonUidsForListMode($displayMode, $topicUid, $search, 1, 0, $storagePageIds, true))[0] ?? 0);
             if ($personUid > 0) {
                 $uriBuilder = $this->uriBuilder->reset();
-                if ($familyDetailPage > 0) {
-                    $uriBuilder->setTargetPageUid($familyDetailPage);
+                if ($destinationPage > 0) {
+                    $uriBuilder->setTargetPageUid($destinationPage);
                 }
 
                 $uri = $uriBuilder->uriFor(
@@ -75,22 +86,26 @@ class PersonController extends ActionController
                     ['person' => $personUid],
                     'Person',
                     'Genealogy',
-                    'FamilyDetail'
+                    'TopicIndex'
                 );
 
                 return $this->redirectToUri($uri, 303);
             }
         }
 
-        $personUids = $this->personRepository->findPersonUidsForListMode(
-            $displayMode,
-            $topicUid,
-            $search,
-            $itemsPerPage,
-            $offset,
-            $storagePageIds,
-            true
-        );
+        if ($isScopedSearch) {
+            $personUids = array_slice($matchingScopedUids, $offset, $itemsPerPage);
+        } else {
+            $personUids = $this->personRepository->findPersonUidsForListMode(
+                $displayMode,
+                $topicUid,
+                $search,
+                $itemsPerPage,
+                $offset,
+                $storagePageIds,
+                true
+            );
+        }
         $people = $this->personRepository->findByUidListInOrder($personUids);
 
         $topicAggregates = $this->listAggregationService->getTopicAggregates($displayMode, $storagePageIds);
@@ -111,7 +126,6 @@ class PersonController extends ActionController
             'displayMode' => $displayMode,
             'topicUid' => $topicUid,
             'destinationPage' => $destinationPage,
-            'familyDetailPage' => $familyDetailPage,
             'listPageUid' => $listPageUid,
             'selectedTopic' => $selectedTopic,
             'search' => $search,
@@ -134,9 +148,8 @@ class PersonController extends ActionController
     public function showAction(\KBM\Genealogy\Domain\Model\Person $person): ResponseInterface
     {
         $destinationPage = (int)$this->resolveSettingValue('destinationPage', 0);
-        $familyDetailPage = (int)$this->resolveSettingValue('familyDetailPage', 0);
-        if ($familyDetailPage <= 0) {
-            $familyDetailPage = $destinationPage;
+        if ($destinationPage <= 0) {
+            $destinationPage = $this->resolveCurrentPageUid();
         }
 
         $backPageUid = $this->resolveIntArgument('returnPageUid', 0);
@@ -154,7 +167,6 @@ class PersonController extends ActionController
         $this->view->assignMultiple([
             'person' => $person,
             'destinationPage' => $destinationPage,
-            'familyDetailPage' => $familyDetailPage,
             'backPageUid' => $backPageUid,
             'backArguments' => $backArguments,
         ]);

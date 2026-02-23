@@ -31,10 +31,7 @@
                 <source>All levels</source>
             </trans-unit>
             <trans-unit id="flexform.settings.destinationPage" resname="flexform.settings.destinationPage">
-                <source>Destination detail page</source>
-            </trans-unit>
-            <trans-unit id="flexform.settings.familyDetailPage" resname="flexform.settings.familyDetailPage">
-                <source>Family detail page</source>
+                <source>Destination page</source>
             </trans-unit>
             <trans-unit id="flexform.settings.displayMode" resname="flexform.settings.displayMode">
                 <source>Display mode</source>

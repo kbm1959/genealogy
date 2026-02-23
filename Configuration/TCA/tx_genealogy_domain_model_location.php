@@ -5,7 +5,7 @@ return [
         'label' => 'city',
         'default_sortby' => 'city',
         'label_alt' => 'zip, city, country, region',
-        'label_userFunc' => \KBM\Genealogy\UserFuncs\LabelsUserFunc::class . '->getLocationLabels',
+        'label_userFunc' => \KBM\Genealogy\UserFuncs\LocationLabelsUserFunc::class . '->getLocationLabels',
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
         'cruser_id' => 'cruser_id',
@@ -172,23 +172,18 @@ return [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_location.country',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_location.country.description',
+            'onChange' => 'reload',
             'config' => [
-                'type' => 'group',
-                'allowed' => 'static_countries',
-                'relationship' => 'manyToOne',
+                'type' => 'select',
+                'renderType' => 'selectSingle',
                 'foreign_table' => 'static_countries',
                 'foreign_table_where' => "ORDER BY static_countries.cn_short_en",
-                'fieldWizard' => [
-                    'tableList' => [
-                        'disabled' => true,
-                    ],
-                    'recordsOverview' => [
-                        'disabled' => true,
-                    ],
+                'items' => [
+                    ['', 0],
                 ],
                 'default' => 54,
-                'size' => 1,
                 'minitems' => 0,
+                'maxitems' => 1,
             ],
 
         ],
@@ -197,21 +192,16 @@ return [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_location.region',
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_location.region.description',
             'config' => [
-                'type' => 'group',
-                'allowed' => 'static_country_zones',
+                'type' => 'select',
+                'renderType' => 'selectSingle',
                 'foreign_table' => 'static_country_zones',
                 'foreign_table_where' => "AND static_country_zones.zn_country_iso_nr = (SELECT cn_iso_nr from static_countries WHERE static_countries.uid = ###REC_FIELD_country###) ORDER BY static_country_zones.zn_code",
-                'fieldWizard' => [
-                    'tableList' => [
-                        'disabled' => true,
-                    ],
-                    'recordsOverview' => [
-                        'disabled' => true,
-                    ],
+                'items' => [
+                    ['', 0],
                 ],
                 'default' => 89,
-                'size' => 1,
-                'minitems' => 0,    
+                'minitems' => 0,
+                'maxitems' => 1,
             ],
         ],
     

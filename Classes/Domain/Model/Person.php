@@ -2158,6 +2158,117 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
+     * Returns detailed birth location label with city, region and country.
+     */
+    public function getBirthLocationDetails(): string
+    {
+        return $this->buildLocationDetails($this->birthLocation);
+    }
+
+    /**
+     * Returns detailed death location label with city, region and country.
+     */
+    public function getDeathLocationDetails(): string
+    {
+        return $this->buildLocationDetails($this->deathLocation);
+    }
+
+    /**
+     * Returns detailed living location label with city, region and country.
+     */
+    public function getLifeLocationDetails(): string
+    {
+        return $this->buildLocationDetails($this->lifeLocation);
+    }
+
+    /**
+     * Returns detailed baptism location label with city, zip, region and country.
+     */
+    public function getBaptismLocationDetails(): string
+    {
+        return $this->buildLocationDetails($this->baptismLocation);
+    }
+
+    /**
+     * Returns detailed burial location label with city, zip, region and country.
+     */
+    public function getBurialLocationDetails(): string
+    {
+        return $this->buildLocationDetails($this->burialLocation);
+    }
+
+    /**
+     * Returns address enhanced with complete living location details.
+     */
+    public function getAddressWithLifeLocation(): string
+    {
+        $address = trim((string)$this->address);
+        $lifeLocation = $this->getLifeLocationDetails();
+        $phone = trim((string)$this->phone);
+        $mobile = trim((string)$this->mobile);
+
+        $parts = [];
+        if ($address !== '') {
+            $parts[] = $address;
+        }
+        if ($lifeLocation !== '') {
+            $parts[] = $lifeLocation;
+        }
+        if ($phone !== '') {
+            $parts[] = 'Phone: ' . $phone;
+        }
+        if ($mobile !== '') {
+            $parts[] = 'Mobile: ' . $mobile;
+        }
+
+        return implode(', ', $parts);
+    }
+
+    /**
+     * Returns profession label text.
+     */
+    public function getProfessionLabel(): string
+    {
+        $relation = $this->resolveSingleRelatedItem($this->profession);
+        if (is_object($relation)) {
+            $value = $this->callGetterIfExists($relation, 'getProfession');
+            if ($value !== '') {
+                return $value;
+            }
+            $value = $this->callGetterIfExists($relation, 'getLabelName');
+            if ($value !== '') {
+                return $value;
+            }
+        }
+
+        return '';
+    }
+
+    /**
+     * Returns denomination label text.
+     */
+    public function getDenominationLabel(): string
+    {
+        $relation = $this->resolveSingleRelatedItem($this->denomination);
+        if (is_object($relation)) {
+            $value = $this->callGetterIfExists($relation, 'getLongTitle');
+            if ($value !== '') {
+                return $value;
+            }
+            $value = $this->callGetterIfExists($relation, 'getShortTitle');
+            if ($value !== '') {
+                return $value;
+            }
+            $value = $this->callGetterIfExists($relation, 'getLabelName');
+            if ($value !== '') {
+                return $value;
+            }
+        }
+
+        return '';
+    }
+
+    /**
      * Formats a partial date using available components.
      *
      * @param int $day
@@ -2217,5 +2328,98 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
         }
 
         return '';
+    }
+
+    /**
+     * Builds location details from relation object.
+     */
+    private function buildLocationDetails(mixed $relation): string
+    {
+        $location = $this->resolveSingleLocation($relation);
+        if (!is_object($location)) {
+            return '';
+        }
+
+        $city = method_exists($location, 'getCity') ? trim((string)$location->getCity()) : '';
+        $zip = method_exists($location, 'getZip') ? trim((string)$location->getZip()) : '';
+
+        $country = '';
+        if (method_exists($location, 'getCountry')) {
+            $countryRelation = $location->getCountry();
+            if (is_object($countryRelation)) {
+                if (method_exists($countryRelation, 'getShortNameLocal')) {
+                    $country = trim((string)$countryRelation->getShortNameLocal());
+                }
+                if ($country === '' && method_exists($countryRelation, 'getOfficialNameLocal')) {
+                    $country = trim((string)$countryRelation->getOfficialNameLocal());
+                }
+                if ($country === '' && method_exists($countryRelation, 'getIsoCodeA3')) {
+                    $country = trim((string)$countryRelation->getIsoCodeA3());
+                }
+            }
+        }
+
+        $region = '';
+        if (method_exists($location, 'getRegion')) {
+            $regionRelation = $location->getRegion();
+            if (is_object($regionRelation)) {
+                if (method_exists($regionRelation, 'getNameLocal')) {
+                    $region = trim((string)$regionRelation->getNameLocal());
+                }
+                if ($region === '' && method_exists($regionRelation, 'getCode')) {
+                    $region = trim((string)$regionRelation->getCode());
+                }
+            }
+        }
+
+        $parts = array_filter([$city, $zip, $region, $country], static fn (string $part): bool => $part !== '');
+
+        return implode(', ', $parts);
+    }
+
+    /**
+     * Resolves first location object from relation variants.
+     */
+    private function resolveSingleLocation(mixed $relation): mixed
+    {
+        if ($relation instanceof ObjectStorage) {
+            foreach ($relation as $location) {
+                return $location;
+            }
+
+            return null;
+        }
+
+        return is_object($relation) ? $relation : null;
+    }
+
+    /**
+     * Resolves first related object from relation variants.
+     */
+    private function resolveSingleRelatedItem(mixed $relation): mixed
+    {
+        if ($relation instanceof ObjectStorage) {
+            foreach ($relation as $item) {
+                return $item;
+            }
+
+            return null;
+        }
+
+        return is_object($relation) ? $relation : null;
+    }
+
+    /**
+     * Calls getter on relation object if available and returns trimmed string.
+     */
+    private function callGetterIfExists(object $relation, string $method): string
+    {
+        if (!is_callable([$relation, $method])) {
+            return '';
+        }
+
+        $value = call_user_func([$relation, $method]);
+
+        return trim((string)$value);
     }
 }
