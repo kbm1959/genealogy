@@ -112,6 +112,44 @@
                             <minitems>0</minitems>
                         </config>
                     </settings.singlePerson>
+                    <settings.progenySortMode>
+                        <label>LLL:EXT:genealogy/Resources/Private/Language/locallang_flexform.xlf:flexform.settings.progenySortMode</label>
+                        <config>
+                            <type>radio</type>
+                            <items type="array">
+                                <numIndex index="0" type="array">
+                                    <label>LLL:EXT:genealogy/Resources/Private/Language/locallang_flexform.xlf:flexform.settings.progenySortMode.families</label>
+                                    <value>families</value>
+                                </numIndex>
+                                <numIndex index="1" type="array">
+                                    <label>LLL:EXT:genealogy/Resources/Private/Language/locallang_flexform.xlf:flexform.settings.progenySortMode.generations</label>
+                                    <value>generations</value>
+                                </numIndex>
+                            </items>
+                            <default>families</default>
+                        </config>
+                    </settings.progenySortMode>
+                    <settings.ancestorsSortMode>
+                        <label>LLL:EXT:genealogy/Resources/Private/Language/locallang_flexform.xlf:flexform.settings.ancestorsSortMode</label>
+                        <config>
+                            <type>radio</type>
+                            <items type="array">
+                                <numIndex index="0" type="array">
+                                    <label>LLL:EXT:genealogy/Resources/Private/Language/locallang_flexform.xlf:flexform.settings.ancestorsSortMode.parents</label>
+                                    <value>parents</value>
+                                </numIndex>
+                                <numIndex index="1" type="array">
+                                    <label>LLL:EXT:genealogy/Resources/Private/Language/locallang_flexform.xlf:flexform.settings.ancestorsSortMode.generations</label>
+                                    <value>generations</value>
+                                </numIndex>
+                                <numIndex index="2" type="array">
+                                    <label>LLL:EXT:genealogy/Resources/Private/Language/locallang_flexform.xlf:flexform.settings.ancestorsSortMode.kekule</label>
+                                    <value>kekule</value>
+                                </numIndex>
+                            </items>
+                            <default>kekule</default>
+                        </config>
+                    </settings.ancestorsSortMode>
                 </el>
             </ROOT>
         </sDEF>

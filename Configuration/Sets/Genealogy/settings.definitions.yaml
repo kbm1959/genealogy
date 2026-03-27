@@ -53,3 +53,15 @@ settings:
     category: Genealogy.frontendSettings
     type: int
     default: 9
+
+  Genealogy.aliveMaxAge:
+    label: 'LLL:EXT:genealogy/Configuration/Sets/Genealogy/labels.xlf:setting.aliveMaxAge'
+    category: Genealogy.frontendSettings
+    type: int
+    default: 100
+
+  Genealogy.lastModifiedDateFormat:
+    label: 'LLL:EXT:genealogy/Configuration/Sets/Genealogy/labels.xlf:setting.lastModifiedDateFormat'
+    category: Genealogy.frontendSettings
+    type: string
+    default: 'd.m.Y'

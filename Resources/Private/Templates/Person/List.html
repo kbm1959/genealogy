@@ -35,12 +35,23 @@
                                             pluginName="TopicIndex"
                                             controller="Person"
                                             action="show"
+                                            title="uid: {person.uid}
+{f:translate(key: 'tx_genealogy.person.lastModified')}: {person.lastModifiedDateLabel}"
                                             arguments="{person: person, returnPageUid: listPageUid, returnDisplayMode: displayMode, returnTopicUid: topicUid, returnSearch: search, returnListPage: pager.currentPage}">
                                             {person.displayName}
+                                            <f:if condition="{person.computedAgeLabel}">
+                                                <span class="gy-age"> {person.computedAgeLabel}</span>
+                                            </f:if>
                                         </f:link.action>
                                     </f:then>
                                     <f:else>
-                                        {person.displayName}
+                                        <span title="uid: {person.uid}
+{f:translate(key: 'tx_genealogy.person.lastModified')}: {person.lastModifiedDateLabel}">
+                                            {person.displayName}
+                                            <f:if condition="{person.computedAgeLabel}">
+                                                <span class="gy-age"> {person.computedAgeLabel}</span>
+                                            </f:if>
+                                        </span>
                                     </f:else>
                                 </f:if>
                             </td>

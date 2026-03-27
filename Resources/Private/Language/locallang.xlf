@@ -739,6 +739,9 @@
 			<trans-unit id="tx_genealogy_domain_model.unknown" resname="tx_genealogy_domain_model.unknown">
 				<source>unknown</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy.person.lastModified" resname="tx_genealogy.person.lastModified">
+				<source>last modified</source>
+			</trans-unit>
 			<trans-unit id="tx_genealogy.search.wildcardHelp" resname="tx_genealogy.search.wildcardHelp">
 				<source>Wildcards: * = any number of characters, ? = exactly one character.</source>
 			</trans-unit>
@@ -747,6 +750,66 @@
 			</trans-unit>
 			<trans-unit id="tx_genealogy.list.summary.totalItems" resname="tx_genealogy.list.summary.totalItems">
 				<source>Total items</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.progenyOf" resname="tx_genealogy.lineage.progenyOf">
+				<source>Progeny of %s</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.ancestorsOf" resname="tx_genealogy.lineage.ancestorsOf">
+				<source>Ancestors of %s</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.number" resname="tx_genealogy.lineage.number">
+				<source>No.</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.generation" resname="tx_genealogy.lineage.generation">
+				<source>Generation</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.kekule" resname="tx_genealogy.lineage.kekule">
+				<source>Kekule</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.person" resname="tx_genealogy.lineage.person">
+				<source>Person</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.birthYear" resname="tx_genealogy.lineage.birthYear">
+				<source>Birth year</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.duplicate" resname="tx_genealogy.lineage.duplicate">
+				<source>Duplicate</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.duplicateYes" resname="tx_genealogy.lineage.duplicateYes">
+				<source>yes (multiple)</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.duplicateNo" resname="tx_genealogy.lineage.duplicateNo">
+				<source>no</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.noProgenyEntries" resname="tx_genealogy.lineage.noProgenyEntries">
+				<source>No progeny entries found.</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.noAncestorEntries" resname="tx_genealogy.lineage.noAncestorEntries">
+				<source>No ancestor entries found.</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.backToPerson" resname="tx_genealogy.lineage.backToPerson">
+				<source>Back to person</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.backToList" resname="tx_genealogy.lineage.backToList">
+				<source>Back to list</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.birth" resname="tx_genealogy.lineage.birth">
+				<source>Birth</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.death" resname="tx_genealogy.lineage.death">
+				<source>Death</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.profession" resname="tx_genealogy.lineage.profession">
+				<source>Profession</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.livingPlace" resname="tx_genealogy.lineage.livingPlace">
+				<source>Living place</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.progeny" resname="tx_genealogy.lineage.progeny">
+				<source>Progeny</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.ancestors" resname="tx_genealogy.lineage.ancestors">
+				<source>Ancestors</source>
 			</trans-unit>
 		</body>
 	</file>

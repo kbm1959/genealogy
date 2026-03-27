@@ -68,7 +68,7 @@ final class LineageTraversalService
                 'isDuplicate' => $isDuplicate,
             ];
 
-            if ($isDuplicate || $generation >= $maxGenerations) {
+            if ($generation >= $maxGenerations) {
                 continue;
             }
 

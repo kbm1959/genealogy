@@ -303,6 +303,26 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     protected ?ObjectStorage $image = null;
 
     /**
+     * Runtime-only threshold used by age computation.
+     */
+    protected int $aliveMaxAge = 100;
+
+    /**
+     * Runtime-only date format for last modified display.
+     */
+    protected string $lastModifiedDateFormat = 'd.m.Y';
+
+    /**
+     * Last modification timestamp (unix time).
+     */
+    protected int $tstamp = 0;
+
+    /**
+     * Runtime-only last modification timestamp override.
+     */
+    protected int $runtimeLastModifiedTimestamp = 0;
+
+    /**
      * __construct
      */
     public function __construct()
@@ -2128,6 +2148,140 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
+     * Returns computed age in years if it can be calculated.
+     *
+     * Legacy-aligned behavior:
+     * - If death date exists, compute age at death.
+     * - If death year is unknown but birth year suggests likely alive,
+     *   compute age against current date.
+     * - Otherwise return null.
+     */
+    public function getComputedAge(): ?int
+    {
+        $birthYear = (int)$this->birthYear;
+        if ($birthYear <= 0) {
+            return null;
+        }
+
+        $birthMonth = (int)$this->birthMonth;
+        $birthDay = (int)$this->birthDay;
+
+        $deathYear = (int)$this->deathYear;
+        $deathMonth = (int)$this->deathMonth;
+        $deathDay = (int)$this->deathDay;
+
+        if ($deathYear <= 0) {
+            if (!$this->isProbablyAlive($birthYear, $deathYear)) {
+                return null;
+            }
+
+            $deathYear = (int)date('Y');
+            $deathMonth = (int)date('n');
+            $deathDay = (int)date('j');
+        }
+
+        $age = $deathYear - $birthYear;
+        if ($birthMonth > 0 && $deathMonth > 0) {
+            $monthDiff = $deathMonth - $birthMonth;
+            if ($monthDiff < 0) {
+                $age -= 1;
+            } elseif ($monthDiff === 0 && $birthDay > 0 && $deathDay > 0 && $deathDay < $birthDay) {
+                $age -= 1;
+            }
+        }
+
+        return $age >= 0 ? $age : null;
+    }
+
+    /**
+     * Returns age label formatted for frontend output.
+     */
+    public function getComputedAgeLabel(): string
+    {
+        $age = $this->getComputedAge();
+
+        return $age === null ? '' : '(' . $age . ')';
+    }
+
+    /**
+     * Sets runtime threshold for alive age estimation.
+     */
+    public function setAliveMaxAge(int $aliveMaxAge): void
+    {
+        $this->aliveMaxAge = max(1, $aliveMaxAge);
+    }
+
+    /**
+     * Returns runtime threshold for alive age estimation.
+     */
+    public function getAliveMaxAge(): int
+    {
+        return max(1, (int)$this->aliveMaxAge);
+    }
+
+    /**
+     * Returns last modification date as DateTime object.
+     */
+    public function getLastModifiedDate(): ?\DateTimeImmutable
+    {
+        $timestamp = (int)$this->runtimeLastModifiedTimestamp;
+        if ($timestamp <= 0) {
+            $timestamp = (int)$this->tstamp;
+        }
+        if ($timestamp <= 0) {
+            $rawTimestamp = $this->_getProperty('tstamp');
+            if (is_numeric($rawTimestamp)) {
+                $timestamp = (int)$rawTimestamp;
+            }
+        }
+
+        if ($timestamp <= 0) {
+            return null;
+        }
+
+        $date = new \DateTimeImmutable('@' . $timestamp);
+
+        return $date->setTimezone(new \DateTimeZone((string)date_default_timezone_get()));
+    }
+
+    /**
+     * Sets runtime last-modified timestamp.
+     */
+    public function setRuntimeLastModifiedTimestamp(int $timestamp): void
+    {
+        $this->runtimeLastModifiedTimestamp = max(0, $timestamp);
+    }
+
+    /**
+     * Sets runtime format for last modified date output.
+     */
+    public function setLastModifiedDateFormat(string $lastModifiedDateFormat): void
+    {
+        $this->lastModifiedDateFormat = trim($lastModifiedDateFormat) !== '' ? trim($lastModifiedDateFormat) : 'd.m.Y';
+    }
+
+    /**
+     * Returns runtime format for last modified date output.
+     */
+    public function getLastModifiedDateFormat(): string
+    {
+        return $this->lastModifiedDateFormat !== '' ? $this->lastModifiedDateFormat : 'd.m.Y';
+    }
+
+    /**
+     * Returns last modified date formatted for frontend output.
+     */
+    public function getLastModifiedDateLabel(): string
+    {
+        $date = $this->getLastModifiedDate();
+        if ($date === null) {
+            return '';
+        }
+
+        return $date->format($this->getLastModifiedDateFormat());
+    }
+
+    /**
      * Returns birth location label.
      *
      * @return string
@@ -2303,6 +2457,24 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
         }
 
         return sprintf('%02d', $day);
+    }
+
+    /**
+     * Legacy-aligned alive guess with configurable threshold.
+     */
+    private function isProbablyAlive(int $birthYear, int $deathYear): bool
+    {
+        if ($deathYear !== 0) {
+            return false;
+        }
+
+        if ($this->isAddressInUse()) {
+            return true;
+        }
+
+        $aliveMaxAge = $this->getAliveMaxAge();
+
+        return $birthYear >= ((int)date('Y') - $aliveMaxAge);
     }
 
     /**

@@ -1,0 +1,60 @@
+<f:if condition="{person.image}">
+  <div class="gy-main-images">
+    <f:for each="{person.image}" as="imageItem">
+      <span class="gy-main-image-item">
+        <a class="gy-lightbox" href="{f:uri.image(image: imageItem)}">
+          <f:image image="{imageItem}" />
+        </a>
+      </span>
+    </f:for>
+  </div>
+</f:if>
+
+<h2>
+  <f:if condition="{person.gender}">
+    <span class="gy-gender" title="{person.uid}">{person.gender -> f:format.case(mode: 'lower')}</span>
+  </f:if>
+  {person.displayName}
+  <f:if condition="{person.computedAgeLabel}">
+    <span class="gy-age">{person.computedAgeLabel}</span>
+  </f:if>
+</h2>
+
+<p>
+  <f:if condition="{person.formattedBirthDate}">{person.formattedBirthDate}</f:if>
+  <f:if condition="{person.birthLocationDetails}"> {person.birthLocationDetails}</f:if>
+  <f:if condition="{person.formattedDeathDate}"> – {person.formattedDeathDate}</f:if>
+  <f:if condition="{person.deathLocationDetails}"> {person.deathLocationDetails}</f:if>
+</p>
+
+<f:if condition="{person.professionLabel}"><p>{person.professionLabel}</p></f:if>
+<f:if condition="{person.education}"><p>{person.education}</p></f:if>
+<f:if condition="{person.lifeLocationDetails}"><p>{person.lifeLocationDetails}</p></f:if>
+<f:if condition="{person.addressWithLifeLocation}"><p>{person.addressWithLifeLocation}</p></f:if>
+<f:if condition="{person.phone}"><p>{person.phone}</p></f:if>
+<f:if condition="{person.mobile}"><p>{person.mobile}</p></f:if>
+<f:if condition="{person.email}"><p>{person.email}</p></f:if>
+<f:if condition="{person.comment}"><p>{person.comment}</p></f:if>
+<f:if condition="{person.lastModifiedDateLabel}">
+  <p>
+    <f:translate key="tx_genealogy.person.lastModified" />:
+    {person.lastModifiedDateLabel}
+  </p>
+</f:if>
+
+<p class="gy-family-links">
+  <f:link.action
+    pageUid="{destinationPage}"
+    extensionName="Genealogy"
+    pluginName="TopicIndex"
+    controller="Person"
+    action="progeny"
+    arguments="{person: person.uid, returnPageUid: backPageUid, returnDisplayMode: backArguments.displayMode, returnTopicUid: backArguments.topicUid, returnSearch: backArguments.search, returnListPage: backArguments.page}"><f:translate key="tx_genealogy.lineage.progeny" /></f:link.action>
+  <f:link.action
+    pageUid="{destinationPage}"
+    extensionName="Genealogy"
+    pluginName="TopicIndex"
+    controller="Person"
+    action="ancestors"
+    arguments="{person: person.uid, returnPageUid: backPageUid, returnDisplayMode: backArguments.displayMode, returnTopicUid: backArguments.topicUid, returnSearch: backArguments.search, returnListPage: backArguments.page}"><f:translate key="tx_genealogy.lineage.ancestors" /></f:link.action>
+</p>

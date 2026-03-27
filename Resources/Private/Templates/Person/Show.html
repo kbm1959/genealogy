@@ -1,137 +1,103 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:layout name="Default" />
 
-This template is responsible for displaying a single view for a domain object
-
-If you modify this template, do not forget to change the overwrite settings
-in /Configuration/ExtensionBuilder/settings.yaml:
-  Resources:
-    Private:
-      Templates:
-        Person:
-          Show.html: keep
-
-Otherwise your changes will be overwritten the next time you save the extension in the extension builder
-
 <f:section name="content">
-  <h1>{person.displayName}</h1>
-
   <f:flashMessages />
 
-  <table class="tx_genealogy">
-    <tbody>
-      <tr>
-        <th>Birth location</th>
-        <td>
-          <f:if condition="{person.birthLocationDetails}">
-            <f:then>{person.birthLocationDetails}</f:then>
-            <f:else><f:translate key="tx_genealogy_domain_model.unknown" /></f:else>
-          </f:if>
-        </td>
-      </tr>
-      <tr>
-        <th>Living location</th>
-        <td>
-          <f:if condition="{person.lifeLocationDetails}">
-            <f:then>{person.lifeLocationDetails}</f:then>
-            <f:else><f:translate key="tx_genealogy_domain_model.unknown" /></f:else>
-          </f:if>
-        </td>
-      </tr>
-      <tr>
-        <th>Death location</th>
-        <td>
-          <f:if condition="{person.deathLocationDetails}">
-            <f:then>{person.deathLocationDetails}</f:then>
-            <f:else><f:translate key="tx_genealogy_domain_model.unknown" /></f:else>
-          </f:if>
-        </td>
-      </tr>
-      <tr>
-        <th>Baptism location</th>
-        <td>
-          <f:if condition="{person.baptismLocationDetails}">
-            <f:then>{person.baptismLocationDetails}</f:then>
-            <f:else><f:translate key="tx_genealogy_domain_model.unknown" /></f:else>
-          </f:if>
-        </td>
-      </tr>
-      <tr>
-        <th>Burial location</th>
-        <td>
-          <f:if condition="{person.burialLocationDetails}">
-            <f:then>{person.burialLocationDetails}</f:then>
-            <f:else><f:translate key="tx_genealogy_domain_model.unknown" /></f:else>
-          </f:if>
-        </td>
-      </tr>
-      <tr>
-        <th>Profession</th>
-        <td>
-          <f:if condition="{person.professionLabel}">
-            <f:then>{person.professionLabel}</f:then>
-            <f:else><f:translate key="tx_genealogy_domain_model.unknown" /></f:else>
-          </f:if>
-        </td>
-      </tr>
-      <tr>
-        <th>Address</th>
-        <td>
-          <f:if condition="{person.addressWithLifeLocation}">
-            <f:then>{person.addressWithLifeLocation}</f:then>
-            <f:else><f:translate key="tx_genealogy_domain_model.unknown" /></f:else>
-          </f:if>
-        </td>
-      </tr>
-      <tr>
-        <th>Denomination</th>
-        <td>
-          <f:if condition="{person.denominationLabel}">
-            <f:then>{person.denominationLabel}</f:then>
-            <f:else><f:translate key="tx_genealogy_domain_model.unknown" /></f:else>
-          </f:if>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+  <div class="gy-listfamily">
+    <div class="gy-family-main">
+      <f:render partial="Person/FamilyMainPerson" arguments="{person: person, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
+    </div>
 
-  <f:if condition="{person.image}">
-    <h2>Images</h2>
-    <f:for each="{person.image}" as="imageItem">
-      <div class="tx-genealogy-image-item">
-        <f:image image="{imageItem}" />
-        <f:if condition="{imageItem.originalResource.properties.title}">
-          <div><strong>Title:</strong> {imageItem.originalResource.properties.title}</div>
+    <div class="clearer"></div>
+
+    <f:if condition="{person.media}">
+      <div class="gy-video">
+        <f:for each="{person.media}" as="mediaItem">
+          <f:media file="{mediaItem.originalResource}" />
+        </f:for>
+      </div>
+    </f:if>
+
+    <div class="clearer"></div>
+
+    <div class="gy-family-spouse-children">
+      <f:for each="{spouseChildrenGroups}" as="group" iteration="spouseIterator">
+        <div class="gy-family-spouse">
+          <div class="spouses">
+            <f:if condition="{group.spouse}">
+              <f:then>
+                <f:if condition="{spouseIterator.total} > 1">
+                  <f:then>Spouse {spouseIterator.cycle}</f:then>
+                  <f:else>Spouse</f:else>
+                </f:if>
+              </f:then>
+              <f:else>Children</f:else>
+            </f:if>
+          </div>
+          <f:if condition="{group.spouse}">
+            <f:render partial="Person/FamilyPersonCard" arguments="{entryPerson: group.spouse, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
+          </f:if>
+        </div>
+
+        <f:if condition="{group.children}">
+          <div class="gy-family-children">
+            <div class="children">Children {group.children -> f:count()}</div>
+            <f:for each="{group.children}" as="child" iteration="childIterator">
+              <div class="gy-family-children-{f:if(condition: childIterator.isEven, then: 'even', else: 'odd')}">
+                <f:render partial="Person/FamilyPersonCard" arguments="{entryPerson: child, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
+              </div>
+              <div class="clearer"></div>
+            </f:for>
+          </div>
         </f:if>
-        <f:if condition="{imageItem.originalResource.properties.alternative}">
-          <div><strong>Alt text:</strong> {imageItem.originalResource.properties.alternative}</div>
+      </f:for>
+    </div>
+
+    <div class="clearer"></div>
+
+    <div class="gy-family-parents-siblings">
+      <div class="gy-family-parents">
+        <div class="parents">Parents</div>
+
+        <f:if condition="{father}">
+          <div class="gy-family-father">
+            <f:render partial="Person/FamilyPersonCard" arguments="{entryPerson: father, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
+          </div>
         </f:if>
-        <f:if condition="{imageItem.originalResource.properties.description}">
-          <div><strong>Description:</strong> {imageItem.originalResource.properties.description}</div>
+
+        <f:if condition="{mother}">
+          <div class="gy-family-mother">
+            <f:render partial="Person/FamilyPersonCard" arguments="{entryPerson: mother, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
+          </div>
         </f:if>
       </div>
-    </f:for>
-  </f:if>
 
-  <f:if condition="{person.media}">
-    <h2>Media</h2>
-    <f:for each="{person.media}" as="mediaItem">
-      <div class="tx-genealogy-media-item">
-        <f:media file="{mediaItem.originalResource}" />
-        <f:if condition="{mediaItem.originalResource.properties.title}">
-          <div><strong>Title:</strong> {mediaItem.originalResource.properties.title}</div>
-        </f:if>
-        <f:if condition="{mediaItem.originalResource.properties.alternative}">
-          <div><strong>Alt text:</strong> {mediaItem.originalResource.properties.alternative}</div>
-        </f:if>
-        <f:if condition="{mediaItem.originalResource.properties.description}">
-          <div><strong>Description:</strong> {mediaItem.originalResource.properties.description}</div>
-        </f:if>
+      <f:if condition="{siblingsWithSelf}">
+        <div class="gy-family-siblings">
+          <div class="siblings">Siblings {siblingsWithSelf -> f:count()}</div>
+          <f:for each="{siblingsWithSelf}" as="siblingRow" iteration="siblingIterator">
+            <div class="gy-family-siblings-{f:if(condition: siblingIterator.isEven, then: 'even', else: 'odd')}{f:if(condition: siblingRow.isSelf, then: ' gy-self', else: '')}">
+              <f:render partial="Person/FamilyPersonCard" arguments="{entryPerson: siblingRow.person, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
+            </div>
+          </f:for>
+        </div>
+      </f:if>
+    </div>
+
+    <div class="clearer"></div>
+
+    <f:if condition="{furtherRelations}">
+      <div class="gy-family-relations">
+        <div class="relations">Relations {furtherRelations -> f:count()}</div>
+        <f:for each="{furtherRelations}" as="relation" iteration="relationIterator">
+          <div class="gy-family-relations-{f:if(condition: relationIterator.isEven, then: 'even', else: 'odd')}">
+            <f:render partial="Person/FamilyPersonCard" arguments="{entryPerson: relation, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
+          </div>
+        </f:for>
       </div>
-    </f:for>
-  </f:if>
-
-  <f:render partial="Person/Properties" arguments="{person:person}" />
+    </f:if>
+  </div>
 
   <f:if condition="{backPageUid} > 0">
     <f:then>

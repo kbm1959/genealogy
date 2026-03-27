@@ -7,6 +7,7 @@ namespace KBM\Genealogy\Controller;
 
 use KBM\Genealogy\Domain\Repository\PersonRepository;
 use KBM\Genealogy\Service\ListAggregationService;
+use KBM\Genealogy\Service\LineageTraversalService;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
@@ -27,7 +28,8 @@ class PersonController extends ActionController
 {
     public function __construct(
         protected readonly PersonRepository $personRepository,
-        protected readonly ListAggregationService $listAggregationService
+        protected readonly ListAggregationService $listAggregationService,
+        protected readonly LineageTraversalService $lineageTraversalService
     ) {
     }
 
@@ -38,6 +40,8 @@ class PersonController extends ActionController
      */
     public function listAction(): ResponseInterface
     {
+        $aliveMaxAge = $this->resolveAliveMaxAge();
+        $lastModifiedDateFormat = $this->resolveLastModifiedDateFormat();
         $displayMode = $this->resolveDisplayMode();
         $topicUid = $this->resolveIntArgument('topicUid');
         $search = $this->resolveStringArgument('search');
@@ -107,6 +111,8 @@ class PersonController extends ActionController
             );
         }
         $people = $this->personRepository->findByUidListInOrder($personUids);
+        $this->applyAliveMaxAgeToPeople($people, $aliveMaxAge);
+        $this->applyLastModifiedDateFormatToPeople($people, $lastModifiedDateFormat);
 
         $topicAggregates = $this->listAggregationService->getTopicAggregates($displayMode, $storagePageIds);
         $selectedTopic = null;
@@ -147,6 +153,11 @@ class PersonController extends ActionController
      */
     public function showAction(\KBM\Genealogy\Domain\Model\Person $person): ResponseInterface
     {
+        $aliveMaxAge = $this->resolveAliveMaxAge();
+        $lastModifiedDateFormat = $this->resolveLastModifiedDateFormat();
+        $this->applyAliveMaxAgeToPeople([$person], $aliveMaxAge);
+        $this->applyLastModifiedDateFormatToPeople([$person], $lastModifiedDateFormat);
+
         $destinationPage = (int)$this->resolveSettingValue('destinationPage', 0);
         if ($destinationPage <= 0) {
             $destinationPage = $this->resolveCurrentPageUid();
@@ -164,13 +175,237 @@ class PersonController extends ActionController
             'page' => max(1, $this->resolveIntArgument('returnListPage', 1)),
         ];
 
+        $personUid = (int)$person->getUid();
+
+        $spouseIds = $this->personRepository->findSpouseIds($personUid);
+        $spouses = $this->personRepository->findByUidListInOrder($spouseIds);
+        $this->applyAliveMaxAgeToPeople($spouses, $aliveMaxAge);
+        $this->applyLastModifiedDateFormatToPeople($spouses, $lastModifiedDateFormat);
+
+        $childrenBySpouseUid = [];
+        foreach ($this->personRepository->findChildrenOfPerson($personUid) as $child) {
+            $this->applyAliveMaxAgeToPeople([$child], $aliveMaxAge);
+            $this->applyLastModifiedDateFormatToPeople([$child], $lastModifiedDateFormat);
+            $fatherUid = $this->extractRelatedPersonUid($child->getFather());
+            $motherUid = $this->extractRelatedPersonUid($child->getMother());
+
+            $spouseUid = 0;
+            if ($fatherUid === $personUid) {
+                $spouseUid = $motherUid;
+            } elseif ($motherUid === $personUid) {
+                $spouseUid = $fatherUid;
+            }
+
+            if ($spouseUid > 0) {
+                $childrenBySpouseUid[$spouseUid][] = $child;
+            } else {
+                $childrenBySpouseUid[0][] = $child;
+            }
+        }
+
+        $spouseChildrenGroups = [];
+        foreach ($spouses as $spouse) {
+            $spouseUid = (int)$spouse->getUid();
+            $spouseChildrenGroups[] = [
+                'spouse' => $spouse,
+                'children' => $childrenBySpouseUid[$spouseUid] ?? [],
+            ];
+        }
+
+        if (($childrenBySpouseUid[0] ?? []) !== []) {
+            $spouseChildrenGroups[] = [
+                'spouse' => null,
+                'children' => $childrenBySpouseUid[0],
+            ];
+        }
+
+        $parentIds = $this->personRepository->findParentIds($personUid);
+        $parentUidList = [];
+        if (($parentIds['father'] ?? null) !== null) {
+            $parentUidList[] = (int)$parentIds['father'];
+        }
+        if (($parentIds['mother'] ?? null) !== null) {
+            $parentUidList[] = (int)$parentIds['mother'];
+        }
+        $parents = $this->personRepository->findByUidListInOrder($parentUidList);
+
+        $father = null;
+        $mother = null;
+        foreach ($parents as $parent) {
+            $uid = (int)$parent->getUid();
+            if ($uid === (int)($parentIds['father'] ?? 0)) {
+                $father = $parent;
+            }
+            if ($uid === (int)($parentIds['mother'] ?? 0)) {
+                $mother = $parent;
+            }
+        }
+        $this->applyAliveMaxAgeToPeople($parents, $aliveMaxAge);
+        $this->applyLastModifiedDateFormatToPeople($parents, $lastModifiedDateFormat);
+
+        $siblings = $this->personRepository->findSiblingsOfPerson($personUid);
+        $this->applyAliveMaxAgeToPeople($siblings, $aliveMaxAge);
+        $this->applyLastModifiedDateFormatToPeople($siblings, $lastModifiedDateFormat);
+        $siblingsWithSelf = [];
+        foreach ($siblings as $sibling) {
+            $siblingsWithSelf[] = [
+                'person' => $sibling,
+                'isSelf' => false,
+            ];
+        }
+        $siblingsWithSelf[] = [
+            'person' => $person,
+            'isSelf' => true,
+        ];
+        usort(
+            $siblingsWithSelf,
+            static function (array $left, array $right): int {
+                /** @var \KBM\Genealogy\Domain\Model\Person $leftPerson */
+                $leftPerson = $left['person'];
+                /** @var \KBM\Genealogy\Domain\Model\Person $rightPerson */
+                $rightPerson = $right['person'];
+
+                $birthYearDiff = (int)$leftPerson->getBirthYear() <=> (int)$rightPerson->getBirthYear();
+                if ($birthYearDiff !== 0) {
+                    return $birthYearDiff;
+                }
+
+                return (int)$leftPerson->getUid() <=> (int)$rightPerson->getUid();
+            }
+        );
+
+        $furtherRelationIds = $this->personRepository->findFurtherRelationIds($personUid);
+        $furtherRelations = $this->personRepository->findByUidListInOrder($furtherRelationIds);
+        $this->applyAliveMaxAgeToPeople($furtherRelations, $aliveMaxAge);
+        $this->applyLastModifiedDateFormatToPeople($furtherRelations, $lastModifiedDateFormat);
+
         $this->view->assignMultiple([
             'person' => $person,
             'destinationPage' => $destinationPage,
             'backPageUid' => $backPageUid,
             'backArguments' => $backArguments,
+            'spouseChildrenGroups' => $spouseChildrenGroups,
+            'father' => $father,
+            'mother' => $mother,
+            'siblings' => $siblings,
+            'siblingsWithSelf' => $siblingsWithSelf,
+            'furtherRelations' => $furtherRelations,
         ]);
         return $this->htmlResponse();
+    }
+
+    /**
+     * action progeny
+     *
+     * @param \KBM\Genealogy\Domain\Model\Person $person
+     * @return \Psr\Http\Message\ResponseInterface
+     */
+    public function progenyAction(\KBM\Genealogy\Domain\Model\Person $person): ResponseInterface
+    {
+        $aliveMaxAge = $this->resolveAliveMaxAge();
+        $lastModifiedDateFormat = $this->resolveLastModifiedDateFormat();
+        $this->applyAliveMaxAgeToPeople([$person], $aliveMaxAge);
+        $this->applyLastModifiedDateFormatToPeople([$person], $lastModifiedDateFormat);
+
+        $destinationPage = (int)$this->resolveSettingValue('destinationPage', 0);
+        if ($destinationPage <= 0) {
+            $destinationPage = $this->resolveCurrentPageUid();
+        }
+
+        $backPageUid = $this->resolveIntArgument('returnPageUid', 0);
+        if ($backPageUid <= 0) {
+            $backPageUid = $destinationPage;
+        }
+
+        $backArguments = [
+            'displayMode' => $this->resolveStringArgument('returnDisplayMode') ?: $this->resolveDisplayMode(),
+            'topicUid' => $this->resolveIntArgument('returnTopicUid', 0),
+            'search' => $this->resolveStringArgument('returnSearch'),
+            'page' => max(1, $this->resolveIntArgument('returnListPage', 1)),
+        ];
+
+        $lineageRows = $this->lineageTraversalService->buildProgenyInput((int)$person->getUid());
+        $lineageRows = $this->sortLineageRows($lineageRows, 'progeny', $this->resolveProgenySortMode());
+        $lineageList = $this->prepareLineageList($lineageRows, $aliveMaxAge, $lastModifiedDateFormat);
+
+        $this->view->assignMultiple([
+            'person' => $person,
+            'lineageMode' => 'progeny',
+            'lineageRows' => $lineageList,
+            'destinationPage' => $destinationPage,
+            'backPageUid' => $backPageUid,
+            'backArguments' => $backArguments,
+        ]);
+
+        return $this->htmlResponse();
+    }
+
+    /**
+     * action ancestors
+     *
+     * @param \KBM\Genealogy\Domain\Model\Person $person
+     * @return \Psr\Http\Message\ResponseInterface
+     */
+    public function ancestorsAction(\KBM\Genealogy\Domain\Model\Person $person): ResponseInterface
+    {
+        $aliveMaxAge = $this->resolveAliveMaxAge();
+        $lastModifiedDateFormat = $this->resolveLastModifiedDateFormat();
+        $this->applyAliveMaxAgeToPeople([$person], $aliveMaxAge);
+        $this->applyLastModifiedDateFormatToPeople([$person], $lastModifiedDateFormat);
+
+        $destinationPage = (int)$this->resolveSettingValue('destinationPage', 0);
+        if ($destinationPage <= 0) {
+            $destinationPage = $this->resolveCurrentPageUid();
+        }
+
+        $backPageUid = $this->resolveIntArgument('returnPageUid', 0);
+        if ($backPageUid <= 0) {
+            $backPageUid = $destinationPage;
+        }
+
+        $backArguments = [
+            'displayMode' => $this->resolveStringArgument('returnDisplayMode') ?: $this->resolveDisplayMode(),
+            'topicUid' => $this->resolveIntArgument('returnTopicUid', 0),
+            'search' => $this->resolveStringArgument('returnSearch'),
+            'page' => max(1, $this->resolveIntArgument('returnListPage', 1)),
+        ];
+
+        $ancestorsSortMode = $this->resolveAncestorsSortMode();
+        $lineageRows = $this->lineageTraversalService->buildAncestorsInput((int)$person->getUid());
+        $lineageRows = $this->sortLineageRows($lineageRows, 'ancestors', $ancestorsSortMode);
+        $lineageList = $this->prepareLineageList($lineageRows, $aliveMaxAge, $lastModifiedDateFormat);
+
+        $this->view->assignMultiple([
+            'person' => $person,
+            'lineageMode' => 'ancestors',
+            'ancestorsSortMode' => $ancestorsSortMode,
+            'lineageRows' => $lineageList,
+            'destinationPage' => $destinationPage,
+            'backPageUid' => $backPageUid,
+            'backArguments' => $backArguments,
+        ]);
+
+        return $this->htmlResponse();
+    }
+
+    /**
+     * Resolves a single related person uid from relation values that may be entity, ObjectStorage or iterable.
+     */
+    private function extractRelatedPersonUid(mixed $relation): int
+    {
+        if (is_object($relation) && method_exists($relation, 'getUid')) {
+            return (int)$relation->getUid();
+        }
+
+        if ($relation instanceof \TYPO3\CMS\Extbase\Persistence\ObjectStorage || is_iterable($relation)) {
+            foreach ($relation as $item) {
+                if (is_object($item) && method_exists($item, 'getUid')) {
+                    return (int)$item->getUid();
+                }
+            }
+        }
+
+        return 0;
     }
 
     /**
@@ -379,6 +614,479 @@ class PersonController extends ActionController
         $value = $this->resolveSettingValue('pagerMaxPageLinks', 9);
 
         return max(1, (int)$value);
+    }
+
+    /**
+     * Resolves alive age threshold from settings.
+     */
+    private function resolveAliveMaxAge(): int
+    {
+        $value = $this->resolveSettingValue('aliveMaxAge', 100);
+
+        return max(1, (int)$value);
+    }
+
+    /**
+     * Resolves date format for displaying last modified values.
+     */
+    private function resolveLastModifiedDateFormat(): string
+    {
+        $value = trim((string)$this->resolveSettingValue('lastModifiedDateFormat', 'd.m.Y'));
+
+        return $value === '' ? 'd.m.Y' : $value;
+    }
+
+    /**
+     * Resolves configured progeny sort mode.
+     */
+    private function resolveProgenySortMode(): string
+    {
+        $value = trim((string)$this->resolveSettingValue('progenySortMode', 'families'));
+
+        return in_array($value, ['families', 'generations'], true) ? $value : 'families';
+    }
+
+    /**
+     * Resolves configured ancestors sort mode.
+     */
+    private function resolveAncestorsSortMode(): string
+    {
+        $value = trim((string)$this->resolveSettingValue('ancestorsSortMode', 'kekule'));
+
+        return in_array($value, ['parents', 'generations', 'kekule'], true) ? $value : 'kekule';
+    }
+
+    /**
+     * Applies runtime alive threshold to a person collection.
+     *
+     * @param iterable<int, \KBM\Genealogy\Domain\Model\Person> $people
+     */
+    private function applyAliveMaxAgeToPeople(iterable $people, int $aliveMaxAge): void
+    {
+        foreach ($people as $person) {
+            if ($person instanceof \KBM\Genealogy\Domain\Model\Person) {
+                $person->setAliveMaxAge($aliveMaxAge);
+            }
+        }
+    }
+
+    /**
+     * Applies runtime last-modified date format to a person collection.
+     *
+     * @param iterable<int, \KBM\Genealogy\Domain\Model\Person> $people
+     */
+    private function applyLastModifiedDateFormatToPeople(iterable $people, string $dateFormat): void
+    {
+        $indexedPeople = [];
+        foreach ($people as $person) {
+            if ($person instanceof \KBM\Genealogy\Domain\Model\Person) {
+                $indexedPeople[(int)$person->getUid()] = $person;
+                $person->setLastModifiedDateFormat($dateFormat);
+            }
+        }
+
+        if ($indexedPeople === []) {
+            return;
+        }
+
+        $timestampsByUid = $this->personRepository->findTimestampsByUidList(array_keys($indexedPeople));
+        foreach ($indexedPeople as $uid => $person) {
+            $person->setRuntimeLastModifiedTimestamp((int)($timestampsByUid[$uid] ?? 0));
+        }
+    }
+
+    /**
+     * Resolves person entities for lineage rows and enriches them with runtime display settings.
+     *
+     * @param array<int, array<string, mixed>> $lineageRows
+     * @return array<int, array<string, mixed>>
+     */
+    private function prepareLineageList(array $lineageRows, int $aliveMaxAge, string $lastModifiedDateFormat): array
+    {
+        $rowsWithoutRoot = array_values(array_filter(
+            $lineageRows,
+            static fn (array $row): bool => (int)($row['generation'] ?? 0) > 0
+        ));
+
+        $uids = array_values(array_unique(array_map(
+            static fn (array $row): int => (int)($row['uid'] ?? 0),
+            $rowsWithoutRoot
+        )));
+        $uids = array_values(array_filter($uids, static fn (int $uid): bool => $uid > 0));
+
+        $peopleByUid = [];
+        if ($uids !== []) {
+            $people = $this->personRepository->findByUidListInOrder($uids);
+            $this->applyAliveMaxAgeToPeople($people, $aliveMaxAge);
+            $this->applyLastModifiedDateFormatToPeople($people, $lastModifiedDateFormat);
+
+            foreach ($people as $entryPerson) {
+                $peopleByUid[(int)$entryPerson->getUid()] = $entryPerson;
+            }
+        }
+
+        $result = [];
+        foreach ($rowsWithoutRoot as $row) {
+            $uid = (int)($row['uid'] ?? 0);
+            if (!isset($peopleByUid[$uid])) {
+                continue;
+            }
+
+            $row['person'] = $peopleByUid[$uid];
+            $result[] = $row;
+        }
+
+        return $result;
+    }
+
+    /**
+     * Applies legacy-like sort modes to lineage rows.
+     *
+     * @param array<int, array<string, mixed>> $lineageRows
+     * @return array<int, array<string, mixed>>
+     */
+    private function sortLineageRows(array $lineageRows, string $lineageType, string $sortMode): array
+    {
+        if ($lineageRows === []) {
+            return [];
+        }
+
+        if ($lineageType === 'progeny') {
+            return $this->sortProgenyRows($lineageRows, $sortMode);
+        }
+
+        $lineageRows = $this->enrichAncestorNumbering($lineageRows);
+
+        if ($sortMode === 'kekule') {
+            usort(
+                $lineageRows,
+                static function (array $left, array $right): int {
+                    $leftKekule = (int)($left['kekule'] ?? PHP_INT_MAX);
+                    $rightKekule = (int)($right['kekule'] ?? PHP_INT_MAX);
+
+                    if ($leftKekule !== $rightKekule) {
+                        return $leftKekule <=> $rightKekule;
+                    }
+
+                    return (int)($left['uid'] ?? 0) <=> (int)($right['uid'] ?? 0);
+                }
+            );
+
+            return $lineageRows;
+        }
+
+        if ($sortMode === 'generations') {
+            return $this->sortAncestorsRowsByGeneration($lineageRows);
+        }
+
+        return $this->sortRowsByFamilyTree($lineageRows, true);
+    }
+
+    /**
+     * Adds dotted ancestor enumeration (2, 3, 2.2, 2.3, ...) derived from kekule path.
+     *
+     * @param array<int, array<string, mixed>> $lineageRows
+     * @return array<int, array<string, mixed>>
+     */
+    private function enrichAncestorNumbering(array $lineageRows): array
+    {
+        foreach ($lineageRows as $index => $row) {
+            $lineageRows[$index]['ancestorNumber'] = $this->buildAncestorNumberFromKekule((int)($row['kekule'] ?? 0));
+        }
+
+        return $lineageRows;
+    }
+
+    /**
+     * Converts kekule index to dotted ancestor numbering using 2/3 path segments.
+     */
+    private function buildAncestorNumberFromKekule(int $kekule): string
+    {
+        if ($kekule <= 1) {
+            return '';
+        }
+
+        $bits = substr(decbin($kekule), 1);
+        $segments = [];
+        foreach (str_split($bits) as $bit) {
+            $segments[] = $bit === '0' ? '2' : '3';
+        }
+
+        return implode('.', $segments);
+    }
+
+    /**
+     * Sorts ancestor rows by generation and then by dotted ancestor enumeration.
+     *
+     * @param array<int, array<string, mixed>> $lineageRows
+     * @return array<int, array<string, mixed>>
+     */
+    private function sortAncestorsRowsByGeneration(array $lineageRows): array
+    {
+        usort(
+            $lineageRows,
+            function (array $left, array $right): int {
+                $generationDiff = (int)($left['generation'] ?? 0) <=> (int)($right['generation'] ?? 0);
+                if ($generationDiff !== 0) {
+                    return $generationDiff;
+                }
+
+                $numberDiff = $this->compareLineageNumber(
+                    (string)($left['ancestorNumber'] ?? ''),
+                    (string)($right['ancestorNumber'] ?? '')
+                );
+                if ($numberDiff !== 0) {
+                    return $numberDiff;
+                }
+
+                return (int)($left['uid'] ?? 0) <=> (int)($right['uid'] ?? 0);
+            }
+        );
+
+        return $lineageRows;
+    }
+
+    /**
+     * Sorts progeny rows and enriches them with legacy-like lineage numbering.
+     *
+     * @param array<int, array<string, mixed>> $lineageRows
+     * @return array<int, array<string, mixed>>
+     */
+    private function sortProgenyRows(array $lineageRows, string $sortMode): array
+    {
+        $indexedRows = [];
+        $childrenByParentUid = [];
+        $rootId = null;
+
+        foreach ($lineageRows as $rowId => $row) {
+            $row['__rowId'] = $rowId;
+            $indexedRows[$rowId] = $row;
+
+            $parentUid = $row['parentUid'] ?? null;
+            if ($parentUid === null) {
+                $rootId = $rowId;
+                continue;
+            }
+
+            $childrenByParentUid[(int)$parentUid][] = $rowId;
+        }
+
+        foreach ($childrenByParentUid as &$childRowIds) {
+            usort(
+                $childRowIds,
+                function (int $leftRowId, int $rightRowId) use ($indexedRows): int {
+                    return $this->compareProgenySiblingRows($indexedRows[$leftRowId], $indexedRows[$rightRowId]);
+                }
+            );
+        }
+        unset($childRowIds);
+
+        if ($rootId === null || !isset($indexedRows[$rootId])) {
+            return $lineageRows;
+        }
+
+        $familyOrderedRows = [];
+        $walk = function (int $rowId, string $lineageNumber) use (&$walk, &$familyOrderedRows, $indexedRows, $childrenByParentUid): void {
+            $row = $indexedRows[$rowId];
+            $row['lineageNumber'] = $lineageNumber;
+            unset($row['__rowId']);
+            $familyOrderedRows[] = $row;
+
+            if (!empty($row['isDuplicate'])) {
+                return;
+            }
+
+            $uid = (int)($row['uid'] ?? 0);
+            foreach (($childrenByParentUid[$uid] ?? []) as $position => $childRowId) {
+                $childLineageNumber = $lineageNumber === ''
+                    ? (string)($position + 1)
+                    : $lineageNumber . '.' . ($position + 1);
+                $walk($childRowId, $childLineageNumber);
+            }
+        };
+
+        $walk($rootId, '');
+
+        if ($sortMode !== 'generations') {
+            return $familyOrderedRows;
+        }
+
+        $rootRow = null;
+        $rowsWithoutRoot = [];
+        foreach ($familyOrderedRows as $row) {
+            if ((int)($row['generation'] ?? 0) === 0) {
+                $rootRow = $row;
+                continue;
+            }
+            $rowsWithoutRoot[] = $row;
+        }
+
+        usort(
+            $rowsWithoutRoot,
+            function (array $left, array $right): int {
+                $generationDiff = (int)($left['generation'] ?? 0) <=> (int)($right['generation'] ?? 0);
+                if ($generationDiff !== 0) {
+                    return $generationDiff;
+                }
+
+                $lineageCompare = $this->compareLineageNumber(
+                    (string)($left['lineageNumber'] ?? ''),
+                    (string)($right['lineageNumber'] ?? '')
+                );
+                if ($lineageCompare !== 0) {
+                    return $lineageCompare;
+                }
+
+                return (int)($left['uid'] ?? 0) <=> (int)($right['uid'] ?? 0);
+            }
+        );
+
+        if (is_array($rootRow)) {
+            array_unshift($rowsWithoutRoot, $rootRow);
+        }
+
+        return $rowsWithoutRoot;
+    }
+
+    /**
+     * Sorts progeny siblings for stable numbering and display order.
+     */
+    private function compareProgenySiblingRows(array $left, array $right): int
+    {
+        $leftBirthYear = (int)($left['birthYear'] ?? 0);
+        $rightBirthYear = (int)($right['birthYear'] ?? 0);
+        if ($leftBirthYear !== $rightBirthYear) {
+            return $leftBirthYear <=> $rightBirthYear;
+        }
+
+        $leftUid = (int)($left['uid'] ?? 0);
+        $rightUid = (int)($right['uid'] ?? 0);
+        if ($leftUid !== $rightUid) {
+            return $leftUid <=> $rightUid;
+        }
+
+        return (int)($left['__rowId'] ?? 0) <=> (int)($right['__rowId'] ?? 0);
+    }
+
+    /**
+     * Compares dotted lineage numbers naturally (e.g. 1.2 < 1.10 < 2).
+     */
+    private function compareLineageNumber(string $left, string $right): int
+    {
+        if ($left === $right) {
+            return 0;
+        }
+
+        $leftParts = array_map('intval', array_filter(explode('.', $left), static fn (string $part): bool => $part !== ''));
+        $rightParts = array_map('intval', array_filter(explode('.', $right), static fn (string $part): bool => $part !== ''));
+
+        $max = max(count($leftParts), count($rightParts));
+        for ($index = 0; $index < $max; $index++) {
+            $leftPart = $leftParts[$index] ?? null;
+            $rightPart = $rightParts[$index] ?? null;
+
+            if ($leftPart === null) {
+                return -1;
+            }
+            if ($rightPart === null) {
+                return 1;
+            }
+            if ($leftPart !== $rightPart) {
+                return $leftPart <=> $rightPart;
+            }
+        }
+
+        return 0;
+    }
+
+    /**
+     * Sorts rows by generation and then stable person identifiers.
+     *
+     * @param array<int, array<string, mixed>> $lineageRows
+     * @return array<int, array<string, mixed>>
+     */
+    private function sortRowsByGeneration(array $lineageRows): array
+    {
+        usort(
+            $lineageRows,
+            static function (array $left, array $right): int {
+                $generationDiff = (int)($left['generation'] ?? 0) <=> (int)($right['generation'] ?? 0);
+                if ($generationDiff !== 0) {
+                    return $generationDiff;
+                }
+
+                $leftBirthYear = (int)($left['birthYear'] ?? 0);
+                $rightBirthYear = (int)($right['birthYear'] ?? 0);
+                if ($leftBirthYear !== $rightBirthYear) {
+                    return $leftBirthYear <=> $rightBirthYear;
+                }
+
+                return (int)($left['uid'] ?? 0) <=> (int)($right['uid'] ?? 0);
+            }
+        );
+
+        return $lineageRows;
+    }
+
+    /**
+     * Sorts rows in family-preserving depth-first order.
+     *
+     * @param array<int, array<string, mixed>> $lineageRows
+     * @return array<int, array<string, mixed>>
+     */
+    private function sortRowsByFamilyTree(array $lineageRows, bool $preferKekuleOrder): array
+    {
+        $rootRow = null;
+        $childrenByParent = [];
+
+        foreach ($lineageRows as $row) {
+            $parentUid = $row['parentUid'] ?? null;
+            if ($parentUid === null) {
+                $rootRow = $row;
+                continue;
+            }
+
+            $childrenByParent[(int)$parentUid][] = $row;
+        }
+
+        foreach ($childrenByParent as &$children) {
+            usort(
+                $children,
+                static function (array $left, array $right) use ($preferKekuleOrder): int {
+                    if ($preferKekuleOrder) {
+                        $leftKekule = (int)($left['kekule'] ?? PHP_INT_MAX);
+                        $rightKekule = (int)($right['kekule'] ?? PHP_INT_MAX);
+                        if ($leftKekule !== $rightKekule) {
+                            return $leftKekule <=> $rightKekule;
+                        }
+                    }
+
+                    $leftBirthYear = (int)($left['birthYear'] ?? 0);
+                    $rightBirthYear = (int)($right['birthYear'] ?? 0);
+                    if ($leftBirthYear !== $rightBirthYear) {
+                        return $leftBirthYear <=> $rightBirthYear;
+                    }
+
+                    return (int)($left['uid'] ?? 0) <=> (int)($right['uid'] ?? 0);
+                }
+            );
+        }
+        unset($children);
+
+        $result = [];
+        $walk = static function (array $row) use (&$walk, &$result, $childrenByParent): void {
+            $result[] = $row;
+            $uid = (int)($row['uid'] ?? 0);
+            foreach (($childrenByParent[$uid] ?? []) as $childRow) {
+                $walk($childRow);
+            }
+        };
+
+        if (is_array($rootRow)) {
+            $walk($rootRow);
+        }
+
+        return $result === [] ? $lineageRows : $result;
     }
 
     /**

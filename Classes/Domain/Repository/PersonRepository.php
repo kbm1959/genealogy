@@ -6,6 +6,7 @@ namespace KBM\Genealogy\Domain\Repository;
 
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\ParameterType;
+use Doctrine\DBAL\Query\Expression\CompositeExpression;
 use KBM\Genealogy\Domain\Model\Person;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\Query\QueryBuilder;
@@ -66,18 +67,22 @@ class PersonRepository extends Repository
 	 */
 	public function findChildrenOfPerson(int $personUid): array
 	{
-		$query = $this->createQuery();
-		$query->matching(
-			$query->logicalOr(
-				$query->equals('father', $personUid),
-				$query->equals('mother', $personUid)
+		$queryBuilder = $this->getQueryBuilderForPersonTable();
+		$uids = $queryBuilder
+			->select('uid')
+			->from('tx_genealogy_domain_model_person')
+			->where(
+				$queryBuilder->expr()->or(
+					$this->buildGroupReferenceConstraint($queryBuilder, 'father', $personUid),
+					$this->buildGroupReferenceConstraint($queryBuilder, 'mother', $personUid)
+				)
 			)
-		);
-		$query->setOrderings([
-			'birthYear' => QueryInterface::ORDER_ASCENDING,
-		]);
+			->orderBy('birth_year', 'ASC')
+			->addOrderBy('uid', 'ASC')
+			->executeQuery()
+			->fetchFirstColumn();
 
-		return iterator_to_array($query->execute(), false);
+		return $this->findByUidListInOrder(array_map('intval', $uids));
 	}
 
 	/**
@@ -89,31 +94,37 @@ class PersonRepository extends Repository
 	public function findSiblingsOfPerson(int $personUid): array
 	{
 		$parentIds = $this->findParentIds($personUid);
-		$query = $this->createQuery();
-		$constraints = [];
 
-		if ($parentIds['father'] !== null) {
-			$constraints[] = $query->equals('father', $parentIds['father']);
-		}
-		if ($parentIds['mother'] !== null) {
-			$constraints[] = $query->equals('mother', $parentIds['mother']);
-		}
-
-		if ($constraints === []) {
+		if ($parentIds['father'] === null && $parentIds['mother'] === null) {
 			return [];
 		}
 
-		$query->matching(
-			$query->logicalAnd(
-				$query->logicalOr(...$constraints),
-				$query->logicalNot($query->equals('uid', $personUid))
-			)
-		);
-		$query->setOrderings([
-			'birthYear' => QueryInterface::ORDER_ASCENDING,
-		]);
+		$queryBuilder = $this->getQueryBuilderForPersonTable();
+		$constraints = [
+			$queryBuilder->expr()->neq('uid', $queryBuilder->createNamedParameter($personUid, ParameterType::INTEGER)),
+		];
 
-		return iterator_to_array($query->execute(), false);
+		if ($parentIds['father'] !== null && $parentIds['mother'] !== null) {
+			$constraints[] = $queryBuilder->expr()->and(
+				$this->buildGroupReferenceConstraint($queryBuilder, 'father', (int)$parentIds['father']),
+				$this->buildGroupReferenceConstraint($queryBuilder, 'mother', (int)$parentIds['mother'])
+			);
+		} elseif ($parentIds['father'] !== null) {
+			$constraints[] = $this->buildGroupReferenceConstraint($queryBuilder, 'father', (int)$parentIds['father']);
+		} elseif ($parentIds['mother'] !== null) {
+			$constraints[] = $this->buildGroupReferenceConstraint($queryBuilder, 'mother', (int)$parentIds['mother']);
+		}
+
+		$uids = $queryBuilder
+			->select('uid')
+			->from('tx_genealogy_domain_model_person')
+			->where(...$constraints)
+			->orderBy('birth_year', 'ASC')
+			->addOrderBy('uid', 'ASC')
+			->executeQuery()
+			->fetchFirstColumn();
+
+		return $this->findByUidListInOrder(array_map('intval', $uids));
 	}
 
 	/**
@@ -138,8 +149,8 @@ class PersonRepository extends Repository
 			return ['father' => null, 'mother' => null];
 		}
 
-		$father = (int)($row['father'] ?? 0);
-		$mother = (int)($row['mother'] ?? 0);
+		$father = $this->extractGroupReferenceUid($row['father'] ?? null);
+		$mother = $this->extractGroupReferenceUid($row['mother'] ?? null);
 
 		return [
 			'father' => $father > 0 ? $father : null,
@@ -159,9 +170,7 @@ class PersonRepository extends Repository
 		$directRows = $queryBuilder
 			->select('spouse')
 			->from('tx_genealogy_domain_model_marriage')
-			->where(
-				$queryBuilder->expr()->eq('self', $queryBuilder->createNamedParameter($personUid, ParameterType::INTEGER))
-			)
+			->where($this->buildGroupReferenceConstraint($queryBuilder, 'self', $personUid))
 			->executeQuery()
 			->fetchFirstColumn();
 
@@ -169,15 +178,13 @@ class PersonRepository extends Repository
 		$reverseRows = $reverseQueryBuilder
 			->select('self')
 			->from('tx_genealogy_domain_model_marriage')
-			->where(
-				$reverseQueryBuilder->expr()->eq('spouse', $reverseQueryBuilder->createNamedParameter($personUid, ParameterType::INTEGER))
-			)
+			->where($this->buildGroupReferenceConstraint($reverseQueryBuilder, 'spouse', $personUid))
 			->executeQuery()
 			->fetchFirstColumn();
 
 		$uids = [];
 		foreach (array_merge($directRows, $reverseRows) as $value) {
-			$uid = (int)$value;
+			$uid = $this->extractGroupReferenceUid($value);
 			if ($uid > 0) {
 				$uids[$uid] = $uid;
 			}
@@ -199,9 +206,7 @@ class PersonRepository extends Repository
 		$directRows = $queryBuilder
 			->select('relation')
 			->from('tx_genealogy_domain_model_furtherrelation')
-			->where(
-				$queryBuilder->expr()->eq('rself', $queryBuilder->createNamedParameter($personUid, ParameterType::INTEGER))
-			)
+			->where($this->buildGroupReferenceConstraint($queryBuilder, 'rself', $personUid))
 			->executeQuery()
 			->fetchFirstColumn();
 
@@ -209,15 +214,13 @@ class PersonRepository extends Repository
 		$reverseRows = $reverseQueryBuilder
 			->select('rself')
 			->from('tx_genealogy_domain_model_furtherrelation')
-			->where(
-				$reverseQueryBuilder->expr()->eq('relation', $reverseQueryBuilder->createNamedParameter($personUid, ParameterType::INTEGER))
-			)
+			->where($this->buildGroupReferenceConstraint($reverseQueryBuilder, 'relation', $personUid))
 			->executeQuery()
 			->fetchFirstColumn();
 
 		$uids = [];
 		foreach (array_merge($directRows, $reverseRows) as $value) {
-			$uid = (int)$value;
+			$uid = $this->extractGroupReferenceUid($value);
 			if ($uid > 0) {
 				$uids[$uid] = $uid;
 			}
@@ -434,6 +437,41 @@ class PersonRepository extends Repository
 		);
 
 		return $people;
+	}
+
+	/**
+	 * Returns modification timestamps indexed by uid.
+	 *
+	 * @param array<int, int> $uids
+	 * @return array<int, int>
+	 */
+	public function findTimestampsByUidList(array $uids): array
+	{
+		$uids = array_values(array_unique(array_map('intval', $uids)));
+		$uids = array_filter($uids, static fn (int $uid): bool => $uid > 0);
+		if ($uids === []) {
+			return [];
+		}
+
+		$queryBuilder = $this->getQueryBuilderForPersonTable();
+		$rows = $queryBuilder
+			->select('uid', 'tstamp')
+			->from('tx_genealogy_domain_model_person')
+			->where(
+				$queryBuilder->expr()->in(
+					'uid',
+					$queryBuilder->createNamedParameter($uids, ArrayParameterType::INTEGER)
+				)
+			)
+			->executeQuery()
+			->fetchAllAssociative();
+
+		$result = [];
+		foreach ($rows as $row) {
+			$result[(int)$row['uid']] = (int)($row['tstamp'] ?? 0);
+		}
+
+		return $result;
 	}
 
 	/**
@@ -871,5 +909,48 @@ class PersonRepository extends Repository
 		$normalized = array_values(array_filter(array_map('intval', $storagePageIds), static fn (int $pid): bool => $pid > 0));
 
 		return $normalized === [] ? null : $normalized;
+	}
+
+	/**
+	 * Builds a robust SQL constraint for TYPO3 group fields storing person references.
+	 */
+	private function buildGroupReferenceConstraint(QueryBuilder $queryBuilder, string $column, int $personUid): CompositeExpression
+	{
+		$legacyGroupValue = 'tx_genealogy_domain_model_person_' . $personUid;
+
+		return $queryBuilder->expr()->or(
+			$queryBuilder->expr()->eq($column, $queryBuilder->createNamedParameter($personUid, ParameterType::INTEGER)),
+			$queryBuilder->expr()->eq($column, $queryBuilder->createNamedParameter((string)$personUid, ParameterType::STRING)),
+			$queryBuilder->expr()->eq($column, $queryBuilder->createNamedParameter($legacyGroupValue, ParameterType::STRING)),
+			$queryBuilder->expr()->like($column, $queryBuilder->createNamedParameter('%,' . $legacyGroupValue . ',%', ParameterType::STRING)),
+			$queryBuilder->expr()->like($column, $queryBuilder->createNamedParameter($legacyGroupValue . ',%', ParameterType::STRING)),
+			$queryBuilder->expr()->like($column, $queryBuilder->createNamedParameter('%,' . $legacyGroupValue, ParameterType::STRING))
+		);
+	}
+
+	/**
+	 * Extracts a person uid from TYPO3 group field values.
+	 */
+	private function extractGroupReferenceUid(mixed $value): int
+	{
+		$raw = trim((string)$value);
+		if ($raw === '') {
+			return 0;
+		}
+
+		if (is_numeric($raw)) {
+			return (int)$raw;
+		}
+
+		$firstItem = trim(strtok($raw, ','));
+		if ($firstItem === '') {
+			return 0;
+		}
+
+		if (preg_match('/_(\d+)$/', $firstItem, $matches) === 1) {
+			return (int)$matches[1];
+		}
+
+		return 0;
 	}
 }

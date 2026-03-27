@@ -52,7 +52,7 @@ $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['proc
         'TopicIndex',
         [
             ListTopicsController::class => 'list',
-            PersonController::class => 'list,show',
+            PersonController::class => 'list,show,progeny,ancestors',
         ],
         [
             ListTopicsController::class => 'list',

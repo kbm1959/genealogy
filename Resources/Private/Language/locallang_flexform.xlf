@@ -60,6 +60,27 @@
             <trans-unit id="flexform.settings.singlePerson" resname="flexform.settings.singlePerson">
                 <source>Single person target</source>
             </trans-unit>
+            <trans-unit id="flexform.settings.progenySortMode" resname="flexform.settings.progenySortMode">
+                <source>Progeny sorting</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.progenySortMode.families" resname="flexform.settings.progenySortMode.families">
+                <source>Families</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.progenySortMode.generations" resname="flexform.settings.progenySortMode.generations">
+                <source>Generations</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.ancestorsSortMode" resname="flexform.settings.ancestorsSortMode">
+                <source>Ancestors sorting</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.ancestorsSortMode.parents" resname="flexform.settings.ancestorsSortMode.parents">
+                <source>Parents</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.ancestorsSortMode.generations" resname="flexform.settings.ancestorsSortMode.generations">
+                <source>Generations</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.ancestorsSortMode.kekule" resname="flexform.settings.ancestorsSortMode.kekule">
+                <source>Kekule</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

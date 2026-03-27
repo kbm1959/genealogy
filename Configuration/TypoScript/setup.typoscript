@@ -12,6 +12,8 @@ plugin.tx_genealogy {
         searchBoxMinItemsToDisplay = {$Genealogy.searchBoxMinItemsToDisplay}
         listTopicsPerPage = {$Genealogy.listTopicsPerPage}
         pagerMaxPageLinks = {$Genealogy.pagerMaxPageLinks}
+        aliveMaxAge = {$Genealogy.aliveMaxAge}
+        lastModifiedDateFormat = {$Genealogy.lastModifiedDateFormat}
         storagePid =
         recursive = 0
         destinationPage =
@@ -66,5 +68,26 @@ plugin.tx_genealogy._CSS_DEFAULT_STYLE (
 
     .typo3-messages .message-ok {
         color: green;
+    }
+
+    .gy-family-siblings .gy-self {
+        border: 2px solid #2f6fdb;
+        background: #eef4ff;
+        padding: 8px;
+    }
+
+    .gy-main-images {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+
+    .gy-main-image-item img {
+        display: block;
+    }
+
+    .gy-lineage-row-multiple {
+        background: #fff3f3;
     }
 )

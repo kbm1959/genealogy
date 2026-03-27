@@ -1,0 +1,90 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+
+<f:section name="content">
+  <f:flashMessages />
+
+  <h2><f:translate key="tx_genealogy.lineage.progenyOf" arguments="{0: person.displayName}" /></h2>
+
+  <f:render partial="Person/LineageMainPerson" arguments="{person: person, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
+
+  <f:if condition="{lineageRows}">
+    <f:then>
+      <table class="tx_genealogy">
+        <thead>
+          <tr>
+            <th><f:translate key="tx_genealogy.lineage.number" /></th>
+            <th><f:translate key="tx_genealogy.lineage.person" /></th>
+            <th><f:translate key="tx_genealogy.lineage.birthYear" /></th>
+            <th><f:translate key="tx_genealogy.lineage.duplicate" /></th>
+          </tr>
+        </thead>
+        <tbody>
+          <f:for each="{lineageRows}" as="row" iteration="rowIterator">
+            <tr class="gy-lineage-row-{f:if(condition: rowIterator.isEven, then: 'even', else: 'odd')}{f:if(condition: row.isDuplicate, then: ' gy-lineage-row-multiple', else: '')}">
+              <td>{row.lineageNumber}</td>
+              <td>
+                <f:if condition="{row.person.gender}">
+                  <span class="gy-gender" title="{row.person.uid}">{row.person.gender -> f:format.case(mode: 'lower')}</span>
+                </f:if>
+                <f:link.action
+                  pageUid="{destinationPage}"
+                  extensionName="Genealogy"
+                  pluginName="TopicIndex"
+                  controller="Person"
+                  action="show"
+                  arguments="{person: row.person.uid, returnPageUid: backPageUid, returnDisplayMode: backArguments.displayMode, returnTopicUid: backArguments.topicUid, returnSearch: backArguments.search, returnListPage: backArguments.page}">
+                  {row.person.displayName}
+                  <f:if condition="{row.person.computedAgeLabel}">
+                    <span class="gy-age"> {row.person.computedAgeLabel}</span>
+                  </f:if>
+                </f:link.action>
+              </td>
+              <td>{row.person.birthYear}</td>
+              <td>
+                <f:if condition="{row.isDuplicate}">
+                  <f:then><f:translate key="tx_genealogy.lineage.duplicateYes" /></f:then>
+                  <f:else><f:translate key="tx_genealogy.lineage.duplicateNo" /></f:else>
+                </f:if>
+              </td>
+            </tr>
+          </f:for>
+        </tbody>
+      </table>
+    </f:then>
+    <f:else>
+      <p><f:translate key="tx_genealogy.lineage.noProgenyEntries" /></p>
+    </f:else>
+  </f:if>
+
+  <p>
+    <f:link.action
+      pageUid="{destinationPage}"
+      extensionName="Genealogy"
+      pluginName="TopicIndex"
+      controller="Person"
+      action="show"
+        arguments="{person: person.uid, returnPageUid: backPageUid, returnDisplayMode: backArguments.displayMode, returnTopicUid: backArguments.topicUid, returnSearch: backArguments.search, returnListPage: backArguments.page}"><f:translate key="tx_genealogy.lineage.backToPerson" /></f:link.action>
+  </p>
+
+  <f:if condition="{backPageUid} > 0">
+    <f:then>
+      <f:link.action
+        pageUid="{backPageUid}"
+        extensionName="Genealogy"
+        pluginName="TopicIndex"
+        controller="Person"
+        action="list"
+        arguments="{displayMode: backArguments.displayMode, topicUid: backArguments.topicUid, search: backArguments.search, page: backArguments.page}"><f:translate key="tx_genealogy.lineage.backToList" /></f:link.action>
+    </f:then>
+    <f:else>
+      <f:link.action
+        extensionName="Genealogy"
+        pluginName="TopicIndex"
+        controller="Person"
+        action="list"
+        arguments="{displayMode: backArguments.displayMode, topicUid: backArguments.topicUid, search: backArguments.search, page: backArguments.page}"><f:translate key="tx_genealogy.lineage.backToList" /></f:link.action>
+    </f:else>
+  </f:if>
+</f:section>
+</html>
