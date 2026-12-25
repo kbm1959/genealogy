@@ -54,6 +54,24 @@ settings:
     type: int
     default: 9
 
+  Genealogy.privacyEnabled:
+    label: 'LLL:EXT:genealogy/Configuration/Sets/Genealogy/labels.xlf:setting.privacyEnabled'
+    category: Genealogy.frontendSettings
+    type: int
+    default: 1
+
+  Genealogy.privacyDeathAgo:
+    label: 'LLL:EXT:genealogy/Configuration/Sets/Genealogy/labels.xlf:setting.privacyDeathAgo'
+    category: Genealogy.frontendSettings
+    type: int
+    default: 10
+
+  Genealogy.privacyBirthAgo:
+    label: 'LLL:EXT:genealogy/Configuration/Sets/Genealogy/labels.xlf:setting.privacyBirthAgo'
+    category: Genealogy.frontendSettings
+    type: int
+    default: 110
+
   Genealogy.aliveMaxAge:
     label: 'LLL:EXT:genealogy/Configuration/Sets/Genealogy/labels.xlf:setting.aliveMaxAge'
     category: Genealogy.frontendSettings

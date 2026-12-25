@@ -29,6 +29,57 @@ use TYPO3\CMS\Extbase\Persistence\QueryInterface;
 class PersonRepository extends Repository
 {
 	/**
+	 * Runtime privacy policy resolved by controller for current request.
+	 *
+	 * @var array{enabled:bool,deathAgo:int,birthAgo:int}|null
+	 */
+	private ?array $privacyPolicy = null;
+
+	/**
+	 * Sets runtime privacy policy for all person-table based queries.
+	 *
+	 * @param array<string, mixed>|null $privacyPolicy
+	 */
+	public function setPrivacyPolicy(?array $privacyPolicy): void
+	{
+		if (!is_array($privacyPolicy)) {
+			$this->privacyPolicy = null;
+
+			return;
+		}
+
+		$this->privacyPolicy = [
+			'enabled' => (bool)($privacyPolicy['enabled'] ?? true),
+			'deathAgo' => max(0, (int)($privacyPolicy['deathAgo'] ?? 10)),
+			'birthAgo' => max(0, (int)($privacyPolicy['birthAgo'] ?? 110)),
+		];
+	}
+
+	/**
+	 * Returns whether a person uid is visible with current enable fields and privacy policy.
+	 */
+	public function isUidVisibleByCurrentPolicy(int $uid): bool
+	{
+		if ($uid <= 0) {
+			return false;
+		}
+
+		$queryBuilder = $this->getQueryBuilderForPersonTable();
+		$queryBuilder
+			->select('uid')
+			->from('tx_genealogy_domain_model_person')
+			->where(
+				$queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($uid, ParameterType::INTEGER))
+			);
+
+		$this->applyPrivacyPolicyConstraint($queryBuilder);
+
+		$result = $queryBuilder->executeQuery()->fetchOne();
+
+		return $result !== false;
+	}
+
+	/**
 	 * Returns topic aggregates for list modes used by the frontend migration.
 	 *
 	 * Supported display modes:
@@ -86,6 +137,32 @@ class PersonRepository extends Repository
 	}
 
 	/**
+	 * Returns children while ignoring privacy policy (still respecting enable fields).
+	 *
+	 * @param int $personUid Person uid.
+	 * @return array<int, Person>
+	 */
+	public function findChildrenOfPersonIgnoringPrivacy(int $personUid): array
+	{
+		$queryBuilder = $this->getQueryBuilderForPersonTable();
+		$uids = $queryBuilder
+			->select('uid')
+			->from('tx_genealogy_domain_model_person')
+			->where(
+				$queryBuilder->expr()->or(
+					$this->buildGroupReferenceConstraint($queryBuilder, 'father', $personUid),
+					$this->buildGroupReferenceConstraint($queryBuilder, 'mother', $personUid)
+				)
+			)
+			->orderBy('birth_year', 'ASC')
+			->addOrderBy('uid', 'ASC')
+			->executeQuery()
+			->fetchFirstColumn();
+
+		return $this->findByUidListInOrderIgnoringPrivacy(array_map('intval', $uids));
+	}
+
+	/**
 	 * Returns siblings of the person based on shared mother or father.
 	 *
 	 * @param int $personUid Person uid.
@@ -125,6 +202,48 @@ class PersonRepository extends Repository
 			->fetchFirstColumn();
 
 		return $this->findByUidListInOrder(array_map('intval', $uids));
+	}
+
+	/**
+	 * Returns siblings while ignoring privacy policy (still respecting enable fields).
+	 *
+	 * @param int $personUid Person uid.
+	 * @return array<int, Person>
+	 */
+	public function findSiblingsOfPersonIgnoringPrivacy(int $personUid): array
+	{
+		$parentIds = $this->findParentIds($personUid);
+
+		if ($parentIds['father'] === null && $parentIds['mother'] === null) {
+			return [];
+		}
+
+		$queryBuilder = $this->getQueryBuilderForPersonTable();
+		$constraints = [
+			$queryBuilder->expr()->neq('uid', $queryBuilder->createNamedParameter($personUid, ParameterType::INTEGER)),
+		];
+
+		if ($parentIds['father'] !== null && $parentIds['mother'] !== null) {
+			$constraints[] = $queryBuilder->expr()->and(
+				$this->buildGroupReferenceConstraint($queryBuilder, 'father', (int)$parentIds['father']),
+				$this->buildGroupReferenceConstraint($queryBuilder, 'mother', (int)$parentIds['mother'])
+			);
+		} elseif ($parentIds['father'] !== null) {
+			$constraints[] = $this->buildGroupReferenceConstraint($queryBuilder, 'father', (int)$parentIds['father']);
+		} elseif ($parentIds['mother'] !== null) {
+			$constraints[] = $this->buildGroupReferenceConstraint($queryBuilder, 'mother', (int)$parentIds['mother']);
+		}
+
+		$uids = $queryBuilder
+			->select('uid')
+			->from('tx_genealogy_domain_model_person')
+			->where(...$constraints)
+			->orderBy('birth_year', 'ASC')
+			->addOrderBy('uid', 'ASC')
+			->executeQuery()
+			->fetchFirstColumn();
+
+		return $this->findByUidListInOrderIgnoringPrivacy(array_map('intval', $uids));
 	}
 
 	/**
@@ -240,6 +359,7 @@ class PersonRepository extends Repository
 	{
 		$uids = array_values(array_unique(array_map('intval', $uids)));
 		$uids = array_filter($uids, static fn (int $uid): bool => $uid > 0);
+		$uids = $this->filterUidListByPrivacyPolicy($uids);
 		if ($uids === []) {
 			return [];
 		}
@@ -273,7 +393,7 @@ class PersonRepository extends Repository
 		}
 
 		$queryBuilder = $this->getQueryBuilderForPersonTable();
-		$rows = $queryBuilder
+		$queryBuilder
 			->select('uid', 'label_name', 'birth_year', 'father', 'mother')
 			->from('tx_genealogy_domain_model_person')
 			->where(
@@ -282,9 +402,11 @@ class PersonRepository extends Repository
 					$queryBuilder->createNamedParameter($uids, ArrayParameterType::INTEGER)
 				)
 			)
-			->orderBy('uid', 'ASC')
-			->executeQuery()
-			->fetchAllAssociative();
+			->orderBy('uid', 'ASC');
+
+		$this->applyPrivacyPolicyConstraint($queryBuilder);
+
+		$rows = $queryBuilder->executeQuery()->fetchAllAssociative();
 
 		$result = [];
 		foreach ($rows as $row) {
@@ -383,7 +505,7 @@ class PersonRepository extends Repository
 		}
 
 		$queryBuilder = $this->getQueryBuilderForPersonTable();
-		$rows = $queryBuilder
+		$queryBuilder
 			->select('p.uid')
 			->from('tx_genealogy_domain_model_person', 'p')
 			->where(
@@ -398,9 +520,11 @@ class PersonRepository extends Repository
 			->groupBy('p.uid', 'p.label_name', 'p.birth_year')
 			->orderBy('p.label_name', 'ASC')
 			->addOrderBy('p.birth_year', 'ASC')
-			->addOrderBy('p.uid', 'ASC')
-			->executeQuery()
-			->fetchFirstColumn();
+			->addOrderBy('p.uid', 'ASC');
+
+		$this->applyPrivacyPolicyConstraint($queryBuilder, 'p');
+
+		$rows = $queryBuilder->executeQuery()->fetchFirstColumn();
 
 		return array_values(array_map('intval', $rows));
 	}
@@ -412,6 +536,41 @@ class PersonRepository extends Repository
 	 * @return array<int, Person>
 	 */
 	public function findByUidListInOrder(array $uids): array
+	{
+		$uids = array_values(array_unique(array_map('intval', $uids)));
+		$uids = array_filter($uids, static fn (int $uid): bool => $uid > 0);
+		$uids = $this->filterUidListByPrivacyPolicy($uids);
+		if ($uids === []) {
+			return [];
+		}
+
+		$orderedPositions = [];
+		foreach ($uids as $position => $uid) {
+			$orderedPositions[$uid] = $position;
+		}
+
+		$query = $this->createQuery();
+		$query->getQuerySettings()->setRespectStoragePage(false);
+		$query->matching($query->in('uid', $uids));
+
+		/** @var array<int, Person> $people */
+		$people = iterator_to_array($query->execute(), false);
+		usort(
+			$people,
+			static fn (Person $left, Person $right): int => ($orderedPositions[$left->getUid()] ?? PHP_INT_MAX)
+				<=> ($orderedPositions[$right->getUid()] ?? PHP_INT_MAX)
+		);
+
+		return $people;
+	}
+
+	/**
+	 * Returns person entities preserving uid order while ignoring privacy policy.
+	 *
+	 * @param array<int, int> $uids
+	 * @return array<int, Person>
+	 */
+	public function findByUidListInOrderIgnoringPrivacy(array $uids): array
 	{
 		$uids = array_values(array_unique(array_map('intval', $uids)));
 		$uids = array_filter($uids, static fn (int $uid): bool => $uid > 0);
@@ -454,7 +613,7 @@ class PersonRepository extends Repository
 		}
 
 		$queryBuilder = $this->getQueryBuilderForPersonTable();
-		$rows = $queryBuilder
+		$queryBuilder
 			->select('uid', 'tstamp')
 			->from('tx_genealogy_domain_model_person')
 			->where(
@@ -462,9 +621,11 @@ class PersonRepository extends Repository
 					'uid',
 					$queryBuilder->createNamedParameter($uids, ArrayParameterType::INTEGER)
 				)
-			)
-			->executeQuery()
-			->fetchAllAssociative();
+			);
+
+		$this->applyPrivacyPolicyConstraint($queryBuilder);
+
+		$rows = $queryBuilder->executeQuery()->fetchAllAssociative();
 
 		$result = [];
 		foreach ($rows as $row) {
@@ -496,6 +657,8 @@ class PersonRepository extends Repository
 			);
 		}
 
+		$this->applyPrivacyPolicyConstraint($queryBuilder, 'p');
+
 		$rows = $statement->executeQuery()->fetchAllAssociative();
 
 		return $this->normalizeAggregateRows($rows);
@@ -524,6 +687,8 @@ class PersonRepository extends Repository
 			);
 		}
 
+		$this->applyPrivacyPolicyConstraint($queryBuilder, 'p');
+
 		$rows = $statement->executeQuery()->fetchAllAssociative();
 
 		return $this->normalizeAggregateRows($rows);
@@ -550,6 +715,8 @@ class PersonRepository extends Repository
 				$queryBuilder->expr()->in('p.pid', $queryBuilder->createNamedParameter($storagePageIds, ArrayParameterType::INTEGER))
 			);
 		}
+
+		$this->applyPrivacyPolicyConstraint($queryBuilder, 'p');
 
 		$rows = $statement->executeQuery()->fetchAllAssociative();
 
@@ -578,6 +745,8 @@ class PersonRepository extends Repository
 			);
 		}
 
+		$this->applyPrivacyPolicyConstraint($queryBuilder, 'p');
+
 		$rows = $statement->executeQuery()->fetchAllAssociative();
 
 		return $this->normalizeAggregateRows($rows);
@@ -605,6 +774,8 @@ class PersonRepository extends Repository
 			);
 		}
 
+		$this->applyPrivacyPolicyConstraint($queryBuilder, 'p');
+
 		$rows = $statement->executeQuery()->fetchAllAssociative();
 
 		return $this->normalizeAggregateRows($rows);
@@ -631,6 +802,8 @@ class PersonRepository extends Repository
 				$queryBuilder->expr()->in('p.pid', $queryBuilder->createNamedParameter($storagePageIds, ArrayParameterType::INTEGER))
 			);
 		}
+
+		$this->applyPrivacyPolicyConstraint($queryBuilder, 'p');
 
 		$rows = $statement->executeQuery()->fetchAllAssociative();
 
@@ -865,6 +1038,8 @@ class PersonRepository extends Repository
 			$queryBuilder->where(...$constraints);
 		}
 
+		$this->applyPrivacyPolicyConstraint($queryBuilder, 'p');
+
 		return $queryBuilder;
 	}
 
@@ -909,6 +1084,75 @@ class PersonRepository extends Repository
 		$normalized = array_values(array_filter(array_map('intval', $storagePageIds), static fn (int $pid): bool => $pid > 0));
 
 		return $normalized === [] ? null : $normalized;
+	}
+
+	/**
+	 * Applies configured privacy policy as additional AND constraint.
+	 */
+	private function applyPrivacyPolicyConstraint(QueryBuilder $queryBuilder, string $tableAlias = ''): void
+	{
+		$policy = $this->privacyPolicy;
+		if (!is_array($policy) || !($policy['enabled'] ?? true)) {
+			return;
+		}
+
+		$deathAgo = max(0, (int)($policy['deathAgo'] ?? 10));
+		$birthAgo = max(0, (int)($policy['birthAgo'] ?? 110));
+		$currentYear = (int)date('Y');
+
+		$deathThreshold = $currentYear - $deathAgo;
+		$birthThreshold = $currentYear - $birthAgo;
+
+		$deathYearColumn = $tableAlias !== '' ? $tableAlias . '.death_year' : 'death_year';
+		$birthYearColumn = $tableAlias !== '' ? $tableAlias . '.birth_year' : 'birth_year';
+
+		$privacyConstraint = $queryBuilder->expr()->or(
+			$queryBuilder->expr()->and(
+				$queryBuilder->expr()->gt($deathYearColumn, $queryBuilder->createNamedParameter(0, ParameterType::INTEGER)),
+				$queryBuilder->expr()->lte($deathYearColumn, $queryBuilder->createNamedParameter($deathThreshold, ParameterType::INTEGER))
+			),
+			$queryBuilder->expr()->and(
+				$queryBuilder->expr()->eq($deathYearColumn, $queryBuilder->createNamedParameter(0, ParameterType::INTEGER)),
+				$queryBuilder->expr()->gt($birthYearColumn, $queryBuilder->createNamedParameter(0, ParameterType::INTEGER)),
+				$queryBuilder->expr()->lte($birthYearColumn, $queryBuilder->createNamedParameter($birthThreshold, ParameterType::INTEGER))
+			),
+			$queryBuilder->expr()->and(
+				$queryBuilder->expr()->eq($deathYearColumn, $queryBuilder->createNamedParameter(0, ParameterType::INTEGER)),
+				$queryBuilder->expr()->eq($birthYearColumn, $queryBuilder->createNamedParameter(0, ParameterType::INTEGER))
+			)
+		);
+
+		$queryBuilder->andWhere($privacyConstraint);
+	}
+
+	/**
+	 * Filters a uid list by the configured privacy policy.
+	 *
+	 * @param array<int, int> $uids
+	 * @return array<int, int>
+	 */
+	private function filterUidListByPrivacyPolicy(array $uids): array
+	{
+		if ($uids === []) {
+			return [];
+		}
+
+		$policy = $this->privacyPolicy;
+		if (!is_array($policy) || !($policy['enabled'] ?? true)) {
+			return $uids;
+		}
+
+		$queryBuilder = $this->getQueryBuilderForPersonTable();
+		$queryBuilder
+			->select('uid')
+			->from('tx_genealogy_domain_model_person')
+			->where(
+				$queryBuilder->expr()->in('uid', $queryBuilder->createNamedParameter($uids, ArrayParameterType::INTEGER))
+			);
+
+		$this->applyPrivacyPolicyConstraint($queryBuilder);
+
+		return array_values(array_map('intval', $queryBuilder->executeQuery()->fetchFirstColumn()));
 	}
 
 	/**

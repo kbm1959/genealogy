@@ -37,6 +37,15 @@
             <trans-unit id="setting.pagerMaxPageLinks" resname="setting.pagerMaxPageLinks">
                 <source>Maximum page links in pager</source>
             </trans-unit>
+            <trans-unit id="setting.privacyEnabled" resname="setting.privacyEnabled">
+                <source>Enable privacy policy filtering</source>
+            </trans-unit>
+            <trans-unit id="setting.privacyDeathAgo" resname="setting.privacyDeathAgo">
+                <source>Minimum years since death to show records</source>
+            </trans-unit>
+            <trans-unit id="setting.privacyBirthAgo" resname="setting.privacyBirthAgo">
+                <source>Minimum years since birth when death year is unknown</source>
+            </trans-unit>
             <trans-unit id="setting.aliveMaxAge" resname="setting.aliveMaxAge">
                 <source>Maximum age threshold to consider person alive</source>
             </trans-unit>

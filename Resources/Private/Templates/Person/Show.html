@@ -36,16 +36,16 @@
             </f:if>
           </div>
           <f:if condition="{group.spouse}">
-            <f:render partial="Person/FamilyPersonCard" arguments="{entryPerson: group.spouse, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
+            <f:render partial="Person/FamilyPersonCard" arguments="{entryPerson: group.spouse.person, isVisible: group.spouse.isVisible, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
           </f:if>
         </div>
 
         <f:if condition="{group.children}">
           <div class="gy-family-children">
             <div class="children">Children {group.children -> f:count()}</div>
-            <f:for each="{group.children}" as="child" iteration="childIterator">
+            <f:for each="{group.children}" as="childRow" iteration="childIterator">
               <div class="gy-family-children-{f:if(condition: childIterator.isEven, then: 'even', else: 'odd')}">
-                <f:render partial="Person/FamilyPersonCard" arguments="{entryPerson: child, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
+                <f:render partial="Person/FamilyPersonCard" arguments="{entryPerson: childRow.person, isVisible: childRow.isVisible, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
               </div>
               <div class="clearer"></div>
             </f:for>
@@ -62,13 +62,13 @@
 
         <f:if condition="{father}">
           <div class="gy-family-father">
-            <f:render partial="Person/FamilyPersonCard" arguments="{entryPerson: father, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
+            <f:render partial="Person/FamilyPersonCard" arguments="{entryPerson: father.person, isVisible: father.isVisible, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
           </div>
         </f:if>
 
         <f:if condition="{mother}">
           <div class="gy-family-mother">
-            <f:render partial="Person/FamilyPersonCard" arguments="{entryPerson: mother, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
+            <f:render partial="Person/FamilyPersonCard" arguments="{entryPerson: mother.person, isVisible: mother.isVisible, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
           </div>
         </f:if>
       </div>
@@ -78,7 +78,7 @@
           <div class="siblings">Siblings {siblingsWithSelf -> f:count()}</div>
           <f:for each="{siblingsWithSelf}" as="siblingRow" iteration="siblingIterator">
             <div class="gy-family-siblings-{f:if(condition: siblingIterator.isEven, then: 'even', else: 'odd')}{f:if(condition: siblingRow.isSelf, then: ' gy-self', else: '')}">
-              <f:render partial="Person/FamilyPersonCard" arguments="{entryPerson: siblingRow.person, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
+              <f:render partial="Person/FamilyPersonCard" arguments="{entryPerson: siblingRow.person, isVisible: siblingRow.isVisible, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
             </div>
           </f:for>
         </div>
@@ -90,9 +90,9 @@
     <f:if condition="{furtherRelations}">
       <div class="gy-family-relations">
         <div class="relations">Relations {furtherRelations -> f:count()}</div>
-        <f:for each="{furtherRelations}" as="relation" iteration="relationIterator">
+        <f:for each="{furtherRelations}" as="relationRow" iteration="relationIterator">
           <div class="gy-family-relations-{f:if(condition: relationIterator.isEven, then: 'even', else: 'odd')}">
-            <f:render partial="Person/FamilyPersonCard" arguments="{entryPerson: relation, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
+            <f:render partial="Person/FamilyPersonCard" arguments="{entryPerson: relationRow.person, isVisible: relationRow.isVisible, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
           </div>
         </f:for>
       </div>

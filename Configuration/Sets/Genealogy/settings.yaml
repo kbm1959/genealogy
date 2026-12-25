@@ -6,5 +6,8 @@ Genealogy:
   searchBoxMinItemsToDisplay: 26
   listTopicsPerPage: 50
   pagerMaxPageLinks: 9
+  privacyEnabled: 1
+  privacyDeathAgo: 10
+  privacyBirthAgo: 110
   aliveMaxAge: 100
   lastModifiedDateFormat: 'd.m.Y'

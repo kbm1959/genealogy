@@ -1,32 +1,39 @@
-<f:if condition="{entryPerson.image}">
-  <f:for each="{entryPerson.image}" as="entryImage" iteration="entryImageIterator">
-    <f:if condition="{entryImageIterator.isFirst}">
+<f:if condition="{isVisible}">
+  <f:then>
+    <f:if condition="{entryPerson.image}">
+      <f:for each="{entryPerson.image}" as="entryImage" iteration="entryImageIterator">
+        <f:if condition="{entryImageIterator.isFirst}">
+          <f:link.action
+            pageUid="{destinationPage}"
+            extensionName="Genealogy"
+            pluginName="TopicIndex"
+            controller="Person"
+            action="show"
+            arguments="{person: entryPerson.uid, returnPageUid: backPageUid, returnDisplayMode: backArguments.displayMode, returnTopicUid: backArguments.topicUid, returnSearch: backArguments.search, returnListPage: backArguments.page}"><f:image image="{entryImage}" /></f:link.action>
+        </f:if>
+      </f:for>
+    </f:if>
+
+    <p>
+      {entryPerson.gender}
       <f:link.action
         pageUid="{destinationPage}"
         extensionName="Genealogy"
         pluginName="TopicIndex"
         controller="Person"
         action="show"
-        arguments="{person: entryPerson.uid, returnPageUid: backPageUid, returnDisplayMode: backArguments.displayMode, returnTopicUid: backArguments.topicUid, returnSearch: backArguments.search, returnListPage: backArguments.page}"><f:image image="{entryImage}" /></f:link.action>
-    </f:if>
-  </f:for>
+        arguments="{person: entryPerson.uid, returnPageUid: backPageUid, returnDisplayMode: backArguments.displayMode, returnTopicUid: backArguments.topicUid, returnSearch: backArguments.search, returnListPage: backArguments.page}">{entryPerson.displayName}</f:link.action>
+      <f:if condition="{entryPerson.computedAgeLabel}">
+        <span class="gy-age"> {entryPerson.computedAgeLabel}</span>
+      </f:if><br />
+      <f:if condition="{entryPerson.formattedBirthDate}">{entryPerson.formattedBirthDate}</f:if>
+      <f:if condition="{entryPerson.birthLocationDetails}"> {entryPerson.birthLocationDetails}</f:if>
+      <f:if condition="{entryPerson.formattedDeathDate}"> – {entryPerson.formattedDeathDate}</f:if>
+      <f:if condition="{entryPerson.deathLocationDetails}"> {entryPerson.deathLocationDetails}</f:if>
+      <f:if condition="{entryPerson.lifeLocationDetails}"><br />{entryPerson.lifeLocationDetails}</f:if>
+    </p>
+  </f:then>
+  <f:else>
+    <p class="gy-privacy-clause"><f:translate key="tx_genealogy.privacy.notAuthorized" /></p>
+  </f:else>
 </f:if>
-
-<p>
-  {entryPerson.gender}
-  <f:link.action
-    pageUid="{destinationPage}"
-    extensionName="Genealogy"
-    pluginName="TopicIndex"
-    controller="Person"
-    action="show"
-    arguments="{person: entryPerson.uid, returnPageUid: backPageUid, returnDisplayMode: backArguments.displayMode, returnTopicUid: backArguments.topicUid, returnSearch: backArguments.search, returnListPage: backArguments.page}">{entryPerson.displayName}</f:link.action>
-  <f:if condition="{entryPerson.computedAgeLabel}">
-    <span class="gy-age"> {entryPerson.computedAgeLabel}</span>
-  </f:if><br />
-  <f:if condition="{entryPerson.formattedBirthDate}">{entryPerson.formattedBirthDate}</f:if>
-  <f:if condition="{entryPerson.birthLocationDetails}"> {entryPerson.birthLocationDetails}</f:if>
-  <f:if condition="{entryPerson.formattedDeathDate}"> – {entryPerson.formattedDeathDate}</f:if>
-  <f:if condition="{entryPerson.deathLocationDetails}"> {entryPerson.deathLocationDetails}</f:if>
-  <f:if condition="{entryPerson.lifeLocationDetails}"><br />{entryPerson.lifeLocationDetails}</f:if>
-</p>

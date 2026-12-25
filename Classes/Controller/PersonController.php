@@ -40,7 +40,10 @@ class PersonController extends ActionController
      */
     public function listAction(): ResponseInterface
     {
-        $aliveMaxAge = $this->resolveAliveMaxAge();
+        $privacyPolicy = $this->resolvePrivacyPolicy();
+        $this->personRepository->setPrivacyPolicy($privacyPolicy);
+
+        $aliveMaxAge = (int)$privacyPolicy['aliveMaxAge'];
         $lastModifiedDateFormat = $this->resolveLastModifiedDateFormat();
         $displayMode = $this->resolveDisplayMode();
         $topicUid = $this->resolveIntArgument('topicUid');
@@ -153,7 +156,14 @@ class PersonController extends ActionController
      */
     public function showAction(\KBM\Genealogy\Domain\Model\Person $person): ResponseInterface
     {
-        $aliveMaxAge = $this->resolveAliveMaxAge();
+        $privacyPolicy = $this->resolvePrivacyPolicy();
+        $this->personRepository->setPrivacyPolicy($privacyPolicy);
+
+        if (!$this->personRepository->isUidVisibleByCurrentPolicy((int)$person->getUid())) {
+            return $this->redirect('list');
+        }
+
+        $aliveMaxAge = (int)$privacyPolicy['aliveMaxAge'];
         $lastModifiedDateFormat = $this->resolveLastModifiedDateFormat();
         $this->applyAliveMaxAgeToPeople([$person], $aliveMaxAge);
         $this->applyLastModifiedDateFormatToPeople([$person], $lastModifiedDateFormat);
@@ -178,14 +188,26 @@ class PersonController extends ActionController
         $personUid = (int)$person->getUid();
 
         $spouseIds = $this->personRepository->findSpouseIds($personUid);
-        $spouses = $this->personRepository->findByUidListInOrder($spouseIds);
+        $visibleSpouses = $this->personRepository->findByUidListInOrder($spouseIds);
+        $spouses = $this->personRepository->findByUidListInOrderIgnoringPrivacy($spouseIds);
         $this->applyAliveMaxAgeToPeople($spouses, $aliveMaxAge);
         $this->applyLastModifiedDateFormatToPeople($spouses, $lastModifiedDateFormat);
+        $visibleSpouseUidMap = [];
+        foreach ($visibleSpouses as $visibleSpouse) {
+            $visibleSpouseUidMap[(int)$visibleSpouse->getUid()] = true;
+        }
 
         $childrenBySpouseUid = [];
-        foreach ($this->personRepository->findChildrenOfPerson($personUid) as $child) {
+        $visibleChildren = $this->personRepository->findChildrenOfPerson($personUid);
+        $visibleChildUidMap = [];
+        foreach ($visibleChildren as $visibleChild) {
+            $visibleChildUidMap[(int)$visibleChild->getUid()] = true;
+        }
+
+        foreach ($this->personRepository->findChildrenOfPersonIgnoringPrivacy($personUid) as $child) {
             $this->applyAliveMaxAgeToPeople([$child], $aliveMaxAge);
             $this->applyLastModifiedDateFormatToPeople([$child], $lastModifiedDateFormat);
+            $childUid = (int)$child->getUid();
             $fatherUid = $this->extractRelatedPersonUid($child->getFather());
             $motherUid = $this->extractRelatedPersonUid($child->getMother());
 
@@ -196,10 +218,16 @@ class PersonController extends ActionController
                 $spouseUid = $fatherUid;
             }
 
+            $childRow = [
+                'uid' => $childUid,
+                'person' => $child,
+                'isVisible' => isset($visibleChildUidMap[$childUid]),
+            ];
+
             if ($spouseUid > 0) {
-                $childrenBySpouseUid[$spouseUid][] = $child;
+                $childrenBySpouseUid[$spouseUid][] = $childRow;
             } else {
-                $childrenBySpouseUid[0][] = $child;
+                $childrenBySpouseUid[0][] = $childRow;
             }
         }
 
@@ -207,7 +235,11 @@ class PersonController extends ActionController
         foreach ($spouses as $spouse) {
             $spouseUid = (int)$spouse->getUid();
             $spouseChildrenGroups[] = [
-                'spouse' => $spouse,
+                'spouse' => [
+                    'uid' => $spouseUid,
+                    'person' => $spouse,
+                    'isVisible' => isset($visibleSpouseUidMap[$spouseUid]),
+                ],
                 'children' => $childrenBySpouseUid[$spouseUid] ?? [],
             ];
         }
@@ -227,35 +259,63 @@ class PersonController extends ActionController
         if (($parentIds['mother'] ?? null) !== null) {
             $parentUidList[] = (int)$parentIds['mother'];
         }
-        $parents = $this->personRepository->findByUidListInOrder($parentUidList);
+        $visibleParents = $this->personRepository->findByUidListInOrder($parentUidList);
+        $parents = $this->personRepository->findByUidListInOrderIgnoringPrivacy($parentUidList);
+
+        $visibleParentUidMap = [];
+        foreach ($visibleParents as $visibleParent) {
+            $visibleParentUidMap[(int)$visibleParent->getUid()] = true;
+        }
+
+        $parentsByUid = [];
+        foreach ($parents as $parent) {
+            $parentsByUid[(int)$parent->getUid()] = $parent;
+        }
 
         $father = null;
         $mother = null;
-        foreach ($parents as $parent) {
-            $uid = (int)$parent->getUid();
-            if ($uid === (int)($parentIds['father'] ?? 0)) {
-                $father = $parent;
-            }
-            if ($uid === (int)($parentIds['mother'] ?? 0)) {
-                $mother = $parent;
-            }
+        $fatherUid = (int)($parentIds['father'] ?? 0);
+        if ($fatherUid > 0 && isset($parentsByUid[$fatherUid])) {
+            $father = [
+                'uid' => $fatherUid,
+                'person' => $parentsByUid[$fatherUid],
+                'isVisible' => isset($visibleParentUidMap[$fatherUid]),
+            ];
+        }
+        $motherUid = (int)($parentIds['mother'] ?? 0);
+        if ($motherUid > 0 && isset($parentsByUid[$motherUid])) {
+            $mother = [
+                'uid' => $motherUid,
+                'person' => $parentsByUid[$motherUid],
+                'isVisible' => isset($visibleParentUidMap[$motherUid]),
+            ];
         }
         $this->applyAliveMaxAgeToPeople($parents, $aliveMaxAge);
         $this->applyLastModifiedDateFormatToPeople($parents, $lastModifiedDateFormat);
 
-        $siblings = $this->personRepository->findSiblingsOfPerson($personUid);
+        $visibleSiblings = $this->personRepository->findSiblingsOfPerson($personUid);
+        $siblings = $this->personRepository->findSiblingsOfPersonIgnoringPrivacy($personUid);
         $this->applyAliveMaxAgeToPeople($siblings, $aliveMaxAge);
         $this->applyLastModifiedDateFormatToPeople($siblings, $lastModifiedDateFormat);
+
+        $visibleSiblingUidMap = [];
+        foreach ($visibleSiblings as $visibleSibling) {
+            $visibleSiblingUidMap[(int)$visibleSibling->getUid()] = true;
+        }
         $siblingsWithSelf = [];
         foreach ($siblings as $sibling) {
             $siblingsWithSelf[] = [
                 'person' => $sibling,
                 'isSelf' => false,
+                'isVisible' => isset($visibleSiblingUidMap[(int)$sibling->getUid()]),
+                'uid' => (int)$sibling->getUid(),
             ];
         }
         $siblingsWithSelf[] = [
             'person' => $person,
             'isSelf' => true,
+            'isVisible' => true,
+            'uid' => (int)$person->getUid(),
         ];
         usort(
             $siblingsWithSelf,
@@ -275,9 +335,25 @@ class PersonController extends ActionController
         );
 
         $furtherRelationIds = $this->personRepository->findFurtherRelationIds($personUid);
-        $furtherRelations = $this->personRepository->findByUidListInOrder($furtherRelationIds);
+        $visibleFurtherRelations = $this->personRepository->findByUidListInOrder($furtherRelationIds);
+        $furtherRelations = $this->personRepository->findByUidListInOrderIgnoringPrivacy($furtherRelationIds);
         $this->applyAliveMaxAgeToPeople($furtherRelations, $aliveMaxAge);
         $this->applyLastModifiedDateFormatToPeople($furtherRelations, $lastModifiedDateFormat);
+
+        $visibleFurtherRelationUidMap = [];
+        foreach ($visibleFurtherRelations as $visibleFurtherRelation) {
+            $visibleFurtherRelationUidMap[(int)$visibleFurtherRelation->getUid()] = true;
+        }
+
+        $furtherRelationRows = [];
+        foreach ($furtherRelations as $furtherRelation) {
+            $relationUid = (int)$furtherRelation->getUid();
+            $furtherRelationRows[] = [
+                'uid' => $relationUid,
+                'person' => $furtherRelation,
+                'isVisible' => isset($visibleFurtherRelationUidMap[$relationUid]),
+            ];
+        }
 
         $this->view->assignMultiple([
             'person' => $person,
@@ -287,9 +363,8 @@ class PersonController extends ActionController
             'spouseChildrenGroups' => $spouseChildrenGroups,
             'father' => $father,
             'mother' => $mother,
-            'siblings' => $siblings,
             'siblingsWithSelf' => $siblingsWithSelf,
-            'furtherRelations' => $furtherRelations,
+            'furtherRelations' => $furtherRelationRows,
         ]);
         return $this->htmlResponse();
     }
@@ -302,7 +377,14 @@ class PersonController extends ActionController
      */
     public function progenyAction(\KBM\Genealogy\Domain\Model\Person $person): ResponseInterface
     {
-        $aliveMaxAge = $this->resolveAliveMaxAge();
+        $privacyPolicy = $this->resolvePrivacyPolicy();
+        $this->personRepository->setPrivacyPolicy($privacyPolicy);
+
+        if (!$this->personRepository->isUidVisibleByCurrentPolicy((int)$person->getUid())) {
+            return $this->redirect('list');
+        }
+
+        $aliveMaxAge = (int)$privacyPolicy['aliveMaxAge'];
         $lastModifiedDateFormat = $this->resolveLastModifiedDateFormat();
         $this->applyAliveMaxAgeToPeople([$person], $aliveMaxAge);
         $this->applyLastModifiedDateFormatToPeople([$person], $lastModifiedDateFormat);
@@ -348,7 +430,14 @@ class PersonController extends ActionController
      */
     public function ancestorsAction(\KBM\Genealogy\Domain\Model\Person $person): ResponseInterface
     {
-        $aliveMaxAge = $this->resolveAliveMaxAge();
+        $privacyPolicy = $this->resolvePrivacyPolicy();
+        $this->personRepository->setPrivacyPolicy($privacyPolicy);
+
+        if (!$this->personRepository->isUidVisibleByCurrentPolicy((int)$person->getUid())) {
+            return $this->redirect('list');
+        }
+
+        $aliveMaxAge = (int)$privacyPolicy['aliveMaxAge'];
         $lastModifiedDateFormat = $this->resolveLastModifiedDateFormat();
         $this->applyAliveMaxAgeToPeople([$person], $aliveMaxAge);
         $this->applyLastModifiedDateFormatToPeople([$person], $lastModifiedDateFormat);
@@ -627,6 +716,25 @@ class PersonController extends ActionController
     }
 
     /**
+     * Resolves effective privacy policy from extension settings.
+     *
+     * @return array{enabled:bool,deathAgo:int,birthAgo:int,aliveMaxAge:int}
+     */
+    private function resolvePrivacyPolicy(): array
+    {
+        $enabledRaw = $this->resolveSettingValue('privacyEnabled', $this->resolveSettingValue('privacy', 1));
+        $deathAgoRaw = $this->resolveSettingValue('privacyDeathAgo', 10);
+        $birthAgoRaw = $this->resolveSettingValue('privacyBirthAgo', 110);
+
+        return [
+            'enabled' => (int)$enabledRaw !== 0,
+            'deathAgo' => max(0, (int)$deathAgoRaw),
+            'birthAgo' => max(0, (int)$birthAgoRaw),
+            'aliveMaxAge' => $this->resolveAliveMaxAge(),
+        ];
+    }
+
+    /**
      * Resolves date format for displaying last modified values.
      */
     private function resolveLastModifiedDateFormat(): string
@@ -729,10 +837,15 @@ class PersonController extends ActionController
         foreach ($rowsWithoutRoot as $row) {
             $uid = (int)($row['uid'] ?? 0);
             if (!isset($peopleByUid[$uid])) {
+                $row['person'] = null;
+                $row['isVisible'] = false;
+                $result[] = $row;
+
                 continue;
             }
 
             $row['person'] = $peopleByUid[$uid];
+            $row['isVisible'] = true;
             $result[] = $row;
         }
 

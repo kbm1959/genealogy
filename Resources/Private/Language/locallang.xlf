@@ -811,6 +811,9 @@
 			<trans-unit id="tx_genealogy.lineage.ancestors" resname="tx_genealogy.lineage.ancestors">
 				<source>Ancestors</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy.privacy.notAuthorized" resname="tx_genealogy.privacy.notAuthorized">
+				<source>You are not authorized to view this data!</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

@@ -47,13 +47,14 @@
       pluginName="TopicIndex"
       controller="Person"
       action="progeny"
-      arguments="{person: person.uid, returnPageUid: backPageUid, returnDisplayMode: backArguments.displayMode, returnTopicUid: backArguments.topicUid, returnSearch: backArguments.search, returnListPage: backArguments.page}"><f:translate key="tx_genealogy.lineage.progeny" /></f:link.action>
+      arguments="{person: person.uid, returnPageUid: backPageUid, returnDisplayMode: backArguments.displayMode, returnTopicUid: backArguments.topicUid, returnSearch: backArguments.search, returnListPage: backArguments.page}"><f:translate key="tx_genealogy.lineage.progeny" default="Progeny" /></f:link.action>
+    |
     <f:link.action
       pageUid="{destinationPage}"
       extensionName="Genealogy"
       pluginName="TopicIndex"
       controller="Person"
       action="ancestors"
-      arguments="{person: person.uid, returnPageUid: backPageUid, returnDisplayMode: backArguments.displayMode, returnTopicUid: backArguments.topicUid, returnSearch: backArguments.search, returnListPage: backArguments.page}"><f:translate key="tx_genealogy.lineage.ancestors" /></f:link.action>
+      arguments="{person: person.uid, returnPageUid: backPageUid, returnDisplayMode: backArguments.displayMode, returnTopicUid: backArguments.topicUid, returnSearch: backArguments.search, returnListPage: backArguments.page}"><f:translate key="tx_genealogy.lineage.ancestors" default="Ancestors" /></f:link.action>
   </p>
 </div>

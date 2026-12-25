@@ -28,23 +28,30 @@
               <td>{row.ancestorNumber}</td>
               <td>{row.kekule}</td>
               <td>
-                <f:if condition="{row.person.gender}">
-                  <span class="gy-gender" title="{row.person.uid}">{row.person.gender -> f:format.case(mode: 'lower')}</span>
+                <f:if condition="{row.isVisible}">
+                  <f:then>
+                    <f:if condition="{row.person.gender}">
+                      <span class="gy-gender" title="{row.person.uid}">{row.person.gender -> f:format.case(mode: 'lower')}</span>
+                    </f:if>
+                    <f:link.action
+                      pageUid="{destinationPage}"
+                      extensionName="Genealogy"
+                      pluginName="TopicIndex"
+                      controller="Person"
+                      action="show"
+                      arguments="{person: row.person.uid, returnPageUid: backPageUid, returnDisplayMode: backArguments.displayMode, returnTopicUid: backArguments.topicUid, returnSearch: backArguments.search, returnListPage: backArguments.page}">
+                      {row.person.displayName}
+                      <f:if condition="{row.person.computedAgeLabel}">
+                        <span class="gy-age"> {row.person.computedAgeLabel}</span>
+                      </f:if>
+                    </f:link.action>
+                  </f:then>
+                  <f:else>
+                    <span class="gy-privacy-clause"><f:translate key="tx_genealogy.privacy.notAuthorized" /></span>
+                  </f:else>
                 </f:if>
-                <f:link.action
-                  pageUid="{destinationPage}"
-                  extensionName="Genealogy"
-                  pluginName="TopicIndex"
-                  controller="Person"
-                  action="show"
-                  arguments="{person: row.person.uid, returnPageUid: backPageUid, returnDisplayMode: backArguments.displayMode, returnTopicUid: backArguments.topicUid, returnSearch: backArguments.search, returnListPage: backArguments.page}">
-                  {row.person.displayName}
-                  <f:if condition="{row.person.computedAgeLabel}">
-                    <span class="gy-age"> {row.person.computedAgeLabel}</span>
-                  </f:if>
-                </f:link.action>
               </td>
-              <td>{row.person.birthYear}</td>
+              <td><f:if condition="{row.isVisible}"><f:then>{row.person.birthYear}</f:then></f:if></td>
               <td>
                 <f:if condition="{row.isDuplicate}">
                   <f:then><f:translate key="tx_genealogy.lineage.duplicateYes" /></f:then>
