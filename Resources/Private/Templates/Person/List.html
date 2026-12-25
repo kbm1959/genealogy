@@ -1,132 +1,48 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:layout name="Default" />
+
 <f:section name="content">
-    <f:if condition="{selectedTopic}">
-        <f:then>
-            <h2>{selectedTopic.topicLabel} [{selectedTopic.personCount}]</h2>
-        </f:then>
-        <f:else>
-            <h2>Person List</h2>
-        </f:else>
-    </f:if>
+	<h2>
+		<f:if condition="{selectedTopic}">
+			<f:then>{selectedTopic.topicLabel} <span class="gy-count">{selectedTopic.personCount}</span></f:then>
+			<f:else><f:translate key="tx_genealogy.list.people" /></f:else>
+		</f:if>
+	</h2>
 
-    <f:flashMessages />
+	<f:if condition="{people}">
+		<f:then>
+			<ul class="gy-people">
+				<f:for each="{people}" as="person">
+					<li>
+						<f:render partial="Person/Name" arguments="{person: person, title: 'uid: {person.uid}
+{f:translate(key: \'tx_genealogy.person.lastModified\')}: {person.lastModifiedDateLabel}', destinationPage: destinationPage, backPageUid: listPageUid, backArguments: {displayMode: displayMode, topicUid: topicUid, search: search, page: pager.currentPage}}" />
+						<ul class="gy-events">
+							<li class="gy-event gy-icon gy-icon--birth"><span>
+								<span class="gy-hidden"><f:translate key="tx_genealogy.lineage.birth" /></span>
+								<f:if condition="{person.formattedBirthDate}"><f:then>{person.formattedBirthDate}</f:then><f:else><span class="gy-unknown"><f:translate key="tx_genealogy_domain_model.unknown" /></span></f:else></f:if>
+								{person.birthCity}
+							</span></li>
+							<f:if condition="!{person.probablyAlive} || {person.deathCity}">
+								<li class="gy-event gy-icon gy-icon--death"><span>
+									<span class="gy-hidden"><f:translate key="tx_genealogy.lineage.death" /></span>
+									<f:if condition="{person.formattedDeathDate}"><f:then>{person.formattedDeathDate}</f:then><f:else><span class="gy-unknown"><f:translate key="tx_genealogy_domain_model.unknown" /></span></f:else></f:if>
+									{person.deathCity}
+								</span></li>
+							</f:if>
+							<f:if condition="{person.lifeCity}">
+								<li class="gy-event gy-icon gy-icon--place"><span><span class="gy-hidden"><f:translate key="tx_genealogy.lineage.livingPlace" /></span> {person.lifeCity}</span></li>
+							</f:if>
+						</ul>
+					</li>
+				</f:for>
+			</ul>
+		</f:then>
+		<f:else><p class="gy-empty"><f:translate key="tx_genealogy.list.noPeople" /></p></f:else>
+	</f:if>
 
-    <f:if condition="{people}">
-        <f:then>
-            <table class="tx_genealogy">
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>Birth</th>
-                        <th>Death</th>
-                        <th>Living location</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <f:for each="{people}" as="person">
-                        <tr>
-                            <td>
-                                <f:if condition="{destinationPage} > 0">
-                                    <f:then>
-                                        <f:link.action
-                                            pageUid="{destinationPage}"
-                                            extensionName="Genealogy"
-                                            pluginName="TopicIndex"
-                                            controller="Person"
-                                            action="show"
-                                            title="uid: {person.uid}
-{f:translate(key: 'tx_genealogy.person.lastModified')}: {person.lastModifiedDateLabel}"
-                                            arguments="{person: person, returnPageUid: listPageUid, returnDisplayMode: displayMode, returnTopicUid: topicUid, returnSearch: search, returnListPage: pager.currentPage}">
-                                            {person.displayName}
-                                            <f:if condition="{person.computedAgeLabel}">
-                                                <span class="gy-age"> {person.computedAgeLabel}</span>
-                                            </f:if>
-                                        </f:link.action>
-                                    </f:then>
-                                    <f:else>
-                                        <span title="uid: {person.uid}
-{f:translate(key: 'tx_genealogy.person.lastModified')}: {person.lastModifiedDateLabel}">
-                                            {person.displayName}
-                                            <f:if condition="{person.computedAgeLabel}">
-                                                <span class="gy-age"> {person.computedAgeLabel}</span>
-                                            </f:if>
-                                        </span>
-                                    </f:else>
-                                </f:if>
-                            </td>
-                            <td>
-                                <f:if condition="{person.formattedBirthDate}">
-                                    <f:then>
-                                        {person.formattedBirthDate}
-                                    </f:then>
-                                    <f:else><f:translate key="tx_genealogy_domain_model.unknown" /></f:else>
-                                </f:if>
-                                <f:if condition="{person.birthLocationLabel}">
-                                    <br />{person.birthLocationLabel}
-                                </f:if>
-                            </td>
-                            <td>
-                                <f:if condition="{person.formattedDeathDate}">
-                                    <f:then>
-                                        {person.formattedDeathDate}
-                                    </f:then>
-                                    <f:else><f:translate key="tx_genealogy_domain_model.unknown" /></f:else>
-                                </f:if>
-                                <f:if condition="{person.deathLocationLabel}">
-                                    <br />{person.deathLocationLabel}
-                                </f:if>
-                            </td>
-                            <td>{person.lifeLocationLabel}</td>
-                        </tr>
-                    </f:for>
-                </tbody>
-            </table>
+	<p class="gy-total"><f:translate key="tx_genealogy.list.summary.totalItems" />: {totalCount}</p>
 
-        </f:then>
-        <f:else>
-            <p>No persons found.</p>
-        </f:else>
-    </f:if>
-
-    <p><f:translate key="tx_genealogy.list.summary.totalItems" />: {totalCount}</p>
-
-    <f:if condition="{showPager}">
-        <div class="tx-genealogy-pager-placeholder">
-            <f:if condition="{pager.hasPrevious}">
-                <span>
-                    <f:link.action action="list" arguments="{displayMode: displayMode, topicUid: topicUid, search: search, page: pager.previousPage}">&lt;&lt;</f:link.action>
-                </span>
-            </f:if>
-            <f:for each="{pager.pageLinks}" as="pageNumber">
-                <span>
-                    <f:if condition="{pageNumber} == {pager.currentPage}">
-                        <f:then>{pageNumber}</f:then>
-                        <f:else>
-                            <f:link.action action="list" arguments="{displayMode: displayMode, topicUid: topicUid, search: search, page: pageNumber}">{pageNumber}</f:link.action>
-                        </f:else>
-                    </f:if>
-                </span>
-            </f:for>
-            <f:if condition="{pager.hasNext}">
-                <span>
-                    <f:link.action action="list" arguments="{displayMode: displayMode, topicUid: topicUid, search: search, page: pager.nextPage}">&gt;&gt;</f:link.action>
-                </span>
-            </f:if>
-        </div>
-    </f:if>
-
-    <div class="tx-genealogy-search">
-        <f:if condition="{showSearchBox}">
-            <f:form action="list" method="post">
-                <f:form.hidden name="displayMode" value="{displayMode}" />
-                <f:form.hidden name="topicUid" value="{topicUid}" />
-                <f:form.textfield name="search" value="{search}" placeholder="Search people" />
-                <f:form.submit value="Search" />
-            </f:form>
-            <p><f:translate key="tx_genealogy.search.wildcardHelp" /></p>
-        </f:if>
-    </div>
-
+	<f:render partial="Pager" arguments="{showPager: showPager, pager: pager, displayMode: displayMode, topicUid: topicUid, search: search}" />
+	<f:render partial="SearchBox" arguments="{showSearchBox: showSearchBox, displayMode: displayMode, topicUid: topicUid, search: search, label: '{f:translate(key: \'tx_genealogy.search.people\')}', placeholder: '{f:translate(key: \'tx_genealogy.search.people.placeholder\')}'}" />
 </f:section>
 </html>

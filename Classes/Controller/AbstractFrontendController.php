@@ -1,0 +1,181 @@
+<?php
+
+declare(strict_types=1);
+
+namespace KBM\Genealogy\Controller;
+
+use KBM\Genealogy\Domain\Repository\PersonRepository;
+use KBM\Genealogy\Service\ListAggregationService;
+use Psr\Http\Message\ResponseInterface;
+use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
+
+/**
+ * This file is part of the "Genealogical Table" Extension for TYPO3 CMS.
+ *
+ * For the full copyright and license information, please read the
+ * LICENSE.txt file that was distributed with this source code.
+ *
+ * (c) 2023 Karl Molter <kontakt@karl-molter.de>
+ */
+
+/**
+ * Settings, request arguments and paging shared by all frontend controllers
+ */
+abstract class AbstractFrontendController extends ActionController
+{
+    public function __construct(
+        protected readonly PersonRepository $personRepository,
+        protected readonly ListAggregationService $listAggregationService
+    ) {
+    }
+
+    /**
+     * Resolves a setting from common key variants.
+     */
+    protected function resolveSettingValue(string $key, mixed $default = null): mixed
+    {
+        if (array_key_exists($key, $this->settings)) {
+            return $this->settings[$key];
+        }
+
+        $dotKey = 'settings.' . $key;
+        if (array_key_exists($dotKey, $this->settings)) {
+            return $this->settings[$dotKey];
+        }
+
+        if (isset($this->settings['settings']) && is_array($this->settings['settings']) && array_key_exists($key, $this->settings['settings'])) {
+            return $this->settings['settings'][$key];
+        }
+
+        return $default;
+    }
+
+    /**
+     * Resolves an integer setting that must not be lower than a minimum.
+     */
+    protected function resolveIntSetting(string $key, int $default, int $minimum = 0): int
+    {
+        return max($minimum, (int)$this->resolveSettingValue($key, $default));
+    }
+
+    /**
+     * Resolves integer request arguments.
+     */
+    protected function resolveIntArgument(string $name, int $default = 0): int
+    {
+        return $this->request->hasArgument($name) ? (int)$this->request->getArgument($name) : $default;
+    }
+
+    /**
+     * Resolves string request arguments.
+     */
+    protected function resolveStringArgument(string $name): string
+    {
+        return $this->request->hasArgument($name) ? trim((string)$this->request->getArgument($name)) : '';
+    }
+
+    /**
+     * Falls back to the surname mode if a display mode is not supported.
+     */
+    protected function normalizeDisplayMode(string $displayMode): string
+    {
+        return $this->listAggregationService->isSupportedMode($displayMode) ? $displayMode : 'surnames';
+    }
+
+    /**
+     * Resolves storage page ids from FlexForm settings.
+     *
+     * @return list<int>|null
+     */
+    protected function resolveStoragePageIds(): ?array
+    {
+        $storagePid = $this->resolveSettingValue('storagePid') ?? '';
+        $values = is_array($storagePid) ? $storagePid : explode(',', (string)$storagePid);
+
+        $pageIds = array_filter(array_map($this->extractRecordUid(...), $values));
+
+        return $pageIds === [] ? null : array_values(array_unique($pageIds));
+    }
+
+    /**
+     * Extracts the uid from FlexForm values like "12" or "pages_12". Invalid values result in 0.
+     */
+    protected function extractRecordUid(mixed $value): int
+    {
+        $value = trim((string)$value);
+        if (str_contains($value, '_')) {
+            [, $value] = explode('_', $value, 2);
+        }
+
+        return max(0, (int)$value);
+    }
+
+    /**
+     * Resolves the page for links to people, which is the current page unless another page is configured.
+     */
+    protected function resolveDestinationPage(): int
+    {
+        $destinationPage = $this->resolveIntSetting('destinationPage', 0);
+
+        return $destinationPage > 0 ? $destinationPage : $this->resolveCurrentPageUid();
+    }
+
+    /**
+     * Resolves current frontend page uid.
+     */
+    protected function resolveCurrentPageUid(): int
+    {
+        return (int)$this->request->getAttribute('frontend.page.information')?->getId();
+    }
+
+    /**
+     * Builds pager metadata including centered numeric page links for the requested page.
+     *
+     * @return array{
+     *   currentPage:int,
+     *   totalPages:int,
+     *   hasPrevious:bool,
+     *   hasNext:bool,
+     *   previousPage:int,
+     *   nextPage:int,
+     *   pageLinks:list<int>
+     * }
+     */
+    protected function buildPager(int $totalCount, int $itemsPerPage): array
+    {
+        $totalPages = max(1, (int)ceil($totalCount / $itemsPerPage));
+        $currentPage = min(max(1, $this->resolveIntArgument('page', 1)), $totalPages);
+
+        $maxPageLinks = $this->resolveIntSetting('pagerMaxPageLinks', 9, 1);
+        $lastWindowStart = max(1, $totalPages - $maxPageLinks + 1);
+        $windowStart = min(max(1, $currentPage - intdiv($maxPageLinks, 2)), $lastWindowStart);
+        $windowEnd = min($totalPages, $windowStart + $maxPageLinks - 1);
+
+        return [
+            'currentPage' => $currentPage,
+            'totalPages' => $totalPages,
+            'hasPrevious' => $currentPage > 1,
+            'hasNext' => $currentPage < $totalPages,
+            'previousPage' => max(1, $currentPage - 1),
+            'nextPage' => min($totalPages, $currentPage + 1),
+            'pageLinks' => range($windowStart, $windowEnd),
+        ];
+    }
+
+    /**
+     * Redirects to an action of the PersonController.
+     *
+     * @param array<string, mixed> $arguments
+     */
+    protected function redirectToPersonAction(string $action, array $arguments, int $destinationPage): ResponseInterface
+    {
+        $this->uriBuilder->reset();
+        if ($destinationPage > 0) {
+            $this->uriBuilder->setTargetPageUid($destinationPage);
+        }
+
+        return $this->redirectToUri(
+            $this->uriBuilder->uriFor($action, $arguments, 'Person', 'Genealogy', 'TopicIndex')
+        );
+    }
+}

@@ -2,121 +2,74 @@
 <f:layout name="Default" />
 
 <f:section name="content">
-  <f:flashMessages />
+	<f:render partial="Person/MainPerson" arguments="{person: person, view: 'show', destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
 
-  <div class="gy-listfamily">
-    <div class="gy-family-main">
-      <f:render partial="Person/FamilyMainPerson" arguments="{person: person, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
-    </div>
+	<f:if condition="{person.media}">
+		<section>
+			<h3 class="gy-bar"><f:translate key="tx_genealogy_domain_model_person.media" /></h3>
+			<f:for each="{person.media}" as="mediaItem">
+				<f:render partial="Person/Media" arguments="{file: mediaItem.originalResource}" />
+			</f:for>
+		</section>
+	</f:if>
 
-    <div class="clearer"></div>
+	<f:for each="{spouseChildrenGroups}" as="group" iteration="iterator">
+		<div{f:if(condition: group.spouse, then: ' class="gy-family-row"') -> f:format.raw()}>
+			<f:if condition="{group.spouse}">
+				<section>
+					<h3 class="gy-bar">
+						<f:translate key="tx_genealogy.family.{f:if(condition: group.isMarried, then: 'spouse', else: 'partner')}" />
+						<f:if condition="{iterator.total} > 1">{iterator.cycle}</f:if>
+					</h3>
+					<ul class="gy-cards">
+						<f:render partial="Person/FamilyPersonCard" arguments="{relative: group.spouse, marriage: group.marriage, marriageName: group.marriageName, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
+					</ul>
+				</section>
+			</f:if>
+			<f:if condition="{group.children}">
+				<section>
+					<h3 class="gy-bar"><f:translate key="tx_genealogy.family.children" /> <span class="gy-count">{group.children -> f:count()}</span></h3>
+					<ul class="gy-cards">
+						<f:for each="{group.children}" as="child">
+							<f:render partial="Person/FamilyPersonCard" arguments="{relative: child, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
+						</f:for>
+					</ul>
+				</section>
+			</f:if>
+		</div>
+	</f:for>
 
-    <f:if condition="{person.media}">
-      <div class="gy-video">
-        <f:for each="{person.media}" as="mediaItem">
-          <f:media file="{mediaItem.originalResource}" />
-        </f:for>
-      </div>
-    </f:if>
+	<f:if condition="{father} || {mother}">
+		<div class="gy-family-row">
+			<section>
+				<h3 class="gy-bar"><f:translate key="tx_genealogy.family.parents" /></h3>
+				<ul class="gy-cards">
+					<f:if condition="{father}"><f:render partial="Person/FamilyPersonCard" arguments="{relative: father, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" /></f:if>
+					<f:if condition="{mother}"><f:render partial="Person/FamilyPersonCard" arguments="{relative: mother, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" /></f:if>
+				</ul>
+			</section>
+			<section>
+				<h3 class="gy-bar"><f:translate key="tx_genealogy.family.siblings" /> <span class="gy-count">{siblingsWithSelf -> f:count()}</span></h3>
+				<ul class="gy-cards">
+					<f:for each="{siblingsWithSelf}" as="sibling">
+						<f:render partial="Person/FamilyPersonCard" arguments="{relative: sibling, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
+					</f:for>
+				</ul>
+			</section>
+		</div>
+	</f:if>
 
-    <div class="clearer"></div>
+	<f:if condition="{furtherRelations}">
+		<section>
+			<h3 class="gy-bar"><f:translate key="tx_genealogy.family.relations" /> <span class="gy-count">{furtherRelations -> f:count()}</span></h3>
+			<ul class="gy-cards">
+				<f:for each="{furtherRelations}" as="relation">
+					<f:render partial="Person/FamilyPersonCard" arguments="{relative: relation, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
+				</f:for>
+			</ul>
+		</section>
+	</f:if>
 
-    <div class="gy-family-spouse-children">
-      <f:for each="{spouseChildrenGroups}" as="group" iteration="spouseIterator">
-        <div class="gy-family-spouse">
-          <div class="spouses">
-            <f:if condition="{group.spouse}">
-              <f:then>
-                <f:if condition="{spouseIterator.total} > 1">
-                  <f:then>Spouse {spouseIterator.cycle}</f:then>
-                  <f:else>Spouse</f:else>
-                </f:if>
-              </f:then>
-              <f:else>Children</f:else>
-            </f:if>
-          </div>
-          <f:if condition="{group.spouse}">
-            <f:render partial="Person/FamilyPersonCard" arguments="{entryPerson: group.spouse.person, isVisible: group.spouse.isVisible, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
-          </f:if>
-        </div>
-
-        <f:if condition="{group.children}">
-          <div class="gy-family-children">
-            <div class="children">Children {group.children -> f:count()}</div>
-            <f:for each="{group.children}" as="childRow" iteration="childIterator">
-              <div class="gy-family-children-{f:if(condition: childIterator.isEven, then: 'even', else: 'odd')}">
-                <f:render partial="Person/FamilyPersonCard" arguments="{entryPerson: childRow.person, isVisible: childRow.isVisible, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
-              </div>
-              <div class="clearer"></div>
-            </f:for>
-          </div>
-        </f:if>
-      </f:for>
-    </div>
-
-    <div class="clearer"></div>
-
-    <div class="gy-family-parents-siblings">
-      <div class="gy-family-parents">
-        <div class="parents">Parents</div>
-
-        <f:if condition="{father}">
-          <div class="gy-family-father">
-            <f:render partial="Person/FamilyPersonCard" arguments="{entryPerson: father.person, isVisible: father.isVisible, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
-          </div>
-        </f:if>
-
-        <f:if condition="{mother}">
-          <div class="gy-family-mother">
-            <f:render partial="Person/FamilyPersonCard" arguments="{entryPerson: mother.person, isVisible: mother.isVisible, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
-          </div>
-        </f:if>
-      </div>
-
-      <f:if condition="{siblingsWithSelf}">
-        <div class="gy-family-siblings">
-          <div class="siblings">Siblings {siblingsWithSelf -> f:count()}</div>
-          <f:for each="{siblingsWithSelf}" as="siblingRow" iteration="siblingIterator">
-            <div class="gy-family-siblings-{f:if(condition: siblingIterator.isEven, then: 'even', else: 'odd')}{f:if(condition: siblingRow.isSelf, then: ' gy-self', else: '')}">
-              <f:render partial="Person/FamilyPersonCard" arguments="{entryPerson: siblingRow.person, isVisible: siblingRow.isVisible, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
-            </div>
-          </f:for>
-        </div>
-      </f:if>
-    </div>
-
-    <div class="clearer"></div>
-
-    <f:if condition="{furtherRelations}">
-      <div class="gy-family-relations">
-        <div class="relations">Relations {furtherRelations -> f:count()}</div>
-        <f:for each="{furtherRelations}" as="relationRow" iteration="relationIterator">
-          <div class="gy-family-relations-{f:if(condition: relationIterator.isEven, then: 'even', else: 'odd')}">
-            <f:render partial="Person/FamilyPersonCard" arguments="{entryPerson: relationRow.person, isVisible: relationRow.isVisible, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
-          </div>
-        </f:for>
-      </div>
-    </f:if>
-  </div>
-
-  <f:if condition="{backPageUid} > 0">
-    <f:then>
-      <f:link.action
-        pageUid="{backPageUid}"
-        extensionName="Genealogy"
-        pluginName="TopicIndex"
-        controller="Person"
-        action="list"
-        arguments="{displayMode: backArguments.displayMode, topicUid: backArguments.topicUid, search: backArguments.search, page: backArguments.page}">Back to list</f:link.action>
-    </f:then>
-    <f:else>
-      <f:link.action
-        extensionName="Genealogy"
-        pluginName="TopicIndex"
-        controller="Person"
-        action="list"
-        arguments="{displayMode: backArguments.displayMode, topicUid: backArguments.topicUid, search: backArguments.search, page: backArguments.page}">Back to list</f:link.action>
-    </f:else>
-  </f:if>
+	<f:render partial="BackLinks" arguments="{destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
 </f:section>
 </html>

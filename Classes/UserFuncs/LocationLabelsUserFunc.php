@@ -6,86 +6,67 @@ namespace KBM\Genealogy\UserFuncs;
 
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\SingletonInterface;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
-class LocationLabelsUserFunc
+/**
+ * Builds the backend label of a location: "54290 Trier (DEU, RP)"
+ *
+ * TYPO3 calls the function once per listed location. As singleton it reads each country and region only once.
+ */
+class LocationLabelsUserFunc implements SingletonInterface
 {
+    /**
+     * @var array<string, array<int, string>> Codes by table and uid
+     */
+    private array $codes = [];
+
     public function getLocationLabels(array &$params): void
     {
         $row = $params['row'];
 
-        $city = (string)($row['city'] ?? '');
-        $zip  = (string)($row['zip'] ?? '');
+        // An unknown zip code is stored as 0
+        $zip = (int)($row['zip'] ?? 0);
+        $name = array_filter(
+            [$zip > 0 ? (string)$zip : '', (string)($row['city'] ?? '')],
+            static fn (string $part): bool => $part !== ''
+        );
+        $area = array_filter(
+            [
+                $this->getCode('static_countries', 'cn_iso_3', $this->resolveUid($row['country'] ?? null)),
+                $this->getCode('static_country_zones', 'zn_code', $this->resolveUid($row['region'] ?? null)),
+            ],
+            static fn (string $part): bool => $part !== ''
+        );
 
-        // Robust handling for list/edit value shapes
-        $countryUid = $this->resolveUid($row['country'] ?? null);
-        $regionUid  = $this->resolveUid($row['region'] ?? null);
-
-        $countryName = '';
-        $regionCode  = '';
-
-        $connectionPool = GeneralUtility::makeInstance(ConnectionPool::class);
-
-        if ($countryUid > 0) {
-            $qbCountry = $connectionPool->getQueryBuilderForTable('static_countries');
-            $countryRow = $qbCountry
-                ->select('cn_iso_3')
-                ->from('static_countries')
-                ->where(
-                    $qbCountry->expr()->eq(
-                        'uid',
-                        $qbCountry->createNamedParameter($countryUid, Connection::PARAM_INT)
-                    )
-                )
-                ->executeQuery()
-                ->fetchAssociative();
-
-            if ($countryRow) {
-                $countryName = (string)($countryRow['cn_iso_3'] ?? '');
-            }
-        }
-
-        if ($regionUid > 0) {
-            $qbRegion = $connectionPool->getQueryBuilderForTable('static_country_zones');
-            $regionRow = $qbRegion
-                ->select('zn_code')
-                ->from('static_country_zones')
-                ->where(
-                    $qbRegion->expr()->eq(
-                        'uid',
-                        $qbRegion->createNamedParameter($regionUid, Connection::PARAM_INT)
-                    )
-                )
-                ->executeQuery()
-                ->fetchAssociative();
-
-            if ($regionRow) {
-                $regionCode = (string)($regionRow['zn_code'] ?? '');
-            }
-        }
-
-        $parts = [];
-        if ($zip !== '') {
-            $parts[] = $zip;
-        }
-        if ($city !== '') {
-            $parts[] = $city;
-        }
-
-        $suffix = [];
-        if ($countryName !== '') {
-            $suffix[] = $countryName;
-        }
-        if ($regionCode !== '') {
-            $suffix[] = $regionCode;
-        }
-
-        $label = implode(' ', $parts);
-        if (!empty($suffix)) {
-            $label .= ' (' . implode(', ', $suffix) . ')';
+        $label = implode(' ', $name);
+        if ($area !== []) {
+            $label .= ' (' . implode(', ', $area) . ')';
         }
 
         $params['title'] = trim($label);
+    }
+
+    /**
+     * Reads the code of a country or region. The result is empty if there is no such record.
+     */
+    private function getCode(string $table, string $codeField, int $uid): string
+    {
+        if ($uid <= 0) {
+            return '';
+        }
+
+        if (!isset($this->codes[$table][$uid])) {
+            $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)->getQueryBuilderForTable($table);
+            $this->codes[$table][$uid] = (string)$queryBuilder
+                ->select($codeField)
+                ->from($table)
+                ->where($queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($uid, Connection::PARAM_INT)))
+                ->executeQuery()
+                ->fetchOne();
+        }
+
+        return $this->codes[$table][$uid];
     }
 
     /**
@@ -136,6 +117,4 @@ class LocationLabelsUserFunc
 
         return 0;
     }
-
-    // ...existing code...
 }

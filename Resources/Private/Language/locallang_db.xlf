@@ -856,7 +856,7 @@
 				<source>Images</source>
 			</trans-unit>
 			<trans-unit id="person.tabs.images.description" resname="person.tabs.images.description">
-				<source>Register up to 15 image files related to the person (visible in the frontend)</source>
+				<source>Register up to 25 image files related to the person (visible in the frontend)</source>
 			</trans-unit>
 			<trans-unit id="person.tabs.birth" resname="person.tabs.birth">
 				<source>Birth</source>

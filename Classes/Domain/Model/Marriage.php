@@ -3,8 +3,10 @@
 declare(strict_types=1);
 
 namespace KBM\Genealogy\Domain\Model;
+
+use TYPO3\CMS\Extbase\Annotation\ORM\Lazy;
+use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
-use \TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 
 /**
  * This file is part of the "Genealogical Table" Extension for TYPO3 CMS.
@@ -20,6 +22,7 @@ use \TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
  */
 class Marriage extends AbstractEntity
 {
+    use DisplayTextTrait;
 
     /**
      * married
@@ -146,6 +149,7 @@ class Marriage extends AbstractEntity
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Person>
      * @TYPO3\CMS\Extbase\Annotation\ORM\Cascade("remove")
      */
+    #[Lazy]
     protected $spouse = null;
 
     /**
@@ -153,6 +157,7 @@ class Marriage extends AbstractEntity
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Surnames>
      */
+    #[Lazy]
     protected $mMarriageName = null;
 
     /**
@@ -160,6 +165,7 @@ class Marriage extends AbstractEntity
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Surnames>
      */
+    #[Lazy]
     protected $fMarriageName = null;
 
     /**
@@ -167,6 +173,7 @@ class Marriage extends AbstractEntity
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Location>
      */
+    #[Lazy]
     protected $marriageLocation = null;
 
     /**
@@ -174,6 +181,7 @@ class Marriage extends AbstractEntity
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Source>
      */
+    #[Lazy]
     protected $marriageSource = null;
 
     /**
@@ -181,6 +189,7 @@ class Marriage extends AbstractEntity
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Location>
      */
+    #[Lazy]
     protected $divorceLocation = null;
 
     /**
@@ -188,6 +197,7 @@ class Marriage extends AbstractEntity
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Source>
      */
+    #[Lazy]
     protected $divorceSource = null;
 
     /**
@@ -810,4 +820,48 @@ class Marriage extends AbstractEntity
         $this->divorceLocation = $divorceLocation;
     }
 
+    /**
+     * Returns the marriage date in refined partial-date format.
+     */
+    public function getFormattedMarriageDate(): string
+    {
+        return $this->formatPartialDate((int)$this->marriageDay, (int)$this->marriageMonth, (int)$this->marriageYear);
+    }
+
+    /**
+     * Returns the divorce date in refined partial-date format.
+     */
+    public function getFormattedDivorceDate(): string
+    {
+        return $this->formatPartialDate((int)$this->divorceDay, (int)$this->divorceMonth, (int)$this->divorceYear);
+    }
+
+    /**
+     * Returns the place of the marriage with city, zip, region and country.
+     */
+    public function getMarriageLocationDetails(): string
+    {
+        return $this->buildLocationDetails($this->marriageLocation);
+    }
+
+    /**
+     * Returns the place of the divorce with city, zip, region and country.
+     */
+    public function getDivorceLocationDetails(): string
+    {
+        return $this->buildLocationDetails($this->divorceLocation);
+    }
+
+    /**
+     * Returns the surname one of the spouses has since the marriage.
+     *
+     * @param string|null $gender Gender of the spouse
+     */
+    public function getMarriageNameByGender(?string $gender): string
+    {
+        return $this->readRelatedValue(
+            strtolower((string)$gender) === 'f' ? $this->fMarriageName : $this->mMarriageName,
+            'getSnName'
+        );
+    }
 }

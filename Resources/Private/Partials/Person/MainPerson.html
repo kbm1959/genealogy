@@ -1,0 +1,87 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+	The person a detail view is about: name, photo, links to the other views and facts.
+	Arguments: person, destinationPage, backPageUid, backArguments,
+	view ("show", "progeny" or "ancestors"; the contact data is only part of "show")
+</f:comment>
+<article class="gy-person">
+	<h2 class="gy-person__name">
+		<f:if condition="{person.gender}"><span class="gy-gender gy-gender--{person.gender -> f:format.case(mode: 'lower')}" title="{person.uid}">{person.gender -> f:format.case(mode: 'lower')}</span></f:if>
+		{person.titleLabel} {person.displayName}<f:if condition="{person.titleSuffixLabel}">, {person.titleSuffixLabel}</f:if>
+		<f:if condition="{person.computedAgeLabel}"><span class="gy-age">{person.computedAgeLabel}</span></f:if>
+	</h2>
+
+	<div class="gy-person__side">
+		<f:if condition="{person.image}"><f:render partial="Person/Photos" arguments="{person: person}" /></f:if>
+		<nav class="gy-person__links">
+			<f:for each="{0: 'progeny', 1: 'ancestors'}" as="linkedView">
+				<f:if condition="{linkedView} == {view}">
+					<f:then><span class="gy-icon gy-icon--{linkedView}" aria-current="page"><f:translate key="tx_genealogy.lineage.{linkedView}" /></span></f:then>
+					<f:else><f:link.action
+						pageUid="{destinationPage}"
+						extensionName="Genealogy"
+						pluginName="TopicIndex"
+						controller="Person"
+						action="{linkedView}"
+						class="gy-icon gy-icon--{linkedView}"
+						arguments="{person: person.uid, returnPageUid: backPageUid, returnDisplayMode: backArguments.displayMode, returnTopicUid: backArguments.topicUid, returnSearch: backArguments.search, returnListPage: backArguments.page}"><f:translate key="tx_genealogy.lineage.{linkedView}" /></f:link.action></f:else>
+				</f:if>
+			</f:for>
+		</nav>
+	</div>
+
+	<div class="gy-person__main">
+		<dl class="gy-facts">
+			<f:if condition="{person.formattedBirthDate} || {person.birthLocationDetails}">
+				<dt class="gy-icon gy-icon--birth"><f:translate key="tx_genealogy.lineage.birth" /></dt>
+				<dd>{person.formattedBirthDate} {person.birthLocationDetails}</dd>
+			</f:if>
+			<f:if condition="{person.formattedDeathDate} || {person.deathLocationDetails} || {person.deathReason}">
+				<dt class="gy-icon gy-icon--death"><f:translate key="tx_genealogy.lineage.death" /></dt>
+				<dd>
+					{person.formattedDeathDate} {person.deathLocationDetails}
+					<f:if condition="{person.deathReason}"><div>{person.deathReason}</div></f:if>
+				</dd>
+			</f:if>
+			<f:if condition="{person.professionLabel}">
+				<dt class="gy-icon gy-icon--profession"><f:translate key="tx_genealogy.lineage.profession" /></dt>
+				<dd>{person.professionLabel}</dd>
+			</f:if>
+			<f:if condition="{person.education} && {view} == 'show'">
+				<dt class="gy-icon gy-icon--education"><f:translate key="tx_genealogy_domain_model_person.education" /></dt>
+				<dd>{person.education}</dd>
+			</f:if>
+			<f:if condition="{person.lifeLocationDetails}">
+				<dt class="gy-icon gy-icon--place"><f:translate key="tx_genealogy.lineage.livingPlace" /></dt>
+				<dd>{person.lifeLocationDetails}</dd>
+			</f:if>
+			<f:if condition="{view} == 'show'">
+				<f:if condition="{person.address}">
+					<dt class="gy-icon gy-icon--home"><f:translate key="tx_genealogy_domain_model_person.address" /></dt>
+					<dd><f:format.nl2br>{person.address}</f:format.nl2br></dd>
+				</f:if>
+				<f:if condition="{person.phone}">
+					<dt class="gy-icon gy-icon--phone"><f:translate key="tx_genealogy_domain_model_person.phone" /></dt>
+					<dd>{person.phone}</dd>
+				</f:if>
+				<f:if condition="{person.mobile}">
+					<dt class="gy-icon gy-icon--mobile"><f:translate key="tx_genealogy_domain_model_person.mobile" /></dt>
+					<dd>{person.mobile}</dd>
+				</f:if>
+				<f:if condition="{person.email}">
+					<dt class="gy-icon gy-icon--email"><f:translate key="tx_genealogy_domain_model_person.email" /></dt>
+					<dd>{person.email}</dd>
+				</f:if>
+			</f:if>
+		</dl>
+
+		<f:if condition="{person.comment}">
+			<p class="gy-comment"><f:format.nl2br>{person.comment}</f:format.nl2br></p>
+		</f:if>
+	</div>
+
+	<f:if condition="{person.lastModifiedDateLabel} && {view} == 'show'">
+		<p class="gy-person__modified"><f:translate key="tx_genealogy.person.lastModified" />: {person.lastModifiedDateLabel}</p>
+	</f:if>
+</article>
+</html>

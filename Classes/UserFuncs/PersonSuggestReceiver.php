@@ -1,30 +1,28 @@
 <?php
+
 declare(strict_types=1);
 
 namespace KBM\Genealogy\UserFuncs;
 
-use TYPO3\CMS\Backend\Form\Wizard\SuggestWizardDefaultReceiver;
 use KBM\Genealogy\Domain\Repository\PersonRepository;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
 use Psr\Log\LoggerInterface;
-use TYPO3\CMS\Core\Log\LogManager;
+use TYPO3\CMS\Backend\Form\Wizard\SuggestWizardDefaultReceiver;
 use TYPO3\CMS\Core\Database\Connection;
+use TYPO3\CMS\Core\Log\LogManager;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 
+/**
+ * Suggests only people of the right gender who are 10 to 85 years older than the edited person as parents
+ */
 class PersonSuggestReceiver extends SuggestWizardDefaultReceiver
 {
     protected LoggerInterface $logger;
-
-    /**
-     * @var \KBM\Genealogy\Domain\Repository\PersonRepository
-     */
-    protected $personRepository;
 
     public function __construct(string $table, array $config)
     {
         parent::__construct($table, $config);
         $this->logger = GeneralUtility::makeInstance(LogManager::class)->getLogger(__CLASS__);
     }
-
 
     /**
      * WHERE filters go here! (Called by queryTable())
@@ -44,7 +42,7 @@ class PersonSuggestReceiver extends SuggestWizardDefaultReceiver
         $personRepository = GeneralUtility::makeInstance(PersonRepository::class);
         $currentPerson = $currentUid ? $personRepository->findByUid($currentUid) : null;
         $currentBirthYear = $currentPerson ? $currentPerson->getBirthYear() : 0;
-        
+
         if ($currentBirthYear) {
             $minYear = $currentBirthYear - 85;
             $maxYear = $currentBirthYear - 10;
@@ -55,6 +53,6 @@ class PersonSuggestReceiver extends SuggestWizardDefaultReceiver
                 $this->queryBuilder->expr()->gt($this->table . '.birth_year', $this->queryBuilder->createPositionalParameter($minYear, Connection::PARAM_INT)),
                 $this->queryBuilder->expr()->lt($this->table . '.birth_year', $this->queryBuilder->createPositionalParameter($maxYear, Connection::PARAM_INT))
             );
-        };
+        }
     }
 }

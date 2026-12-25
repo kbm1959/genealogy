@@ -1,0 +1,702 @@
+/*
+ * Styles for all frontend views of the genealogy extension
+ *
+ * Contents: settings, shared elements, topic list, people list, pager and search,
+ *           person, family, progeny and ancestors, photo gallery, print
+ *
+ * The layout follows the width of the content column, not of the browser window (container queries).
+ * It has one column by default, wider columns get more.
+ */
+
+/* --- Settings ------------------------------------------------------------------------------- */
+
+/*
+ * Change these values in the stylesheet of the website, for example:
+ * .tx-genealogy { --gy-title-color: #00508c; }
+ *
+ * The --bs-* values come from the Bootstrap theme, the value behind them is used without Bootstrap.
+ */
+:where(.tx-genealogy) {
+	--gy-title-color: #995c06;
+	--gy-title-background: var(--bs-secondary-bg, #e9ecef);
+	--gy-stripe: var(--bs-tertiary-bg, #f8f9fa);
+	--gy-line: var(--bs-border-color, #dee2e6);
+	--gy-muted: #63666a;
+	--gy-highlight: #fdf3e1;
+
+	--gy-male: #336699;
+	--gy-female: #993366;
+	--gy-birth: #c62f2f;
+	--gy-death: #6b7075;
+	--gy-marriage: #7a4fa3;
+	--gy-contact: #5a5ab8;
+	--gy-place: #3d8b40;
+	--gy-ancestors: #b03a2e;
+	--gy-progeny: #336699;
+
+	--gy-gap: 1.5rem;
+}
+
+/* --- Shared elements ------------------------------------------------------------------------ */
+
+.tx-genealogy {
+	container: genealogy / inline-size;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--gy-gap);
+	overflow-wrap: break-word;
+
+	/* :where() keeps these rules weak, so that every class below can override them. */
+	& :where(h2, h3, p, ul, dl, dd) {
+		margin: 0;
+	}
+
+	& :where(ul) {
+		padding: 0;
+		list-style: none;
+	}
+
+	/* Lists without entries take no space. */
+	& :is(ul, dl):not(:has(> *)) {
+		display: none;
+	}
+
+	& :where(img) {
+		display: block;
+		max-inline-size: 100%;
+		block-size: auto;
+	}
+}
+
+/* Readable by screen readers only */
+.gy-hidden {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* The icons are SVG files used as a mask, so they take the colour of --gy-icon-color. */
+.gy-icon::before,
+.gy-gender::before {
+	content: "";
+	display: inline-block;
+	inline-size: 1em;
+	block-size: 1em;
+	vertical-align: -0.125em;
+	background: var(--gy-icon-color, currentcolor);
+	mask: var(--gy-icon) center / contain no-repeat;
+	print-color-adjust: exact;
+
+	@media (forced-colors: active) {
+		background: CanvasText;
+		forced-color-adjust: none;
+	}
+}
+
+.gy-icon--birth { --gy-icon: url("../Icons/Frontend/birth.svg"); --gy-icon-color: var(--gy-birth); }
+.gy-icon--death { --gy-icon: url("../Icons/Frontend/death.svg"); --gy-icon-color: var(--gy-death); }
+.gy-icon--marriage { --gy-icon: url("../Icons/Frontend/marriage.svg"); --gy-icon-color: var(--gy-marriage); }
+.gy-icon--divorce { --gy-icon: url("../Icons/Frontend/divorce.svg"); --gy-icon-color: var(--gy-death); }
+.gy-icon--profession { --gy-icon: url("../Icons/Frontend/profession.svg"); --gy-icon-color: var(--gy-contact); }
+.gy-icon--education { --gy-icon: url("../Icons/Frontend/education.svg"); --gy-icon-color: var(--gy-contact); }
+.gy-icon--place { --gy-icon: url("../Icons/Frontend/place.svg"); --gy-icon-color: var(--gy-place); }
+.gy-icon--home { --gy-icon: url("../Icons/Frontend/home.svg"); --gy-icon-color: var(--gy-contact); }
+.gy-icon--phone { --gy-icon: url("../Icons/Frontend/phone.svg"); --gy-icon-color: var(--gy-contact); }
+.gy-icon--mobile { --gy-icon: url("../Icons/Frontend/mobile.svg"); --gy-icon-color: var(--gy-contact); }
+.gy-icon--email { --gy-icon: url("../Icons/Frontend/email.svg"); --gy-icon-color: var(--gy-contact); }
+.gy-icon--document { --gy-icon: url("../Icons/Frontend/document.svg"); --gy-icon-color: var(--gy-contact); }
+.gy-icon--ancestors { --gy-icon: url("../Icons/Frontend/ancestors.svg"); --gy-icon-color: var(--gy-ancestors); }
+.gy-icon--progeny { --gy-icon: url("../Icons/Frontend/progeny.svg"); --gy-icon-color: var(--gy-progeny); }
+
+/* Contains the letter m, f, d or u. The letter is replaced by an icon. */
+.gy-gender {
+	--gy-icon: url("../Icons/Frontend/gender.svg");
+	--gy-icon-color: var(--gy-muted);
+
+	display: inline-block;
+	inline-size: 1em;
+	block-size: 1em;
+	margin-inline-end: 0.15em;
+	overflow: hidden;
+	text-indent: 0;
+	vertical-align: -0.125em;
+
+	&::before {
+		vertical-align: top;
+	}
+}
+
+.gy-gender--m { --gy-icon: url("../Icons/Frontend/male.svg"); --gy-icon-color: var(--gy-male); }
+.gy-gender--f { --gy-icon: url("../Icons/Frontend/female.svg"); --gy-icon-color: var(--gy-female); }
+
+/* A second line starts below the name, not below the gender icon. */
+.gy-name,
+.gy-person__name {
+	padding-inline-start: 1.4em;
+	text-indent: -1.4em;
+}
+
+.gy-name {
+
+	& a:not(:hover, :focus-visible) {
+		text-decoration: none;
+	}
+}
+
+.gy-age,
+.gy-unknown,
+.gy-empty,
+.gy-privacy-clause {
+	color: var(--gy-muted);
+	font-weight: normal;
+}
+
+.gy-privacy-clause {
+	font-style: italic;
+}
+
+/* Title bar above a section */
+.gy-bar {
+	padding: 0.4em 0.9em;
+	background: var(--gy-title-background);
+	color: var(--gy-title-color);
+	font-size: 1rem;
+	font-weight: bold;
+	line-height: 1.4;
+	print-color-adjust: exact;
+}
+
+/* Number of entries behind a title or topic */
+.gy-count {
+	color: var(--gy-muted);
+	font-weight: normal;
+	font-variant-numeric: tabular-nums;
+
+	&::before { content: "["; }
+	&::after { content: "]"; }
+}
+
+.gy-back {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.5rem;
+}
+
+.gy-comment {
+	padding-inline-start: 0.75em;
+	border-inline-start: 2px solid #a0a0a0;
+	font-size: 0.9em;
+}
+
+/* Date and place of a birth, death or marriage: the text is indented beside the icon. */
+.gy-event {
+	display: grid;
+	grid-template-columns: 1em minmax(0, 1fr);
+	column-gap: 0.5em;
+
+	&::before {
+		margin-block-start: 0.25em;
+	}
+}
+
+.gy-events {
+	font-size: 0.9em;
+}
+
+.gy-marriage {
+	margin-block-start: 0.5rem;
+}
+
+/* --- Topic list ----------------------------------------------------------------------------- */
+
+.gy-topics {
+	--gy-columns: 4;
+	--gy-column-width: 9rem;
+
+	display: grid;
+	/* As many columns as fit, but not more than --gy-columns */
+	grid-template-columns: repeat(auto-fill, minmax(max(var(--gy-column-width), 100% / var(--gy-columns)), 1fr));
+	border-block: 1px solid var(--gy-line);
+
+	& li {
+		position: relative;
+		margin-block-end: -1px;
+		padding: 0.6em 0.75em;
+		border-block-end: 1px solid var(--gy-line);
+
+		&:hover {
+			background: var(--gy-stripe);
+		}
+	}
+
+	/* The link covers the whole field. */
+	& a::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+	}
+}
+
+.gy-topics--givennames { --gy-columns: 3; }
+.gy-topics--birthplaces,
+.gy-topics--livingplaces,
+.gy-topics--professions { --gy-columns: 2; --gy-column-width: 16rem; }
+.gy-topics--birthyears { --gy-columns: 6; --gy-column-width: 6rem; }
+
+.gy-topics a:not(:hover, :focus-visible) {
+	text-decoration: none;
+}
+
+/* --- People list ---------------------------------------------------------------------------- */
+
+.gy-people {
+	display: grid;
+	border-block-end: 1px solid var(--gy-line);
+
+	& > li {
+		padding: 0.6em 0.9em;
+		border-block-start: 1px solid var(--gy-line);
+	}
+
+	@container genealogy (inline-size < 36rem) {
+		& > li:nth-child(odd) {
+			background: var(--gy-stripe);
+		}
+	}
+
+	/* Two people in a row, every second row is striped */
+	@container genealogy (inline-size >= 36rem) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+
+		& > li:nth-child(4n + 1),
+		& > li:nth-child(4n + 2) {
+			background: var(--gy-stripe);
+		}
+
+		/* A single person in the last row */
+		& > li:last-child:nth-child(odd) {
+			grid-column: 1 / -1;
+		}
+	}
+}
+
+/* --- Pager and search ----------------------------------------------------------------------- */
+
+.gy-total {
+	color: var(--gy-muted);
+	font-size: 0.9em;
+}
+
+.gy-pager {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.35rem;
+	padding-block-start: 1rem;
+	border-block-start: 1px solid var(--gy-line);
+
+	& a,
+	& span {
+		min-inline-size: 2.4em;
+		padding: 0.4em 0.6em;
+		border: 1px solid var(--gy-line);
+		line-height: 1.25;
+		text-align: center;
+	}
+
+	& a {
+		background: var(--gy-title-background);
+		color: inherit;
+		text-decoration: none;
+
+		&:hover {
+			border-color: currentcolor;
+		}
+	}
+
+	/* Current page */
+	& span {
+		border-color: var(--gy-title-color);
+		color: var(--gy-title-color);
+		font-weight: bold;
+	}
+}
+
+.gy-search {
+	display: grid;
+	gap: 0.5rem;
+	inline-size: 100%;
+	max-inline-size: 34rem;
+	margin-inline: auto;
+	padding-block-start: 1rem;
+	border-block-start: 1px solid var(--gy-line);
+
+	& label {
+		font-weight: bold;
+	}
+
+	& p {
+		color: var(--gy-muted);
+		font-size: 0.85em;
+	}
+}
+
+.gy-search__field {
+	display: flex;
+	gap: 0.5rem;
+
+	& :is(input, button) {
+		padding: 0.4em 0.75em;
+		border: 1px solid #8c8f94;
+	}
+
+	& input {
+		flex: 1;
+		min-inline-size: 0;
+	}
+
+	& button {
+		background: var(--gy-title-background);
+
+		&:hover {
+			border-color: currentcolor;
+		}
+	}
+}
+
+/* --- Person --------------------------------------------------------------------------------- */
+
+/* Narrow columns: name, photo with buttons, facts. Wider columns have the photo and the buttons on the right. */
+.gy-person {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1rem var(--gy-gap);
+
+	@container genealogy (inline-size >= 36rem) {
+		grid-template: auto 1fr / minmax(0, 1fr) auto;
+
+		& > .gy-person__side {
+			grid-area: 1 / 2 / span 2;
+
+			/* Without a photo the buttons are at the bottom. */
+			&:not(:has(.gy-photos)) {
+				align-content: end;
+			}
+		}
+
+		& > .gy-person__modified {
+			grid-column: 1 / -1;
+		}
+	}
+}
+
+.gy-person__side {
+	display: grid;
+	align-content: start;
+	gap: 0.5rem;
+	min-inline-size: 8.5rem;
+}
+
+.gy-person__main {
+	display: grid;
+	align-content: start;
+	gap: 1rem;
+}
+
+/* Only the first photo is visible, a click opens the gallery with all of them. */
+.gy-photos a:not([hidden]) {
+	position: relative;
+	display: block;
+	inline-size: fit-content;
+	margin-inline: auto;
+	cursor: zoom-in;
+
+	& img {
+		inline-size: auto;
+		max-inline-size: min(100cqi, 17rem);
+		max-block-size: 13rem;
+	}
+}
+
+/* Number of photos, if there is more than one */
+.gy-photos__count {
+	position: absolute;
+	inset: auto 0 0 auto;
+	padding: 0.15em 0.6em;
+	background: rgb(0 0 0 / 65%);
+	color: #fff;
+	font-size: 0.8em;
+}
+
+/* Two buttons side by side or one below the other */
+.gy-person__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+
+	/* Below a photo they are as wide as the photo. */
+	.gy-photos + & {
+		inline-size: 0;
+		min-inline-size: 100%;
+	}
+
+	& > * {
+		flex: auto;
+		padding: 0.3em 0.7em;
+		border: 1px solid var(--gy-line);
+		text-align: center;
+
+		&::before {
+			margin-inline-end: 0.4em;
+		}
+	}
+
+	& a {
+		background: var(--gy-title-background);
+		color: inherit;
+		text-decoration: none;
+
+		&:hover {
+			border-color: currentcolor;
+		}
+	}
+
+	/* Current view */
+	& span {
+		border-color: var(--gy-title-color);
+		color: var(--gy-title-color);
+	}
+}
+
+.gy-facts {
+	display: grid;
+	grid-template-columns: max-content minmax(0, 1fr);
+	align-content: start;
+	gap: 0.3rem 0.75rem;
+
+	& dt {
+		color: var(--gy-muted);
+		font-weight: normal;
+
+		&::before {
+			margin-inline-end: 0.5em;
+		}
+	}
+}
+
+.gy-person__modified {
+	color: var(--gy-muted);
+	font-size: 0.8em;
+	text-align: end;
+}
+
+/* --- Family --------------------------------------------------------------------------------- */
+
+/* A row with two sections: spouse and children, parents and siblings */
+.gy-family-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: start;
+	gap: var(--gy-gap);
+
+	@container genealogy (inline-size >= 40rem) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* One card below the other, or two columns if the section uses the full width */
+.gy-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+	column-gap: var(--gy-gap);
+}
+
+.gy-card {
+	display: flex;
+	flex-direction: row-reverse;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: 0.7em 0.9em;
+	border-block-end: 1px solid var(--gy-line);
+
+	& img {
+		inline-size: auto;
+		max-block-size: 5.5rem;
+		max-inline-size: 6.5rem;
+	}
+}
+
+.gy-card__text {
+	flex: 1;
+	min-inline-size: 0;
+
+	& > .gy-comment {
+		margin-block-start: 0.5rem;
+	}
+}
+
+/* The person among their siblings */
+.gy-self {
+	background: var(--gy-highlight);
+}
+
+.gy-media,
+.gy-bar + .gy-empty {
+	padding: 0.7em 0.9em;
+}
+
+.gy-media .gy-icon::before {
+	margin-inline-end: 0.4em;
+}
+
+/* --- Progeny and ancestors ------------------------------------------------------------------ */
+
+.gy-lineage {
+	inline-size: 100%;
+	border-collapse: collapse;
+	font-size: 0.95em;
+
+	& :is(th, td) {
+		padding: 0.45em 0.6em;
+		text-align: start;
+		vertical-align: top;
+	}
+
+	& th {
+		font-size: 0.85em;
+	}
+
+	& tr {
+		border-block-end: 1px solid var(--gy-line);
+	}
+
+	& tbody tr:nth-child(odd) {
+		background: var(--gy-stripe);
+	}
+
+	& .gy-lineage__number {
+		font-variant-numeric: tabular-nums;
+		text-align: end;
+		white-space: nowrap;
+	}
+
+	& td.gy-lineage__number {
+		color: var(--gy-muted);
+	}
+
+	/* Second line: position of an ancestor and the mark for duplicates */
+	& .gy-lineage__path {
+		padding-inline-start: 1.65em;
+		color: var(--gy-muted);
+		font-size: 0.85em;
+	}
+
+	& tbody .gy-lineage__duplicate {
+		background: color-mix(in srgb, var(--gy-duplicate) 8%, transparent);
+	}
+}
+
+/* People who appear several times in the list */
+.gy-lineage--progeny { --gy-duplicate: #c62f2f; }
+.gy-lineage--ancestors { --gy-duplicate: #2a752e; }
+
+.gy-badge {
+	display: inline-block;
+	padding: 0.1em 0.5em;
+	border: 1px solid var(--gy-duplicate);
+	color: var(--gy-duplicate);
+	font-size: 0.9em;
+	line-height: 1.3;
+}
+
+/* Narrow columns: the cells of a row are placed below each other */
+@container genealogy (inline-size < 36rem) {
+	.gy-lineage {
+		& thead {
+			position: absolute;
+			clip-path: inset(50%);
+		}
+
+		&,
+		& tbody {
+			display: block;
+		}
+
+		& tr {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.1rem 1rem;
+			padding: 0.6em 0.75em;
+		}
+
+		& :is(th, td) {
+			padding: 0;
+		}
+
+		/* Unknown birth or death */
+		& td:not(.gy-lineage__number, :has(> *)) {
+			display: none;
+		}
+
+		/* First line: all numbers, second line: name, third line: birth and death */
+		& .gy-lineage__number,
+		& .gy-lineage__path {
+			order: -1;
+			padding: 0;
+			font-size: 0.8em;
+		}
+
+		& .gy-lineage__number::before {
+			content: attr(data-label) " ";
+		}
+
+		& .gy-lineage__person {
+			display: contents;
+		}
+
+		& .gy-lineage__person > :not(.gy-lineage__path) {
+			flex-basis: 100%;
+		}
+	}
+}
+
+/* --- Photo gallery -------------------------------------------------------------------------- */
+
+/* Description of the photo, the other styles of the gallery are part of PhotoSwipe. */
+.gy-photo-description {
+	position: absolute;
+	inset: auto 0 0;
+	padding: 1rem;
+	background: rgb(0 0 0 / 60%);
+	color: #fff;
+	text-align: center;
+
+	&:empty {
+		display: none;
+	}
+}
+
+/* --- Print ---------------------------------------------------------------------------------- */
+
+@media print {
+	.gy-person__links,
+	.gy-photos__count,
+	.gy-pager,
+	.gy-search,
+	.gy-back {
+		display: none;
+	}
+
+	.gy-bar {
+		break-after: avoid;
+	}
+
+	.gy-card,
+	.gy-people > li,
+	.gy-lineage tr {
+		break-inside: avoid;
+	}
+}

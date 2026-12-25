@@ -1,0 +1,53 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+	Table with the progeny or the ancestors of a person.
+	Arguments: lineageRows, lineageMode ("progeny" or "ancestors"), destinationPage, backPageUid, backArguments
+</f:comment>
+<f:variable name="isAncestors" value="{f:if(condition: '{lineageMode} == \'ancestors\'', then: 1, else: 0)}" />
+<f:variable name="generationLabel" value="{f:translate(key: 'tx_genealogy.lineage.generation')}" />
+<f:variable name="numberLabel" value="{f:translate(key: 'tx_genealogy.lineage.number')}" />
+<f:variable name="kekuleLabel" value="{f:translate(key: 'tx_genealogy.lineage.kekule')}" />
+<f:variable name="birthLabel" value="{f:translate(key: 'tx_genealogy.lineage.birth')}" />
+<f:variable name="deathLabel" value="{f:translate(key: 'tx_genealogy.lineage.death')}" />
+<f:variable name="duplicateLabel" value="{f:translate(key: 'tx_genealogy.lineage.duplicate')}" />
+<table class="gy-lineage gy-lineage--{lineageMode}">
+	<thead>
+		<tr>
+			<f:if condition="{isAncestors}"><th scope="col" class="gy-lineage__number">{generationLabel}</th></f:if>
+			<th scope="col" class="gy-lineage__number">{f:if(condition: isAncestors, then: kekuleLabel, else: numberLabel)}</th>
+			<th scope="col"><f:translate key="tx_genealogy.lineage.person" /></th>
+			<th scope="col">{birthLabel}</th>
+			<th scope="col">{deathLabel}</th>
+		</tr>
+	</thead>
+	<tbody>
+		<f:for each="{lineageRows}" as="row">
+			<tr{f:if(condition: row.isDuplicate, then: ' class="gy-lineage__duplicate"') -> f:format.raw()}>
+				<f:if condition="{isAncestors}">
+					<f:then>
+						<td class="gy-lineage__number" data-label="{generationLabel}">{row.generation}</td>
+						<td class="gy-lineage__number" data-label="{kekuleLabel}">{row.kekule}</td>
+					</f:then>
+					<f:else><td class="gy-lineage__number" data-label="{numberLabel}">{row.lineageNumber}</td></f:else>
+				</f:if>
+				<f:if condition="{row.isVisible}">
+					<f:then>
+						<td class="gy-lineage__person">
+							<f:render partial="Person/Name" arguments="{person: row.person, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
+							<f:if condition="{isAncestors} || {row.isDuplicate}">
+								<div class="gy-lineage__path">
+									<f:if condition="{isAncestors}">{numberLabel} {row.ancestorNumber}</f:if>
+									<f:if condition="{row.isDuplicate}"><span class="gy-badge">{duplicateLabel}</span></f:if>
+								</div>
+							</f:if>
+						</td>
+						<td><f:if condition="{row.person.formattedBirthDate} || {row.person.birthCity}"><span class="gy-event gy-icon gy-icon--birth">{row.person.formattedBirthDate} {row.person.birthCity}</span></f:if></td>
+						<td><f:if condition="{row.person.formattedDeathDate} || {row.person.deathCity}"><span class="gy-event gy-icon gy-icon--death">{row.person.formattedDeathDate} {row.person.deathCity}</span></f:if></td>
+					</f:then>
+					<f:else><td class="gy-lineage__person" colspan="3"><p class="gy-privacy-clause"><f:translate key="tx_genealogy.privacy.notAuthorized" /></p></td></f:else>
+				</f:if>
+			</tr>
+		</f:for>
+	</tbody>
+</table>
+</html>

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KBM\Genealogy\Domain\Model;
 
+use TYPO3\CMS\Extbase\Annotation\ORM\Lazy;
 use TYPO3\CMS\Extbase\Domain\Model\FileReference;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
 
@@ -21,34 +22,35 @@ use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
  */
 class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
 {
+    use DisplayTextTrait;
 
     /**
      * day of birth
      *
      * @var int
      */
-    protected $birthDay = '';
+    protected $birthDay = 0;
 
     /**
      * day of birth 2
      *
      * @var int
      */
-    protected $birthDayTwo = '';
+    protected $birthDayTwo = 0;
 
     /**
      * month of birth
      *
      * @var int
      */
-    protected $birthMonth = '';
+    protected $birthMonth = 0;
 
     /**
      * month of birth 2
      *
      * @var int
      */
-    protected $birthMonthTwo = '';
+    protected $birthMonthTwo = 0;
 
     /**
      * year of birth
@@ -285,6 +287,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      *
      * @var ObjectStorage<FileReference>
      */
+    #[Lazy]
     protected ?ObjectStorage $media = null;
 
 
@@ -293,6 +296,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      *
      * @var ObjectStorage<FileReference>
      */
+    #[Lazy]
     protected ?ObjectStorage $mediaPoster = null;
 
     /**
@@ -300,6 +304,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      * 
      * @var ObjectStorage<FileReference>
      */
+    #[Lazy]
     protected ?ObjectStorage $image = null;
 
     /**
@@ -316,11 +321,6 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      * Last modification timestamp (unix time).
      */
     protected int $tstamp = 0;
-
-    /**
-     * Runtime-only last modification timestamp override.
-     */
-    protected int $runtimeLastModifiedTimestamp = 0;
 
     /**
      * __construct
@@ -344,6 +344,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Surnames>
      */
+    #[Lazy]
     protected $birthName = null;
 
     /**
@@ -351,6 +352,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Givennames>
      */
+    #[Lazy]
     protected $firstName = null;
 
     /**
@@ -358,6 +360,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Person>
      */
+    #[Lazy]
     protected $father = null;
 
     /**
@@ -365,6 +368,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Person>
      */
+    #[Lazy]
     protected $mother = null;
 
     /**
@@ -372,6 +376,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Location>
      */
+    #[Lazy]
     protected $birthLocation = null;
 
     /**
@@ -379,6 +384,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Source>
      */
+    #[Lazy]
     protected $birthSource = null;
 
     /**
@@ -386,6 +392,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Profession>
      */
+    #[Lazy]
     protected $profession = null;
 
     /**
@@ -393,6 +400,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Location>
      */
+    #[Lazy]
     protected $deathLocation = null;
 
     /**
@@ -400,6 +408,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Source>
      */
+    #[Lazy]
     protected $deathSource = null;
 
     /**
@@ -407,6 +416,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Location>
      */
+    #[Lazy]
     protected $burialLocation = null;
 
     /**
@@ -414,6 +424,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Source>
      */
+    #[Lazy]
     protected $burialSource = null;
 
     /**
@@ -421,12 +432,14 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Location>
      */
+    #[Lazy]
     protected $baptismLocation = null;
     /**
      * select baptism source
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Source>
      */
+    #[Lazy]
     protected $baptismSource = null;
 
     /**
@@ -434,6 +447,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Location>
      */
+    #[Lazy]
     protected $city = null;
 
     /**
@@ -441,6 +455,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Location>
      */
+    #[Lazy]
     protected $lifeLocation = null;
 
     /**
@@ -448,6 +463,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Denomination>
      */
+    #[Lazy]
     protected $denomination = null;
 
     /**
@@ -455,6 +471,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Titles>
      */
+    #[Lazy]
     protected $title = null;
 
     /**
@@ -462,6 +479,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\NameSuffixes>
      */
+    #[Lazy]
     protected $nameSuffix = null;
 
     /**
@@ -469,6 +487,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\TitleSuffixes>
      */
+    #[Lazy]
     protected $titleSuffix = null;
 
     /**
@@ -477,6 +496,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\FurtherRelation>
      * @TYPO3\CMS\Extbase\Annotation\ORM\Cascade("remove")
      */
+    #[Lazy]
     protected $relation = null;
 
     /**
@@ -485,6 +505,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Marriage>
      * @TYPO3\CMS\Extbase\Annotation\ORM\Cascade("remove")
      */
+    #[Lazy]
     protected $partners = null;
 
     /**
@@ -2046,21 +2067,39 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
-     * Returns a frontend-ready display name.
+     * Returns a frontend-ready display name with given names, surname and suffix.
      *
      * @return string
      */
     public function getDisplayName(): string
     {
-        $givenNames = $this->getDisplayGivenNames();
-        $surname = $this->getDisplaySurname();
-
-        $displayName = trim($givenNames . ' ' . $surname);
-        if ($displayName !== '') {
-            return $displayName;
+        $displayName = trim($this->getDisplayGivenNames() . ' ' . $this->getDisplaySurname());
+        if ($displayName === '') {
+            return 'Person #' . (int)$this->getUid();
         }
 
-        return 'Person #' . (int)$this->getUid();
+        return trim($displayName . ' ' . $this->readRelatedValue($this->nameSuffix, 'getNameSuffixShort', 'getNameSuffixLong'));
+    }
+
+    /**
+     * Returns the titles in front of the name, e.g. "Prof. Dr."
+     */
+    public function getTitleLabel(): string
+    {
+        $titles = [];
+        foreach ($this->title ?? [] as $title) {
+            $titles[] = $this->readRelatedValue($title, 'getTitleShort', 'getTitleLong');
+        }
+
+        return implode(' ', array_filter($titles, static fn (string $title): bool => $title !== ''));
+    }
+
+    /**
+     * Returns the title behind the name, e.g. "MBA"
+     */
+    public function getTitleSuffixLabel(): string
+    {
+        return $this->readRelatedValue($this->titleSuffix, 'getTitleSuffixShort', 'getTitleSuffixLong');
     }
 
     /**
@@ -2070,35 +2109,12 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      */
     public function getDisplayGivenNames(): string
     {
-        $firstNameRelation = $this->getFirstName();
-        $items = [];
-
-        if ($firstNameRelation instanceof ObjectStorage) {
-            foreach ($firstNameRelation as $givenName) {
-                if (is_object($givenName) && method_exists($givenName, 'getGnName')) {
-                    $value = trim((string)$givenName->getGnName());
-                    if ($value !== '') {
-                        $items[] = $value;
-                    }
-                }
-            }
-        } elseif (is_iterable($firstNameRelation)) {
-            foreach ($firstNameRelation as $givenName) {
-                if (is_object($givenName) && method_exists($givenName, 'getGnName')) {
-                    $value = trim((string)$givenName->getGnName());
-                    if ($value !== '') {
-                        $items[] = $value;
-                    }
-                }
-            }
-        } elseif (is_object($firstNameRelation) && method_exists($firstNameRelation, 'getGnName')) {
-            $value = trim((string)$firstNameRelation->getGnName());
-            if ($value !== '') {
-                $items[] = $value;
-            }
+        $names = [];
+        foreach ($this->firstName ?? [] as $givenName) {
+            $names[] = trim((string)$givenName->getGnName());
         }
 
-        return implode(' ', $items);
+        return implode(' ', array_filter($names, static fn (string $name): bool => $name !== ''));
     }
 
     /**
@@ -2108,23 +2124,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      */
     public function getDisplaySurname(): string
     {
-        $birthNameRelation = $this->getBirthName();
-
-        if ($birthNameRelation instanceof ObjectStorage) {
-            foreach ($birthNameRelation as $surname) {
-                if (is_object($surname) && method_exists($surname, 'getSnName')) {
-                    return trim((string)$surname->getSnName());
-                }
-            }
-
-            return '';
-        }
-
-        if (is_object($birthNameRelation) && method_exists($birthNameRelation, 'getSnName')) {
-            return trim((string)$birthNameRelation->getSnName());
-        }
-
-        return '';
+        return $this->readRelatedValue($this->birthName, 'getSnName');
     }
 
     /**
@@ -2171,7 +2171,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
         $deathDay = (int)$this->deathDay;
 
         if ($deathYear <= 0) {
-            if (!$this->isProbablyAlive($birthYear, $deathYear)) {
+            if (!$this->isProbablyAlive()) {
                 return null;
             }
 
@@ -2191,6 +2191,23 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
         }
 
         return $age >= 0 ? $age : null;
+    }
+
+    /**
+     * Returns whether the person is probably still alive: a death year is missing and the person is not
+     * older than the configured maximum age.
+     */
+    public function isProbablyAlive(): bool
+    {
+        if ((int)$this->deathYear !== 0) {
+            return false;
+        }
+
+        if ($this->isAddressInUse()) {
+            return true;
+        }
+
+        return (int)$this->birthYear >= ((int)date('Y') - $this->getAliveMaxAge());
     }
 
     /**
@@ -2224,32 +2241,12 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      */
     public function getLastModifiedDate(): ?\DateTimeImmutable
     {
-        $timestamp = (int)$this->runtimeLastModifiedTimestamp;
-        if ($timestamp <= 0) {
-            $timestamp = (int)$this->tstamp;
-        }
-        if ($timestamp <= 0) {
-            $rawTimestamp = $this->_getProperty('tstamp');
-            if (is_numeric($rawTimestamp)) {
-                $timestamp = (int)$rawTimestamp;
-            }
-        }
-
-        if ($timestamp <= 0) {
+        if ($this->tstamp <= 0) {
             return null;
         }
 
-        $date = new \DateTimeImmutable('@' . $timestamp);
-
-        return $date->setTimezone(new \DateTimeZone((string)date_default_timezone_get()));
-    }
-
-    /**
-     * Sets runtime last-modified timestamp.
-     */
-    public function setRuntimeLastModifiedTimestamp(int $timestamp): void
-    {
-        $this->runtimeLastModifiedTimestamp = max(0, $timestamp);
+        return (new \DateTimeImmutable('@' . $this->tstamp))
+            ->setTimezone(new \DateTimeZone(date_default_timezone_get()));
     }
 
     /**
@@ -2288,7 +2285,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      */
     public function getBirthLocationLabel(): string
     {
-        return $this->extractLocationLabel($this->birthLocation);
+        return $this->readRelatedValue($this->birthLocation, 'getLabelName');
     }
 
     /**
@@ -2298,7 +2295,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      */
     public function getDeathLocationLabel(): string
     {
-        return $this->extractLocationLabel($this->deathLocation);
+        return $this->readRelatedValue($this->deathLocation, 'getLabelName');
     }
 
     /**
@@ -2308,7 +2305,31 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      */
     public function getLifeLocationLabel(): string
     {
-        return $this->extractLocationLabel($this->lifeLocation);
+        return $this->readRelatedValue($this->lifeLocation, 'getLabelName');
+    }
+
+    /**
+     * Returns only the city of birth, for lists.
+     */
+    public function getBirthCity(): string
+    {
+        return $this->readRelatedValue($this->birthLocation, 'getCity', 'getLabelName');
+    }
+
+    /**
+     * Returns only the city of death, for lists.
+     */
+    public function getDeathCity(): string
+    {
+        return $this->readRelatedValue($this->deathLocation, 'getCity', 'getLabelName');
+    }
+
+    /**
+     * Returns only the city where the person lives or lived, for lists.
+     */
+    public function getLifeCity(): string
+    {
+        return $this->readRelatedValue($this->lifeLocation, 'getCity', 'getLabelName');
     }
 
     /**
@@ -2383,19 +2404,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      */
     public function getProfessionLabel(): string
     {
-        $relation = $this->resolveSingleRelatedItem($this->profession);
-        if (is_object($relation)) {
-            $value = $this->callGetterIfExists($relation, 'getProfession');
-            if ($value !== '') {
-                return $value;
-            }
-            $value = $this->callGetterIfExists($relation, 'getLabelName');
-            if ($value !== '') {
-                return $value;
-            }
-        }
-
-        return '';
+        return $this->readRelatedValue($this->profession, 'getProfession', 'getLabelName');
     }
 
     /**
@@ -2403,195 +2412,6 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      */
     public function getDenominationLabel(): string
     {
-        $relation = $this->resolveSingleRelatedItem($this->denomination);
-        if (is_object($relation)) {
-            $value = $this->callGetterIfExists($relation, 'getLongTitle');
-            if ($value !== '') {
-                return $value;
-            }
-            $value = $this->callGetterIfExists($relation, 'getShortTitle');
-            if ($value !== '') {
-                return $value;
-            }
-            $value = $this->callGetterIfExists($relation, 'getLabelName');
-            if ($value !== '') {
-                return $value;
-            }
-        }
-
-        return '';
-    }
-
-    /**
-     * Formats a partial date using available components.
-     *
-     * @param int $day
-     * @param int $month
-     * @param int $year
-     * @return string
-     */
-    private function formatPartialDate(int $day, int $month, int $year): string
-    {
-        if ($day <= 0 && $month <= 0 && $year <= 0) {
-            return '';
-        }
-
-        if ($day > 0 && $month > 0 && $year > 0) {
-            return sprintf('%02d.%02d.%04d', $day, $month, $year);
-        }
-
-        if ($month > 0 && $year > 0) {
-            return sprintf('%02d.%04d', $month, $year);
-        }
-
-        if ($year > 0) {
-            return sprintf('%04d', $year);
-        }
-
-        if ($day > 0 && $month > 0) {
-            return sprintf('%02d.%02d', $day, $month);
-        }
-
-        if ($month > 0) {
-            return sprintf('%02d', $month);
-        }
-
-        return sprintf('%02d', $day);
-    }
-
-    /**
-     * Legacy-aligned alive guess with configurable threshold.
-     */
-    private function isProbablyAlive(int $birthYear, int $deathYear): bool
-    {
-        if ($deathYear !== 0) {
-            return false;
-        }
-
-        if ($this->isAddressInUse()) {
-            return true;
-        }
-
-        $aliveMaxAge = $this->getAliveMaxAge();
-
-        return $birthYear >= ((int)date('Y') - $aliveMaxAge);
-    }
-
-    /**
-     * Extracts location label from relation value.
-     *
-     * @param mixed $relation
-     * @return string
-     */
-    private function extractLocationLabel(mixed $relation): string
-    {
-        if ($relation instanceof ObjectStorage) {
-            foreach ($relation as $location) {
-                if (is_object($location) && method_exists($location, 'getLabelName')) {
-                    return trim((string)$location->getLabelName());
-                }
-            }
-
-            return '';
-        }
-
-        if (is_object($relation) && method_exists($relation, 'getLabelName')) {
-            return trim((string)$relation->getLabelName());
-        }
-
-        return '';
-    }
-
-    /**
-     * Builds location details from relation object.
-     */
-    private function buildLocationDetails(mixed $relation): string
-    {
-        $location = $this->resolveSingleLocation($relation);
-        if (!is_object($location)) {
-            return '';
-        }
-
-        $city = method_exists($location, 'getCity') ? trim((string)$location->getCity()) : '';
-        $zip = method_exists($location, 'getZip') ? trim((string)$location->getZip()) : '';
-
-        $country = '';
-        if (method_exists($location, 'getCountry')) {
-            $countryRelation = $location->getCountry();
-            if (is_object($countryRelation)) {
-                if (method_exists($countryRelation, 'getShortNameLocal')) {
-                    $country = trim((string)$countryRelation->getShortNameLocal());
-                }
-                if ($country === '' && method_exists($countryRelation, 'getOfficialNameLocal')) {
-                    $country = trim((string)$countryRelation->getOfficialNameLocal());
-                }
-                if ($country === '' && method_exists($countryRelation, 'getIsoCodeA3')) {
-                    $country = trim((string)$countryRelation->getIsoCodeA3());
-                }
-            }
-        }
-
-        $region = '';
-        if (method_exists($location, 'getRegion')) {
-            $regionRelation = $location->getRegion();
-            if (is_object($regionRelation)) {
-                if (method_exists($regionRelation, 'getNameLocal')) {
-                    $region = trim((string)$regionRelation->getNameLocal());
-                }
-                if ($region === '' && method_exists($regionRelation, 'getCode')) {
-                    $region = trim((string)$regionRelation->getCode());
-                }
-            }
-        }
-
-        $parts = array_filter([$city, $zip, $region, $country], static fn (string $part): bool => $part !== '');
-
-        return implode(', ', $parts);
-    }
-
-    /**
-     * Resolves first location object from relation variants.
-     */
-    private function resolveSingleLocation(mixed $relation): mixed
-    {
-        if ($relation instanceof ObjectStorage) {
-            foreach ($relation as $location) {
-                return $location;
-            }
-
-            return null;
-        }
-
-        return is_object($relation) ? $relation : null;
-    }
-
-    /**
-     * Resolves first related object from relation variants.
-     */
-    private function resolveSingleRelatedItem(mixed $relation): mixed
-    {
-        if ($relation instanceof ObjectStorage) {
-            foreach ($relation as $item) {
-                return $item;
-            }
-
-            return null;
-        }
-
-        return is_object($relation) ? $relation : null;
-    }
-
-    /**
-     * Calls getter on relation object if available and returns trimmed string.
-     */
-    private function callGetterIfExists(object $relation, string $method): string
-    {
-        if (!is_callable([$relation, $method])) {
-            return '';
-        }
-
-        $value = call_user_func([$relation, $method]);
-
-        return trim((string)$value);
+        return $this->readRelatedValue($this->denomination, 'getLongTitle', 'getShortTitle', 'getLabelName');
     }
 }

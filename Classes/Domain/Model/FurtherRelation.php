@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 namespace KBM\Genealogy\Domain\Model;
+
+use TYPO3\CMS\Extbase\Annotation\ORM\Lazy;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 
 
@@ -26,13 +28,22 @@ class FurtherRelation extends AbstractEntity
      *
      * @var \KBM\Genealogy\Domain\Model\Person
      */
+    #[Lazy]
     protected $relation = null;
 
     /**
      * rself
      * @var \KBM\Genealogy\Domain\Model\Person
      */
+    #[Lazy]
     protected $rself = null;
+
+    /**
+     * Kind of relation, e.g. "foster father"
+     *
+     * @var string
+     */
+    protected $rComment = '';
 
     /**
      * __construct
@@ -96,5 +107,26 @@ class FurtherRelation extends AbstractEntity
     public function setRelation(\KBM\Genealogy\Domain\Model\Person $relation)
     {
         $this->relation = $relation;
+    }
+
+    /**
+     * Returns the comment
+     *
+     * @return string
+     */
+    public function getRComment()
+    {
+        return $this->rComment;
+    }
+
+    /**
+     * Sets the comment
+     *
+     * @param string $rComment
+     * @return void
+     */
+    public function setRComment(string $rComment)
+    {
+        $this->rComment = $rComment;
     }
 }

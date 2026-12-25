@@ -814,6 +814,69 @@
 			<trans-unit id="tx_genealogy.privacy.notAuthorized" resname="tx_genealogy.privacy.notAuthorized">
 				<source>You are not authorized to view this data!</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy.person.photos" resname="tx_genealogy.person.photos">
+				<source>%d photos</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.list.people" resname="tx_genealogy.list.people">
+				<source>Person List</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.list.noTopics" resname="tx_genealogy.list.noTopics">
+				<source>No topics found.</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.list.noPeople" resname="tx_genealogy.list.noPeople">
+				<source>No persons found.</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.list.pages" resname="tx_genealogy.list.pages">
+				<source>Pages</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.list.previousPage" resname="tx_genealogy.list.previousPage">
+				<source>Previous page</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.list.nextPage" resname="tx_genealogy.list.nextPage">
+				<source>Next page</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.search.submit" resname="tx_genealogy.search.submit">
+				<source>Search</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.search.topics" resname="tx_genealogy.search.topics">
+				<source>Search</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.search.topics.placeholder" resname="tx_genealogy.search.topics.placeholder">
+				<source>Name, place, profession...</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.search.people" resname="tx_genealogy.search.people">
+				<source>Search people</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.search.people.placeholder" resname="tx_genealogy.search.people.placeholder">
+				<source>Name</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.family.spouse" resname="tx_genealogy.family.spouse">
+				<source>Spouse</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.family.partner" resname="tx_genealogy.family.partner">
+				<source>Partner</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.family.marriage" resname="tx_genealogy.family.marriage">
+				<source>Marriage</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.family.marriageName" resname="tx_genealogy.family.marriageName">
+				<source>Married name:</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.family.divorce" resname="tx_genealogy.family.divorce">
+				<source>Divorce</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.family.children" resname="tx_genealogy.family.children">
+				<source>Children</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.family.parents" resname="tx_genealogy.family.parents">
+				<source>Parents</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.family.siblings" resname="tx_genealogy.family.siblings">
+				<source>Siblings</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.family.relations" resname="tx_genealogy.family.relations">
+				<source>Relations</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

@@ -1,0 +1,19 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:gy="http://typo3.org/ns/KBM/Genealogy/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+	The first photo of a person. A click opens a gallery with all photos and their descriptions.
+	Arguments: person
+</f:comment>
+<f:asset.css identifier="photoswipe" href="EXT:genealogy/Resources/Public/Vendor/PhotoSwipe/photoswipe.css" />
+<f:asset.script identifier="genealogy-photo-gallery" type="module" src="EXT:genealogy/Resources/Public/JavaScript/photo-gallery.js" />
+<div class="gy-photos">
+	<f:for each="{person.image}" as="photo" iteration="iterator">
+		<f:variable name="large" value="{gy:scaledImage(image: photo, maxWidth: 1920, maxHeight: 1920)}" />
+		<a href="{large.uri}" data-pswp-width="{large.width}" data-pswp-height="{large.height}" data-description="{photo.originalResource.description}"{f:if(condition: iterator.isFirst, else: ' hidden')}>
+			<f:if condition="{iterator.isFirst}">
+				<f:image image="{photo}" maxWidth="560" maxHeight="416" alt="{f:if(condition: photo.originalResource.alternative, then: photo.originalResource.alternative, else: person.displayName)}" />
+				<f:if condition="{iterator.total} > 1"><span class="gy-photos__count"><f:translate key="tx_genealogy.person.photos" arguments="{0: iterator.total}" /></span></f:if>
+			</f:if>
+		</a>
+	</f:for>
+</div>
+</html>

@@ -1,0 +1,18 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+	Search form of a list. After a search it stays visible, even if only a few entries are left.
+	Arguments: showSearchBox, displayMode, search, label, placeholder and topicUid (people list only)
+</f:comment>
+<f:if condition="{showSearchBox} || {search}">
+	<f:form action="list" method="post" class="gy-search">
+		<label for="genealogy-search">{label}</label>
+		<div class="gy-search__field">
+			<f:form.textfield id="genealogy-search" type="search" name="search" value="{search}" placeholder="{placeholder}" />
+			<button><f:translate key="tx_genealogy.search.submit" /></button>
+		</div>
+		<f:form.hidden name="displayMode" value="{displayMode}" />
+		<f:if condition="{topicUid}"><f:form.hidden name="topicUid" value="{topicUid}" /></f:if>
+		<p><f:translate key="tx_genealogy.search.wildcardHelp" /></p>
+	</f:form>
+</f:if>
+</html>

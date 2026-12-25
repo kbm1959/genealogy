@@ -1,0 +1,22 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+	Name of a person with gender icon and age, linked to the detail view.
+	Arguments: person, destinationPage, backPageUid and backArguments (list to return to), title (optional tooltip),
+	isSelf (optional, no link because the detail view of the person is already open)
+</f:comment>
+<div class="gy-name">
+	<f:if condition="{person.gender}"><span class="gy-gender gy-gender--{person.gender -> f:format.case(mode: 'lower')}" title="{person.uid}">{person.gender -> f:format.case(mode: 'lower')}</span></f:if>
+	<f:if condition="{isSelf}">
+		<f:then>{person.displayName}</f:then>
+		<f:else><f:link.action
+			pageUid="{destinationPage}"
+			extensionName="Genealogy"
+			pluginName="TopicIndex"
+			controller="Person"
+			action="show"
+			title="{title}"
+			arguments="{person: person.uid, returnPageUid: backPageUid, returnDisplayMode: backArguments.displayMode, returnTopicUid: backArguments.topicUid, returnSearch: backArguments.search, returnListPage: backArguments.page}">{person.displayName}</f:link.action></f:else>
+	</f:if>
+	<f:if condition="{person.computedAgeLabel}"><span class="gy-age">{person.computedAgeLabel}</span></f:if>
+</div>
+</html>

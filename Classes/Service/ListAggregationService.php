@@ -33,16 +33,6 @@ final class ListAggregationService
     }
 
     /**
-     * Returns all supported aggregation modes.
-     *
-     * @return list<string>
-     */
-    public function getSupportedModes(): array
-    {
-        return self::SUPPORTED_MODES;
-    }
-
-    /**
      * Returns whether a display mode is supported by aggregation queries.
      *
      * @param string $displayMode Display mode from TypoScript/FlexForm settings.
@@ -55,43 +45,32 @@ final class ListAggregationService
     /**
      * Returns aggregated topic rows for a specific display mode.
      *
+     * Topics with exactly one person contain the uid of this person. This is used to skip the intermediate
+     * person list.
+     *
      * @param string $displayMode Display mode from TypoScript/FlexForm settings.
-     * @return array<int, array{topicUid:int,topicLabel:string,personCount:int}>
+     * @param array<int, int>|null $storagePageIds Optional storage pid restriction.
+     * @return list<array{topicUid:int,topicLabel:string,personCount:int,singlePersonUid:int}>
      */
     public function getTopicAggregates(string $displayMode, ?array $storagePageIds = null): array
     {
-        if (!$this->isSupportedMode($displayMode)) {
-            return [];
-        }
-
         return $this->personRepository->findTopicAggregates($displayMode, $storagePageIds);
     }
 
     /**
-     * Resolves the single person uid for a topic/mode combination.
-     *
-     * This is used to skip the intermediate person list for topics with exactly
-     * one matching person.
+     * Returns a single topic row or null if the topic has no people.
      *
      * @param string $displayMode Display mode from TypoScript/FlexForm settings.
      * @param int $topicUid Topic uid in the selected display mode.
      * @param array<int, int>|null $storagePageIds Optional storage pid restriction.
+     * @return array{topicUid:int,topicLabel:string,personCount:int,singlePersonUid:int}|null
      */
-    public function getSinglePersonUidForTopic(string $displayMode, int $topicUid, ?array $storagePageIds = null): int
+    public function getTopicAggregate(string $displayMode, int $topicUid, ?array $storagePageIds = null): ?array
     {
-        if (!$this->isSupportedMode($displayMode) || $topicUid <= 0) {
-            return 0;
+        if ($topicUid <= 0) {
+            return null;
         }
 
-        $uids = $this->personRepository->findPersonUidsForListMode(
-            $displayMode,
-            $topicUid,
-            '',
-            1,
-            0,
-            $storagePageIds
-        );
-
-        return $uids[0] ?? 0;
+        return $this->personRepository->findTopicAggregates($displayMode, $storagePageIds, $topicUid)[0] ?? null;
     }
 }

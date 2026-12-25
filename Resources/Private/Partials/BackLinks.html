@@ -1,0 +1,24 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+	Links back to the detail view of a person and to the list the visitor came from.
+	Arguments: destinationPage, backPageUid, backArguments and person (only for the link to the person)
+</f:comment>
+<nav class="gy-back">
+	<f:if condition="{person}">
+		<f:link.action
+			pageUid="{destinationPage}"
+			extensionName="Genealogy"
+			pluginName="TopicIndex"
+			controller="Person"
+			action="show"
+			arguments="{person: person.uid, returnPageUid: backPageUid, returnDisplayMode: backArguments.displayMode, returnTopicUid: backArguments.topicUid, returnSearch: backArguments.search, returnListPage: backArguments.page}"><f:translate key="tx_genealogy.lineage.backToPerson" /></f:link.action>
+	</f:if>
+	<f:link.action
+		pageUid="{backPageUid}"
+		extensionName="Genealogy"
+		pluginName="TopicIndex"
+		controller="Person"
+		action="list"
+		arguments="{displayMode: backArguments.displayMode, topicUid: backArguments.topicUid, search: backArguments.search, page: backArguments.page}"><f:translate key="tx_genealogy.lineage.backToList" /></f:link.action>
+</nav>
+</html>

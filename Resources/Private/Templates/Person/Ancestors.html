@@ -2,100 +2,16 @@
 <f:layout name="Default" />
 
 <f:section name="content">
-  <f:flashMessages />
+	<f:render partial="Person/MainPerson" arguments="{person: person, view: 'ancestors', destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
 
-  <h2><f:translate key="tx_genealogy.lineage.ancestorsOf" arguments="{0: person.displayName}" /></h2>
+	<section>
+		<h3 class="gy-bar"><f:translate key="tx_genealogy.lineage.ancestorsOf" arguments="{0: person.displayName}" /> <span class="gy-count">{lineageCount}</span></h3>
+		<f:if condition="{lineageRows}">
+			<f:then><f:render partial="Person/Lineage" arguments="{lineageRows: lineageRows, lineageMode: lineageMode, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" /></f:then>
+			<f:else><p class="gy-empty"><f:translate key="tx_genealogy.lineage.noAncestorEntries" /></p></f:else>
+		</f:if>
+	</section>
 
-  <f:render partial="Person/LineageMainPerson" arguments="{person: person, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
-
-  <f:if condition="{lineageRows}">
-    <f:then>
-      <table class="tx_genealogy">
-        <thead>
-          <tr>
-            <th><f:translate key="tx_genealogy.lineage.generation" /></th>
-            <th><f:translate key="tx_genealogy.lineage.number" /></th>
-            <th><f:translate key="tx_genealogy.lineage.kekule" /></th>
-            <th><f:translate key="tx_genealogy.lineage.person" /></th>
-            <th><f:translate key="tx_genealogy.lineage.birthYear" /></th>
-            <th><f:translate key="tx_genealogy.lineage.duplicate" /></th>
-          </tr>
-        </thead>
-        <tbody>
-          <f:for each="{lineageRows}" as="row" iteration="rowIterator">
-            <tr class="gy-lineage-row-{f:if(condition: rowIterator.isEven, then: 'even', else: 'odd')}{f:if(condition: row.isDuplicate, then: ' gy-lineage-row-multiple', else: '')}">
-              <td>{row.generation}</td>
-              <td>{row.ancestorNumber}</td>
-              <td>{row.kekule}</td>
-              <td>
-                <f:if condition="{row.isVisible}">
-                  <f:then>
-                    <f:if condition="{row.person.gender}">
-                      <span class="gy-gender" title="{row.person.uid}">{row.person.gender -> f:format.case(mode: 'lower')}</span>
-                    </f:if>
-                    <f:link.action
-                      pageUid="{destinationPage}"
-                      extensionName="Genealogy"
-                      pluginName="TopicIndex"
-                      controller="Person"
-                      action="show"
-                      arguments="{person: row.person.uid, returnPageUid: backPageUid, returnDisplayMode: backArguments.displayMode, returnTopicUid: backArguments.topicUid, returnSearch: backArguments.search, returnListPage: backArguments.page}">
-                      {row.person.displayName}
-                      <f:if condition="{row.person.computedAgeLabel}">
-                        <span class="gy-age"> {row.person.computedAgeLabel}</span>
-                      </f:if>
-                    </f:link.action>
-                  </f:then>
-                  <f:else>
-                    <span class="gy-privacy-clause"><f:translate key="tx_genealogy.privacy.notAuthorized" /></span>
-                  </f:else>
-                </f:if>
-              </td>
-              <td><f:if condition="{row.isVisible}"><f:then>{row.person.birthYear}</f:then></f:if></td>
-              <td>
-                <f:if condition="{row.isDuplicate}">
-                  <f:then><f:translate key="tx_genealogy.lineage.duplicateYes" /></f:then>
-                  <f:else><f:translate key="tx_genealogy.lineage.duplicateNo" /></f:else>
-                </f:if>
-              </td>
-            </tr>
-          </f:for>
-        </tbody>
-      </table>
-    </f:then>
-    <f:else>
-      <p><f:translate key="tx_genealogy.lineage.noAncestorEntries" /></p>
-    </f:else>
-  </f:if>
-
-  <p>
-    <f:link.action
-      pageUid="{destinationPage}"
-      extensionName="Genealogy"
-      pluginName="TopicIndex"
-      controller="Person"
-      action="show"
-        arguments="{person: person.uid, returnPageUid: backPageUid, returnDisplayMode: backArguments.displayMode, returnTopicUid: backArguments.topicUid, returnSearch: backArguments.search, returnListPage: backArguments.page}"><f:translate key="tx_genealogy.lineage.backToPerson" /></f:link.action>
-  </p>
-
-  <f:if condition="{backPageUid} > 0">
-    <f:then>
-      <f:link.action
-        pageUid="{backPageUid}"
-        extensionName="Genealogy"
-        pluginName="TopicIndex"
-        controller="Person"
-        action="list"
-        arguments="{displayMode: backArguments.displayMode, topicUid: backArguments.topicUid, search: backArguments.search, page: backArguments.page}"><f:translate key="tx_genealogy.lineage.backToList" /></f:link.action>
-    </f:then>
-    <f:else>
-      <f:link.action
-        extensionName="Genealogy"
-        pluginName="TopicIndex"
-        controller="Person"
-        action="list"
-        arguments="{displayMode: backArguments.displayMode, topicUid: backArguments.topicUid, search: backArguments.search, page: backArguments.page}"><f:translate key="tx_genealogy.lineage.backToList" /></f:link.action>
-    </f:else>
-  </f:if>
+	<f:render partial="BackLinks" arguments="{person: person, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
 </f:section>
 </html>

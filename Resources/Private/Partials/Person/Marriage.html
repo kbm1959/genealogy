@@ -1,0 +1,18 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+	Dates, places and comment of a marriage.
+	Arguments: marriage, marriageName (surname of the spouse since the marriage)
+</f:comment>
+<ul class="gy-events gy-marriage">
+	<f:if condition="{marriage.formattedMarriageDate} || {marriage.marriageLocationDetails} || {marriageName}">
+		<li class="gy-event gy-icon gy-icon--marriage"><span>
+			<f:translate key="tx_genealogy.family.marriage" /> {marriage.formattedMarriageDate} {marriage.marriageLocationDetails}
+			<f:if condition="{marriageName}"><br /><f:translate key="tx_genealogy.family.marriageName" /> {marriageName}</f:if>
+		</span></li>
+	</f:if>
+	<f:if condition="{marriage.divorced} || {marriage.formattedDivorceDate} || {marriage.divorceLocationDetails}">
+		<li class="gy-event gy-icon gy-icon--divorce"><span><f:translate key="tx_genealogy.family.divorce" /> {marriage.formattedDivorceDate} {marriage.divorceLocationDetails}</span></li>
+	</f:if>
+</ul>
+<f:if condition="{marriage.mComment}"><p class="gy-comment"><f:format.nl2br>{marriage.mComment}</f:format.nl2br></p></f:if>
+</html>

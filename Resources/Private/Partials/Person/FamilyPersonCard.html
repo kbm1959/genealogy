@@ -1,39 +1,43 @@
-<f:if condition="{isVisible}">
-  <f:then>
-    <f:if condition="{entryPerson.image}">
-      <f:for each="{entryPerson.image}" as="entryImage" iteration="entryImageIterator">
-        <f:if condition="{entryImageIterator.isFirst}">
-          <f:link.action
-            pageUid="{destinationPage}"
-            extensionName="Genealogy"
-            pluginName="TopicIndex"
-            controller="Person"
-            action="show"
-            arguments="{person: entryPerson.uid, returnPageUid: backPageUid, returnDisplayMode: backArguments.displayMode, returnTopicUid: backArguments.topicUid, returnSearch: backArguments.search, returnListPage: backArguments.page}"><f:image image="{entryImage}" /></f:link.action>
-        </f:if>
-      </f:for>
-    </f:if>
-
-    <p>
-      {entryPerson.gender}
-      <f:link.action
-        pageUid="{destinationPage}"
-        extensionName="Genealogy"
-        pluginName="TopicIndex"
-        controller="Person"
-        action="show"
-        arguments="{person: entryPerson.uid, returnPageUid: backPageUid, returnDisplayMode: backArguments.displayMode, returnTopicUid: backArguments.topicUid, returnSearch: backArguments.search, returnListPage: backArguments.page}">{entryPerson.displayName}</f:link.action>
-      <f:if condition="{entryPerson.computedAgeLabel}">
-        <span class="gy-age"> {entryPerson.computedAgeLabel}</span>
-      </f:if><br />
-      <f:if condition="{entryPerson.formattedBirthDate}">{entryPerson.formattedBirthDate}</f:if>
-      <f:if condition="{entryPerson.birthLocationDetails}"> {entryPerson.birthLocationDetails}</f:if>
-      <f:if condition="{entryPerson.formattedDeathDate}"> – {entryPerson.formattedDeathDate}</f:if>
-      <f:if condition="{entryPerson.deathLocationDetails}"> {entryPerson.deathLocationDetails}</f:if>
-      <f:if condition="{entryPerson.lifeLocationDetails}"><br />{entryPerson.lifeLocationDetails}</f:if>
-    </p>
-  </f:then>
-  <f:else>
-    <p class="gy-privacy-clause"><f:translate key="tx_genealogy.privacy.notAuthorized" /></p>
-  </f:else>
-</f:if>
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+	Short information about a relative, used for all parts of the family.
+	Arguments: relative (person, isVisible, isSelf, comment), destinationPage, backPageUid, backArguments,
+	marriage and marriageName (only for a spouse)
+</f:comment>
+<li class="gy-card{f:if(condition: relative.isSelf, then: ' gy-self')}">
+	<f:if condition="{relative.isVisible}">
+		<f:then>
+			<f:for each="{relative.person.image}" as="image" iteration="iterator">
+				<f:if condition="{iterator.isFirst}">
+					<f:link.action
+						pageUid="{destinationPage}"
+						extensionName="Genealogy"
+						pluginName="TopicIndex"
+						controller="Person"
+						action="show"
+						tabindex="-1"
+						aria="{hidden: 'true'}"
+						arguments="{person: relative.uid, returnPageUid: backPageUid, returnDisplayMode: backArguments.displayMode, returnTopicUid: backArguments.topicUid, returnSearch: backArguments.search, returnListPage: backArguments.page}"><f:image image="{image}" maxWidth="208" maxHeight="176" loading="lazy" /></f:link.action>
+				</f:if>
+			</f:for>
+			<div class="gy-card__text">
+				<f:render partial="Person/Name" arguments="{person: relative.person, isSelf: relative.isSelf, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
+				<ul class="gy-events">
+					<f:if condition="{relative.person.formattedBirthDate} || {relative.person.birthLocationDetails}">
+						<li class="gy-event gy-icon gy-icon--birth"><span><span class="gy-hidden"><f:translate key="tx_genealogy.lineage.birth" /></span> {relative.person.formattedBirthDate} {relative.person.birthLocationDetails}</span></li>
+					</f:if>
+					<f:if condition="{relative.person.formattedDeathDate} || {relative.person.deathLocationDetails}">
+						<li class="gy-event gy-icon gy-icon--death"><span><span class="gy-hidden"><f:translate key="tx_genealogy.lineage.death" /></span> {relative.person.formattedDeathDate} {relative.person.deathLocationDetails}</span></li>
+					</f:if>
+					<f:if condition="{relative.person.lifeLocationDetails}">
+						<li class="gy-event gy-icon gy-icon--place"><span><span class="gy-hidden"><f:translate key="tx_genealogy.lineage.livingPlace" /></span> {relative.person.lifeLocationDetails}</span></li>
+					</f:if>
+				</ul>
+				<f:if condition="{marriage}"><f:render partial="Person/Marriage" arguments="{marriage: marriage, marriageName: marriageName}" /></f:if>
+				<f:if condition="{relative.comment}"><p class="gy-comment"><f:format.nl2br>{relative.comment}</f:format.nl2br></p></f:if>
+			</div>
+		</f:then>
+		<f:else><p class="gy-privacy-clause"><f:translate key="tx_genealogy.privacy.notAuthorized" /></p></f:else>
+	</f:if>
+</li>
+</html>

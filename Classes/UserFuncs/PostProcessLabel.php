@@ -4,98 +4,116 @@ declare(strict_types=1);
 
 namespace KBM\Genealogy\UserFuncs;
 
-use TYPO3\CMS\Core\Database\ConnectionPool;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
-use TYPO3\CMS\Core\DataHandling\DataHandler;
+use KBM\Genealogy\Domain\Model\Person;
 use KBM\Genealogy\Domain\Repository\PersonRepository;
+use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\DataHandling\DataHandler;
 use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
-use TYPO3\CMS\Core\Utility\DebugUtility; 
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
- * Class to build a label for genealogical person records from givenname, birthname and birthyear
+ * DataHandler hook which builds the label of a person record from surname, given names and birth date
  *
  * @author Karl Molter <molter@fh-trier.de>
  */
 class PostProcessLabel
 {
-    /**
-     * @var \KBM\Genealogy\Domain\Repository\PersonRepository
-     */
-    protected $personRepository;
+    private const TABLE = 'tx_genealogy_domain_model_person';
+    private const LABEL_UNKNOWN = 'LLL:EXT:genealogy/Resources/Private/Language/locallang.xlf:tx_genealogy_domain_model.unknown';
 
     /**
-     * Constructor to inject the PersonRepository
+     * @var list<int> Uids of the people saved by the current DataHandler run
      */
-    public function __construct()
-    {
-        $this->personRepository = GeneralUtility::makeInstance(PersonRepository::class);
-    }
+    private array $savedUids = [];
 
     /**
-     * @param string $status action status: new/update is relevant for us
+     * Called for every record the backend saves. The label has to wait until everything is saved, because
+     * a new person is not connected to their given names yet.
+     *
+     * @param string $status "new" or "update"
      * @param string $table db table
-     * @param string $id record uid
+     * @param string $id record uid, or a placeholder like "NEW123" for a new record
      * @param array $fieldArray record
      * @param DataHandler $pObj parent object
-     * @return void
      */
     public function processDatamap_afterDatabaseOperations(string $status, string $table, string $id, array &$fieldArray, DataHandler $pObj): void
     {
-        //DebugUtility::debug(['status' => $status, 'table' => $table, 'id' => $id, 'fieldArray' => $fieldArray], 'genealogy');
-        //die('Debugging PostProcessLabel - remove die() after checking the debug output');
-        // get the current language service to access localized labels
-        $languageService = GeneralUtility::makeInstance(LanguageServiceFactory::class)
-            ->createFromUserPreferences($GLOBALS['BE_USER']);
-        $unknown = $languageService->sL('LLL:EXT:genealogy/Resources/Private/Language/locallang.xlf:tx_genealogy_domain_model.unknown');
-        
-        if ($table === 'tx_genealogy_domain_model_person') {
-            if ($status === 'new' || $status === 'update') {
-                $person = $this->personRepository->findByUid($id);
-                if ($person !== null) {
-                    // Build a label based on givenname, birthname, and birthyear
-                    $givenName = $this->processObjectStorage($person->getFirstName(), 'getGnName') ?: $unknown;
-                    $birthName = $this->processObjectStorage($person->getBirthName(), 'getSnName') ?: $unknown;
-                    $birthDay = $person->getBirthDay();
-                    $birthMonth = $person->getBirthMonth();
-                    $birthYear = $person->getBirthYear();
-
-                    // Combine the values into a DateTime object
-                    if ($birthYear === 0 && $birthMonth === 0 && $birthDay === 0) {
-                        $formattedBirthDate = $unknown;
-                    } elseif ($birthYear === 0 || $birthMonth === 0 || $birthDay === 0) {
-                        $day = ($birthDay === 0) ? 'xx' : sprintf('%02d', $birthDay);
-                        $month = ($birthMonth === 0) ? 'xx' : sprintf('%02d', $birthMonth);
-                        $year = ($birthYear === 0) ? 'xxxx' : $birthYear;
-                        $formattedBirthDate = sprintf('%s.%s.%s', $day, $month, $year);
-                    } else {
-                        $birthDateTime = new \DateTime(sprintf('%04d-%02d-%02d', $birthYear, $birthMonth, $birthDay));
-                        $formattedBirthDate = $birthDateTime->format('d.m.Y');
-                    }
-                    $label = $birthName . ', ' . $givenName . ' (' . $formattedBirthDate . ')';
-
-                    $connectionPool = GeneralUtility::makeInstance(ConnectionPool::class);
-                    $q = $connectionPool->getQueryBuilderForTable($table);
-                    $connection = $connectionPool->getConnectionByName('Default');
-                    $updateSql = 'UPDATE '.$table.' SET label_name = "'.$label.'" WHERE uid = '. $id;
-                    $statement = $connection->executeQuery($updateSql);
-                }
-            }
+        if ($table === self::TABLE) {
+            $this->savedUids[] = (int)($pObj->substNEWwithIDs[$id] ?? $id);
         }
     }
-    
-    public function processObjectStorage($objects, $getterMethod)
+
+    /**
+     * Called once after all records and their relations are saved.
+     */
+    public function processDatamap_afterAllOperations(DataHandler $pObj): void
     {
-        //DebugUtility::debug(['objects' => $objects, 'getterMethod' => $getterMethod], 'genealogy');
-        if (method_exists($objects, $getterMethod)) {
-            return $objects->$getterMethod();
+        foreach ($this->savedUids as $uid) {
+            $this->updateLabel($uid);
         }
-        
+        $this->savedUids = [];
+    }
+
+    private function updateLabel(int $uid): void
+    {
+        $person = GeneralUtility::makeInstance(PersonRepository::class)->findByUid($uid);
+        if (!$person instanceof Person) {
+            return;
+        }
+
+        GeneralUtility::makeInstance(ConnectionPool::class)
+            ->getConnectionForTable(self::TABLE)
+            ->update(self::TABLE, ['label_name' => $this->buildLabel($person)], ['uid' => $uid]);
+    }
+
+    /**
+     * Example: "Muster, Anna Maria (01.02.1803)"
+     */
+    private function buildLabel(Person $person): string
+    {
+        $unknown = GeneralUtility::makeInstance(LanguageServiceFactory::class)
+            ->createFromUserPreferences($GLOBALS['BE_USER'])
+            ->sL(self::LABEL_UNKNOWN);
+
+        return sprintf(
+            '%s, %s (%s)',
+            $this->joinNames($person->getBirthName(), 'getSnName') ?: $unknown,
+            $this->joinNames($person->getFirstName(), 'getGnName') ?: $unknown,
+            $this->formatBirthDate($person->getBirthDay(), $person->getBirthMonth(), $person->getBirthYear()) ?: $unknown
+        );
+    }
+
+    /**
+     * Formats the birth date as d.m.Y. Unknown parts are replaced by "x", a completely unknown date is empty.
+     */
+    private function formatBirthDate(int $day, int $month, int $year): string
+    {
+        if ($day === 0 && $month === 0 && $year === 0) {
+            return '';
+        }
+
+        if ($day === 0 || $month === 0 || $year === 0) {
+            return sprintf(
+                '%s.%s.%s',
+                $day === 0 ? 'xx' : sprintf('%02d', $day),
+                $month === 0 ? 'xx' : sprintf('%02d', $month),
+                $year === 0 ? 'xxxx' : $year
+            );
+        }
+
+        return (new \DateTime(sprintf('%04d-%02d-%02d', $year, $month, $day)))->format('d.m.Y');
+    }
+
+    /**
+     * @param iterable<object>|null $names
+     */
+    private function joinNames(?iterable $names, string $getter): string
+    {
         $items = [];
-        foreach ($objects as $singleItem) {
-            if (method_exists($singleItem, $getterMethod)) {
-                $items[] = $singleItem->$getterMethod();
-            }
+        foreach ($names ?? [] as $name) {
+            $items[] = $name->$getter();
         }
+
         return implode(' ', $items);
     }
 }

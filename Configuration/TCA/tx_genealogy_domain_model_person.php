@@ -55,6 +55,12 @@ return [
                 'type' => 'passthrough',
             ],
         ],
+        // Makes the modification date available as Person::$tstamp.
+        'tstamp' => [
+            'config' => [
+                'type' => 'passthrough',
+            ],
+        ],
         'hidden' => [
             'exclude' => true,
             'label' => 'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.visible',
@@ -1072,7 +1078,7 @@ return [
                     'appearance' => [
                         'createNewRelationLinkTitle' => 'LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:images.addFileReference'
                     ],
-                    'maxitems' => 15,
+                    'maxitems' => 25,
                     'allowed' => 'common-image-types',
                 ],
             
