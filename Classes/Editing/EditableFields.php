@@ -1,0 +1,517 @@
+<?php
+
+declare(strict_types=1);
+
+namespace KBM\Genealogy\Editing;
+
+/**
+ * The fields that can be edited on the website, and the checks for submitted values
+ *
+ * This is the only list of allowed fields: everything else in a request is ignored.
+ *
+ * All values are strings, numbers included. Names are plain text, given names are separated by commas, see
+ * {@see PersonDataService}. References to other records are explained in {@see RelatedRecords}.
+ *
+ * Partnerships, further relations and photos are records of their own ("rows"). Their fields have a prefix with the kind and the
+ * uid of the record, for example "marriage_12_married". New records have "new1", "new2" and so on instead of the uid.
+ */
+final class EditableFields
+{
+    public const EVENTS = ['birth', 'baptism', 'death', 'burial'];
+    public const EVENT_PARTS = ['day', 'month', 'year', 'precision', 'day_two', 'month_two', 'year_two'];
+    public const GENDERS = ['f', 'm', 'd', 'u'];
+    public const PRECISIONS = ['0', '1', '2', '3', '4', '5', '6', '7'];
+
+    public const GIVEN_NAMES = 'first_name';
+    public const SURNAME = 'birth_name';
+
+    public const MARRIAGE = 'marriage';
+    public const RELATION = 'relation';
+    public const PHOTO = 'photo';
+    /** Uids of the file references and names of new photos like "new1", separated by commas */
+    public const PHOTO_ORDER = 'photo_order';
+    /** Number of partnerships, relations and photos that can be added with one form */
+    public const MAX_NEW_ROWS = 5;
+    /** The other person of a partnership or relation, only editable for new ones */
+    public const ROW_PERSON = 'person';
+    /** Name of an uploaded photo, see {@see PhotoUploads} */
+    public const ROW_FILE = 'file';
+    public const ROW_DELETE = 'delete';
+    /** Date of a photo, see {@see PhotoDate} */
+    public const PHOTO_DATE = 'date';
+    /** Only for new people: the child whose father or mother is the new person */
+    public const PARENT_OF = 'parent_of';
+
+    /** Table (without prefix) and whether several records are possible */
+    private const PERSON_REFERENCES = [
+        'title' => ['titles', true],
+        'title_suffix' => ['titlesuffixes', true],
+        'name_suffix' => ['namesuffixes', true],
+        'profession' => ['profession', true],
+        'life_location' => ['location', true],
+        'city' => ['location', false],
+        'birth_location' => ['location', false],
+        'birth_source' => ['source', true],
+        'denomination' => ['denomination', false],
+        'baptism_location' => ['location', false],
+        'baptism_source' => ['source', true],
+        'mother' => ['person', false],
+        'father' => ['person', false],
+        'death_location' => ['location', false],
+        'death_source' => ['source', true],
+        'burial_location' => ['location', false],
+        'burial_source' => ['source', true],
+    ];
+    private const ROW_REFERENCES = [
+        self::ROW_PERSON => ['person', false],
+        'm_marriage_name' => ['surnames', false],
+        'f_marriage_name' => ['surnames', false],
+        'marriage_location' => ['location', false],
+        'marriage_source' => ['source', true],
+        'divorce_location' => ['location', false],
+        'divorce_source' => ['source', true],
+    ];
+
+    /** "between" and "timespan" have a second date */
+    private const PRECISIONS_WITH_SECOND_DATE = ['3', '7'];
+    private const FLAGS = ['address_in_use', 'married', 'divorced', self::ROW_DELETE];
+
+    /** Maximum number of characters */
+    private const TEXTS = [
+        'death_reason' => 2000,
+        'education' => 5000,
+        'source_general' => 5000,
+        'comment' => 10000,
+        'address' => 1000,
+        'phone' => 100,
+        'mobile' => 100,
+        'email' => 255,
+    ];
+    private const ROW_TEXTS = [
+        'm_comment' => 5000,
+        'r_comment' => 5000,
+        'title' => 200,
+        'description' => 1000,
+        'alternative' => 1000,
+    ];
+    private const MAX_NAME_LENGTH = 100;
+    private const MAX_REFERENCE_LENGTH = 200;
+    private const MAX_NAMES = 10;
+
+    /**
+     * Returns the fields of the person that contain plain values, without names and references.
+     *
+     * @return list<string>
+     */
+    public static function getPlainFields(): array
+    {
+        $fields = ['gender', 'address_in_use', ...array_keys(self::TEXTS)];
+        foreach (self::EVENTS as $event) {
+            $fields = [...$fields, ...self::getEventFields($event)];
+        }
+
+        return $fields;
+    }
+
+    /**
+     * @return list<string>
+     */
+    public static function getReferenceFields(): array
+    {
+        return array_keys(self::PERSON_REFERENCES);
+    }
+
+    /**
+     * Returns the fields of a partnership, relation or photo with their value for a new record.
+     *
+     * The other person, the uploaded photo and the mark for deleting are not part of the result.
+     *
+     * @return array<string, string>
+     */
+    public static function getRowDefaults(string $kind): array
+    {
+        if ($kind === self::RELATION) {
+            return ['r_comment' => ''];
+        }
+        if ($kind === self::PHOTO) {
+            return ['title' => '', 'description' => '', 'alternative' => '', self::PHOTO_DATE => ''];
+        }
+
+        $dates = array_fill_keys([...self::getEventFields('marriage'), ...self::getEventFields('divorce')], '0');
+        $references = array_diff_key(self::ROW_REFERENCES, [self::ROW_PERSON => true]);
+
+        return ['married' => '0', 'divorced' => '0', 'm_comment' => '', ...$dates, ...array_fill_keys(array_keys($references), '')];
+    }
+
+    /**
+     * @return list<string>
+     */
+    public static function getEventFields(string $event): array
+    {
+        return array_map(static fn (string $part): string => $event . '_' . $part, self::EVENT_PARTS);
+    }
+
+    /**
+     * Returns the event a date field belongs to, for example "birth" or "marriage_12_divorce", or an empty string.
+     */
+    public static function getEvent(string $field): string
+    {
+        return preg_match('/^(.+)_(day|month|year|precision)(_two)?$/', $field, $matches) === 1 ? $matches[1] : '';
+    }
+
+    /**
+     * Splits the field of a partnership, relation or photo.
+     *
+     * @return array{kind:string,uid:string,name:string,row:string}|null Null for the fields of the person
+     */
+    public static function parseRowField(string $field): ?array
+    {
+        return preg_match('/^((marriage|relation|photo)_(\d+|new\d+))_(.+)$/', $field, $matches) === 1
+            ? ['kind' => $matches[2], 'uid' => $matches[3], 'name' => $matches[4], 'row' => $matches[1]]
+            : null;
+    }
+
+    /**
+     * Returns the table (without prefix) a field refers to and whether several records are possible.
+     *
+     * @return array{table:string,multiple:bool}|null
+     */
+    public static function getReference(string $field): ?array
+    {
+        if ($field === self::PARENT_OF) {
+            return ['table' => 'person', 'multiple' => false];
+        }
+        $row = self::parseRowField($field);
+        $reference = $row === null ? self::PERSON_REFERENCES[$field] ?? null : self::ROW_REFERENCES[$row['name']] ?? null;
+
+        return $reference === null ? null : ['table' => $reference[0], 'multiple' => $reference[1]];
+    }
+
+    /**
+     * Checks submitted values and returns those that differ from the current ones.
+     *
+     * If one part of a date changes, the result contains the complete date. Unchanged values are not checked, because
+     * existing data does not have to follow the rules.
+     *
+     * @param array<mixed> $input References already converted with {@see RelatedRecords::parseInput()}
+     * @param array<string, string> $current Values of all editable fields
+     * @param array<mixed> $original Values the form was opened with. Fields the user did not touch get the current value,
+     *        otherwise they would undo changes made by others in the meantime.
+     * @return array{values:array<string, string>,changes:array<string, array{old:string,new:string}>,errors:array<string, string>}
+     *         values: all fields for showing the form again, errors: message key by field or event
+     */
+    public static function process(array $input, array $current, array $original): array
+    {
+        $events = array_values(array_unique(array_filter(array_map(self::getEvent(...), array_keys($current)))));
+        $values = $current;
+        foreach ($current as $field => $currentValue) {
+            if (!isset($input[$field]) || !is_scalar($input[$field])) {
+                continue;
+            }
+            $value = self::normalize($field, (string)$input[$field]);
+            $originalValue = is_string($original[$field] ?? null) ? $original[$field] : $currentValue;
+            // Existing values may contain spaces that get lost in the form, this is not a change.
+            if ($value !== self::normalize($field, $originalValue) && $value !== self::normalize($field, $currentValue)) {
+                $values[$field] = $value;
+            }
+        }
+        foreach ($events as $event) {
+            if (!in_array($values[$event . '_precision'], self::PRECISIONS_WITH_SECOND_DATE, true)) {
+                foreach (['day_two', 'month_two', 'year_two'] as $part) {
+                    // Old second dates without a matching precision stay as they are.
+                    if ($values[$event . '_precision'] !== $current[$event . '_precision'] || $current[$event . '_' . $part] === '0') {
+                        $values[$event . '_' . $part] = '0';
+                    }
+                }
+            }
+        }
+
+        $values = self::completeAlternativeTexts($values, $current);
+        $values[self::PHOTO_ORDER] = self::normalizePhotoOrder($values, $current[self::PHOTO_ORDER]);
+
+        $changedFields = array_keys(array_filter(
+            $values,
+            static function (string $value, string $field) use ($current, $values): bool {
+                $row = self::parseRowField($field);
+                // The other fields of a partnership do not matter if it gets deleted.
+                $isDeleted = $row !== null && $row['name'] !== self::ROW_DELETE && ($values[$row['row'] . '_' . self::ROW_DELETE] ?? '0') === '1';
+
+                return $value !== $current[$field] && !$isDeleted;
+            },
+            ARRAY_FILTER_USE_BOTH
+        ));
+        $changedEvents = array_values(array_intersect($events, array_map(self::getEvent(...), $changedFields)));
+
+        $errors = [];
+        foreach ($changedFields as $field) {
+            $error = self::validateField($field, $values[$field]);
+            if ($error !== '') {
+                $errors[$field] = $error;
+            }
+            $row = self::parseRowField($field);
+            if ($row === null) {
+                continue;
+            }
+            // Existing records do not have the fields for the person and the file. Without a file, nothing else matters.
+            $requiredFields = $row['kind'] === self::PHOTO
+                ? [self::ROW_FILE => 'photoRequired', 'description' => 'descriptionRequired']
+                : [self::ROW_PERSON => 'required'];
+            foreach ($requiredFields as $name => $message) {
+                if (($values[$row['row'] . '_' . $name] ?? null) === '' && ($values[$row['row'] . '_' . self::ROW_DELETE] ?? '0') !== '1') {
+                    $errors[$row['row'] . '_' . $name] = $message;
+                    break;
+                }
+            }
+        }
+        foreach ($changedEvents as $event) {
+            $error = self::validateDate($values, $event, '') ?: self::validateDate($values, $event, '_two');
+            if ($error !== '') {
+                $errors[$event] = $error;
+            }
+        }
+        if (
+            array_intersect(['birth', 'death'], $changedEvents) !== [] && !isset($errors['birth']) && !isset($errors['death'])
+            && (int)$values['birth_year'] > 0 && (int)$values['death_year'] > 0
+            && (int)$values['death_year'] < (int)$values['birth_year']
+        ) {
+            $errors['death'] = 'deathBeforeBirth';
+        }
+
+        foreach ($changedEvents as $event) {
+            $changedFields = [...$changedFields, ...self::getEventFields($event)];
+        }
+        $changes = [];
+        foreach (array_unique($changedFields) as $field) {
+            $changes[$field] = ['old' => $current[$field], 'new' => $values[$field]];
+        }
+
+        return ['values' => $values, 'changes' => $changes, 'errors' => $errors];
+    }
+
+    /**
+     * Copies the description of changed photos to an empty alternative text. An earlier copy follows the description.
+     *
+     * @param array<string, string> $values
+     * @param array<string, string> $current
+     * @return array<string, string>
+     */
+    private static function completeAlternativeTexts(array $values, array $current): array
+    {
+        foreach ($values as $field => $description) {
+            $row = self::parseRowField($field);
+            if ($row === null || $row['kind'] !== self::PHOTO || $row['name'] !== 'description') {
+                continue;
+            }
+            $names = array_keys([...self::getRowDefaults(self::PHOTO), self::ROW_FILE => '']);
+            $isChanged = array_filter($names, static function (string $name) use ($row, $values, $current): bool {
+                $field = $row['row'] . '_' . $name;
+
+                return ($values[$field] ?? '') !== ($current[$field] ?? '');
+            }) !== [];
+            $alternativeField = $row['row'] . '_alternative';
+            $isCopy = $values[$alternativeField] === $current[$alternativeField]
+                && $current[$alternativeField] === self::toLine($current[$field]);
+            if ($isChanged && ($values[$alternativeField] === '' || $isCopy)) {
+                $values[$alternativeField] = self::toLine($description);
+            }
+        }
+
+        return $values;
+    }
+
+    /**
+     * Returns the order of the photos. It is only changed if it differs from the usual one, where new photos are the last.
+     *
+     * @param array<string, string> $values
+     */
+    private static function normalizePhotoOrder(array $values, string $currentOrder): string
+    {
+        $photos = self::splitPhotoOrder($currentOrder);
+        for ($number = 1; $number <= self::MAX_NEW_ROWS; $number++) {
+            if (($values[self::PHOTO . '_new' . $number . '_' . self::ROW_FILE] ?? '') !== '') {
+                $photos[] = 'new' . $number;
+            }
+        }
+        $order = self::sortPhotos($photos, $values[self::PHOTO_ORDER]);
+
+        return $order === $photos ? $currentOrder : implode(',', $order);
+    }
+
+    /**
+     * Sorts photos by the order chosen by the editor. Photos that are not part of it are the last.
+     *
+     * @param list<string> $photos
+     * @return list<string>
+     */
+    public static function sortPhotos(array $photos, string $order): array
+    {
+        $sorted = array_values(array_intersect(array_unique(self::splitPhotoOrder($order)), $photos));
+
+        return [...$sorted, ...array_values(array_diff($photos, $sorted))];
+    }
+
+    /**
+     * @return list<string>
+     */
+    public static function splitPhotoOrder(string $order): array
+    {
+        return $order === '' ? [] : explode(',', $order);
+    }
+
+    private static function toLine(string $value): string
+    {
+        return trim((string)preg_replace('/\s+/u', ' ', $value));
+    }
+
+    /**
+     * @return list<string>
+     */
+    public static function splitGivenNames(string $names): array
+    {
+        return array_values(array_unique(array_filter(
+            array_map(trim(...), explode(',', $names)),
+            static fn (string $name): bool => $name !== ''
+        )));
+    }
+
+    /**
+     * Removes invalid UTF-8 and control characters except for line breaks, they are never part of a real value.
+     */
+    public static function cleanText(string $value): string
+    {
+        $value = str_replace(["\r\n", "\r"], "\n", mb_scrub($value, 'UTF-8'));
+
+        return trim((string)preg_replace('/[^\P{C}\n\x{200C}\x{200D}]/u', ' ', $value));
+    }
+
+    private static function normalize(string $field, string $value): string
+    {
+        $value = self::cleanText($value);
+        if (self::isNumeric($field)) {
+            return $value === '' ? '0' : (ctype_digit($value) ? (string)(int)$value : $value);
+        }
+        if (self::isPhotoDate($field)) {
+            return PhotoDate::normalize($value) ?? $value;
+        }
+        if ($field === self::GIVEN_NAMES || $field === self::SURNAME) {
+            $value = trim((string)preg_replace('/\s+/u', ' ', $value));
+            return $field === self::GIVEN_NAMES ? implode(', ', self::splitGivenNames($value)) : $value;
+        }
+
+        return $value;
+    }
+
+    private static function isNumeric(string $field): bool
+    {
+        return self::isFlag($field) || self::getEvent($field) !== '';
+    }
+
+    private static function isPhotoDate(string $field): bool
+    {
+        $row = self::parseRowField($field);
+
+        return $row !== null && $row['kind'] === self::PHOTO && $row['name'] === self::PHOTO_DATE;
+    }
+
+    private static function isFlag(string $field): bool
+    {
+        return in_array(self::parseRowField($field)['name'] ?? $field, self::FLAGS, true);
+    }
+
+    private static function validateField(string $field, string $value): string
+    {
+        if ($field === 'gender') {
+            return in_array($value, self::GENDERS, true) ? '' : 'invalid';
+        }
+        if (self::isFlag($field)) {
+            return in_array($value, ['0', '1'], true) ? '' : 'invalid';
+        }
+        if (str_ends_with($field, '_precision')) {
+            return in_array($value, self::PRECISIONS, true) ? '' : 'invalid';
+        }
+        if ($field === self::SURNAME || $field === self::GIVEN_NAMES) {
+            return self::validateNames($field, $value);
+        }
+        $reference = self::getReference($field);
+        if ($reference !== null) {
+            return self::validateReferences($reference['table'], $value);
+        }
+        if (self::isPhotoDate($field)) {
+            return PhotoDate::normalize($value) === null ? 'photoDate' : '';
+        }
+        $maxLength = self::TEXTS[$field] ?? self::ROW_TEXTS[self::parseRowField($field)['name'] ?? ''] ?? null;
+        if ($maxLength !== null && mb_strlen($value) > $maxLength) {
+            return 'tooLong';
+        }
+        if ($field === 'email' && $value !== '' && filter_var($value, FILTER_VALIDATE_EMAIL) === false) {
+            return 'email';
+        }
+
+        return '';
+    }
+
+    private static function validateNames(string $field, string $value): string
+    {
+        $names = $field === self::SURNAME ? array_filter([$value]) : self::splitGivenNames($value);
+        if (count($names) > self::MAX_NAMES) {
+            return 'tooLong';
+        }
+        foreach ($names as $name) {
+            if (mb_strlen($name) > self::MAX_NAME_LENGTH) {
+                return 'tooLong';
+            }
+            if (preg_match('/[<>|{}\\\\"]/', $name) === 1 || preg_match('/\p{L}/u', $name) !== 1) {
+                return 'name';
+            }
+        }
+
+        return '';
+    }
+
+    private static function validateReferences(string $table, string $value): string
+    {
+        $references = RelatedRecords::split($value);
+        if (count($references) > self::MAX_NAMES) {
+            return 'tooLong';
+        }
+        foreach ($references as $reference) {
+            if (RelatedRecords::getUid($reference) > 0) {
+                continue;
+            }
+            if ($table === 'person') {
+                return 'person';
+            }
+            if (mb_strlen($reference) > self::MAX_REFERENCE_LENGTH) {
+                return 'tooLong';
+            }
+            if (preg_match('/[<>|{}\\\\]/', $reference) === 1 || preg_match('/[\p{L}\p{N}]/u', $reference) !== 1) {
+                return 'name';
+            }
+        }
+
+        return '';
+    }
+
+    /**
+     * @param array<string, string> $values
+     * @param string $suffix Empty or "_two" for the second date
+     */
+    private static function validateDate(array $values, string $event, string $suffix): string
+    {
+        [$day, $month, $year] = array_map(
+            static fn (string $part): string => $values[$event . '_' . $part . $suffix],
+            ['day', 'month', 'year']
+        );
+        foreach ([[$day, 31], [$month, 12], [$year, (int)date('Y')]] as [$number, $maximum]) {
+            if (!ctype_digit($number) || (int)$number > $maximum) {
+                return 'date';
+            }
+        }
+        if ((int)$day > 0 && (int)$month > 0) {
+            // Without a year, the 29th of February is possible.
+            return checkdate((int)$month, (int)$day, (int)$year ?: 2000) ? '' : 'date';
+        }
+
+        return '';
+    }
+}

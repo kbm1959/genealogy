@@ -1,0 +1,88 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Module" />
+
+<f:section name="Content">
+	<f:variable name="labels" value="LLL:EXT:genealogy/Resources/Private/Language/locallang_edit.xlf:" />
+	<h1>{personLabel}</h1>
+	<p>
+		{folder}, {changeRequest.fe_username}, <f:format.date format="d.m.Y H:i">@{changeRequest.crdate}</f:format.date>:
+		<strong><f:translate key="{labels}status.{changeRequest.statusKey}" /></strong>
+		<f:if condition="{changeRequest.reviewer_name}">({changeRequest.reviewer_name}, <f:format.date format="d.m.Y H:i">@{changeRequest.reviewed_at}</f:format.date>)</f:if>
+	</p>
+	<p>
+		<f:be.link route="genealogy_review" class="btn btn-default"><f:translate key="{labels}review.back" /></f:be.link>
+		<f:if condition="{canAccept} && {changeRequest.person}"><be:link.editRecord table="tx_genealogy_domain_model_person" uid="{changeRequest.person}" returnUrl="{f:be.uri(route: 'genealogy_review.show', parameters: '{uid: changeRequest.uid}')}" class="btn btn-default"><f:translate key="{labels}review.openRecord" /></be:link.editRecord></f:if>
+	</p>
+
+	<f:if condition="{isOpen} && !{canAccept}"><div class="alert alert-danger"><f:translate key="{labels}review.missing" /></div></f:if>
+	<f:if condition="{hasConflict}"><div class="alert alert-warning"><f:translate key="{labels}review.conflict" /></div></f:if>
+	<f:if condition="{similarPeople}">
+		<div class="alert alert-warning">
+			<f:translate key="{labels}review.similar" />
+			<ul><f:for each="{similarPeople}" as="label" key="uid"><li><be:link.editRecord table="tx_genealogy_domain_model_person" uid="{uid}" returnUrl="{f:be.uri(route: 'genealogy_review.show', parameters: '{uid: changeRequest.uid}')}">{label} #{uid}</be:link.editRecord></li></f:for></ul>
+		</div>
+	</f:if>
+	<f:for each="{newRecords}" as="texts" key="table">
+		<div class="alert alert-info">
+			<f:translate key="{labels}review.newRecord" />
+			<f:translate key="LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_{table}" />:
+			<strong><f:for each="{texts}" as="text" iteration="iterator">{text}<f:if condition="{iterator.isLast}"><f:else>, </f:else></f:if></f:for></strong>
+		</div>
+	</f:for>
+
+	<div class="table-fit">
+		<table class="table table-striped">
+			<thead>
+				<tr>
+					<th><f:translate key="{labels}review.field" /></th>
+					<th><f:translate key="{labels}review.old" /></th>
+					<th><f:translate key="{labels}review.new" /></th>
+					<f:if condition="{hasConflict}"><th><f:translate key="{labels}review.current" /></th></f:if>
+				</tr>
+			</thead>
+			<tbody>
+				<f:for each="{rows}" as="row">
+					<tr{f:if(condition: row.isConflict, then: ' class="table-warning"') -> f:format.raw()}>
+						<th>{row.label}<f:if condition="{row.photo}"><br><f:image src="{row.photo}" treatIdAsReference="1" maxWidth="240" class="img-fluid" alt="" /></f:if></th>
+						<td class="col-word-break"><f:format.nl2br>{row.old}</f:format.nl2br></td>
+						<td class="col-word-break"><f:if condition="{row.preview}"><f:then><img src="{row.preview}" width="240" class="img-fluid" alt="{row.new}"></f:then><f:else><strong><f:format.nl2br>{row.new}</f:format.nl2br></strong></f:else></f:if></td>
+						<f:if condition="{hasConflict}"><td class="col-word-break"><f:format.nl2br>{row.current}</f:format.nl2br></td></f:if>
+					</tr>
+				</f:for>
+			</tbody>
+		</table>
+	</div>
+
+	<f:if condition="{changeRequest.message}">
+		<h2><f:translate key="{labels}review.message" /></h2>
+		<p><f:format.nl2br>{changeRequest.message}</f:format.nl2br></p>
+	</f:if>
+
+	<f:if condition="{isOpen}">
+		<f:then>
+			<form action="{f:be.uri(route: 'genealogy_review.decide')}" method="post">
+				<input type="hidden" name="uid" value="{changeRequest.uid}">
+				<input type="hidden" name="version" value="{version}">
+				<div class="form-group">
+					<label class="form-label" for="gy-comment"><f:translate key="{labels}review.comment" /></label>
+					<textarea class="form-control" id="gy-comment" name="comment" rows="3" maxlength="2000"></textarea>
+				</div>
+				<f:if condition="{hasConflict}">
+					<div class="form-check">
+						<input class="form-check-input" type="checkbox" id="gy-override" name="override" value="1" required>
+						<label class="form-check-label" for="gy-override"><f:translate key="{labels}review.override" /></label>
+					</div>
+				</f:if>
+				<f:if condition="{canAccept}"><button class="btn btn-success" name="decision" value="accept"><f:translate key="{labels}review.accept" /></button></f:if>
+				<button class="btn btn-danger" name="decision" value="reject" formnovalidate><f:translate key="{labels}review.reject" /></button>
+			</form>
+		</f:then>
+		<f:else>
+			<f:if condition="{changeRequest.review_comment}">
+				<h2><f:translate key="{labels}list.comment" /></h2>
+				<p><f:format.nl2br>{changeRequest.review_comment}</f:format.nl2br></p>
+			</f:if>
+		</f:else>
+	</f:if>
+</f:section>
+</html>

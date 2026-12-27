@@ -1,0 +1,157 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+
+<f:section name="content">
+	<f:asset.script identifier="genealogy-name-suggestions" type="module" src="EXT:genealogy/Resources/Public/JavaScript/name-suggestions.js" />
+	<f:asset.script identifier="genealogy-form-records" type="module" src="EXT:genealogy/Resources/Public/JavaScript/form-records.js" />
+	<f:asset.script identifier="genealogy-form-photos" type="module" src="EXT:genealogy/Resources/Public/JavaScript/form-photos.js" />
+	<f:asset.script identifier="genealogy-form-tabs" type="module" src="EXT:genealogy/Resources/Public/JavaScript/form-tabs.js" />
+	<f:variable name="labels" value="LLL:EXT:genealogy/Resources/Private/Language/locallang_edit.xlf:" />
+	<f:variable name="labelsDb" value="LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:" />
+	<h2>
+		<f:if condition="{isNew}">
+			<f:then><f:translate key="{labels}new.title" /></f:then>
+			<f:else><f:translate key="{labels}edit.title" arguments="{0: person.displayName}" /></f:else>
+		</f:if>
+	</h2>
+	<f:if condition="{formError}"><p class="gy-notice gy-notice--error" role="alert"><f:translate key="{labels}error.{formError}" /></p></f:if>
+	<f:if condition="{hasOpenRequest}"><p class="gy-notice"><f:translate key="{labels}{f:if(condition: isNew, then: 'new', else: 'edit')}.open" /></p></f:if>
+
+	<f:form action="{formAction}" controller="ChangeRequest" arguments="{formArguments}" method="post" enctype="multipart/form-data" class="gy-form" requestToken="{requestToken}" data="{gy-max-file: maxFileSize, gy-max-request: maxRequestSize}">
+		<f:if condition="{similarPeople}">
+			<div class="gy-notice gy-notice--error">
+				<p><f:translate key="{labels}new.similar" /></p>
+				<ul><f:for each="{similarPeople}" as="label" key="uid"><li><f:link.action controller="Person" action="show" arguments="{person: uid}" target="_blank">{label}</f:link.action></li></f:for></ul>
+				<label><f:form.checkbox name="isDifferentPerson" value="1" /> <f:translate key="{labels}new.different" /></label>
+			</div>
+		</f:if>
+		<f:form.hidden name="original" value="{original}" />
+
+		<f:comment>Tabs and order of the fields are the same as in the backend form of a person. form-tabs.js creates the tabs.</f:comment>
+		<section class="gy-form__tab" id="gy-tab-person">
+			<h3 class="gy-bar"><f:translate key="{labelsDb}person.tabs.person" /></h3>
+			<div class="gy-form__columns">
+				<f:render partial="ChangeRequest/Field" arguments="{name: 'first_name', value: values.first_name, errors: errors, list: 'givennames', isNameList: 1, help: '{f:translate(key: \'{labels}edit.givenNames.help\')}'}" />
+				<f:render partial="ChangeRequest/Field" arguments="{name: 'birth_name', value: values.birth_name, errors: errors, list: 'surnames'}" />
+				<div class="gy-form__field{f:if(condition: errors.gender, then: ' gy-form__field--error')}">
+					<label for="gy-gender"><f:translate key="{labelsDb}tx_genealogy_domain_model_person.gender" /></label>
+					<f:if condition="{values.gender}">
+						<f:then><f:form.select id="gy-gender" name="data[gender]" value="{values.gender}" options="{genders}" /></f:then>
+						<f:else><f:form.select id="gy-gender" name="data[gender]" value="" options="{genders}" prependOptionValue="" prependOptionLabel="{f:translate(key: '{labels}edit.unknown')}" /></f:else>
+					</f:if>
+					<f:if condition="{errors.gender}"><p class="gy-form__error"><f:translate key="{labels}error.{errors.gender}" /></p></f:if>
+				</div>
+				<f:render partial="ChangeRequest/Field" arguments="{name: 'title', value: values.title, errors: errors, list: 'titles', isMultiple: 1}" />
+				<f:render partial="ChangeRequest/Field" arguments="{name: 'title_suffix', value: values.title_suffix, errors: errors, list: 'titlesuffixes', isMultiple: 1}" />
+				<f:render partial="ChangeRequest/Field" arguments="{name: 'name_suffix', value: values.name_suffix, errors: errors, list: 'namesuffixes', isMultiple: 1}" />
+			</div>
+			<f:if condition="{isNew}">
+				<f:render partial="ChangeRequest/Field" arguments="{name: 'parent_of', value: values.parent_of, errors: errors, list: 'relation', help: '{f:translate(key: \'{labels}new.parentOf.help\')}'}" />
+			</f:if>
+		</section>
+
+		<section class="gy-form__tab" id="gy-tab-details">
+			<h3 class="gy-bar"><f:translate key="{labelsDb}person.tabs.details" /></h3>
+			<p><f:translate key="{labels}edit.references.help" /></p>
+			<div class="gy-form__columns">
+				<f:render partial="ChangeRequest/Field" arguments="{name: 'profession', value: values.profession, errors: errors, list: 'profession', isMultiple: 1}" />
+				<f:render partial="ChangeRequest/Field" arguments="{name: 'life_location', value: values.life_location, errors: errors, list: 'location', isMultiple: 1}" />
+			</div>
+			<div class="gy-form__columns">
+				<f:render partial="ChangeRequest/Field" arguments="{name: 'education', value: values.education, errors: errors, rows: 4}" />
+				<f:render partial="ChangeRequest/Field" arguments="{name: 'source_general', value: values.source_general, errors: errors, rows: 4}" />
+			</div>
+			<f:render partial="ChangeRequest/Field" arguments="{name: 'comment', value: values.comment, errors: errors, rows: 6}" />
+		</section>
+
+		<section class="gy-form__tab" id="gy-tab-address">
+			<h3 class="gy-bar"><f:translate key="{labelsDb}person.tabs.address" /></h3>
+			<div class="gy-form__field">
+				<label><f:form.checkbox name="data[address_in_use]" value="1" checked="{values.address_in_use} == 1" /> <f:translate key="{labelsDb}tx_genealogy_domain_model_person.address_in_use" /></label>
+			</div>
+			<div class="gy-form__columns">
+				<f:render partial="ChangeRequest/Field" arguments="{name: 'address', value: values.address, errors: errors, rows: 3}" />
+				<f:render partial="ChangeRequest/Field" arguments="{name: 'city', value: values.city, errors: errors, list: 'location'}" />
+			</div>
+			<div class="gy-form__columns">
+				<f:render partial="ChangeRequest/Field" arguments="{name: 'phone', value: values.phone, errors: errors, type: 'tel'}" />
+				<f:render partial="ChangeRequest/Field" arguments="{name: 'mobile', value: values.mobile, errors: errors, type: 'tel'}" />
+				<f:render partial="ChangeRequest/Field" arguments="{name: 'email', value: values.email, errors: errors, type: 'email'}" />
+			</div>
+		</section>
+
+		<section class="gy-form__tab" id="gy-tab-birth">
+			<h3 class="gy-bar"><f:translate key="{labelsDb}person.tabs.birth" /></h3>
+			<f:render partial="ChangeRequest/Event" arguments="{event: events.birth, precisions: precisions}" />
+			<div class="gy-form__columns">
+				<f:render partial="ChangeRequest/Field" arguments="{name: 'birth_location', value: values.birth_location, errors: errors, list: 'location'}" />
+				<f:render partial="ChangeRequest/Field" arguments="{name: 'birth_source', value: values.birth_source, errors: errors, list: 'source', isMultiple: 1}" />
+			</div>
+			<f:render partial="ChangeRequest/Event" arguments="{event: events.baptism, precisions: precisions}" />
+			<f:render partial="ChangeRequest/Field" arguments="{name: 'denomination', value: values.denomination, errors: errors, list: 'denomination'}" />
+			<div class="gy-form__columns">
+				<f:render partial="ChangeRequest/Field" arguments="{name: 'baptism_location', value: values.baptism_location, errors: errors, list: 'location'}" />
+				<f:render partial="ChangeRequest/Field" arguments="{name: 'baptism_source', value: values.baptism_source, errors: errors, list: 'source', isMultiple: 1}" />
+			</div>
+		</section>
+
+		<section class="gy-form__tab" id="gy-tab-parents">
+			<h3 class="gy-bar"><f:translate key="{labelsDb}person.tabs.parents" /></h3>
+			<p><f:translate key="{labels}edit.person.help" /></p>
+			<div class="gy-form__columns">
+				<f:if condition="{hiddenParents.mother}">
+					<f:then><div><strong><f:translate key="{labelsDb}tx_genealogy_domain_model_person.mother" /></strong><f:render partial="Person/HiddenPerson" arguments="{person: hiddenParents.mother, settings: settings}" /></div></f:then>
+					<f:else><f:render partial="ChangeRequest/Field" arguments="{name: 'mother', value: values.mother, errors: errors, list: 'mother'}" /></f:else>
+				</f:if>
+				<f:if condition="{hiddenParents.father}">
+					<f:then><div><strong><f:translate key="{labelsDb}tx_genealogy_domain_model_person.father" /></strong><f:render partial="Person/HiddenPerson" arguments="{person: hiddenParents.father, settings: settings}" /></div></f:then>
+					<f:else><f:render partial="ChangeRequest/Field" arguments="{name: 'father', value: values.father, errors: errors, list: 'father'}" /></f:else>
+				</f:if>
+			</div>
+			<h4><f:translate key="{labels}edit.relations" /></h4>
+			<f:render partial="ChangeRequest/Rows" arguments="{kind: 'relation', rows: relations, values: values, events: events, errors: errors, precisions: precisions, settings: settings}" />
+		</section>
+
+		<section class="gy-form__tab" id="gy-tab-partners">
+			<h3 class="gy-bar"><f:translate key="{labelsDb}person.tabs.partners" /></h3>
+			<f:render partial="ChangeRequest/Rows" arguments="{kind: 'marriage', rows: marriages, values: values, events: events, errors: errors, precisions: precisions, settings: settings}" />
+		</section>
+
+		<section class="gy-form__tab" id="gy-tab-death">
+			<h3 class="gy-bar"><f:translate key="{labelsDb}person.tabs.death" /></h3>
+			<f:render partial="ChangeRequest/Event" arguments="{event: events.death, precisions: precisions}" />
+			<div class="gy-form__columns">
+				<f:render partial="ChangeRequest/Field" arguments="{name: 'death_location', value: values.death_location, errors: errors, list: 'location'}" />
+				<f:render partial="ChangeRequest/Field" arguments="{name: 'death_source', value: values.death_source, errors: errors, list: 'source', isMultiple: 1}" />
+			</div>
+			<f:render partial="ChangeRequest/Field" arguments="{name: 'death_reason', value: values.death_reason, errors: errors, rows: 2}" />
+			<f:render partial="ChangeRequest/Event" arguments="{event: events.burial, precisions: precisions}" />
+			<div class="gy-form__columns">
+				<f:render partial="ChangeRequest/Field" arguments="{name: 'burial_location', value: values.burial_location, errors: errors, list: 'location'}" />
+				<f:render partial="ChangeRequest/Field" arguments="{name: 'burial_source', value: values.burial_source, errors: errors, list: 'source', isMultiple: 1}" />
+			</div>
+		</section>
+
+		<section class="gy-form__tab" id="gy-tab-media">
+			<h3 class="gy-bar"><f:translate key="{labels}edit.photos" /></h3>
+			<f:render partial="ChangeRequest/Photos" arguments="{photos: photos, values: values, errors: errors, maxFileSize: maxFileSize}" />
+		</section>
+
+		<div class="gy-form__field">
+			<label for="gy-message"><f:translate key="{labels}edit.message" /></label>
+			<f:form.textarea id="gy-message" name="message" value="{message}" rows="3" additionalAttributes="{maxlength: 2000}" />
+		</div>
+		<p><f:translate key="{labels}edit.{f:if(condition: isDirect, then: 'direct', else: 'review')}" /></p>
+		<div class="gy-form__buttons">
+			<button type="submit"><f:translate key="{labels}edit.{f:if(condition: isDirect, then: 'save', else: 'submit')}" /></button>
+			<f:if condition="{person}"><f:link.action controller="Person" action="show" arguments="{person: person.uid}"><f:translate key="{labels}edit.cancel" /></f:link.action></f:if>
+			<f:link.action controller="ChangeRequest" action="list" arguments="{formArguments}" rel="nofollow"><f:translate key="{labels}list.title" /></f:link.action>
+		</div>
+	</f:form>
+
+	<f:comment>Suggestions for the fields, each list is used by several fields.</f:comment>
+	<f:for each="{suggestions}" as="texts" key="list">
+		<datalist id="gy-list-{list}"><f:for each="{texts}" as="text"><option value="{text}"></option></f:for></datalist>
+	</f:for>
+</f:section>
+</html>

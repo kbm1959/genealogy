@@ -1,0 +1,322 @@
+<?php
+
+declare(strict_types=1);
+
+namespace KBM\Genealogy\Editing;
+
+use KBM\Genealogy\Domain\Model\Person;
+use KBM\Genealogy\Domain\Repository\PersonRepository;
+use TYPO3\CMS\Backend\Utility\BackendUtility;
+
+/**
+ * Prepares the values and suggestions for the edit form of the website
+ */
+final class EditFormBuilder
+{
+    public function __construct(
+        private readonly PersonRepository $personRepository,
+        private readonly PersonDataService $personDataService,
+        private readonly RelatedRecords $relatedRecords,
+        private readonly PhotoUploads $photoUploads
+    ) {
+    }
+
+    /**
+     * Returns the values an editor may see and change, or null if the person does not exist.
+     *
+     * Parents, partners and related people hidden by the privacy policy are left out. So they can not be changed either.
+     *
+     * @return array<string, string>|null
+     */
+    public function getEditableValues(int $personUid): ?array
+    {
+        $values = $this->personDataService->getValues($personUid);
+        if ($values === null) {
+            return null;
+        }
+
+        foreach (['mother', 'father'] as $field) {
+            $uid = RelatedRecords::getUid($values[$field]);
+            if ($uid > 0 && !$this->personRepository->isUidVisibleByCurrentPolicy($uid)) {
+                unset($values[$field]);
+            }
+        }
+        foreach ([EditableFields::MARRIAGE, EditableFields::RELATION] as $kind) {
+            foreach ($this->personDataService->findOtherPeople($personUid, $kind) as $uid => $otherPerson) {
+                if (!$this->personRepository->isUidVisibleByCurrentPolicy($otherPerson)) {
+                    $prefix = $kind . '_' . $uid . '_';
+                    $values = array_filter($values, static fn (string $field): bool => !str_starts_with($field, $prefix), ARRAY_FILTER_USE_KEY);
+                }
+            }
+        }
+
+        return $values;
+    }
+
+    /**
+     * Returns how a new person can be related to an existing one: "child", "partner" and "parent".
+     *
+     * @return list<string>
+     */
+    public function findPossibleRelations(Person $relative): array
+    {
+        return [
+            ...in_array($relative->getGender(), ['m', 'f'], true) ? ['child'] : [],
+            'partner',
+            ...$this->findMissingParents($relative) === [] ? [] : ['parent'],
+        ];
+    }
+
+    /**
+     * Returns the values the form for a new relative starts with.
+     *
+     * @return array<string, string>
+     */
+    public function getValuesForRelative(Person $relative, string $relation): array
+    {
+        if (!in_array($relation, $this->findPossibleRelations($relative), true)) {
+            return [];
+        }
+
+        $reference = '#' . $relative->getUid();
+        if ($relation === 'child') {
+            return [RelatedRecords::getParentField((string)$relative->getGender()) => $reference];
+        }
+        if ($relation === 'partner') {
+            return [EditableFields::MARRIAGE . '_new1_' . EditableFields::ROW_PERSON => $reference];
+        }
+        $missingParents = $this->findMissingParents($relative);
+
+        return [
+            EditableFields::PARENT_OF => $reference,
+            // With one parent missing, the gender of the new one is known.
+            ...count($missingParents) === 1 ? ['gender' => $missingParents[0]] : [],
+        ];
+    }
+
+    /**
+     * @return list<string> Genders of the parents that are not known
+     */
+    private function findMissingParents(Person $person): array
+    {
+        $values = $this->personDataService->getValues((int)$person->getUid()) ?? [];
+
+        return array_values(array_filter(
+            ['f', 'm'],
+            static fn (string $gender): bool => ($values[RelatedRecords::getParentField($gender)] ?? '') === ''
+        ));
+    }
+
+    /**
+     * Returns the people an editor may choose as parent or partner.
+     *
+     * @return array<int, array{uid:int,label_name:string,gender:string,birth_year:int}> By uid
+     */
+    public function findPeople(int $folder): array
+    {
+        return $this->personRepository->findSuggestions($folder);
+    }
+
+    /**
+     * Returns the variables for the template of the form.
+     *
+     * @param array<string, string> $values
+     * @param array<string, string> $errors
+     * @return array<string, mixed>
+     */
+    public function build(EditContext $context, array $values, array $errors): array
+    {
+        $personUid = $context->getPersonUid();
+
+        return [
+            'values' => $this->formatValues($values),
+            'events' => $this->buildEvents($values, $errors),
+            'hiddenParents' => $this->findHiddenParents($personUid, $values),
+            'marriages' => $this->buildRows($personUid, EditableFields::MARRIAGE, $values, $errors),
+            'relations' => $this->buildRows($personUid, EditableFields::RELATION, $values, $errors),
+            'photos' => $this->buildPhotos($personUid, $values, $errors),
+            'suggestions' => $this->buildSuggestions($personUid, (int)$values['birth_year'], $context->folder),
+        ];
+    }
+
+    /**
+     * Converts references to texts. Fields for several records become a list with an empty entry at the end.
+     *
+     * @param array<string, string> $values
+     * @return array<string, string|list<string>>
+     */
+    private function formatValues(array $values): array
+    {
+        foreach ($values as $field => $value) {
+            $reference = EditableFields::getReference($field);
+            if ($reference === null) {
+                continue;
+            }
+            $texts = array_map(
+                // "? " marks a person that was not found.
+                fn (string $item): string => $reference['table'] === 'person' && str_starts_with($item, '? ')
+                    ? substr($item, 2)
+                    : $this->relatedRecords->getText($reference['table'], $item),
+                RelatedRecords::split($value)
+            );
+            $values[$field] = $reference['multiple'] ? [...$texts, ''] : $texts[0] ?? '';
+        }
+
+        return $values;
+    }
+
+    /**
+     * @param array<string, string> $values
+     * @param array<string, string> $errors
+     * @return array<string, array{name:string,label:string,values:array<string, string>,error:string}>
+     */
+    private function buildEvents(array $values, array $errors): array
+    {
+        $events = [];
+        foreach (array_unique(array_filter(array_map(EditableFields::getEvent(...), array_keys($values)))) as $event) {
+            $events[$event] = [
+                'name' => $event,
+                'label' => EditableFields::parseRowField($event)['name'] ?? $event,
+                'values' => array_combine(
+                    EditableFields::EVENT_PARTS,
+                    // Unknown parts of a date are stored as 0 and displayed as empty fields.
+                    array_map(static fn (string $field): string => $values[$field] === '0' ? '' : $values[$field], EditableFields::getEventFields($event))
+                ),
+                'error' => $errors[$event] ?? $errors[$event . '_precision'] ?? '',
+            ];
+        }
+
+        return $events;
+    }
+
+    /**
+     * @param array<string, string> $values
+     * @return array<string, Person> Hidden parents by field
+     */
+    private function findHiddenParents(int $personUid, array $values): array
+    {
+        $allValues = $this->personDataService->getValues($personUid) ?? [];
+        $parents = [];
+        foreach (['mother', 'father'] as $field) {
+            if (!isset($values[$field])) {
+                $uid = RelatedRecords::getUid($allValues[$field] ?? '');
+                $parents[$field] = $this->personRepository->findByUids([$uid])[$uid] ?? null;
+            }
+        }
+
+        return $parents;
+    }
+
+    /**
+     * @param array<string, string> $values
+     * @param array<string, string> $errors
+     * @return array{existing:list<array<string, mixed>>,new:list<array<string, mixed>>}
+     */
+    private function buildRows(int $personUid, string $kind, array $values, array $errors): array
+    {
+        $rows = ['existing' => [], 'new' => []];
+        foreach ($this->personDataService->findOtherPeople($personUid, $kind) as $uid => $otherPerson) {
+            $id = $kind . '_' . $uid;
+            $isVisible = isset($values[$id . '_' . EditableFields::ROW_DELETE]);
+            $rows['existing'][] = [
+                'id' => $id,
+                'isVisible' => $isVisible,
+                'title' => $isVisible ? $this->relatedRecords->getText('person', '#' . $otherPerson) : '',
+                'hiddenPerson' => $isVisible ? null : ($this->personRepository->findByUids([$otherPerson])[$otherPerson] ?? null),
+                'isOpen' => $this->hasError($id, $errors),
+            ];
+        }
+        for ($number = 1; $number <= EditableFields::MAX_NEW_ROWS; $number++) {
+            $id = $kind . '_new' . $number;
+            $rows['new'][] = [
+                'id' => $id,
+                'isNew' => true,
+                'isOpen' => $this->hasError($id, $errors) || $values[$id . '_' . EditableFields::ROW_PERSON] !== '',
+            ];
+        }
+
+        return $rows;
+    }
+
+    /**
+     * @param array<string, string> $values
+     * @param array<string, string> $errors
+     * @return list<array<string, mixed>> In the order chosen by the editor
+     */
+    private function buildPhotos(int $personUid, array $values, array $errors): array
+    {
+        $photos = [];
+        foreach (array_keys($this->personDataService->findPhotos($personUid)) as $uid) {
+            $photos[(string)$uid] = ['id' => EditableFields::PHOTO . '_' . $uid, 'token' => (string)$uid, 'reference' => $uid];
+        }
+        for ($number = 1; $number <= EditableFields::MAX_NEW_ROWS; $number++) {
+            $token = 'new' . $number;
+            $id = EditableFields::PHOTO . '_' . $token;
+            $file = $values[$id . '_' . EditableFields::ROW_FILE];
+            $photos[$token] = [
+                'id' => $id,
+                'token' => $token,
+                'file' => $file,
+                'preview' => $this->photoUploads->getPreview($file),
+                'isOpen' => $file !== '' || $this->hasError($id, $errors),
+            ];
+        }
+
+        return array_map(
+            static fn (string $token): array => $photos[$token],
+            EditableFields::sortPhotos(array_map(strval(...), array_keys($photos)), $values[EditableFields::PHOTO_ORDER])
+        );
+    }
+
+    /**
+     * @param array<string, string> $errors
+     */
+    private function hasError(string $rowId, array $errors): bool
+    {
+        return array_filter(array_keys($errors), static fn (string $field): bool => str_starts_with($field, $rowId . '_')) !== [];
+    }
+
+    /**
+     * Parents and partners are restricted like in the backend, see {@see \KBM\Genealogy\UserFuncs\PersonSuggestReceiver}.
+     *
+     * @return array<string, list<string>> Texts by name of the list
+     */
+    private function buildSuggestions(int $personUid, int $birthYear, int $folder): array
+    {
+        $suggestions = [];
+        foreach (['givennames', 'surnames', 'titles', 'titlesuffixes', 'namesuffixes', 'profession', 'location', 'source', 'denomination'] as $table) {
+            $suggestions[$table] = $this->relatedRecords->getSuggestions($table, $folder);
+        }
+
+        $settings = BackendUtility::getPagesTSconfig($folder)['tx_genealogy.'] ?? [];
+        $people = $this->findPeople($folder);
+        unset($people[$personUid]);
+        $isParent = static function (array $candidate, string $gender, string $parent) use ($settings, $birthYear): bool {
+            if ($candidate['gender'] !== $gender) {
+                return false;
+            }
+            $age = $birthYear - $candidate['birth_year'];
+
+            return $birthYear === 0 || !($settings['restrict' . $parent . 'Search'] ?? false)
+                || ($age >= (int)$settings[$parent . 'MinAge'] && $age <= (int)$settings[$parent . 'MaxAge']);
+        };
+        $isPartner = static fn (array $candidate): bool => $birthYear === 0 || $candidate['birth_year'] === 0
+            || !($settings['restrictPartnerSearch'] ?? false)
+            || abs($birthYear - $candidate['birth_year']) <= (int)$settings['maxPartnerAgeDifference'];
+
+        $filters = [
+            'mother' => static fn (array $candidate): bool => $isParent($candidate, 'f', 'Mother'),
+            'father' => static fn (array $candidate): bool => $isParent($candidate, 'm', 'Father'),
+            'marriage' => $isPartner,
+            'relation' => static fn (): bool => true,
+        ];
+        foreach ($filters as $list => $filter) {
+            $suggestions[$list] = array_values(array_map(
+                static fn (array $candidate): string => RelatedRecords::buildPersonText($candidate['uid'], $candidate['label_name']),
+                array_filter($people, $filter)
+            ));
+        }
+
+        return $suggestions;
+    }
+}

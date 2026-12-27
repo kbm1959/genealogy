@@ -6,6 +6,7 @@ namespace KBM\Genealogy\Controller;
 
 use KBM\Genealogy\Domain\Model\Person;
 use KBM\Genealogy\Domain\Repository\PersonRepository;
+use KBM\Genealogy\Editing\EditPermissionService;
 use KBM\Genealogy\Service\FamilyGraphService;
 use KBM\Genealogy\Service\LineageSortingService;
 use KBM\Genealogy\Service\LineageTraversalService;
@@ -14,7 +15,6 @@ use KBM\Genealogy\Service\PersonRelationLoader;
 use KBM\Genealogy\Service\TreeSettingsService;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Core\Cache\CacheTag;
-use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 
 /**
  * This file is part of the "Genealogical Table" Extension for TYPO3 CMS.
@@ -37,7 +37,8 @@ class PersonController extends AbstractFrontendController
         protected readonly PersonRelationLoader $personRelationLoader,
         protected readonly FamilyGraphService $familyGraphService,
         protected readonly LineageTraversalService $lineageTraversalService,
-        protected readonly LineageSortingService $lineageSortingService
+        protected readonly LineageSortingService $lineageSortingService,
+        protected readonly EditPermissionService $editPermissionService
     ) {
         parent::__construct($personRepository, $listAggregationService, $treeSettingsService);
     }
@@ -155,6 +156,8 @@ class PersonController extends AbstractFrontendController
             'mother' => $family['mother'],
             'siblingsWithSelf' => $family['siblingsWithSelf'],
             'furtherRelations' => $family['furtherRelations'],
+            // TYPO3 caches the page separately for each combination of user groups.
+            'canEdit' => $this->editPermissionService->canEdit((int)$person->getPid()),
         ]);
 
         return $this->htmlResponse();
@@ -201,55 +204,6 @@ class PersonController extends AbstractFrontendController
         $this->view->assign('ancestorsSortMode', $sortMode);
 
         return $this->htmlResponse();
-    }
-
-    /**
-     * action new
-     */
-    public function newAction(): ResponseInterface
-    {
-        return $this->htmlResponse();
-    }
-
-    /**
-     * action create
-     */
-    public function createAction(Person $newPerson)
-    {
-        $this->addFlashMessage('The object was created. Please be aware that this action is publicly accessible unless you implement an access check. See https://docs.typo3.org/p/friendsoftypo3/extension-builder/master/en-us/User/Index.html', '', ContextualFeedbackSeverity::WARNING);
-        $this->personRepository->add($newPerson);
-        $this->redirect('list');
-    }
-
-    /**
-     * action edit
-     *
-     * @TYPO3\CMS\Extbase\Annotation\IgnoreValidation("person")
-     */
-    public function editAction(Person $person): ResponseInterface
-    {
-        $this->view->assign('person', $person);
-        return $this->htmlResponse();
-    }
-
-    /**
-     * action update
-     */
-    public function updateAction(Person $person)
-    {
-        $this->addFlashMessage('The object was updated. Please be aware that this action is publicly accessible unless you implement an access check. See https://docs.typo3.org/p/friendsoftypo3/extension-builder/master/en-us/User/Index.html', '', ContextualFeedbackSeverity::WARNING);
-        $this->personRepository->update($person);
-        $this->redirect('list');
-    }
-
-    /**
-     * action delete
-     */
-    public function deleteAction(Person $person)
-    {
-        $this->addFlashMessage('The object was deleted. Please be aware that this action is publicly accessible unless you implement an access check. See https://docs.typo3.org/p/friendsoftypo3/extension-builder/master/en-us/User/Index.html', '', ContextualFeedbackSeverity::WARNING);
-        $this->personRepository->remove($person);
-        $this->redirect('list');
     }
 
     /**

@@ -17,12 +17,32 @@ const gallery = new PhotoSwipeLightbox({
 	secondaryZoomLevel: (zoom) => Math.max(1, zoom.fit * 2),
 });
 
-// The description is also the text for screen readers, photos without one get the name of the person.
+// Text for screen readers: the alternative text, the description, or the name of the person
 gallery.addFilter('domItemData', (photo, link) => {
-	photo.alt = link.dataset.description || link.parentElement.querySelector('img').alt;
+	photo.alt = link.dataset.alt || link.dataset.description || link.parentElement.querySelector('img').alt;
 
 	return photo;
 });
+
+/**
+ * First line: title, second line: description (date). Missing parts are left out.
+ */
+function buildCaption({ title, description, date }) {
+	const lines = [];
+	if (title && title !== description) {
+		const line = document.createElement('strong');
+		line.textContent = title;
+		lines.push(line);
+	}
+	const text = description && date ? `${description} (${date})` : description || date;
+	if (text) {
+		const line = document.createElement('div');
+		line.textContent = text;
+		lines.push(line);
+	}
+
+	return lines;
+}
 
 gallery.on('uiRegister', () => {
 	gallery.pswp.ui.registerElement({
@@ -31,7 +51,7 @@ gallery.on('uiRegister', () => {
 		appendTo: 'root',
 		onInit: (element, pswp) => {
 			pswp.on('change', () => {
-				element.textContent = pswp.currSlide.data.element.dataset.description;
+				element.replaceChildren(...buildCaption(pswp.currSlide.data.element.dataset));
 			});
 		},
 	});

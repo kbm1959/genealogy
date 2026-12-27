@@ -2,7 +2,8 @@
 <f:comment>
 	The person a detail view is about: name, photo, links to the other views and facts.
 	Arguments: person, destinationPage, backPageUid, backArguments,
-	view ("show", "progeny" or "ancestors"; the contact data is only part of "show")
+	view ("show", "progeny" or "ancestors"; the contact data is only part of "show"),
+	canEdit (optional, shows the links to edit the person and to add a relative)
 </f:comment>
 <article class="gy-person">
 	<h2 class="gy-person__name">
@@ -27,6 +28,26 @@
 						arguments="{person: person.uid, returnPageUid: backPageUid, returnDisplayMode: backArguments.displayMode, returnTopicUid: backArguments.topicUid, returnSearch: backArguments.search, returnListPage: backArguments.page}"><f:translate key="tx_genealogy.lineage.{linkedView}" /></f:link.action></f:else>
 				</f:if>
 			</f:for>
+			<f:if condition="{canEdit}">
+				<f:link.action
+					pageUid="{destinationPage}"
+					extensionName="Genealogy"
+					pluginName="TopicIndex"
+					controller="ChangeRequest"
+					action="edit"
+					class="gy-icon gy-icon--edit"
+					rel="nofollow"
+					arguments="{person: person.uid}"><f:translate key="LLL:EXT:genealogy/Resources/Private/Language/locallang_edit.xlf:edit" /></f:link.action>
+				<f:link.action
+					pageUid="{destinationPage}"
+					extensionName="Genealogy"
+					pluginName="TopicIndex"
+					controller="ChangeRequest"
+					action="new"
+					class="gy-icon gy-icon--add"
+					rel="nofollow"
+					arguments="{person: person.uid}"><f:translate key="LLL:EXT:genealogy/Resources/Private/Language/locallang_edit.xlf:new.title" /></f:link.action>
+			</f:if>
 		</nav>
 	</div>
 

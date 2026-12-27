@@ -4,13 +4,17 @@ declare(strict_types=1);
 
 use KBM\Genealogy\Backend\Form\DataFolderFormDataProvider;
 use KBM\Genealogy\Backend\Form\Element\PartnerElement;
+use KBM\Genealogy\Controller\ChangeRequestController;
 use KBM\Genealogy\Controller\PersonController;
 use KBM\Genealogy\Controller\ListTopicsController;
+use KBM\Genealogy\Resource\PhotoDateExtractor;
 use KBM\Genealogy\UserFuncs\PostProcessLabel;
 use Psr\Log\LogLevel;
 use TYPO3\CMS\Backend\Form\FormDataProvider\TcaGroup;
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Log\Writer\FileWriter;
+use TYPO3\CMS\Core\Resource\Index\ExtractorRegistry;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
 
 defined('TYPO3') || die();
@@ -27,6 +31,9 @@ $GLOBALS['TYPO3_CONF_VARS']['LOG']['KBM']['Genealogy']['writerConfiguration'] = 
 
 // Register a hook to post-process labels after TCA processing.
 $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass'][] = PostProcessLabel::class;
+
+// Date of photos uploaded in the backend
+GeneralUtility::makeInstance(ExtractorRegistry::class)->registerExtractionService(PhotoDateExtractor::class);
 
 // Folder for new records in the forms of the backend, see DataFolderTsConfigListener
 $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['formDataGroup']['tcaDatabaseRecord'][DataFolderFormDataProvider::class] = [
@@ -68,10 +75,12 @@ $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['nodeRegistry'][1798329600] = [
         [
             ListTopicsController::class => 'list',
             PersonController::class => 'list,show,progeny,ancestors',
+            ChangeRequestController::class => 'list,edit,submit,new,create,withdraw',
         ],
         [
             ListTopicsController::class => 'list',
             PersonController::class => 'list',
+            ChangeRequestController::class => 'list,edit,submit,new,create,withdraw',
         ]
     );
 

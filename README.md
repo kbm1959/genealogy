@@ -66,6 +66,53 @@ A search finds hidden people only if their names are displayed, and never with d
 
 The pages of a person always use the settings of the folder that contains the person. If a list shows several folders, the strictest privacy settings of these folders apply, and the other settings are taken from the site.
 
+## Editing on the website
+
+Website users can edit people, their parents, partnerships and photos, and add new people if their user group is listed in the page TSconfig of the main folder:
+
+```
+tx_genealogy {
+    # Changes of these user groups have to be accepted in the backend (uids, separated by commas)
+    editGroups = 3
+    # Changes of these user groups are saved directly
+    editWithoutReviewGroups = 4
+    # Folder for uploaded photos (optional)
+    photoFolder = 1:/genealogy/images/
+}
+```
+
+Nobody may edit by default. Editors find the link "Edit" on the page of a person, but only if the privacy settings allow them to see this person. To switch off privacy for the editors:
+
+```
+[3 in frontend.user.userGroupIds]
+    tx_genealogy.privacyEnabled = 0
+[end]
+```
+
+Do not use conditions with the uid or name of a single user: TYPO3 caches the pages for each combination of user groups, not for each user.
+
+Supervisors accept or reject the changes in the backend module "Genealogy review". They need access to the module, a mount point for the family tree, the permission to edit content there and the permission to modify all tables of the extension, because accepted changes may create new places, sources, names and so on. They also need all fields of these tables in the "Allowed excludefields" of their backend user group. If a permission is missing, the change is not saved and the module names the missing fields.
+
+Editors choose parents and partners from the existing people. For all other fields, existing entries are suggested, and new entries are created as soon as the change is accepted. The backend module shows these new entries.
+
+### New people
+
+The link "Add a person" is next to "Edit". Editors choose how the new person is related to the displayed one and get the same form as for editing. If a person with the same name and a similar year of birth exists, they have to confirm that the new person is someone else. The backend module also shows such people to the supervisor, including those hidden by the privacy settings. The person is created as soon as the supervisor accepts the proposal.
+
+### Photos
+
+Editors can upload JPEG, PNG and WebP photos, edit the descriptions, change the order and remove photos. The format, width and height of a photo are never changed. Hidden data like the position of the camera is removed. The image data is not touched, except for JPEG photos that have to be rotated: ImageMagick or GraphicsMagick saves them again with the same quality. The size of an upload is limited to 15 MB, or less if `upload_max_filesize` or `post_max_size` of PHP are lower.
+
+Each photo has a title, a description (required), an alternative text for people with disabilities and a date. They are stored in the metadata of the file, so they are the same for all people with this photo. An empty alternative text becomes a copy of the description. If no date is entered for a new photo, the date saved by the camera (EXIF) is used, also for uploads in the backend. Dates can be incomplete: `24.12.1985`, `12.1985`, `1985` or `ca. 1985`.
+
+Until a proposal is accepted, its photos are in `var/genealogy/photos/`, which is not accessible from the web. If the website is moved to another server, copy this folder, too. Photos without an open proposal are deleted there after a day. Accepted photos are copied to `photoFolder`. Removing a photo from a person does not delete the file.
+
+Supervisors who are no administrators additionally need the permission to modify "File Reference" (`sys_file_reference`) and "File Metadata" (`sys_file_metadata`), all allowed excludefields of the title, description, alternative text and date in both tables, the file permissions to read and write files, and a file mount that contains `photoFolder`.
+
+### Log
+
+All changes, including rejected ones and those saved directly, are stored in the table `tx_genealogy_changerequest` with the old and new values, the editor and the supervisor. The table can not be edited in the backend. After an update of the extension, create it with "Analyze Database Structure" in the maintenance module.
+
 Typo3 extension to manage genealogical data
 
 - in development (february 2026)

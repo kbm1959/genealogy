@@ -146,6 +146,56 @@ class PersonRepository extends Repository
     }
 
     /**
+     * Returns the visible people of a folder with the data needed to suggest them, ordered by name.
+     *
+     * @return array<int, array{uid:int,label_name:string,gender:string,birth_year:int}> Indexed by uid
+     */
+    public function findSuggestions(int $folder): array
+    {
+        $queryBuilder = $this->createPersonQueryBuilder();
+        $queryBuilder
+            ->select('p.uid', 'p.label_name', 'p.gender', 'p.birth_year')
+            ->where($queryBuilder->expr()->eq('p.pid', $queryBuilder->createNamedParameter($folder, ParameterType::INTEGER)))
+            ->orderBy('p.label_name')
+            ->addOrderBy('p.uid');
+        $this->privacyPolicy?->applyTo($queryBuilder, 'p');
+
+        $people = [];
+        foreach ($queryBuilder->executeQuery()->iterateAssociative() as $row) {
+            $people[(int)$row['uid']] = [
+                'uid' => (int)$row['uid'],
+                'label_name' => trim((string)$row['label_name']),
+                'gender' => (string)$row['gender'],
+                'birth_year' => (int)$row['birth_year'],
+            ];
+        }
+
+        return $people;
+    }
+
+    /**
+     * Finds visible people who are probably the same as a new person: same surname and first given name, and no
+     * different year of birth.
+     *
+     * @return array<int, string> Labels by uid
+     */
+    public function findSimilarPeople(int $folder, string $surname, string $givenName, int $birthYear): array
+    {
+        if ($surname === '' || $givenName === '') {
+            return [];
+        }
+
+        $pattern = '/^' . preg_quote($surname . ', ' . $givenName, '/') . '(?!\p{L})/iu';
+        $people = array_filter(
+            $this->findSuggestions($folder),
+            static fn (array $person): bool => preg_match($pattern, $person['label_name']) === 1
+                && ($birthYear === 0 || $person['birth_year'] === 0 || abs($person['birth_year'] - $birthYear) <= 1)
+        );
+
+        return array_column($people, 'label_name', 'uid');
+    }
+
+    /**
      * Returns people indexed by uid, in the order of the given uids.
      *
      * The privacy policy is not applied, use {@see self::isVisible()} for the result.

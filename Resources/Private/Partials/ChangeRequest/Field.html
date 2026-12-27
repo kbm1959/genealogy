@@ -1,0 +1,27 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+	A text field with label, help and error.
+	Arguments: name, value, errors, label (optional, key in locallang_db.xlf, default is the label of the person field),
+	rows (optional, more than one line), type and help (optional),
+	list (optional, name of the list with suggestions), isNameList (optional, several names separated by commas),
+	isRequired (optional, only marks the field), isMultiple (optional, value is a list and every entry has a field of its own)
+</f:comment>
+<f:variable name="error" value="{errors.{name}}" />
+<div class="gy-form__field{f:if(condition: error, then: ' gy-form__field--error')}">
+	<label id="gy-{name}-label" for="gy-{name}"><f:translate key="LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:{f:if(condition: label, then: label, else: 'tx_genealogy_domain_model_person.{name}')}" /><f:if condition="{isRequired}"> *</f:if></label>
+	<f:if condition="{rows}">
+		<f:then><f:form.textarea id="gy-{name}" name="data[{name}]" value="{value}" rows="{rows}" /></f:then>
+		<f:else if="{isMultiple}">
+			<div class="gy-form__multiple">
+				<f:for each="{value}" as="text" iteration="iterator">
+					<f:form.textfield id="gy-{name}{f:if(condition: iterator.index, then: '-{iterator.index}')}" name="data[{name}][]" value="{text}" additionalAttributes="{list: 'gy-list-{list}', autocomplete: 'off', 'aria-labelledby': 'gy-{name}-label'}" />
+				</f:for>
+			</div>
+		</f:else>
+		<f:else if="{list}"><f:form.textfield id="gy-{name}" name="data[{name}]" value="{value}" additionalAttributes="{list: 'gy-list-{list}', autocomplete: 'off', 'data-gy-names': '{isNameList}'}" /></f:else>
+		<f:else><f:form.textfield id="gy-{name}" name="data[{name}]" value="{value}" type="{f:if(condition: type, then: type, else: 'text')}" /></f:else>
+	</f:if>
+	<f:if condition="{help}"><p>{help}</p></f:if>
+	<f:if condition="{error}"><p class="gy-form__error"><f:translate key="LLL:EXT:genealogy/Resources/Private/Language/locallang_edit.xlf:error.{error}" /></p></f:if>
+</div>
+</html>

@@ -1,0 +1,54 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+	The photos of the person and empty forms for new ones, in the order chosen by the editor.
+	Arguments: photos, values, errors, maxFileSize
+</f:comment>
+<f:variable name="labels" value="LLL:EXT:genealogy/Resources/Private/Language/locallang_edit.xlf:" />
+<p>
+	<f:variable name="maxSize"><f:format.bytes decimals="0">{maxFileSize}</f:format.bytes></f:variable>
+	<f:translate key="{labels}edit.photo.help" arguments="{0: maxSize}" />
+	<f:translate key="{labels}edit.photo.order.help" />
+</p>
+<f:form.hidden id="gy-photo_order" name="data[photo_order]" value="{values.photo_order}" />
+<div class="gy-form__new" data-gy-add="{f:translate(key: '{labels}edit.add.photo')}" data-gy-photo-order="gy-photo_order" data-gy-position="{f:translate(key: '{labels}edit.photo.position')}" data-gy-up="{f:translate(key: '{labels}edit.photo.up')}" data-gy-down="{f:translate(key: '{labels}edit.photo.down')}">
+	<f:for each="{photos}" as="photo">
+		<f:if condition="{photo.reference}">
+			<f:then>
+				<div class="gy-form__record gy-form__photo" data-gy-photo="{photo.token}">
+					<div class="gy-form__photo-file"><f:image src="{photo.reference}" treatIdAsReference="1" maxWidth="240" alt="" /></div>
+					<div>
+						<f:render partial="ChangeRequest/PhotoTexts" arguments="{photo: photo, values: values, errors: errors}" />
+						<div class="gy-form__field">
+							<label><f:form.checkbox name="data[{photo.id}_delete]" value="1" checked="{values.{photo.id}_delete} == 1" /> <f:translate key="{labels}row.delete.photo" /></label>
+						</div>
+					</div>
+				</div>
+			</f:then>
+			<f:else>
+				<f:variable name="error" value="{errors.{photo.id}_file}" />
+				<details class="gy-form__record" data-gy-photo="{photo.token}"{f:if(condition: photo.isOpen, then: ' open')}>
+					<summary><f:translate key="{labels}edit.new.photo" /></summary>
+					<div class="gy-form__photo">
+						<div class="gy-form__photo-file">
+							<f:if condition="{photo.file}">
+								<div class="gy-form__field">
+									<f:if condition="{photo.preview}"><img src="{photo.preview}" alt="" class="gy-form__preview"></f:if>
+									<label><f:form.checkbox name="data[{photo.id}_file]" value="{photo.file}" checked="1" /> <f:translate key="{labels}edit.photo.keep" /></label>
+								</div>
+							</f:if>
+							<div class="gy-form__field{f:if(condition: error, then: ' gy-form__field--error')}">
+								<label for="gy-{photo.id}_file"><f:translate key="{labels}edit.photo.{f:if(condition: photo.file, then: 'other', else: 'file')}" /></label>
+								<f:form.upload id="gy-{photo.id}_file" name="uploads[{photo.id}_file]" additionalAttributes="{accept: 'image/jpeg,image/png,image/webp', 'data-gy-too-large': '{f:translate(key: \'{labels}error.photoSize\')}'}" />
+								<f:if condition="{error}"><p class="gy-form__error"><f:translate key="{labels}error.{error}" /></p></f:if>
+							</div>
+						</div>
+						<div>
+							<f:render partial="ChangeRequest/PhotoTexts" arguments="{photo: photo, values: values, errors: errors}" />
+						</div>
+					</div>
+				</details>
+			</f:else>
+		</f:if>
+	</f:for>
+</div>
+</html>

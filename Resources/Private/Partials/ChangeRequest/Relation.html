@@ -1,0 +1,7 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+	The fields of a further relation.
+	Arguments: row (id), values, errors
+</f:comment>
+<f:render partial="ChangeRequest/Field" arguments="{name: '{row.id}_r_comment', label: 'tx_genealogy_domain_model_furtherrelation.r_comment', value: '{values.{row.id}_r_comment}', errors: errors, rows: 2}" />
+</html>

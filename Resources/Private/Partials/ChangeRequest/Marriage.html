@@ -1,0 +1,27 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+	The fields of a partnership. The order is the same as in the backend.
+	Arguments: row (id), values, events, errors, precisions
+</f:comment>
+<f:render partial="ChangeRequest/Field" arguments="{name: '{row.id}_m_comment', label: 'tx_genealogy_domain_model_marriage.m_comment', value: '{values.{row.id}_m_comment}', errors: errors, rows: 2}" />
+<div class="gy-form__field">
+	<label><f:form.checkbox name="data[{row.id}_married]" value="1" checked="{values.{row.id}_married} == 1" /> <f:translate key="LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.married" /></label>
+</div>
+<f:render partial="ChangeRequest/Event" arguments="{event: '{events.{row.id}_marriage}', precisions: precisions}" />
+<div class="gy-form__columns">
+	<f:render partial="ChangeRequest/Field" arguments="{name: '{row.id}_m_marriage_name', label: 'tx_genealogy_domain_model_marriage.m_marriage_name', value: '{values.{row.id}_m_marriage_name}', errors: errors, list: 'surnames'}" />
+	<f:render partial="ChangeRequest/Field" arguments="{name: '{row.id}_f_marriage_name', label: 'tx_genealogy_domain_model_marriage.f_marriage_name', value: '{values.{row.id}_f_marriage_name}', errors: errors, list: 'surnames'}" />
+</div>
+<div class="gy-form__columns">
+	<f:render partial="ChangeRequest/Field" arguments="{name: '{row.id}_marriage_location', label: 'tx_genealogy_domain_model_marriage.marriage_location', value: '{values.{row.id}_marriage_location}', errors: errors, list: 'location'}" />
+	<f:render partial="ChangeRequest/Field" arguments="{name: '{row.id}_marriage_source', label: 'tx_genealogy_domain_model_marriage.marriage_source', value: '{values.{row.id}_marriage_source}', errors: errors, list: 'source', isMultiple: 1}" />
+</div>
+<div class="gy-form__field">
+	<label><f:form.checkbox name="data[{row.id}_divorced]" value="1" checked="{values.{row.id}_divorced} == 1" /> <f:translate key="LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.divorced" /></label>
+</div>
+<f:render partial="ChangeRequest/Event" arguments="{event: '{events.{row.id}_divorce}', precisions: precisions}" />
+<div class="gy-form__columns">
+	<f:render partial="ChangeRequest/Field" arguments="{name: '{row.id}_divorce_location', label: 'tx_genealogy_domain_model_marriage.divorce_location', value: '{values.{row.id}_divorce_location}', errors: errors, list: 'location'}" />
+	<f:render partial="ChangeRequest/Field" arguments="{name: '{row.id}_divorce_source', label: 'tx_genealogy_domain_model_marriage.divorce_source', value: '{values.{row.id}_divorce_source}', errors: errors, list: 'source', isMultiple: 1}" />
+</div>
+</html>

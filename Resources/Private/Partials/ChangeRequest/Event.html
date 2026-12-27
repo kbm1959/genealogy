@@ -1,0 +1,28 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+	The date of an event: precision, date and a second date for periods.
+	Arguments: event (name, label, values, error), precisions
+</f:comment>
+<f:variable name="labels" value="LLL:EXT:genealogy/Resources/Private/Language/locallang_edit.xlf:" />
+<fieldset class="gy-form__date{f:if(condition: event.error, then: ' gy-form__field--error')}">
+	<legend><f:translate key="{labels}event.{event.label}" /></legend>
+	<div class="gy-form__row">
+		<f:form.select name="data[{event.name}_precision]" value="{event.values.precision}" options="{precisions}" aria="{label: '{f:translate(key: \'{labels}edit.date.precision\')}'}" />
+		<f:for each="{0: 'day', 1: 'month', 2: 'year'}" as="part">
+			<f:variable name="partLabel"><f:translate key="{labels}edit.date.{part}" /></f:variable>
+			<f:form.textfield name="data[{event.name}_{part}]" value="{event.values.{part}}" placeholder="{partLabel}" aria="{label: partLabel}" additionalAttributes="{inputmode: 'numeric', autocomplete: 'off'}" />
+		</f:for>
+	</div>
+	<f:comment>The stylesheet shows the second date only for "between" (3) and "timespan" (7).</f:comment>
+	<div class="gy-form__second">
+		<div class="gy-form__row" role="group" aria-label="{f:translate(key: '{labels}edit.date.second')}">
+			<span><f:translate key="{labels}edit.date.second" /></span>
+			<f:for each="{0: 'day', 1: 'month', 2: 'year'}" as="part">
+				<f:variable name="partLabel"><f:translate key="{labels}edit.date.{part}" /></f:variable>
+				<f:form.textfield name="data[{event.name}_{part}_two]" value="{event.values.{part}_two}" placeholder="{partLabel}" aria="{label: partLabel}" additionalAttributes="{inputmode: 'numeric', autocomplete: 'off'}" />
+			</f:for>
+		</div>
+	</div>
+	<f:if condition="{event.error}"><p class="gy-form__error"><f:translate key="{labels}error.{event.error}" /></p></f:if>
+</fieldset>
+</html>

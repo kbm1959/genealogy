@@ -1,0 +1,273 @@
+<?php
+
+declare(strict_types=1);
+
+namespace KBM\Genealogy\Editing;
+
+use KBM\Genealogy\Domain\Repository\PersonRepository;
+use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
+
+/**
+ * Prepares changes for the templates of the website and the backend. Each date is one row.
+ */
+final class ChangePresenter
+{
+    private const LABELS = 'LLL:EXT:genealogy/Resources/Private/Language/locallang_edit.xlf:';
+    private const LABELS_DB = 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:';
+    private const PRIVACY_NOTE = 'LLL:EXT:genealogy/Resources/Private/Language/locallang.xlf:tx_genealogy.privacy.notAuthorized';
+
+    public function __construct(
+        private readonly RelatedRecords $relatedRecords,
+        private readonly PersonDataService $personDataService,
+        private readonly PersonRepository $personRepository,
+        private readonly PhotoUploads $photoUploads
+    ) {
+    }
+
+    /**
+     * Adds the texts of references to a change, so the log stays readable if the records get changed or deleted.
+     *
+     * @param array<string, array{old:string,new:string}> $changes
+     * @return array<string, array{old:string,new:string,oldText?:string,newText?:string}>
+     */
+    public function addTexts(array $changes): array
+    {
+        foreach ($changes as $field => $change) {
+            if (EditableFields::getReference($field) !== null) {
+                $changes[$field]['oldText'] = $this->format($field, [$change['old']]);
+                $changes[$field]['newText'] = $this->format($field, [$change['new']]);
+            }
+        }
+
+        return $changes;
+    }
+
+    /**
+     * @param array<string, array{old:string,new:string,oldText?:string,newText?:string}> $changes
+     * @param int $personUid The changed person, 0 for a new one
+     * @param array<string, string>|null $current Current values of the person, to find changes made in the meantime
+     * @param bool $applyPrivacy Whether to hide related people according to the privacy policy of the website
+     * @return list<array{field:string,label:string,old:string,new:string,current:string,isConflict:bool,upload:string,photo:int}>
+     *         upload: name of an uploaded photo, photo: uid of the file reference of an existing one
+     */
+    public function buildRows(array $changes, int $personUid, ?array $current = null, bool $applyPrivacy = false): array
+    {
+        $personFields = array_flip([
+            EditableFields::GIVEN_NAMES,
+            EditableFields::SURNAME,
+            EditableFields::PARENT_OF,
+            ...EditableFields::getReferenceFields(),
+            ...EditableFields::getPlainFields(),
+        ]);
+        // The fields of the person in their usual order, followed by partnerships and relations
+        $sortedFields = array_keys(array_intersect_key($personFields, $changes) + $changes);
+
+        $photos = $this->personDataService->findPhotos($personUid);
+        $rows = [];
+        foreach ($sortedFields as $field) {
+            $event = EditableFields::getEvent($field);
+            $key = $event ?: $field;
+            if (isset($rows[$key])) {
+                continue;
+            }
+
+            $fields = $event === '' ? [$field] : EditableFields::getEventFields($event);
+            $old = array_map(static fn (string $name): string => $changes[$name]['old'] ?? '0', $fields);
+            $new = array_map(static fn (string $name): string => $changes[$name]['new'] ?? '0', $fields);
+            $now = $current === null ? $old : array_map(static fn (string $name): string => $current[$name] ?? '', $fields);
+            $useSavedText = !$applyPrivacy || (EditableFields::getReference($field)['table'] ?? '') !== 'person';
+            $row = EditableFields::parseRowField($field);
+            // Only the first row of a photo shows it.
+            $photo = ($row['kind'] ?? '') === EditableFields::PHOTO && isset($photos[(int)$row['uid']]) ? (int)$row['uid'] : 0;
+            unset($photos[$photo]);
+            $rows[$key] = [
+                'field' => $key,
+                'label' => $this->buildLabel($field, $event, $changes, $personUid, $applyPrivacy),
+                'old' => ($useSavedText ? $changes[$field]['oldText'] ?? null : null) ?? $this->format($field, $old, $applyPrivacy),
+                'new' => ($useSavedText ? $changes[$field]['newText'] ?? null : null) ?? $this->format($field, $new, $applyPrivacy),
+                'current' => $this->format($field, $now, $applyPrivacy),
+                'isConflict' => $now !== $old && $now !== $new,
+                'upload' => ($row['name'] ?? '') === EditableFields::ROW_FILE ? $new[0] : '',
+                'photo' => $photo,
+            ];
+        }
+
+        return array_values($rows);
+    }
+
+    /**
+     * Adds the previews of uploaded photos that are not on the website yet.
+     *
+     * @param list<array<string, mixed>> $rows
+     * @return list<array<string, mixed>>
+     */
+    public function addPreviews(array $rows): array
+    {
+        return array_map(
+            fn (array $row): array => [...$row, 'preview' => $row['upload'] === '' ? '' : $this->photoUploads->getPreview($row['upload'])],
+            $rows
+        );
+    }
+
+    /**
+     * Returns the name of a new person like "Muster, Anna".
+     *
+     * @param array<string, array{old:string,new:string}> $changes
+     */
+    public function buildNewPersonName(array $changes): string
+    {
+        return implode(', ', array_filter([
+            $changes[EditableFields::SURNAME]['new'] ?? '',
+            str_replace(',', '', $changes[EditableFields::GIVEN_NAMES]['new'] ?? ''),
+        ]));
+    }
+
+    /**
+     * @return array<string, string> Labels by value
+     */
+    public function getPrecisionOptions(): array
+    {
+        return $this->buildOptions(EditableFields::PRECISIONS, 'person.precision.I.');
+    }
+
+    /**
+     * @return array<string, string> Labels by value
+     */
+    public function getGenderOptions(): array
+    {
+        return $this->buildOptions(EditableFields::GENDERS, 'tx_genealogy_domain_model_person.gender.I.');
+    }
+
+    /**
+     * Example: "Partnership with Muster, Anna #12: Wedding"
+     *
+     * @param array<string, array{old:string,new:string}> $changes
+     */
+    private function buildLabel(string $field, string $event, array $changes, int $personUid, bool $applyPrivacy): string
+    {
+        $row = EditableFields::parseRowField($field);
+        if ($row === null) {
+            if ($field === EditableFields::PHOTO_ORDER) {
+                return $this->translate(self::LABELS . 'row.photo.order');
+            }
+
+            return $this->translate($event === '' ? self::LABELS_DB . 'tx_genealogy_domain_model_person.' . $field : self::LABELS . 'event.' . $event);
+        }
+
+        $name = $row['name'];
+        $label = $this->translate(match (true) {
+            $event !== '' => self::LABELS . 'event.' . EditableFields::getEvent($name),
+            $name === EditableFields::ROW_DELETE => self::LABELS . 'row.delete',
+            $name === EditableFields::ROW_FILE, $row['kind'] === EditableFields::PHOTO => self::LABELS . 'row.photo.' . $name,
+            $name === EditableFields::ROW_PERSON => self::LABELS . 'row.person.' . $row['kind'],
+            $row['kind'] === EditableFields::RELATION => self::LABELS_DB . 'tx_genealogy_domain_model_furtherrelation.' . $name,
+            default => self::LABELS_DB . 'tx_genealogy_domain_model_marriage.' . $name,
+        });
+        if ($row['kind'] === EditableFields::PHOTO) {
+            return sprintf($this->translate(self::LABELS . 'row.photo'), $this->formatPhoto($row['uid'])) . ': ' . $label;
+        }
+        $otherPerson = ctype_digit($row['uid'])
+            ? '#' . $this->personDataService->findOtherPerson($personUid, $row['kind'], (int)$row['uid'])
+            : $changes[$row['row'] . '_' . EditableFields::ROW_PERSON]['new'] ?? '';
+
+        return sprintf($this->translate(self::LABELS . 'row.' . $row['kind']), $this->formatPeople($otherPerson, $applyPrivacy)) . ': ' . $label;
+    }
+
+    /**
+     * @param list<string> $values One value or the values of a date in the order of EditableFields::EVENT_PARTS
+     */
+    private function format(string $field, array $values, bool $applyPrivacy = false): string
+    {
+        if (EditableFields::getEvent($field) !== '') {
+            return $this->formatDate($values);
+        }
+
+        if ($field === EditableFields::PHOTO_ORDER) {
+            return $this->formatPhotoOrder($values[0]);
+        }
+        $reference = EditableFields::getReference($field);
+        if ($reference !== null) {
+            return $reference['table'] === 'person' ? $this->formatPeople($values[0], $applyPrivacy) : implode("\n", array_map(
+                fn (string $item): string => $this->relatedRecords->getText($reference['table'], $item),
+                RelatedRecords::split($values[0])
+            ));
+        }
+
+        return match (EditableFields::parseRowField($field)['name'] ?? $field) {
+            'gender' => $this->getGenderOptions()[$values[0]] ?? $values[0],
+            EditableFields::ROW_FILE => $values[0] === '' ? '' : $this->translate(self::LABELS . 'row.photo.uploaded'),
+            'address_in_use', 'married', 'divorced', EditableFields::ROW_DELETE => $this->translate(self::LABELS . ($values[0] === '1' ? 'yes' : 'no')),
+            default => $values[0],
+        };
+    }
+
+    /**
+     * @param string $photo Uid of the file reference or the name of a new photo like "new1"
+     */
+    private function formatPhoto(string $photo): string
+    {
+        return ctype_digit($photo)
+            ? $this->personDataService->findPhotoName((int)$photo)
+            : $this->translate(self::LABELS . 'row.photo.new') . ' ' . substr($photo, 3);
+    }
+
+    private function formatPhotoOrder(string $order): string
+    {
+        $lines = [];
+        foreach (EditableFields::splitPhotoOrder($order) as $index => $photo) {
+            $lines[] = ($index + 1) . '. ' . $this->formatPhoto($photo);
+        }
+
+        return implode("\n", $lines);
+    }
+
+    private function formatPeople(string $reference, bool $applyPrivacy): string
+    {
+        $uid = RelatedRecords::getUid($reference);
+        if ($uid > 0 && $applyPrivacy && !$this->personRepository->isUidVisibleByCurrentPolicy($uid)) {
+            return $this->translate(self::PRIVACY_NOTE);
+        }
+
+        return $reference === '' ? '' : $this->relatedRecords->getText('person', $reference);
+    }
+
+    /**
+     * @param list<string> $values In the order of EditableFields::EVENT_PARTS
+     */
+    private function formatDate(array $values): string
+    {
+        [$day, $month, $year, $precision, $dayTwo, $monthTwo, $yearTwo] = $values;
+        $dates = implode(' – ', array_filter([
+            $this->formatDay($day, $month, $year),
+            $this->formatDay($dayTwo, $monthTwo, $yearTwo),
+        ]));
+
+        return trim(($precision === '0' ? '' : ($this->getPrecisionOptions()[$precision] ?? $precision) . ' ') . $dates);
+    }
+
+    private function formatDay(string $day, string $month, string $year): string
+    {
+        return (int)$day + (int)$month + (int)$year === 0
+            ? ''
+            : sprintf('%s.%s.%s', (int)$day ?: 'xx', (int)$month ?: 'xx', (int)$year ?: 'xxxx');
+    }
+
+    /**
+     * @param list<string> $values
+     * @return array<string, string>
+     */
+    private function buildOptions(array $values, string $labelPrefix): array
+    {
+        $options = [];
+        foreach ($values as $index => $value) {
+            $options[$value] = $this->translate(self::LABELS_DB . $labelPrefix . $index);
+        }
+
+        return $options;
+    }
+
+    private function translate(string $label): string
+    {
+        return (string)LocalizationUtility::translate($label);
+    }
+}

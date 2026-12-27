@@ -2,7 +2,7 @@
  * Styles for all frontend views of the genealogy extension
  *
  * Contents: settings, shared elements, topic list, people list, pager and search,
- *           person, family, progeny and ancestors, photo gallery, print
+ *           person, family, progeny and ancestors, photo gallery, edit form, print
  *
  * The layout follows the width of the content column, not of the browser window (container queries).
  * It has one column by default, wider columns get more.
@@ -110,6 +110,8 @@
 .gy-icon--document { --gy-icon: url("../Icons/Frontend/document.svg"); --gy-icon-color: var(--gy-contact); }
 .gy-icon--ancestors { --gy-icon: url("../Icons/Frontend/ancestors.svg"); --gy-icon-color: var(--gy-ancestors); }
 .gy-icon--progeny { --gy-icon: url("../Icons/Frontend/progeny.svg"); --gy-icon-color: var(--gy-progeny); }
+.gy-icon--edit { --gy-icon: url("../Icons/Frontend/edit.svg"); --gy-icon-color: var(--gy-contact); }
+.gy-icon--add { --gy-icon: url("../Icons/Frontend/add.svg"); --gy-icon-color: var(--gy-contact); }
 
 /* Contains the letter m, f, d or u. The letter is replaced by an icon. */
 .gy-gender {
@@ -665,7 +667,7 @@
 
 /* --- Photo gallery -------------------------------------------------------------------------- */
 
-/* Description of the photo, the other styles of the gallery are part of PhotoSwipe. */
+/* Title, description and date of the photo, the other styles of the gallery are part of PhotoSwipe. */
 .gy-photo-description {
 	position: absolute;
 	inset: auto 0 0;
@@ -679,6 +681,276 @@
 	}
 }
 
+/* --- Edit form and list of changes ----------------------------------------------------------- */
+
+.gy-notice {
+	padding: 0.6em 0.9em;
+	border-inline-start: 4px solid var(--gy-title-color);
+	background: var(--gy-highlight);
+	color: #212529;
+}
+
+.gy-notice--error {
+	border-color: var(--gy-birth);
+}
+
+.gy-form {
+	display: grid;
+	gap: var(--gy-gap);
+
+	& section {
+		display: grid;
+		gap: 1rem;
+	}
+
+	& :is(input:not([type="checkbox"]), select, textarea, button) {
+		padding: 0.4em 0.6em;
+		border: 1px solid #8c8f94;
+		font: inherit;
+	}
+
+	& p {
+		color: var(--gy-muted);
+		font-size: 0.85em;
+	}
+
+	& .gy-form__error {
+		color: var(--gy-birth);
+	}
+
+	& h4 {
+		margin: 0;
+		font-size: 1em;
+		font-weight: bold;
+	}
+
+	& .gy-form__tab[hidden] {
+		display: none;
+	}
+}
+
+/* Created by form-tabs.js, which also hides the headings of the tabs. Without JavaScript the form is one long page. */
+.gy-form .gy-form__tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem;
+	border-block-end: 1px solid var(--gy-line);
+
+	& button {
+		margin-block-end: -1px;
+		border-color: transparent;
+		background: none;
+		color: inherit;
+
+		&:hover {
+			border-color: var(--gy-line);
+		}
+
+		&[aria-selected="true"] {
+			border-color: var(--gy-line);
+			border-block-end-color: var(--bs-body-bg, #fff);
+			background: var(--bs-body-bg, #fff);
+			color: var(--gy-title-color);
+			font-weight: bold;
+		}
+	}
+
+	/* Tab with an error */
+	& .gy-form__tab-error::after {
+		content: " !";
+		color: var(--gy-birth);
+		font-weight: bold;
+	}
+
+	& ~ .gy-form__tab > h3 {
+		display: none;
+	}
+}
+
+/* One field for each entry */
+.gy-form__multiple {
+	display: grid;
+	gap: 0.25rem;
+}
+
+/* Partnership or relation */
+.gy-form__record {
+	padding: 0.6rem 0.9rem;
+	border: 1px solid var(--gy-line);
+
+	& > summary {
+		font-weight: bold;
+	}
+
+	&[open] > summary ~ * {
+		margin-block-start: 1rem;
+	}
+}
+
+/* Photo on the left, its texts on the right. The column of the photo always has the same width, so the texts of all photos
+   are aligned. */
+.gy-form__photo {
+	display: grid;
+	grid-template-columns: 240px minmax(0, 1fr);
+	align-items: start;
+	gap: 1rem;
+
+	& > div {
+		display: grid;
+		gap: 1rem;
+	}
+
+	@container genealogy (inline-size < 36rem) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.gy-form__preview,
+.gy-form__photo img {
+	inline-size: auto;
+	max-inline-size: min(100%, 240px);
+	block-size: auto;
+}
+
+/* Arrows and position of a photo, created by form-photos.js */
+.gy-form__position {
+	display: flex;
+	gap: 0.25rem;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+/* Links to the forms for a new person */
+.gy-choices {
+	display: grid;
+	gap: 0.5rem;
+	margin: 0;
+	padding-inline-start: 1.25rem;
+}
+
+.gy-form__new {
+	display: grid;
+	gap: 1rem;
+	justify-items: start;
+
+	& > :is(details, .gy-form__record) {
+		box-sizing: border-box;
+		inline-size: 100%;
+	}
+
+	& > button {
+		background: var(--gy-title-background);
+	}
+}
+
+/* Two fields side by side if there is enough space */
+.gy-form__columns {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, max(12rem, 50% - 0.5rem)), 1fr));
+	align-items: start;
+	gap: 1rem;
+}
+
+.gy-form__field {
+	display: grid;
+	gap: 0.25rem;
+
+	& label {
+		font-weight: bold;
+	}
+
+	& :is(input:not([type="checkbox"]), select, textarea) {
+		inline-size: 100%;
+	}
+}
+
+.gy-form__field--error :is(input, select, textarea) {
+	border-color: var(--gy-birth) !important;
+}
+
+.gy-form__date {
+	display: grid;
+	gap: 0.5rem;
+	min-inline-size: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+
+	& legend {
+		margin: 0;
+		padding: 0;
+		font-size: inherit;
+		font-weight: bold;
+	}
+
+	/* The second date is only needed for the precisions "between" (3) and "timespan" (7). */
+	&:not(:has(option:is([value="3"], [value="7"]):checked)) .gy-form__second {
+		display: none;
+	}
+}
+
+/* Precision or label, day, month and year. Both dates have the same columns, so their fields are aligned. */
+.gy-form__row {
+	display: grid;
+	grid-template-columns: 8.5rem 5rem 5rem 6rem;
+	align-items: center;
+	gap: 0.5rem;
+
+	& > * {
+		inline-size: 100%;
+		min-inline-size: 0;
+	}
+
+	/* Narrow columns: the precision or label has its own line above the date. */
+	@container genealogy (inline-size < 26rem) {
+		grid-template-columns: 5fr 5fr 6fr;
+
+		& > :first-child {
+			grid-column: 1 / -1;
+		}
+	}
+}
+
+.gy-form__buttons {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1rem;
+
+	& button {
+		background: var(--gy-title-background);
+
+		&:hover {
+			border-color: currentcolor;
+		}
+	}
+}
+
+.gy-change {
+	display: grid;
+	gap: 0.5rem;
+}
+
+.gy-change__rows {
+	display: grid;
+	gap: 0.25rem 1rem;
+
+	& dd {
+		margin-block-end: 0.5rem;
+	}
+
+	& ins {
+		text-decoration: none;
+		font-weight: bold;
+	}
+
+	& del:empty {
+		display: none;
+	}
+}
+
 /* --- Print ---------------------------------------------------------------------------------- */
 
 @media print {
@@ -686,8 +958,19 @@
 	.gy-photos__count,
 	.gy-pager,
 	.gy-search,
-	.gy-back {
+	.gy-back,
+	.gy-form__tabs,
+	.gy-form__buttons {
 		display: none;
+	}
+
+	/* Print all tabs */
+	.gy-form .gy-form__tab {
+		display: grid !important;
+
+		& > h3 {
+			display: block !important;
+		}
 	}
 
 	.gy-bar {
