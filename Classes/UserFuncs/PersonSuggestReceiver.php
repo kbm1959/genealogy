@@ -7,12 +7,21 @@ namespace KBM\Genealogy\UserFuncs;
 use KBM\Genealogy\Domain\Repository\PersonRepository;
 use Psr\Log\LoggerInterface;
 use TYPO3\CMS\Backend\Form\Wizard\SuggestWizardDefaultReceiver;
+use TYPO3\CMS\Backend\Utility\BackendUtility;
 use TYPO3\CMS\Core\Database\Connection;
+use TYPO3\CMS\Core\Database\Query\Expression\CompositeExpression;
 use TYPO3\CMS\Core\Log\LogManager;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
- * Suggests only people of the right gender who are 10 to 85 years older than the edited person as parents
+ * Suggests only suitable people as parents or partners of the edited person
+ *
+ * Parents: people of the right gender and with a suitable age at the birth of the edited person.
+ * Partners: people whose age difference to the edited person is not too large.
+ *
+ * The limits are configured in the page TSconfig (tx_genealogy.restrictMotherSearch, MotherMinAge, MotherMaxAge, the
+ * same for the father, restrictPartnerSearch and maxPartnerAgeDifference), the default values are in
+ * Configuration/page.tsconfig.
  */
 class PersonSuggestReceiver extends SuggestWizardDefaultReceiver
 {
@@ -43,16 +52,59 @@ class PersonSuggestReceiver extends SuggestWizardDefaultReceiver
         $currentPerson = $currentUid ? $personRepository->findByUid($currentUid) : null;
         $currentBirthYear = $currentPerson ? $currentPerson->getBirthYear() : 0;
 
-        if ($currentBirthYear) {
-            $minYear = $currentBirthYear - 85;
-            $maxYear = $currentBirthYear - 10;
+        if (!$currentBirthYear) {
+            return;
+        }
 
-            // Use positional parameters only (like parent does) to avoid mixing ? and :name
+        $settings = BackendUtility::getPagesTSconfig((int)$currentPerson->getPid())['tx_genealogy.'] ?? [];
+        if ($this->config['partner'] ?? false) {
+            $this->restrictPartners($currentBirthYear, $settings);
+        } else {
+            $this->restrictParents($currentBirthYear, $settings);
+        }
+    }
+
+    /**
+     * The conditions use positional parameters only (like the parent class does) to avoid mixing ? and :name
+     */
+    private function restrictParents(int $currentBirthYear, array $settings): void
+    {
+        $this->queryBuilder->andWhere(
+            $this->queryBuilder->expr()->eq($this->table . '.gender', $this->queryBuilder->createPositionalParameter($this->config['gender'], Connection::PARAM_STR))
+        );
+
+        $parent = $this->config['gender'] === 'f' ? 'Mother' : 'Father';
+        if ((bool)($settings['restrict' . $parent . 'Search'] ?? false)) {
             $this->queryBuilder->andWhere(
-                $this->queryBuilder->expr()->eq($this->table . '.gender', $this->queryBuilder->createPositionalParameter($this->config['gender'], Connection::PARAM_STR)),
-                $this->queryBuilder->expr()->gt($this->table . '.birth_year', $this->queryBuilder->createPositionalParameter($minYear, Connection::PARAM_INT)),
-                $this->queryBuilder->expr()->lt($this->table . '.birth_year', $this->queryBuilder->createPositionalParameter($maxYear, Connection::PARAM_INT))
+                $this->birthYearBetween(
+                    $currentBirthYear - (int)$settings[$parent . 'MaxAge'],
+                    $currentBirthYear - (int)$settings[$parent . 'MinAge']
+                )
             );
         }
+    }
+
+    /**
+     * People without a birth year are still suggested, their age difference is not known
+     */
+    private function restrictPartners(int $currentBirthYear, array $settings): void
+    {
+        if ((bool)($settings['restrictPartnerSearch'] ?? false)) {
+            $maxDifference = (int)$settings['maxPartnerAgeDifference'];
+            $this->queryBuilder->andWhere(
+                $this->queryBuilder->expr()->or(
+                    $this->queryBuilder->expr()->eq($this->table . '.birth_year', 0),
+                    $this->birthYearBetween($currentBirthYear - $maxDifference, $currentBirthYear + $maxDifference)
+                )
+            );
+        }
+    }
+
+    private function birthYearBetween(int $minYear, int $maxYear): CompositeExpression
+    {
+        return $this->queryBuilder->expr()->and(
+            $this->queryBuilder->expr()->gte($this->table . '.birth_year', $this->queryBuilder->createPositionalParameter($minYear, Connection::PARAM_INT)),
+            $this->queryBuilder->expr()->lte($this->table . '.birth_year', $this->queryBuilder->createPositionalParameter($maxYear, Connection::PARAM_INT))
+        );
     }
 }

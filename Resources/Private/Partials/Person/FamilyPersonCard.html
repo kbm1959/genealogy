@@ -37,7 +37,11 @@
 				<f:if condition="{relative.comment}"><p class="gy-comment"><f:format.nl2br>{relative.comment}</f:format.nl2br></p></f:if>
 			</div>
 		</f:then>
-		<f:else><p class="gy-privacy-clause"><f:translate key="tx_genealogy.privacy.notAuthorized" /></p></f:else>
+		<f:else>
+			<div class="gy-card__text">
+				<f:render partial="Person/HiddenPerson" arguments="{person: relative.person}" />
+			</div>
+		</f:else>
 	</f:if>
 </li>
 </html>

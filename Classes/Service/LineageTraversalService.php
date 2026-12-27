@@ -14,8 +14,9 @@ use KBM\Genealogy\Domain\Repository\PersonRepository;
  *
  * Each row of the result describes one position in the family tree. A person can have several positions,
  * for example if cousins married. All rows contain:
- * - uid, person, birthYear: the person, null and 0 if the person may not be shown
- * - isVisible: whether the person may be shown
+ * - uid, person: the person, null if the record is not available
+ * - isVisible: whether the data of the person may be shown. If not, only the name may be used.
+ * - birthYear: only for sorting, because it also contains the year of people whose data may not be shown
  * - generation: distance to the root person, which is generation 0 and the first row
  * - parentUid: uid of the row above in the tree. For ancestors this is the child.
  * - isDuplicate: whether an earlier row already shows the same person
@@ -32,7 +33,7 @@ final class LineageTraversalService
     /**
      * Collects all ancestors with their Kekulé number: 1 for the root person, father = 2n, mother = 2n + 1.
      *
-     * Ancestors hidden by the privacy policy get a row without a person, and their parents are included.
+     * Ancestors hidden by the privacy policy and their parents are included.
      *
      * @return list<array{uid:int,person:?Person,birthYear:int,isVisible:bool,generation:int,parentUid:?int,isDuplicate:bool,kekule:int}>
      */
@@ -61,8 +62,8 @@ final class LineageTraversalService
     /**
      * Collects all descendants.
      *
-     * People hidden by the privacy policy are left out together with their descendants. The descendants of
-     * duplicates are not repeated.
+     * People hidden by the privacy policy and their descendants are included. The descendants of duplicates are not
+     * repeated.
      *
      * @return list<array{uid:int,person:?Person,birthYear:int,isVisible:bool,generation:int,parentUid:?int,isDuplicate:bool}>
      */
@@ -132,9 +133,6 @@ final class LineageTraversalService
 
         $nodesByParent = [];
         foreach ($children as $childUid => $child) {
-            if (!$this->personRepository->isVisible($child)) {
-                continue;
-            }
             foreach (array_unique($parentUidsByChild[$childUid]) as $parentUid) {
                 $nodesByParent[$parentUid][] = ['uid' => $childUid, 'person' => $child, 'parentUid' => $parentUid];
             }
@@ -150,15 +148,13 @@ final class LineageTraversalService
     private function buildRow(array $node, int $generation, bool $isDuplicate): array
     {
         $person = $node['person'];
-        if ($person !== null && !$this->personRepository->isVisible($person)) {
-            $person = null;
-        }
+        $isVisible = $person !== null && $this->personRepository->isVisible($person);
 
         return [
             'uid' => $node['uid'],
             'person' => $person,
             'birthYear' => (int)$person?->getBirthYear(),
-            'isVisible' => $person !== null,
+            'isVisible' => $isVisible,
             'generation' => $generation,
             'parentUid' => $node['parentUid'],
             'isDuplicate' => $isDuplicate,

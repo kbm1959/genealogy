@@ -36,7 +36,7 @@ class ListTopicsController extends AbstractFrontendController
             return $this->redirectToSearchResult($displayMode, $search);
         }
 
-        $topics = $this->findTopics($displayMode);
+        $topics = $this->listAggregationService->getTopicAggregates($displayMode, $this->resolveStoragePageIds());
         $totalCount = count($topics);
         $topicsPerPage = $this->resolveIntSetting('listTopicsPerPage', 50, 1);
         $pager = $this->buildPager($totalCount, $topicsPerPage);
@@ -56,22 +56,6 @@ class ListTopicsController extends AbstractFrontendController
         ]);
 
         return $this->htmlResponse();
-    }
-
-    /**
-     * Returns the topics of the configured storage pages, or all topics if there are none.
-     *
-     * @return list<array{topicUid:int,topicLabel:string,personCount:int,singlePersonUid:int}>
-     */
-    private function findTopics(string $displayMode): array
-    {
-        $storagePageIds = $this->resolveStoragePageIds();
-        $topics = $this->listAggregationService->getTopicAggregates($displayMode, $storagePageIds);
-        if ($topics === [] && $storagePageIds !== null) {
-            $topics = $this->listAggregationService->getTopicAggregates($displayMode);
-        }
-
-        return $topics;
     }
 
     /**
@@ -114,7 +98,7 @@ class ListTopicsController extends AbstractFrontendController
             limit: 2,
             storagePageIds: $this->resolveStoragePageIds()
         );
-        if (count($personUids) === 1) {
+        if (count($personUids) === 1 && $this->personRepository->isUidVisibleByCurrentPolicy($personUids[0])) {
             return $this->redirectToPersonAction('show', ['person' => $personUids[0]], $destinationPage);
         }
 
@@ -128,7 +112,7 @@ class ListTopicsController extends AbstractFrontendController
     {
         $label = mb_strtolower($label);
         $matchingTopics = array_filter(
-            $this->findTopics($displayMode),
+            $this->listAggregationService->getTopicAggregates($displayMode, $this->resolveStoragePageIds()),
             static fn (array $topic): bool => mb_strtolower($topic['topicLabel']) === $label
         );
 

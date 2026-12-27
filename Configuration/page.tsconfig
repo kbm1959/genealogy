@@ -1,0 +1,23 @@
+# Search for the mother, the father and the partners in the form of a person.
+# To change these values for a family tree, copy them to the page TSconfig of its main folder.
+#
+# The main folder can also override these site settings for its family tree on the website, see README.md:
+# privacyEnabled, privacyDeathAgo, privacyBirthAgo, showNameOfHiddenPerson, aliveMaxAge, listTopicsPerPage,
+# searchBoxMinItemsToDisplay
+# There are no default values here, otherwise the site settings would never apply.
+tx_genealogy {
+    # 1: suggest only people with a suitable age at the birth of the person, 0: do not check the age
+    restrictMotherSearch = 1
+    # Minimum and maximum age of the mother at the birth of the person
+    MotherMinAge = 12
+    MotherMaxAge = 60
+
+    restrictFatherSearch = 1
+    FatherMinAge = 15
+    FatherMaxAge = 75
+
+    # 1: suggest only partners with a suitable age difference, 0: do not check the age difference
+    restrictPartnerSearch = 1
+    # Maximum age difference in years, in both directions
+    maxPartnerAgeDifference = 50
+}

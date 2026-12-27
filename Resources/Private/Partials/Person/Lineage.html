@@ -44,7 +44,11 @@
 						<td><f:if condition="{row.person.formattedBirthDate} || {row.person.birthCity}"><span class="gy-event gy-icon gy-icon--birth">{row.person.formattedBirthDate} {row.person.birthCity}</span></f:if></td>
 						<td><f:if condition="{row.person.formattedDeathDate} || {row.person.deathCity}"><span class="gy-event gy-icon gy-icon--death">{row.person.formattedDeathDate} {row.person.deathCity}</span></f:if></td>
 					</f:then>
-					<f:else><td class="gy-lineage__person" colspan="3"><p class="gy-privacy-clause"><f:translate key="tx_genealogy.privacy.notAuthorized" /></p></td></f:else>
+					<f:else>
+						<td class="gy-lineage__person" colspan="3">
+							<f:render partial="Person/HiddenPerson" arguments="{person: row.person}" />
+						</td>
+					</f:else>
 				</f:if>
 			</tr>
 		</f:for>

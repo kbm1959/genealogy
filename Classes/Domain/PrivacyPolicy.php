@@ -15,7 +15,10 @@ use TYPO3\CMS\Core\Database\Query\QueryBuilder;
  * - the year of death is unknown and the year of birth is at least "birthAgo" years ago, or
  * - neither of the two years is known.
  *
- * The rule exists in two forms that have to be kept in sync: as SQL constraint for lists and counts,
+ * Hidden people are still listed and counted, but without their data. Whether at least their name may be shown is
+ * configurable.
+ *
+ * The rule exists in two forms that have to be kept in sync: as SQL constraint for searches and single people,
  * and as PHP check for people that are loaded anyway.
  */
 final readonly class PrivacyPolicy
@@ -23,7 +26,8 @@ final readonly class PrivacyPolicy
     public function __construct(
         private bool $enabled,
         private int $deathAgo,
-        private int $birthAgo
+        private int $birthAgo,
+        private bool $showNames
     ) {
     }
 
@@ -41,6 +45,14 @@ final readonly class PrivacyPolicy
         }
 
         return $birthYear === 0 || $birthYear <= $this->getLatestBirthYear();
+    }
+
+    /**
+     * Returns whether the names of hidden people may be shown.
+     */
+    public function showsNames(): bool
+    {
+        return $this->showNames;
     }
 
     /**

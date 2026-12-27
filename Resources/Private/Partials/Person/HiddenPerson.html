@@ -1,0 +1,8 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+	A person hidden by the privacy policy. The setting showNameOfHiddenPerson decides whether the name is displayed.
+	Arguments: person (optional, missing if the record is not available)
+</f:comment>
+<f:if condition="{settings.showNameOfHiddenPerson} && {person}"><div class="gy-name">{person.displayName}</div></f:if>
+<p class="gy-privacy-clause"><f:translate key="tx_genealogy.privacy.notAuthorized" /></p>
+</html>

@@ -12,27 +12,34 @@
 	<f:if condition="{people}">
 		<f:then>
 			<ul class="gy-people">
-				<f:for each="{people}" as="person">
+				<f:for each="{people}" as="entry">
 					<li>
-						<f:render partial="Person/Name" arguments="{person: person, title: 'uid: {person.uid}
-{f:translate(key: \'tx_genealogy.person.lastModified\')}: {person.lastModifiedDateLabel}', destinationPage: destinationPage, backPageUid: listPageUid, backArguments: {displayMode: displayMode, topicUid: topicUid, search: search, page: pager.currentPage}}" />
-						<ul class="gy-events">
-							<li class="gy-event gy-icon gy-icon--birth"><span>
-								<span class="gy-hidden"><f:translate key="tx_genealogy.lineage.birth" /></span>
-								<f:if condition="{person.formattedBirthDate}"><f:then>{person.formattedBirthDate}</f:then><f:else><span class="gy-unknown"><f:translate key="tx_genealogy_domain_model.unknown" /></span></f:else></f:if>
-								{person.birthCity}
-							</span></li>
-							<f:if condition="!{person.probablyAlive} || {person.deathCity}">
-								<li class="gy-event gy-icon gy-icon--death"><span>
-									<span class="gy-hidden"><f:translate key="tx_genealogy.lineage.death" /></span>
-									<f:if condition="{person.formattedDeathDate}"><f:then>{person.formattedDeathDate}</f:then><f:else><span class="gy-unknown"><f:translate key="tx_genealogy_domain_model.unknown" /></span></f:else></f:if>
-									{person.deathCity}
-								</span></li>
-							</f:if>
-							<f:if condition="{person.lifeCity}">
-								<li class="gy-event gy-icon gy-icon--place"><span><span class="gy-hidden"><f:translate key="tx_genealogy.lineage.livingPlace" /></span> {person.lifeCity}</span></li>
-							</f:if>
-						</ul>
+						<f:if condition="{entry.isVisible}">
+							<f:then>
+								<f:render partial="Person/Name" arguments="{person: entry.person, title: 'uid: {entry.person.uid}
+{f:translate(key: \'tx_genealogy.person.lastModified\')}: {entry.person.lastModifiedDateLabel}', destinationPage: destinationPage, backPageUid: listPageUid, backArguments: {displayMode: displayMode, topicUid: topicUid, search: search, page: pager.currentPage}}" />
+								<ul class="gy-events">
+									<li class="gy-event gy-icon gy-icon--birth"><span>
+										<span class="gy-hidden"><f:translate key="tx_genealogy.lineage.birth" /></span>
+										<f:if condition="{entry.person.formattedBirthDate}"><f:then>{entry.person.formattedBirthDate}</f:then><f:else><span class="gy-unknown"><f:translate key="tx_genealogy_domain_model.unknown" /></span></f:else></f:if>
+										{entry.person.birthCity}
+									</span></li>
+									<f:if condition="!{entry.person.probablyAlive} || {entry.person.deathCity}">
+										<li class="gy-event gy-icon gy-icon--death"><span>
+											<span class="gy-hidden"><f:translate key="tx_genealogy.lineage.death" /></span>
+											<f:if condition="{entry.person.formattedDeathDate}"><f:then>{entry.person.formattedDeathDate}</f:then><f:else><span class="gy-unknown"><f:translate key="tx_genealogy_domain_model.unknown" /></span></f:else></f:if>
+											{entry.person.deathCity}
+										</span></li>
+									</f:if>
+									<f:if condition="{entry.person.lifeCity}">
+										<li class="gy-event gy-icon gy-icon--place"><span><span class="gy-hidden"><f:translate key="tx_genealogy.lineage.livingPlace" /></span> {entry.person.lifeCity}</span></li>
+									</f:if>
+								</ul>
+							</f:then>
+							<f:else>
+								<f:render partial="Person/HiddenPerson" arguments="{person: entry.person}" />
+							</f:else>
+						</f:if>
 					</li>
 				</f:for>
 			</ul>

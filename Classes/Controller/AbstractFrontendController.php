@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace KBM\Genealogy\Controller;
 
+use KBM\Genealogy\Domain\PrivacyPolicy;
 use KBM\Genealogy\Domain\Repository\PersonRepository;
 use KBM\Genealogy\Service\ListAggregationService;
+use KBM\Genealogy\Service\TreeSettingsService;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 
@@ -25,8 +27,42 @@ abstract class AbstractFrontendController extends ActionController
 {
     public function __construct(
         protected readonly PersonRepository $personRepository,
-        protected readonly ListAggregationService $listAggregationService
+        protected readonly ListAggregationService $listAggregationService,
+        protected readonly TreeSettingsService $treeSettingsService
     ) {
+    }
+
+    /**
+     * Applies the settings of the displayed family tree, which override the settings of the site, and activates the
+     * privacy policy for all queries of the action.
+     */
+    protected function initializeAction(): void
+    {
+        $this->settings = $this->treeSettingsService->applyTo($this->settings, $this->resolveTreeFolders());
+        $this->personRepository->setPrivacyPolicy(new PrivacyPolicy(
+            enabled: (int)$this->resolveSettingValue('privacyEnabled', $this->resolveSettingValue('privacy', 1)) !== 0,
+            deathAgo: $this->resolveIntSetting('privacyDeathAgo', 10),
+            birthAgo: $this->resolveIntSetting('privacyBirthAgo', 110),
+            showNames: (bool)$this->resolveSettingValue('showNameOfHiddenPerson', false)
+        ));
+    }
+
+    /**
+     * Returns the folders with the displayed people: the folder of the requested person or the folders of the list.
+     *
+     * @return list<int>
+     */
+    protected function resolveTreeFolders(): array
+    {
+        if ($this->request->hasArgument('person')) {
+            $person = $this->request->getArgument('person');
+            $folder = $this->personRepository->findFolderOfPerson((int)(is_array($person) ? $person['__identity'] ?? 0 : $person));
+            if ($folder > 0) {
+                return [$folder];
+            }
+        }
+
+        return $this->personRepository->findFolders($this->resolveStoragePageIds());
     }
 
     /**

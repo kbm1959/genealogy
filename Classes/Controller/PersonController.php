@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace KBM\Genealogy\Controller;
 
 use KBM\Genealogy\Domain\Model\Person;
-use KBM\Genealogy\Domain\PrivacyPolicy;
 use KBM\Genealogy\Domain\Repository\PersonRepository;
 use KBM\Genealogy\Service\FamilyGraphService;
 use KBM\Genealogy\Service\LineageSortingService;
 use KBM\Genealogy\Service\LineageTraversalService;
 use KBM\Genealogy\Service\ListAggregationService;
 use KBM\Genealogy\Service\PersonRelationLoader;
+use KBM\Genealogy\Service\TreeSettingsService;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Core\Cache\CacheTag;
 use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
@@ -33,24 +33,21 @@ class PersonController extends AbstractFrontendController
     public function __construct(
         PersonRepository $personRepository,
         ListAggregationService $listAggregationService,
+        TreeSettingsService $treeSettingsService,
         protected readonly PersonRelationLoader $personRelationLoader,
         protected readonly FamilyGraphService $familyGraphService,
         protected readonly LineageTraversalService $lineageTraversalService,
         protected readonly LineageSortingService $lineageSortingService
     ) {
-        parent::__construct($personRepository, $listAggregationService);
+        parent::__construct($personRepository, $listAggregationService, $treeSettingsService);
     }
 
     /**
-     * Activates the privacy policy for all queries of the action and tags the page for the cache.
+     * Tags the page for the cache.
      */
     protected function initializeAction(): void
     {
-        $this->personRepository->setPrivacyPolicy(new PrivacyPolicy(
-            enabled: (int)$this->resolveSettingValue('privacyEnabled', $this->resolveSettingValue('privacy', 1)) !== 0,
-            deathAgo: $this->resolveIntSetting('privacyDeathAgo', 10),
-            birthAgo: $this->resolveIntSetting('privacyBirthAgo', 110)
-        ));
+        parent::initializeAction();
         $this->addCacheTags();
     }
 
@@ -58,14 +55,19 @@ class PersonController extends AbstractFrontendController
      * Makes TYPO3 render the cached page again whenever any person or relation is saved.
      *
      * By default this only happens for records that are already shown on the page. A new child or a new
-     * marriage would be missing until someone clears the cache.
+     * marriage would be missing until someone clears the cache. The same applies to changed settings in the folder of
+     * the family tree.
      */
     private function addCacheTags(): void
     {
         $this->request->getAttribute('frontend.cache.collector')?->addCacheTags(
             new CacheTag('tx_genealogy_domain_model_person'),
             new CacheTag('tx_genealogy_domain_model_marriage'),
-            new CacheTag('tx_genealogy_domain_model_furtherrelation')
+            new CacheTag('tx_genealogy_domain_model_furtherrelation'),
+            ...array_map(
+                static fn (string $tag): CacheTag => new CacheTag($tag),
+                $this->treeSettingsService->getCacheTags($this->resolveTreeFolders())
+            )
         );
     }
 
@@ -99,8 +101,11 @@ class PersonController extends AbstractFrontendController
             searchInLabelNameOnly: true
         );
 
-        // Skip the list if the search has exactly one result.
-        if ($search !== '' && $totalCount === 1 && $personUids !== []) {
+        // Skip the list if the search has exactly one result and this person may be shown.
+        if (
+            $search !== '' && $totalCount === 1 && $personUids !== []
+            && $this->personRepository->isUidVisibleByCurrentPolicy($personUids[0])
+        ) {
             return $this->redirectToPersonAction('show', ['person' => $personUids[0]], $destinationPage);
         }
 
@@ -109,7 +114,10 @@ class PersonController extends AbstractFrontendController
         $this->personRelationLoader->load($people, withPlaces: true);
 
         $this->view->assignMultiple([
-            'people' => array_values($people),
+            'people' => array_map(
+                fn (Person $person): array => ['person' => $person, 'isVisible' => $this->personRepository->isVisible($person)],
+                array_values($people)
+            ),
             'displayMode' => $displayMode,
             'topicUid' => $topicUid,
             'destinationPage' => $destinationPage,

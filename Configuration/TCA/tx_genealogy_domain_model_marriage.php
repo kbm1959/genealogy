@@ -1,4 +1,7 @@
 <?php
+
+use KBM\Genealogy\UserFuncs\PersonSuggestReceiver;
+
 return [
     'ctrl' => [
         'title' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage',
@@ -545,9 +548,18 @@ return [
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.self.description',
             'config' => [
                 'type' => 'group',
+                'renderType' => 'genealogyPartner',
                 'allowed' => 'tx_genealogy_domain_model_person',
                 'size' => 1,
                 'maxitems' => 1,
+                'suggestOptions' => [
+                    'tx_genealogy_domain_model_person' => [
+                        'receiverClass' => PersonSuggestReceiver::class,
+                        // PartnerElement sends the uid of the person whose partner is selected
+                        'addWhere' => 'AND {#tx_genealogy_domain_model_person}.uid <> ###THIS_UID###',
+                        'partner' => true,
+                    ],
+                ],
                 'fieldWizard' => [
                     'tableList' => [
                         'disabled' => true,
@@ -576,9 +588,18 @@ return [
             'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.spouse.description',
             'config' => [
                 'type' => 'group',
+                'renderType' => 'genealogyPartner',
                 'allowed' => 'tx_genealogy_domain_model_person',
                 'size' => 1,
                 'maxitems' => 1,
+                'suggestOptions' => [
+                    'tx_genealogy_domain_model_person' => [
+                        'receiverClass' => PersonSuggestReceiver::class,
+                        // PartnerElement sends the uid of the person whose partner is selected
+                        'addWhere' => 'AND {#tx_genealogy_domain_model_person}.uid <> ###THIS_UID###',
+                        'partner' => true,
+                    ],
+                ],
                 'fieldWizard' => [
                     'tableList' => [
                         'disabled' => true,

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use KBM\Genealogy\Backend\Form\DataFolderFormDataProvider;
+use KBM\Genealogy\Backend\Form\Element\PartnerElement;
 use KBM\Genealogy\Controller\PersonController;
 use KBM\Genealogy\Controller\ListTopicsController;
 use KBM\Genealogy\UserFuncs\PostProcessLabel;
@@ -30,6 +31,13 @@ $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['proc
 // Folder for new records in the forms of the backend, see DataFolderTsConfigListener
 $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['formDataGroup']['tcaDatabaseRecord'][DataFolderFormDataProvider::class] = [
     'depends' => [TcaGroup::class],
+];
+
+// Field for the partner in a marriage record
+$GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['nodeRegistry'][1798329600] = [
+    'nodeName' => 'genealogyPartner',
+    'priority' => 40,
+    'class' => PartnerElement::class,
 ];
 
 (static function (): void {

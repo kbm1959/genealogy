@@ -118,6 +118,34 @@ class PersonRepository extends Repository
     }
 
     /**
+     * Returns the folder of a person, or 0 if there is no such person.
+     */
+    public function findFolderOfPerson(int $uid): int
+    {
+        $queryBuilder = $this->createPersonQueryBuilder();
+
+        return (int)$queryBuilder
+            ->select('p.pid')
+            ->where($queryBuilder->expr()->eq('p.uid', $queryBuilder->createNamedParameter($uid, ParameterType::INTEGER)))
+            ->executeQuery()
+            ->fetchOne();
+    }
+
+    /**
+     * Returns the folders that are searched for people: the given ones or all folders with people.
+     *
+     * @param array<int, int>|null $storagePageIds
+     * @return list<int>
+     */
+    public function findFolders(?array $storagePageIds): array
+    {
+        return $this->resolveStoragePageIds($storagePageIds) ?: array_map(
+            intval(...),
+            $this->createPersonQueryBuilder()->select('p.pid')->distinct()->executeQuery()->fetchFirstColumn()
+        );
+    }
+
+    /**
      * Returns people indexed by uid, in the order of the given uids.
      *
      * The privacy policy is not applied, use {@see self::isVisible()} for the result.
@@ -218,7 +246,8 @@ class PersonRepository extends Repository
     /**
      * Returns the topics of a list mode with the number of people assigned to them.
      *
-     * Topics with exactly one person also contain the uid of this person.
+     * Topics with exactly one person also contain the uid of this person, unless the person is hidden by the privacy
+     * policy.
      *
      * @param array<int, int>|null $storagePageIds
      * @param int $topicUid Restricts the result to this topic if greater than 0
@@ -234,6 +263,8 @@ class PersonRepository extends Repository
         $rows = $this->createListModeQueryBuilder($displayMode, $topicUid, $storagePageIds)
             ->select($uidColumn . ' AS topic_uid', $labelColumn . ' AS topic_label')
             ->addSelectLiteral('COUNT(DISTINCT p.uid) AS person_count', 'MIN(p.uid) AS first_person_uid')
+            // Only used for topics with one person, so these are the years of this person.
+            ->addSelectLiteral('MIN(p.birth_year) AS birth_year', 'MIN(p.death_year) AS death_year')
             ->groupBy($uidColumn, $labelColumn)
             ->orderBy($labelColumn, 'ASC')
             ->addOrderBy($uidColumn, 'ASC')
@@ -248,11 +279,13 @@ class PersonRepository extends Repository
             }
 
             $personCount = (int)$row['person_count'];
+            $isSinglePersonVisible = $personCount === 1
+                && ($this->privacyPolicy?->isVisible((int)$row['birth_year'], (int)$row['death_year']) ?? true);
             $topics[] = [
                 'topicUid' => (int)$row['topic_uid'],
                 'topicLabel' => $label,
                 'personCount' => $personCount,
-                'singlePersonUid' => $personCount === 1 ? (int)$row['first_person_uid'] : 0,
+                'singlePersonUid' => $isSinglePersonVisible ? (int)$row['first_person_uid'] : 0,
             ];
         }
 
@@ -261,6 +294,8 @@ class PersonRepository extends Repository
 
     /**
      * Returns ordered person uid list for a list mode filter.
+     *
+     * The list contains people hidden by the privacy policy, use {@see self::isVisible()} for the result.
      *
      * @param int $limit Maximum number of uids, 0 for all
      * @param array<int, int>|null $storagePageIds
@@ -312,6 +347,9 @@ class PersonRepository extends Repository
     /**
      * Builds the shared part of all list mode queries: joins, filters and privacy policy.
      *
+     * Lists contain hidden people, but a search must not reveal what is hidden. The label of a person contains the name
+     * and the birth date, so hidden people are only found if their names are shown and the search term has no digits.
+     *
      * @param array<int, int>|null $storagePageIds
      */
     private function createListModeQueryBuilder(
@@ -353,7 +391,9 @@ class PersonRepository extends Repository
             );
         }
 
-        $this->privacyPolicy?->applyTo($queryBuilder, 'p');
+        if ($searchTerm !== '' && (!$this->privacyPolicy?->showsNames() || preg_match('/\d/', $searchTerm) === 1)) {
+            $this->privacyPolicy?->applyTo($queryBuilder, 'p');
+        }
 
         return $queryBuilder;
     }

@@ -46,6 +46,9 @@
             <trans-unit id="setting.privacyBirthAgo" resname="setting.privacyBirthAgo">
                 <source>Minimum years since birth when death year is unknown</source>
             </trans-unit>
+            <trans-unit id="setting.showNameOfHiddenPerson" resname="setting.showNameOfHiddenPerson">
+                <source>Show the names of people hidden by the privacy policy</source>
+            </trans-unit>
             <trans-unit id="setting.aliveMaxAge" resname="setting.aliveMaxAge">
                 <source>Maximum age threshold to consider person alive</source>
             </trans-unit>
