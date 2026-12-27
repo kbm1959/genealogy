@@ -3,6 +3,15 @@
 	<file source-language="en" datatype="plaintext" original="EXT:genealogy/Resources/Private/Language/locallang_db.xlf" date="2023-12-25T14:42:49Z" product-name="genealogy">
 		<header/>
 		<body>
+			<trans-unit id="pages.tabs.genealogy" resname="pages.tabs.genealogy">
+				<source>Genealogy</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_genealogy_data_folder" resname="pages.tx_genealogy_data_folder">
+				<source>General Record Storage page</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_genealogy_data_folder.description" resname="pages.tx_genealogy_data_folder.description">
+				<source>Subfolder for all genealogy records except people: places, names, sources, marriages etc. Leave it empty to keep all records in the same folder.</source>
+			</trans-unit>
 			<trans-unit id="plugin.topicIndex.title" resname="plugin.topicIndex.title">
 				<source>Genealogical Table</source>
 			</trans-unit>

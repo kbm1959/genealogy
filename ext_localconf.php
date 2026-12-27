@@ -2,10 +2,12 @@
 
 declare(strict_types=1);
 
+use KBM\Genealogy\Backend\Form\DataFolderFormDataProvider;
 use KBM\Genealogy\Controller\PersonController;
 use KBM\Genealogy\Controller\ListTopicsController;
 use KBM\Genealogy\UserFuncs\PostProcessLabel;
 use Psr\Log\LogLevel;
+use TYPO3\CMS\Backend\Form\FormDataProvider\TcaGroup;
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Log\Writer\FileWriter;
 use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
@@ -24,6 +26,11 @@ $GLOBALS['TYPO3_CONF_VARS']['LOG']['KBM']['Genealogy']['writerConfiguration'] = 
 
 // Register a hook to post-process labels after TCA processing.
 $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass'][] = PostProcessLabel::class;
+
+// Folder for new records in the forms of the backend, see DataFolderTsConfigListener
+$GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['formDataGroup']['tcaDatabaseRecord'][DataFolderFormDataProvider::class] = [
+    'depends' => [TcaGroup::class],
+];
 
 (static function (): void {
     /**
