@@ -76,7 +76,7 @@ settings:
     label: 'LLL:EXT:genealogy/Configuration/Sets/Genealogy/labels.xlf:setting.showNameOfHiddenPerson'
     category: Genealogy.frontendSettings
     type: int
-    default: 1
+    default: 0
 
   Genealogy.aliveMaxAge:
     label: 'LLL:EXT:genealogy/Configuration/Sets/Genealogy/labels.xlf:setting.aliveMaxAge'
