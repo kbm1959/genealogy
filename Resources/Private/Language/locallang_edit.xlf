@@ -441,8 +441,8 @@
 			<trans-unit id="row.photo.date" resname="row.photo.date">
 				<source>Date</source>
 			</trans-unit>
-			<trans-unit id="error.descriptionRequired" resname="error.descriptionRequired">
-				<source>Please describe what the photo shows.</source>
+			<trans-unit id="error.titleRequired" resname="error.titleRequired">
+				<source>Please enter a title for the photo.</source>
 			</trans-unit>
 			<trans-unit id="error.photoDate" resname="error.photoDate">
 				<source>This date is not possible. Please use the form 24.12.1985, 12.1985, 1985 or ca. 1985.</source>

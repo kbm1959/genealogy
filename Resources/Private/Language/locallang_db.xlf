@@ -222,6 +222,12 @@
 			<trans-unit id="tx_genealogy_domain_model_person.death_reason.description" resname="tx_genealogy_domain_model_person.death_reason.description">
 				<source>Enter reason of death</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.nickname" resname="tx_genealogy_domain_model_person.nickname">
+				<source>Nickname</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.nickname.description" resname="tx_genealogy_domain_model_person.nickname.description">
+				<source>Name the person is usually called by, if it differs from the given names</source>
+			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.education" resname="tx_genealogy_domain_model_person.education">
 				<source>Education</source>
 			</trans-unit>
@@ -970,7 +976,7 @@
 				<source>Alternative text</source>
 			</trans-unit>
 			<trans-unit id="person.photo.alternative.description" resname="person.photo.alternative.description">
-				<source>Description for people with disabilities. If you leave it empty, the description is used.</source>
+				<source>Description for people with disabilities. If you leave it empty, the description is used, or the title if there is no description.</source>
 			</trans-unit>
 			<trans-unit id="person.photo.date" resname="person.photo.date">
 				<source>Date of the photo</source>

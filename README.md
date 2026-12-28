@@ -76,8 +76,8 @@ tx_genealogy {
     editGroups = 3
     # Changes of these user groups are saved directly
     editWithoutReviewGroups = 4
-    # Folder for uploaded photos (optional)
-    photoFolder = 1:/genealogy/images/
+    # Folder for uploaded photos (optional), for example an own one for each family tree
+    photoFolder = 1:/genealogy/images/molter_eiden/
 }
 ```
 
@@ -103,7 +103,7 @@ The link "Add a person" is next to "Edit". Editors choose how the new person is 
 
 Editors can upload JPEG, PNG and WebP photos, edit the descriptions, change the order and remove photos. The format, width and height of a photo are never changed. Hidden data like the position of the camera is removed. The image data is not touched, except for JPEG photos that have to be rotated: ImageMagick or GraphicsMagick saves them again with the same quality. The size of an upload is limited to 15 MB, or less if `upload_max_filesize` or `post_max_size` of PHP are lower.
 
-Each photo has a title, a description (required), an alternative text for people with disabilities and a date. They are stored in the metadata of the file, so they are the same for all people with this photo. An empty alternative text becomes a copy of the description. If no date is entered for a new photo, the date saved by the camera (EXIF) is used, also for uploads in the backend. Dates can be incomplete: `24.12.1985`, `12.1985`, `1985` or `ca. 1985`.
+Each photo has a title (required), a description, an alternative text for people with disabilities and a date. They are stored in the metadata of the file, so they are the same for all people with this photo. An empty alternative text becomes a copy of the description, or of the title if there is no description, also in the backend. If a photo without title is added in the backend form of a person, the texts entered there are saved in the file, too. If no date is entered for a new photo, the date saved by the camera (EXIF) is used, also for uploads in the backend. Dates can be incomplete: `24.12.1985`, `12.1985`, `1985` or `ca. 1985`.
 
 Until a proposal is accepted, its photos are in `var/genealogy/photos/`, which is not accessible from the web. If the website is moved to another server, copy this folder, too. Photos without an open proposal are deleted there after a day. Accepted photos are copied to `photoFolder`. Removing a photo from a person does not delete the file.
 

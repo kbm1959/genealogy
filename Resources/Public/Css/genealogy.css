@@ -100,6 +100,7 @@
 .gy-icon--death { --gy-icon: url("../Icons/Frontend/death.svg"); --gy-icon-color: var(--gy-death); }
 .gy-icon--marriage { --gy-icon: url("../Icons/Frontend/marriage.svg"); --gy-icon-color: var(--gy-marriage); }
 .gy-icon--divorce { --gy-icon: url("../Icons/Frontend/divorce.svg"); --gy-icon-color: var(--gy-death); }
+.gy-icon--nickname { --gy-icon: url("../Icons/Frontend/nickname.svg"); --gy-icon-color: var(--gy-contact); }
 .gy-icon--profession { --gy-icon: url("../Icons/Frontend/profession.svg"); --gy-icon-color: var(--gy-contact); }
 .gy-icon--education { --gy-icon: url("../Icons/Frontend/education.svg"); --gy-icon-color: var(--gy-contact); }
 .gy-icon--place { --gy-icon: url("../Icons/Frontend/place.svg"); --gy-icon-color: var(--gy-place); }

@@ -22,3 +22,5 @@ ExtensionManagementUtility::addTCAcolumns('sys_file_metadata', [
     ],
 ]);
 ExtensionManagementUtility::addToAllTCAtypes('sys_file_metadata', PhotoDate::FIELD, '', 'after:description');
+
+$GLOBALS['TCA']['sys_file_metadata']['columns']['title']['config']['required'] = true;

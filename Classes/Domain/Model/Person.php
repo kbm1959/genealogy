@@ -268,6 +268,8 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      */
     protected $deathReason = '';
 
+    protected string $nickname = '';
+
     /**
      * education
      *
@@ -1348,6 +1350,16 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     public function setDeathReason(string $deathReason)
     {
         $this->deathReason = $deathReason;
+    }
+
+    public function getNickname(): string
+    {
+        return $this->nickname;
+    }
+
+    public function setNickname(string $nickname): void
+    {
+        $this->nickname = $nickname;
     }
 
     /**

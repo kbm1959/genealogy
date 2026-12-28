@@ -1017,6 +1017,18 @@ return [
                 ],
             ],
         ],
+        'nickname' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.nickname',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.nickname.description',
+            'config' => [
+                'type' => 'input',
+                'size' => 30,
+                'max' => 100,
+                'eval' => 'trim',
+                'default' => ''
+            ]
+        ],
         'education' => [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.education',
@@ -1508,6 +1520,8 @@ return [
         'details' => [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.details.description',
             'showitem' => '
+            nickname,
+            --linebreak--,
             profession, life_location,,
             --linebreak--,
             education, source_general,

@@ -147,6 +147,9 @@
 			<trans-unit id="tx_genealogy_domain_model_person.death_reason.description" resname="tx_genealogy_domain_model_person.death_reason.description">
 				<source>Death Reason</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.nickname" resname="tx_genealogy_domain_model_person.nickname">
+				<source>Nickname</source>
+			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.education" resname="tx_genealogy_domain_model_person.education">
 				<source>Education</source>
 			</trans-unit>

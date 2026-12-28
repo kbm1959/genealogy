@@ -4,8 +4,8 @@
 	Arguments: photo (id, reference only for existing photos), values, errors
 </f:comment>
 <f:variable name="labelsDb" value="LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:" />
-<f:render partial="ChangeRequest/Field" arguments="{name: '{photo.id}_title', label: 'person.photo.title', value: '{values.{photo.id}_title}', errors: errors, help: '{f:translate(key: \'{labelsDb}person.photo.title.description\')}'}" />
-<f:render partial="ChangeRequest/Field" arguments="{name: '{photo.id}_description', label: 'person.photo.description', value: '{values.{photo.id}_description}', errors: errors, rows: 2, isRequired: 1, help: '{f:translate(key: \'{labelsDb}person.photo.description.description\')}'}" />
+<f:render partial="ChangeRequest/Field" arguments="{name: '{photo.id}_title', label: 'person.photo.title', value: '{values.{photo.id}_title}', errors: errors, isRequired: 1, help: '{f:translate(key: \'{labelsDb}person.photo.title.description\')}'}" />
+<f:render partial="ChangeRequest/Field" arguments="{name: '{photo.id}_description', label: 'person.photo.description', value: '{values.{photo.id}_description}', errors: errors, rows: 2, help: '{f:translate(key: \'{labelsDb}person.photo.description.description\')}'}" />
 <f:render partial="ChangeRequest/Field" arguments="{name: '{photo.id}_alternative', label: 'person.photo.alternative', value: '{values.{photo.id}_alternative}', errors: errors, rows: 2, help: '{f:translate(key: \'{labelsDb}person.photo.alternative.description\')}'}" />
 <f:variable name="dateHelp"><f:translate key="{labelsDb}person.photo.date.description" /><f:if condition="{photo.reference}"><f:else> <f:translate key="{labelsDb}person.photo.date.camera" /></f:else></f:if></f:variable>
 <f:render partial="ChangeRequest/Field" arguments="{name: '{photo.id}_date', label: 'person.photo.date', value: '{values.{photo.id}_date}', errors: errors, help: dateHelp}" />

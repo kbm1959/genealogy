@@ -53,6 +53,7 @@
 		<section class="gy-form__tab" id="gy-tab-details">
 			<h3 class="gy-bar"><f:translate key="{labelsDb}person.tabs.details" /></h3>
 			<p><f:translate key="{labels}edit.references.help" /></p>
+			<f:render partial="ChangeRequest/Field" arguments="{name: 'nickname', value: values.nickname, errors: errors}" />
 			<div class="gy-form__columns">
 				<f:render partial="ChangeRequest/Field" arguments="{name: 'profession', value: values.profession, errors: errors, list: 'profession', isMultiple: 1}" />
 				<f:render partial="ChangeRequest/Field" arguments="{name: 'life_location', value: values.life_location, errors: errors, list: 'location', isMultiple: 1}" />

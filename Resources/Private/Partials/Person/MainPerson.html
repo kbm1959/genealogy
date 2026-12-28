@@ -53,6 +53,10 @@
 
 	<div class="gy-person__main">
 		<dl class="gy-facts">
+			<f:if condition="{person.nickname}">
+				<dt class="gy-icon gy-icon--nickname"><f:translate key="tx_genealogy_domain_model_person.nickname" /></dt>
+				<dd>{person.nickname}</dd>
+			</f:if>
 			<f:if condition="{person.formattedBirthDate} || {person.birthLocationDetails}">
 				<dt class="gy-icon gy-icon--birth"><f:translate key="tx_genealogy.lineage.birth" /></dt>
 				<dd>{person.formattedBirthDate} {person.birthLocationDetails}</dd>

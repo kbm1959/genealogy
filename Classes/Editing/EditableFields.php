@@ -78,6 +78,7 @@ final class EditableFields
 
     /** Maximum number of characters */
     private const TEXTS = [
+        'nickname' => 100,
         'death_reason' => 2000,
         'education' => 5000,
         'source_general' => 5000,
@@ -254,7 +255,7 @@ final class EditableFields
             }
             // Existing records do not have the fields for the person and the file. Without a file, nothing else matters.
             $requiredFields = $row['kind'] === self::PHOTO
-                ? [self::ROW_FILE => 'photoRequired', 'description' => 'descriptionRequired']
+                ? [self::ROW_FILE => 'photoRequired', 'title' => 'titleRequired']
                 : [self::ROW_PERSON => 'required'];
             foreach ($requiredFields as $name => $message) {
                 if (($values[$row['row'] . '_' . $name] ?? null) === '' && ($values[$row['row'] . '_' . self::ROW_DELETE] ?? '0') !== '1') {
@@ -289,7 +290,7 @@ final class EditableFields
     }
 
     /**
-     * Copies the description of changed photos to an empty alternative text. An earlier copy follows the description.
+     * Fills the empty alternative texts of changed photos.
      *
      * @param array<string, string> $values
      * @param array<string, string> $current
@@ -297,22 +298,19 @@ final class EditableFields
      */
     private static function completeAlternativeTexts(array $values, array $current): array
     {
-        foreach ($values as $field => $description) {
+        foreach (array_keys($values) as $field) {
             $row = self::parseRowField($field);
-            if ($row === null || $row['kind'] !== self::PHOTO || $row['name'] !== 'description') {
+            if ($row === null || $row['kind'] !== self::PHOTO || $row['name'] !== 'alternative') {
                 continue;
             }
             $names = array_keys([...self::getRowDefaults(self::PHOTO), self::ROW_FILE => '']);
-            $isChanged = array_filter($names, static function (string $name) use ($row, $values, $current): bool {
-                $field = $row['row'] . '_' . $name;
-
-                return ($values[$field] ?? '') !== ($current[$field] ?? '');
-            }) !== [];
-            $alternativeField = $row['row'] . '_alternative';
-            $isCopy = $values[$alternativeField] === $current[$alternativeField]
-                && $current[$alternativeField] === self::toLine($current[$field]);
-            if ($isChanged && ($values[$alternativeField] === '' || $isCopy)) {
-                $values[$alternativeField] = self::toLine($description);
+            $texts = $currentTexts = [];
+            foreach ($names as $name) {
+                $texts[$name] = $values[$row['row'] . '_' . $name] ?? '';
+                $currentTexts[$name] = $current[$row['row'] . '_' . $name] ?? '';
+            }
+            if ($texts !== $currentTexts) {
+                $values[$field] = PhotoTexts::completeAlternative($texts, $currentTexts);
             }
         }
 
@@ -356,11 +354,6 @@ final class EditableFields
     public static function splitPhotoOrder(string $order): array
     {
         return $order === '' ? [] : explode(',', $order);
-    }
-
-    private static function toLine(string $value): string
-    {
-        return trim((string)preg_replace('/\s+/u', ' ', $value));
     }
 
     /**

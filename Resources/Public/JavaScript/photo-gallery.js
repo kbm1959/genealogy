@@ -17,9 +17,9 @@ const gallery = new PhotoSwipeLightbox({
 	secondaryZoomLevel: (zoom) => Math.max(1, zoom.fit * 2),
 });
 
-// Text for screen readers: the alternative text, the description, or the name of the person
+// Text for screen readers: the alternative text, the description, the title, or the name of the person
 gallery.addFilter('domItemData', (photo, link) => {
-	photo.alt = link.dataset.alt || link.dataset.description || link.parentElement.querySelector('img').alt;
+	photo.alt = link.dataset.alt || link.dataset.description || link.dataset.title || link.parentElement.querySelector('img').alt;
 
 	return photo;
 });

@@ -62,7 +62,10 @@ final class DataFolderTsConfigListener
             $tsConfig[] = 'TCEFORM.suggest.' . $table . '.pidList = ' . $dataFolder;
             $tsConfig[] = 'TCAdefaults.' . $table . '.pid = ' . $dataFolder;
         }
-        $event->addTsConfig(implode("\n", $tsConfig));
+        $settings = implode("\n", $tsConfig);
+        // BackendUtility::getPagesTSconfig() caches by site, conditions and the TSconfig fields of the pages, but not by
+        // TSconfig of events. Without a condition of its own, a folder could get the settings of another one.
+        $event->addTsConfig('["' . md5($settings) . '" != ""]' . "\n" . $settings . "\n[global]");
     }
 
     /**
