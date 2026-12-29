@@ -169,7 +169,8 @@ final class SourceDetailUserFunc
 
             return sprintf($this->translate('fact.' . $table), $title);
         }
-        $fact = (string)($row['fact'] ?? '');
+        // The form has a list with one value here.
+        $fact = $this->readFirstValue($row['fact'] ?? '');
 
         return $fact === '' ? '' : $this->translate('fact.' . $fact);
     }
