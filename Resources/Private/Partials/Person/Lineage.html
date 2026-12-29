@@ -42,7 +42,7 @@
 							</f:if>
 						</td>
 						<td><f:if condition="{row.person.formattedBirthDate} || {row.person.birthCity}"><span class="gy-event gy-icon gy-icon--birth">{row.person.formattedBirthDate} {row.person.birthCity}</span></f:if></td>
-						<td><f:if condition="{row.person.formattedDeathDate} || {row.person.deathCity}"><span class="gy-event gy-icon gy-icon--death">{row.person.formattedDeathDate} {row.person.deathCity}</span></f:if></td>
+						<td><f:if condition="{row.person.formattedDeathDate} || {row.person.deathCity} || {row.person.deceased}"><span class="gy-event gy-icon gy-icon--death">{row.person.formattedDeathDate}<f:if condition="{row.person.deceased} && !{row.person.formattedDeathDate}"><span class="gy-unknown"><f:translate key="tx_genealogy_domain_model.unknown" /></span></f:if> {row.person.deathCity}</span></f:if></td>
 					</f:then>
 					<f:else>
 						<td class="gy-lineage__person" colspan="3">

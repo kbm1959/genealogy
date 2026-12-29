@@ -73,7 +73,7 @@ final class EditableFields
 
     /** "between" and "timespan" have a second date */
     private const PRECISIONS_WITH_SECOND_DATE = ['3', '7'];
-    private const FLAGS = ['address_in_use', 'married', 'divorced', self::ROW_DELETE];
+    private const FLAGS = ['address_in_use', 'deceased', 'married', 'divorced', self::ROW_DELETE];
 
     /** Maximum number of characters */
     private const TEXTS = [
@@ -105,7 +105,7 @@ final class EditableFields
      */
     public static function getPlainFields(): array
     {
-        $fields = ['gender', 'address_in_use', ...array_keys(self::TEXTS)];
+        $fields = ['gender', 'address_in_use', 'deceased', ...array_keys(self::TEXTS)];
         foreach (self::EVENTS as $event) {
             $fields = [...$fields, ...self::getEventFields($event)];
         }

@@ -123,6 +123,9 @@
 
 		<section class="gy-form__tab" id="gy-tab-death">
 			<h3 class="gy-bar"><f:translate key="{labelsDb}person.tabs.death" /></h3>
+			<div class="gy-form__field">
+				<label><f:form.checkbox name="data[deceased]" value="1" checked="{values.deceased} == 1" /> <f:translate key="{labelsDb}tx_genealogy_domain_model_person.deceased" /></label>
+			</div>
 			<f:render partial="ChangeRequest/Event" arguments="{event: events.death, precisions: precisions}" />
 			<div class="gy-form__columns">
 				<f:render partial="ChangeRequest/Field" arguments="{name: 'death_location', value: values.death_location, errors: errors, list: 'location'}" />

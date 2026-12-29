@@ -196,7 +196,7 @@ final class ChangePresenter
         return match (EditableFields::parseRowField($field)['name'] ?? $field) {
             'gender' => $this->getGenderOptions()[$values[0]] ?? $values[0],
             EditableFields::ROW_FILE => $values[0] === '' ? '' : $this->translate(self::LABELS . 'row.photo.uploaded'),
-            'address_in_use', 'married', 'divorced', EditableFields::ROW_DELETE => $this->translate(self::LABELS . ($values[0] === '1' ? 'yes' : 'no')),
+            'address_in_use', 'deceased', 'married', 'divorced', EditableFields::ROW_DELETE => $this->translate(self::LABELS . ($values[0] === '1' ? 'yes' : 'no')),
             default => $values[0],
         };
     }

@@ -26,8 +26,8 @@
 					<f:if condition="{relative.person.formattedBirthDate} || {relative.person.birthLocationDetails}">
 						<li class="gy-event gy-icon gy-icon--birth"><span><span class="gy-hidden"><f:translate key="tx_genealogy.lineage.birth" /></span> {relative.person.formattedBirthDate} {relative.person.birthLocationDetails}</span></li>
 					</f:if>
-					<f:if condition="{relative.person.formattedDeathDate} || {relative.person.deathLocationDetails}">
-						<li class="gy-event gy-icon gy-icon--death"><span><span class="gy-hidden"><f:translate key="tx_genealogy.lineage.death" /></span> {relative.person.formattedDeathDate} {relative.person.deathLocationDetails}</span></li>
+					<f:if condition="{relative.person.formattedDeathDate} || {relative.person.deathLocationDetails} || {relative.person.deceased}">
+						<li class="gy-event gy-icon gy-icon--death"><span><span class="gy-hidden"><f:translate key="tx_genealogy.lineage.death" /></span> {relative.person.formattedDeathDate}<f:if condition="{relative.person.deceased} && !{relative.person.formattedDeathDate}"><span class="gy-unknown"><f:translate key="tx_genealogy_domain_model.unknown" /></span></f:if> {relative.person.deathLocationDetails}</span></li>
 					</f:if>
 					<f:if condition="{relative.person.lifeLocationDetails}">
 						<li class="gy-event gy-icon gy-icon--place"><span><span class="gy-hidden"><f:translate key="tx_genealogy.lineage.livingPlace" /></span> {relative.person.lifeLocationDetails}</span></li>

@@ -270,6 +270,9 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
 
     protected string $nickname = '';
 
+    /** Whether the person is dead although the year of death is unknown */
+    protected bool $deceased = false;
+
     /**
      * education
      *
@@ -1344,6 +1347,16 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
         $this->deathReason = $deathReason;
     }
 
+    public function isDeceased(): bool
+    {
+        return $this->deceased;
+    }
+
+    public function setDeceased(bool $deceased): void
+    {
+        $this->deceased = $deceased;
+    }
+
     public function getNickname(): string
     {
         return $this->nickname;
@@ -2155,12 +2168,12 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
-     * Returns whether the person is probably still alive: a death year is missing and the person is not
-     * older than the configured maximum age.
+     * Returns whether the person is probably still alive: a death year is missing, the person is not
+     * marked as deceased and not older than the configured maximum age.
      */
     public function isProbablyAlive(): bool
     {
-        if ((int)$this->deathYear !== 0) {
+        if ((int)$this->deathYear !== 0 || $this->deceased) {
             return false;
         }
 

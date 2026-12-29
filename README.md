@@ -47,7 +47,7 @@ tx_genealogy {
     # 1: show the name of hidden people, 0: only the note that the data may not be viewed
     showNameOfHiddenPerson = 1
 
-    # People without a year of death are considered to be alive up to this age
+    # People without a year of death are considered to be alive up to this age, unless "Deceased, year unknown" is checked
     aliveMaxAge = 100
 
     # Lists: entries per page, and show the search box if there are more entries than this

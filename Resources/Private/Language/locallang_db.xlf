@@ -222,6 +222,12 @@
 			<trans-unit id="tx_genealogy_domain_model_person.death_reason.description" resname="tx_genealogy_domain_model_person.death_reason.description">
 				<source>Enter reason of death</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.deceased" resname="tx_genealogy_domain_model_person.deceased">
+				<source>Deceased, year unknown</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.deceased.description" resname="tx_genealogy_domain_model_person.deceased.description">
+				<source>Only needed if the year of death is unknown. Otherwise the website shows people as alive if they are young enough.</source>
+			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.nickname" resname="tx_genealogy_domain_model_person.nickname">
 				<source>Nickname</source>
 			</trans-unit>

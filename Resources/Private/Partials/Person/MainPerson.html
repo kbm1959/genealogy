@@ -61,10 +61,10 @@
 				<dt class="gy-icon gy-icon--birth"><f:translate key="tx_genealogy.lineage.birth" /></dt>
 				<dd>{person.formattedBirthDate} {person.birthLocationDetails}</dd>
 			</f:if>
-			<f:if condition="{person.formattedDeathDate} || {person.deathLocationDetails} || {person.deathReason}">
+			<f:if condition="{person.formattedDeathDate} || {person.deathLocationDetails} || {person.deathReason} || {person.deceased}">
 				<dt class="gy-icon gy-icon--death"><f:translate key="tx_genealogy.lineage.death" /></dt>
 				<dd>
-					{person.formattedDeathDate} {person.deathLocationDetails}
+					{person.formattedDeathDate}<f:if condition="{person.deceased} && !{person.formattedDeathDate}"><span class="gy-unknown"><f:translate key="tx_genealogy_domain_model.unknown" /></span></f:if> {person.deathLocationDetails}
 					<f:if condition="{person.deathReason}"><div>{person.deathReason}</div></f:if>
 				</dd>
 			</f:if>

@@ -480,6 +480,16 @@ return [
                 'default' => ''
             ]
         ],
+        'deceased' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.deceased',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.deceased.description',
+            'config' => [
+                'type' => 'check',
+                'renderType' => 'checkboxToggle',
+                'default' => 0,
+            ],
+        ],
         'burial_day' => [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.burial_day',
@@ -1444,7 +1454,9 @@ return [
         'death_1' => [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.death.description',
             'showitem' => 
-                'death_day, death_month, death_year, 
+                'deceased,
+                --linebreak--,
+                death_day, death_month, death_year, 
                 --linebreak--, 
                 death_precision,
                 --linebreak--,

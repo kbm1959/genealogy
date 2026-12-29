@@ -114,7 +114,7 @@ final class PersonDataService
     {
         $values = [EditableFields::GIVEN_NAMES => '', EditableFields::SURNAME => '', EditableFields::PARENT_OF => ''];
         foreach ([...EditableFields::getPlainFields(), ...EditableFields::getReferenceFields()] as $field) {
-            $values[$field] = $field === 'address_in_use' || EditableFields::getEvent($field) !== '' ? '0' : '';
+            $values[$field] = in_array($field, ['address_in_use', 'deceased'], true) || EditableFields::getEvent($field) !== '' ? '0' : '';
         }
 
         return [
