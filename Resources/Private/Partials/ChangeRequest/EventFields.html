@@ -1,0 +1,24 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+	The fields of an event. The order is the same as in the backend.
+	Arguments: row (id, types), values, events, errors, precisions
+</f:comment>
+<f:variable name="labelsEvent" value="tx_genealogy_domain_model_event." />
+<f:variable name="error" value="{errors.{row.id}_event_type}" />
+<f:comment>The stylesheet shows the name only for the type "other".</f:comment>
+<div class="gy-form__columns gy-form__type">
+	<div class="gy-form__field{f:if(condition: error, then: ' gy-form__field--error')}">
+		<label for="gy-{row.id}_event_type"><f:translate key="LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:{labelsEvent}event_type" /> *</label>
+		<f:form.select id="gy-{row.id}_event_type" name="data[{row.id}_event_type]" value="{values.{row.id}_event_type}" options="{row.types}" />
+		<f:if condition="{error}"><p class="gy-form__error"><f:translate key="LLL:EXT:genealogy/Resources/Private/Language/locallang_edit.xlf:error.{error}" /></p></f:if>
+	</div>
+	<f:render partial="ChangeRequest/Field" arguments="{name: '{row.id}_event_name', label: '{labelsEvent}event_name', value: '{values.{row.id}_event_name}', errors: errors}" />
+</div>
+<f:render partial="ChangeRequest/Field" arguments="{name: '{row.id}_event_text', label: '{labelsEvent}event_text', value: '{values.{row.id}_event_text}', errors: errors, help: '{f:translate(key: \'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_event.event_text.description\')}'}" />
+<f:render partial="ChangeRequest/Event" arguments="{event: '{events.{row.id}_event}', precisions: precisions}" />
+<div class="gy-form__columns">
+	<f:render partial="ChangeRequest/Field" arguments="{name: '{row.id}_event_location', label: '{labelsEvent}event_location', value: '{values.{row.id}_event_location}', errors: errors, list: 'location'}" />
+	<f:render partial="ChangeRequest/Field" arguments="{name: '{row.id}_event_source', label: '{labelsEvent}event_source', value: '{values.{row.id}_event_source}', errors: errors, list: 'source', isMultiple: 1}" />
+</div>
+<f:render partial="ChangeRequest/Field" arguments="{name: '{row.id}_comment', label: '{labelsEvent}comment', value: '{values.{row.id}_comment}', errors: errors, rows: 2}" />
+</html>

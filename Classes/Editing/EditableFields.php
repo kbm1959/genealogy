@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace KBM\Genealogy\Editing;
 
+use KBM\Genealogy\Service\EventTypeService;
+
 /**
  * The fields that can be edited on the website, and the checks for submitted values
  *
@@ -12,8 +14,9 @@ namespace KBM\Genealogy\Editing;
  * All values are strings, numbers included. Names are plain text, given names are separated by commas, see
  * {@see PersonDataService}. References to other records are explained in {@see RelatedRecords}.
  *
- * Partnerships, further relations and photos are records of their own ("rows"). Their fields have a prefix with the kind and the
- * uid of the record, for example "marriage_12_married". New records have "new1", "new2" and so on instead of the uid.
+ * Partnerships, further relations, events and photos are records of their own ("rows"). Their fields have a prefix with
+ * the kind and the uid of the record, for example "marriage_12_married". New records have "new1", "new2" and so on
+ * instead of the uid. Events of a couple are part of the partnership: "marriage_12_event_new1_event_type".
  */
 final class EditableFields
 {
@@ -28,15 +31,23 @@ final class EditableFields
     public const MARRIAGE = 'marriage';
     public const RELATION = 'relation';
     public const PHOTO = 'photo';
+    /** Event of the person */
+    public const EVENT = 'event';
+    /** Event of a couple */
+    public const COUPLE_EVENT = 'marriage_event';
     /** Uids of the file references and names of new photos like "new1", separated by commas */
     public const PHOTO_ORDER = 'photo_order';
     /** Number of partnerships, relations and photos that can be added with one form */
     public const MAX_NEW_ROWS = 5;
+    /** Number of events that can be added to each partnership with one form */
+    public const MAX_NEW_COUPLE_EVENTS = 2;
     /** The other person of a partnership or relation, only editable for new ones */
     public const ROW_PERSON = 'person';
     /** Name of an uploaded photo, see {@see PhotoUploads} */
     public const ROW_FILE = 'file';
     public const ROW_DELETE = 'delete';
+    /** Type of an event, see {@see \KBM\Genealogy\Service\EventTypeService} */
+    public const EVENT_TYPE = 'event_type';
     /** Date of a photo, see {@see PhotoDate} */
     public const PHOTO_DATE = 'date';
     /** Only for new people: the child whose father or mother is the new person */
@@ -69,6 +80,8 @@ final class EditableFields
         'marriage_source' => ['source', true],
         'divorce_location' => ['location', false],
         'divorce_source' => ['source', true],
+        'event_location' => ['location', false],
+        'event_source' => ['source', true],
     ];
 
     /** "between" and "timespan" have a second date */
@@ -93,6 +106,9 @@ final class EditableFields
         'title' => 200,
         'description' => 1000,
         'alternative' => 1000,
+        'event_name' => 100,
+        'event_text' => 255,
+        'comment' => 5000,
     ];
     private const MAX_NAME_LENGTH = 100;
     private const MAX_REFERENCE_LENGTH = 200;
@@ -122,7 +138,7 @@ final class EditableFields
     }
 
     /**
-     * Returns the fields of a partnership, relation or photo with their value for a new record.
+     * Returns the fields of a partnership, relation, event or photo with their value for a new record.
      *
      * The other person, the uploaded photo and the mark for deleting are not part of the result.
      *
@@ -137,10 +153,27 @@ final class EditableFields
             return ['title' => '', 'description' => '', 'alternative' => '', self::PHOTO_DATE => ''];
         }
 
-        $dates = array_fill_keys([...self::getEventFields('marriage'), ...self::getEventFields('divorce')], '0');
-        $references = array_diff_key(self::ROW_REFERENCES, [self::ROW_PERSON => true]);
+        if (self::isEventKind($kind)) {
+            return [
+                self::EVENT_TYPE => '',
+                'event_name' => '',
+                'event_text' => '',
+                ...array_fill_keys(self::getEventFields('event'), '0'),
+                'event_location' => '',
+                'event_source' => '',
+                'comment' => '',
+            ];
+        }
 
-        return ['married' => '0', 'divorced' => '0', 'm_comment' => '', ...$dates, ...array_fill_keys(array_keys($references), '')];
+        $dates = array_fill_keys([...self::getEventFields('marriage'), ...self::getEventFields('divorce')], '0');
+        $references = ['m_marriage_name', 'f_marriage_name', 'marriage_location', 'marriage_source', 'divorce_location', 'divorce_source'];
+
+        return ['married' => '0', 'divorced' => '0', 'm_comment' => '', ...$dates, ...array_fill_keys($references, '')];
+    }
+
+    public static function isEventKind(string $kind): bool
+    {
+        return $kind === self::EVENT || $kind === self::COUPLE_EVENT;
     }
 
     /**
@@ -160,14 +193,19 @@ final class EditableFields
     }
 
     /**
-     * Splits the field of a partnership, relation or photo.
+     * Splits the field of a partnership, relation, event or photo.
      *
-     * @return array{kind:string,uid:string,name:string,row:string}|null Null for the fields of the person
+     * @return array{kind:string,uid:string,name:string,row:string,parent:string}|null Null for the fields of the person.
+     *         "parent" is the partnership of an event, for example "marriage_12", otherwise it is empty.
      */
     public static function parseRowField(string $field): ?array
     {
-        return preg_match('/^((marriage|relation|photo)_(\d+|new\d+))_(.+)$/', $field, $matches) === 1
-            ? ['kind' => $matches[2], 'uid' => $matches[3], 'name' => $matches[4], 'row' => $matches[1]]
+        if (preg_match('/^((marriage_(?:\d+|new\d+))_event_(\d+|new\d+))_(.+)$/', $field, $matches) === 1) {
+            return ['kind' => self::COUPLE_EVENT, 'uid' => $matches[3], 'name' => $matches[4], 'row' => $matches[1], 'parent' => $matches[2]];
+        }
+
+        return preg_match('/^((marriage|relation|photo|event)_(\d+|new\d+))_(.+)$/', $field, $matches) === 1
+            ? ['kind' => $matches[2], 'uid' => $matches[3], 'name' => $matches[4], 'row' => $matches[1], 'parent' => '']
             : null;
     }
 
@@ -226,6 +264,7 @@ final class EditableFields
             }
         }
 
+        $values = self::removeEventNames($values, $current);
         $values = self::completeAlternativeTexts($values, $current);
         $values[self::PHOTO_ORDER] = self::normalizePhotoOrder($values, $current[self::PHOTO_ORDER]);
 
@@ -233,8 +272,11 @@ final class EditableFields
             $values,
             static function (string $value, string $field) use ($current, $values): bool {
                 $row = self::parseRowField($field);
-                // The other fields of a partnership do not matter if it gets deleted.
-                $isDeleted = $row !== null && $row['name'] !== self::ROW_DELETE && ($values[$row['row'] . '_' . self::ROW_DELETE] ?? '0') === '1';
+                // The other fields of a partnership and its events do not matter if it gets deleted.
+                $isDeleted = $row !== null && (
+                    ($row['name'] !== self::ROW_DELETE && ($values[$row['row'] . '_' . self::ROW_DELETE] ?? '0') === '1')
+                    || ($values[$row['parent'] . '_' . self::ROW_DELETE] ?? '0') === '1'
+                );
 
                 return $value !== $current[$field] && !$isDeleted;
             },
@@ -252,10 +294,16 @@ final class EditableFields
             if ($row === null) {
                 continue;
             }
+            if ($row['parent'] !== '' && ($values[$row['parent'] . '_' . self::ROW_PERSON] ?? null) === '') {
+                // Event of a new partnership
+                $errors[$row['parent'] . '_' . self::ROW_PERSON] = 'required';
+            }
             // Existing records do not have the fields for the person and the file. Without a file, nothing else matters.
-            $requiredFields = $row['kind'] === self::PHOTO
-                ? [self::ROW_FILE => 'photoRequired', 'title' => 'titleRequired']
-                : [self::ROW_PERSON => 'required'];
+            $requiredFields = match (true) {
+                $row['kind'] === self::PHOTO => [self::ROW_FILE => 'photoRequired', 'title' => 'titleRequired'],
+                self::isEventKind($row['kind']) => [self::EVENT_TYPE => 'eventType'],
+                default => [self::ROW_PERSON => 'required'],
+            };
             foreach ($requiredFields as $name => $message) {
                 if (($values[$row['row'] . '_' . $name] ?? null) === '' && ($values[$row['row'] . '_' . self::ROW_DELETE] ?? '0') !== '1') {
                     $errors[$row['row'] . '_' . $name] = $message;
@@ -286,6 +334,29 @@ final class EditableFields
         }
 
         return ['values' => $values, 'changes' => $changes, 'errors' => $errors];
+    }
+
+    /**
+     * Only events of the type "other" have a name of their own. The name is removed if the editor chose another type.
+     *
+     * @param array<string, string> $values
+     * @param array<string, string> $current
+     * @return array<string, string>
+     */
+    private static function removeEventNames(array $values, array $current): array
+    {
+        foreach (array_keys($values) as $field) {
+            $row = self::parseRowField($field);
+            if ($row === null || $row['name'] !== 'event_name') {
+                continue;
+            }
+            $type = $row['row'] . '_' . self::EVENT_TYPE;
+            if ($values[$type] !== EventTypeService::OTHER && ($values[$type] !== $current[$type] || $current[$field] === '')) {
+                $values[$field] = '';
+            }
+        }
+
+        return $values;
     }
 
     /**

@@ -4,6 +4,18 @@
 <f:section name="content">
 	<f:render partial="Person/MainPerson" arguments="{person: person, view: 'show', canEdit: canEdit, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
 
+	<f:if condition="{events}">
+		<section>
+			<h3 class="gy-bar"><f:translate key="tx_genealogy.events" /> <span class="gy-count">{events -> f:count()}</span></h3>
+			<dl class="gy-facts gy-facts--events">
+				<f:for each="{events}" as="event">
+					<dt class="gy-icon gy-icon--event">{event.label}</dt>
+					<dd><f:render partial="Person/EventDetails" arguments="{event: event}" /></dd>
+				</f:for>
+			</dl>
+		</section>
+	</f:if>
+
 	<f:if condition="{person.media}">
 		<section>
 			<h3 class="gy-bar"><f:translate key="tx_genealogy_domain_model_person.media" /></h3>

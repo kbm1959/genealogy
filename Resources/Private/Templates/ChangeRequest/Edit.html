@@ -121,6 +121,12 @@
 			<f:render partial="ChangeRequest/Rows" arguments="{kind: 'marriage', rows: marriages, values: values, events: events, errors: errors, precisions: precisions, settings: settings}" />
 		</section>
 
+		<section class="gy-form__tab" id="gy-tab-events">
+			<h3 class="gy-bar"><f:translate key="{labelsDb}person.tabs.events" /></h3>
+			<p><f:translate key="{labels}edit.events.help" /></p>
+			<f:render partial="ChangeRequest/EventRows" arguments="{rows: personEvents, values: values, events: events, errors: errors, precisions: precisions}" />
+		</section>
+
 		<section class="gy-form__tab" id="gy-tab-death">
 			<h3 class="gy-bar"><f:translate key="{labelsDb}person.tabs.death" /></h3>
 			<div class="gy-form__field">

@@ -1,5 +1,5 @@
 /**
- * Edit form: adds fields for further entries, shows the forms for new partnerships, relations and photos one after
+ * Edit form: adds fields for further entries, shows the forms for new partnerships, relations, events and photos one after
  * another, and checks the size of photos before they are sent.
  *
  * Without JavaScript each field has one empty entry, and all forms for new records are visible.
@@ -19,19 +19,34 @@ for (const container of document.querySelectorAll('.gy-form__multiple')) {
 	});
 }
 
+/**
+ * Shows or hides the form for a new record. Hidden forms are empty, so their fields are not sent: PHP limits the number of
+ * fields in a request.
+ */
+function toggleForm(form, isShown) {
+	form.hidden = !isShown;
+	if (form.querySelector('input[type="file"]')) {
+		return;
+	}
+	for (const field of form.querySelectorAll('input, select, textarea')) {
+		field.disabled = field.closest('details[hidden]') !== null;
+	}
+}
+
 for (const container of document.querySelectorAll('.gy-form__new')) {
-	const forms = Array.from(container.querySelectorAll('details'));
+	// The form for a new partnership contains forms for new events.
+	const forms = Array.from(container.querySelectorAll(':scope > details'));
 	const button = document.createElement('button');
 	button.type = 'button';
 	button.textContent = container.dataset.gyAdd;
-	forms.forEach((form) => { form.hidden = !form.open; });
+	forms.forEach((form) => toggleForm(form, form.open));
 	button.hidden = forms.every((form) => !form.hidden);
 
 	button.addEventListener('click', () => {
 		const form = forms.find((candidate) => candidate.hidden);
-		form.hidden = false;
+		toggleForm(form, true);
 		form.open = true;
-		form.querySelector('input:not([type="hidden"])').focus();
+		form.querySelector('input:not([type="hidden"]), select').focus();
 		button.hidden = forms.every((candidate) => !candidate.hidden);
 	});
 	container.append(button);

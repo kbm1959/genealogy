@@ -157,6 +157,7 @@ class ChangeRequestController extends AbstractFrontendController
         $errors = [
             ...$errors,
             ...array_diff_key($this->relatedRecords->validatePeople($personUid, $folder, $changes), $errors),
+            ...array_diff_key($this->personDataService->validateEvents($folder, $changes), $errors),
             ...$this->validatePhotoCount($personUid, $values),
             ...$uploadErrors,
             ...$context->isNew() ? $this->validateNewPerson($values) : [],
@@ -199,7 +200,7 @@ class ChangeRequestController extends AbstractFrontendController
                 $connection->rollBack();
                 return $this->redirectToList('notOpen', ['changeRequest' => $openRequest['uid']]);
             }
-            $requestUid = $this->changeRequestRepository->add($folder, $personUid, $userUid, $this->permissionService->getUserName(), $this->changePresenter->addTexts($changes), $message, $isDirect);
+            $requestUid = $this->changeRequestRepository->add($folder, $personUid, $userUid, $this->permissionService->getUserName(), $this->changePresenter->addTexts($changes, $folder), $message, $isDirect);
             if ($isDirect) {
                 $result = $this->personDataService->saveAsWebsiteUser($personUid, $folder, $changes);
                 if ($result->errors !== []) {

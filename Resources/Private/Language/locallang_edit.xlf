@@ -462,6 +462,33 @@
 			<trans-unit id="row.photo.order" resname="row.photo.order">
 				<source>Order of the photos</source>
 			</trans-unit>
+			<trans-unit id="event.event" resname="event.event">
+				<source>Date</source>
+			</trans-unit>
+			<trans-unit id="edit.events.help" resname="edit.events.help">
+				<source>Further events with a date or place, for example an emigration or the years in a profession. Birth, baptism, death and burial have fields of their own in the other tabs.</source>
+			</trans-unit>
+			<trans-unit id="edit.coupleEvents" resname="edit.coupleEvents">
+				<source>Further events of the couple</source>
+			</trans-unit>
+			<trans-unit id="edit.add.event" resname="edit.add.event">
+				<source>Add an event</source>
+			</trans-unit>
+			<trans-unit id="edit.new.event" resname="edit.new.event">
+				<source>New event</source>
+			</trans-unit>
+			<trans-unit id="row.event" resname="row.event">
+				<source>Event "%s"</source>
+			</trans-unit>
+			<trans-unit id="row.event.new" resname="row.event.new">
+				<source>New event %s</source>
+			</trans-unit>
+			<trans-unit id="row.delete.event" resname="row.delete.event">
+				<source>Remove this event</source>
+			</trans-unit>
+			<trans-unit id="error.eventType" resname="error.eventType">
+				<source>Please choose the type of the event.</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

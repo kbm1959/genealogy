@@ -28,4 +28,61 @@ tx_genealogy {
     editWithoutReviewGroups =
     # Folder for photos uploaded on the website, after they were accepted: uid of the file storage and path
     photoFolder = 1:/genealogy/images/
+
+    # Types of the events of people and couples. A family tree can change labels, add types and hide types, see README.md:
+    # label: text or reference to a language file
+    # gedcom: tag in GEDCOM files. Without a tag, the event is written as general event (EVEN) with the label as type
+    # disabled = 1: the type can not be selected for new events any more
+    eventTypes {
+        person {
+            emigration.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.emigration
+            emigration.gedcom = EMIG
+            immigration.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.immigration
+            immigration.gedcom = IMMI
+            naturalization.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.naturalization
+            naturalization.gedcom = NATU
+            census.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.census
+            census.gedcom = CENS
+            confirmation.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.confirmation
+            confirmation.gedcom = CONF
+            first_communion.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.first_communion
+            first_communion.gedcom = FCOM
+            ordination.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.ordination
+            ordination.gedcom = ORDN
+            military_service.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.military_service
+            graduation.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.graduation
+            graduation.gedcom = GRAD
+            retirement.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.retirement
+            retirement.gedcom = RETI
+            adoption.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.adoption
+            adoption.gedcom = ADOP
+            will.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.will
+            will.gedcom = WILL
+            probate.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.probate
+            probate.gedcom = PROB
+            cremation.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.cremation
+            cremation.gedcom = CREM
+            residence.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.residence
+            residence.gedcom = RESI
+            profession.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.profession
+            profession.gedcom = OCCU
+            education.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.education
+            education.gedcom = EDUC
+            other.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.other
+        }
+        couple {
+            engagement.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.engagement
+            engagement.gedcom = ENGA
+            banns.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.banns
+            banns.gedcom = MARB
+            marriage_contract.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.marriage_contract
+            marriage_contract.gedcom = MARC
+            marriage_licence.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.marriage_licence
+            marriage_licence.gedcom = MARL
+            separation.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.separation
+            annulment.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.annulment
+            annulment.gedcom = ANUL
+            other.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.other
+        }
+    }
 }

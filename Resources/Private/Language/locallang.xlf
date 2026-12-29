@@ -838,6 +838,39 @@
 			<trans-unit id="tx_genealogy.family.divorce" resname="tx_genealogy.family.divorce">
 				<source>Divorce</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy.events" resname="tx_genealogy.events">
+				<source>Events</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.date.exactly" resname="tx_genealogy.date.exactly">
+				<source>%1$s</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.date.before" resname="tx_genealogy.date.before">
+				<source>before %1$s</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.date.after" resname="tx_genealogy.date.after">
+				<source>after %1$s</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.date.between" resname="tx_genealogy.date.between">
+				<source>between %1$s and %2$s</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.date.about" resname="tx_genealogy.date.about">
+				<source>about %1$s</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.date.calculated" resname="tx_genealogy.date.calculated">
+				<source>%1$s (calculated)</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.date.estimated" resname="tx_genealogy.date.estimated">
+				<source>%1$s (estimated)</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.date.timespan" resname="tx_genealogy.date.timespan">
+				<source>%1$s – %2$s</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.date.since" resname="tx_genealogy.date.since">
+				<source>from %1$s</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.date.until" resname="tx_genealogy.date.until">
+				<source>until %2$s</source>
+			</trans-unit>
 			<trans-unit id="tx_genealogy.family.children" resname="tx_genealogy.family.children">
 				<source>Children</source>
 			</trans-unit>

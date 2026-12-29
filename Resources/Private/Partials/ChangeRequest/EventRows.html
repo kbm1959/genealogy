@@ -1,0 +1,24 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+	Events of the person or a couple, followed by empty forms for new ones.
+	Arguments: rows (existing and new), values, events, errors, precisions
+</f:comment>
+<f:variable name="labels" value="LLL:EXT:genealogy/Resources/Private/Language/locallang_edit.xlf:" />
+<f:for each="{rows.existing}" as="row">
+	<details class="gy-form__record"{f:if(condition: row.isOpen, then: ' open')}>
+		<summary>{row.title}</summary>
+		<div class="gy-form__field">
+			<label><f:form.checkbox name="data[{row.id}_delete]" value="1" checked="{values.{row.id}_delete} == 1" /> <f:translate key="{labels}row.delete.event" /></label>
+		</div>
+		<f:render partial="ChangeRequest/EventFields" arguments="{row: row, values: values, events: events, errors: errors, precisions: precisions}" />
+	</details>
+</f:for>
+<div class="gy-form__new" data-gy-add="{f:translate(key: '{labels}edit.add.event')}">
+	<f:for each="{rows.new}" as="row">
+		<details class="gy-form__record"{f:if(condition: row.isOpen, then: ' open')}>
+			<summary><f:translate key="{labels}edit.new.event" /></summary>
+			<f:render partial="ChangeRequest/EventFields" arguments="{row: row, values: values, events: events, errors: errors, precisions: precisions}" />
+		</details>
+	</f:for>
+</div>
+</html>

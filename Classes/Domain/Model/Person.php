@@ -313,6 +313,14 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     protected ?ObjectStorage $image = null;
 
     /**
+     * Further events, see getSortedEvents()
+     *
+     * @var ObjectStorage<Event>
+     */
+    #[Lazy]
+    protected ?ObjectStorage $events = null;
+
+    /**
      * Runtime-only threshold used by age computation.
      */
     protected int $aliveMaxAge = 100;
@@ -1345,6 +1353,22 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     public function setDeathReason(string $deathReason)
     {
         $this->deathReason = $deathReason;
+    }
+
+    /**
+     * @return ObjectStorage<Event>|null
+     */
+    public function getEvents(): ?ObjectStorage
+    {
+        return $this->events;
+    }
+
+    /**
+     * @return list<Event>
+     */
+    public function getSortedEvents(): array
+    {
+        return Event::sortByDate($this->events);
     }
 
     public function isDeceased(): bool

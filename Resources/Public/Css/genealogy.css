@@ -109,6 +109,7 @@
 .gy-icon--mobile { --gy-icon: url("../Icons/Frontend/mobile.svg"); --gy-icon-color: var(--gy-contact); }
 .gy-icon--email { --gy-icon: url("../Icons/Frontend/email.svg"); --gy-icon-color: var(--gy-contact); }
 .gy-icon--document { --gy-icon: url("../Icons/Frontend/document.svg"); --gy-icon-color: var(--gy-contact); }
+.gy-icon--event { --gy-icon: url("../Icons/Frontend/event.svg"); --gy-icon-color: var(--gy-contact); }
 .gy-icon--ancestors { --gy-icon: url("../Icons/Frontend/ancestors.svg"); --gy-icon-color: var(--gy-ancestors); }
 .gy-icon--progeny { --gy-icon: url("../Icons/Frontend/progeny.svg"); --gy-icon-color: var(--gy-progeny); }
 .gy-icon--edit { --gy-icon: url("../Icons/Frontend/edit.svg"); --gy-icon-color: var(--gy-contact); }
@@ -496,6 +497,16 @@
 	text-align: end;
 }
 
+/* The list below the title "Events" */
+.gy-facts--events {
+	padding: 0.7em 0.9em;
+}
+
+.gy-event__comment {
+	color: var(--gy-muted);
+	font-size: 0.9em;
+}
+
 /* --- Family --------------------------------------------------------------------------------- */
 
 /* A row with two sections: spouse and children, parents and siblings */
@@ -774,7 +785,7 @@
 	gap: 0.25rem;
 }
 
-/* Partnership or relation */
+/* Partnership, relation or event */
 .gy-form__record {
 	padding: 0.6rem 0.9rem;
 	border: 1px solid var(--gy-line);
@@ -869,6 +880,11 @@
 
 .gy-form__field--error :is(input, select, textarea) {
 	border-color: var(--gy-birth) !important;
+}
+
+/* Only the type "other" has a name of its own. */
+.gy-form__type:not(:has(option[value="other"]:checked)) > .gy-form__field:last-child {
+	display: none;
 }
 
 .gy-form__date {

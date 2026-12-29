@@ -66,9 +66,42 @@ A search finds hidden people only if their names are displayed, and never with d
 
 The pages of a person always use the settings of the folder that contains the person. If a list shows several folders, the strictest privacy settings of these folders apply, and the other settings are taken from the site.
 
+## Events
+
+The tab "Events" in the form of a person contains everything with a date or place that has no fields of its own, for example an emigration, a confirmation or the years in a profession. The form of a partnership has the same tab for events of the couple, for example the engagement. The website shows the events on the page of the person, ordered by date. People hidden by the privacy settings show no events.
+
+The types of the events are configured in the page TSconfig. The default list is in `Configuration/page.tsconfig`. The main folder of a family tree can change it:
+
+```
+tx_genealogy.eventTypes {
+    # Events of a person
+    person {
+        # A new type
+        pilgrimage.label = Pilgrimage
+
+        # Another label for an existing type
+        census.label = Population register
+
+        # Do not offer this type any more. Existing events of this type remain.
+        ordination.disabled = 1
+    }
+
+    # Events of a couple
+    couple {
+        golden_wedding.label = Golden wedding
+    }
+}
+```
+
+The name before the dot is stored in the event (up to 60 letters, digits and underscores), so it should not be changed later. `label` can be a text or a reference to a language file (`LLL:EXT:...`). `gedcom` is the tag for GEDCOM files, for example `CENS`; types without a tag are general events there.
+
+The type "Other" always exists. Its events can have a name of their own.
+
+The form on the website has the tab "Events", too. Events of a couple are part of the partnership in the tab "Partners". One form can add up to 5 events of the person and 2 events to each partnership. Afterwards, more events can be added.
+
 ## Editing on the website
 
-Website users can edit people, their parents, partnerships and photos, and add new people if their user group is listed in the page TSconfig of the main folder:
+Website users can edit people, their parents, partnerships, events and photos, and add new people if their user group is listed in the page TSconfig of the main folder:
 
 ```
 tx_genealogy {

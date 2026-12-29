@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace KBM\Genealogy\Editing;
 
 use KBM\Genealogy\Domain\Repository\PersonRepository;
+use KBM\Genealogy\Service\EventTypeService;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 
 /**
@@ -20,19 +21,27 @@ final class ChangePresenter
         private readonly RelatedRecords $relatedRecords,
         private readonly PersonDataService $personDataService,
         private readonly PersonRepository $personRepository,
-        private readonly PhotoUploads $photoUploads
+        private readonly PhotoUploads $photoUploads,
+        private readonly EventTypeService $eventTypeService
     ) {
     }
 
     /**
-     * Adds the texts of references to a change, so the log stays readable if the records get changed or deleted.
+     * Adds the texts of references and event types to a change, so the log stays readable if they get changed or deleted.
      *
      * @param array<string, array{old:string,new:string}> $changes
      * @return array<string, array{old:string,new:string,oldText?:string,newText?:string}>
      */
-    public function addTexts(array $changes): array
+    public function addTexts(array $changes, int $folder): array
     {
         foreach ($changes as $field => $change) {
+            $row = EditableFields::parseRowField($field);
+            if (($row['name'] ?? '') === EditableFields::EVENT_TYPE) {
+                $kind = $row['kind'] === EditableFields::COUPLE_EVENT ? EventTypeService::COUPLE : EventTypeService::PERSON;
+                foreach (['old', 'new'] as $version) {
+                    $changes[$field][$version . 'Text'] = $change[$version] === '' ? '' : $this->eventTypeService->getLabel($folder, $kind, $change[$version]);
+                }
+            }
             if (EditableFields::getReference($field) !== null) {
                 $changes[$field]['oldText'] = $this->format($field, [$change['old']]);
                 $changes[$field]['newText'] = $this->format($field, [$change['new']]);
@@ -80,12 +89,13 @@ final class ChangePresenter
             // Only the first row of a photo shows it.
             $photo = ($row['kind'] ?? '') === EditableFields::PHOTO && isset($photos[(int)$row['uid']]) ? (int)$row['uid'] : 0;
             unset($photos[$photo]);
+            $oldText = ($useSavedText ? $changes[$field]['oldText'] ?? null : null) ?? $this->format($field, $old, $applyPrivacy);
             $rows[$key] = [
                 'field' => $key,
                 'label' => $this->buildLabel($field, $event, $changes, $personUid, $applyPrivacy),
-                'old' => ($useSavedText ? $changes[$field]['oldText'] ?? null : null) ?? $this->format($field, $old, $applyPrivacy),
+                'old' => $oldText,
                 'new' => ($useSavedText ? $changes[$field]['newText'] ?? null : null) ?? $this->format($field, $new, $applyPrivacy),
-                'current' => $this->format($field, $now, $applyPrivacy),
+                'current' => ($row['name'] ?? '') === EditableFields::EVENT_TYPE && $now === $old ? $oldText : $this->format($field, $now, $applyPrivacy),
                 'isConflict' => $now !== $old && $now !== $new,
                 'upload' => ($row['name'] ?? '') === EditableFields::ROW_FILE ? $new[0] : '',
                 'photo' => $photo,
@@ -160,17 +170,51 @@ final class ChangePresenter
             $name === EditableFields::ROW_DELETE => self::LABELS . 'row.delete',
             $name === EditableFields::ROW_FILE, $row['kind'] === EditableFields::PHOTO => self::LABELS . 'row.photo.' . $name,
             $name === EditableFields::ROW_PERSON => self::LABELS . 'row.person.' . $row['kind'],
+            EditableFields::isEventKind($row['kind']) => self::LABELS_DB . 'tx_genealogy_domain_model_event.' . $name,
             $row['kind'] === EditableFields::RELATION => self::LABELS_DB . 'tx_genealogy_domain_model_furtherrelation.' . $name,
             default => self::LABELS_DB . 'tx_genealogy_domain_model_marriage.' . $name,
         });
         if ($row['kind'] === EditableFields::PHOTO) {
             return sprintf($this->translate(self::LABELS . 'row.photo'), $this->formatPhoto($row['uid'])) . ': ' . $label;
         }
-        $otherPerson = ctype_digit($row['uid'])
-            ? '#' . $this->personDataService->findOtherPerson($personUid, $row['kind'], (int)$row['uid'])
-            : $changes[$row['row'] . '_' . EditableFields::ROW_PERSON]['new'] ?? '';
+        if ($row['kind'] === EditableFields::EVENT) {
+            return $this->buildEventLabel($row['uid']) . ': ' . $label;
+        }
+        if ($row['kind'] === EditableFields::COUPLE_EVENT) {
+            $marriageUid = substr($row['parent'], strlen(EditableFields::MARRIAGE . '_'));
 
-        return sprintf($this->translate(self::LABELS . 'row.' . $row['kind']), $this->formatPeople($otherPerson, $applyPrivacy)) . ': ' . $label;
+            return $this->buildPeopleLabel(EditableFields::MARRIAGE, $marriageUid, $changes, $personUid, $applyPrivacy)
+                . ', ' . $this->buildEventLabel($row['uid']) . ': ' . $label;
+        }
+
+        return $this->buildPeopleLabel($row['kind'], $row['uid'], $changes, $personUid, $applyPrivacy) . ': ' . $label;
+    }
+
+    /**
+     * Example: "Partnership with Muster, Anna #12"
+     *
+     * @param string $uid Uid of the partnership or relation, or the name of a new one like "new1"
+     * @param array<string, array{old:string,new:string}> $changes
+     */
+    private function buildPeopleLabel(string $kind, string $uid, array $changes, int $personUid, bool $applyPrivacy): string
+    {
+        $otherPerson = ctype_digit($uid)
+            ? '#' . $this->personDataService->findOtherPerson($personUid, $kind, (int)$uid)
+            : $changes[$kind . '_' . $uid . '_' . EditableFields::ROW_PERSON]['new'] ?? '';
+
+        return sprintf($this->translate(self::LABELS . 'row.' . $kind), $this->formatPeople($otherPerson, $applyPrivacy));
+    }
+
+    /**
+     * Example: "Event "Emigration: 1880, New York"" or "New event 1"
+     *
+     * @param string $uid Uid of the event or the name of a new one like "new1"
+     */
+    private function buildEventLabel(string $uid): string
+    {
+        return ctype_digit($uid)
+            ? sprintf($this->translate(self::LABELS . 'row.event'), $this->personDataService->findEventTitle((int)$uid))
+            : sprintf($this->translate(self::LABELS . 'row.event.new'), substr($uid, 3));
     }
 
     /**

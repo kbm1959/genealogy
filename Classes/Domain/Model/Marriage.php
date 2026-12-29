@@ -201,6 +201,14 @@ class Marriage extends AbstractEntity
     protected $divorceSource = null;
 
     /**
+     * Further events, see getSortedEvents()
+     *
+     * @var ObjectStorage<Event>
+     */
+    #[Lazy]
+    protected ?ObjectStorage $events = null;
+
+    /**
      * __construct
      */
     public function __construct()
@@ -818,6 +826,22 @@ class Marriage extends AbstractEntity
     public function setDivorceLocation(\KBM\Genealogy\Domain\Model\Location $divorceLocation)
     {
         $this->divorceLocation = $divorceLocation;
+    }
+
+    /**
+     * @return ObjectStorage<Event>|null
+     */
+    public function getEvents(): ?ObjectStorage
+    {
+        return $this->events;
+    }
+
+    /**
+     * @return list<Event>
+     */
+    public function getSortedEvents(): array
+    {
+        return Event::sortByDate($this->events);
     }
 
     /**

@@ -969,6 +969,150 @@
 			<trans-unit id="person.photo.date.camera" resname="person.photo.date.camera">
 				<source>If you leave it empty, the date saved by the camera is used, if there is one.</source>
 			</trans-unit>
+			<trans-unit id="person.tabs.events" resname="person.tabs.events">
+				<source>Events</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.events.description" resname="person.tabs.events.description">
+				<source>Further events of the person, for example an emigration, and periods of a profession or residence. The website shows them in the order of their dates.</source>
+			</trans-unit>
+			<trans-unit id="partners.tabs.events" resname="partners.tabs.events">
+				<source>Events</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event" resname="tx_genealogy_domain_model_event">
+				<source>Event</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_type" resname="tx_genealogy_domain_model_event.event_type">
+				<source>Type</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_type.description" resname="tx_genealogy_domain_model_event.event_type.description">
+				<source>The list can be changed in the page TSconfig, see README.md of the extension.</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_name" resname="tx_genealogy_domain_model_event.event_name">
+				<source>Name of the event</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_name.description" resname="tx_genealogy_domain_model_event.event_name.description">
+				<source>Shown instead of "Other", for example "Passport"</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_text" resname="tx_genealogy_domain_model_event.event_text">
+				<source>Text</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_text.description" resname="tx_genealogy_domain_model_event.event_text.description">
+				<source>For example the profession, the school or the military unit</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_day" resname="tx_genealogy_domain_model_event.event_day">
+				<source>Day</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_month" resname="tx_genealogy_domain_model_event.event_month">
+				<source>Month</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_year" resname="tx_genealogy_domain_model_event.event_year">
+				<source>Year</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_precision" resname="tx_genealogy_domain_model_event.event_precision">
+				<source>Precision of the date</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_precision.description" resname="tx_genealogy_domain_model_event.event_precision.description">
+				<source>With "between" or "timespan" you can enter a second date, for example for a profession from 1920 to 1935.</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_day_two" resname="tx_genealogy_domain_model_event.event_day_two">
+				<source>Day (second date)</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_month_two" resname="tx_genealogy_domain_model_event.event_month_two">
+				<source>Month (second date)</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_year_two" resname="tx_genealogy_domain_model_event.event_year_two">
+				<source>Year (second date)</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_location" resname="tx_genealogy_domain_model_event.event_location">
+				<source>Place</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_source" resname="tx_genealogy_domain_model_event.event_source">
+				<source>Sources</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.comment" resname="tx_genealogy_domain_model_event.comment">
+				<source>Comment</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.events" resname="tx_genealogy_domain_model_person.events">
+				<source>Events</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.events" resname="tx_genealogy_domain_model_marriage.events">
+				<source>Events</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.events.description" resname="tx_genealogy_domain_model_marriage.events.description">
+				<source>Further events of the couple, for example the engagement</source>
+			</trans-unit>
+			<trans-unit id="event.type.emigration" resname="event.type.emigration">
+				<source>Emigration</source>
+			</trans-unit>
+			<trans-unit id="event.type.immigration" resname="event.type.immigration">
+				<source>Immigration</source>
+			</trans-unit>
+			<trans-unit id="event.type.naturalization" resname="event.type.naturalization">
+				<source>Naturalisation</source>
+			</trans-unit>
+			<trans-unit id="event.type.census" resname="event.type.census">
+				<source>Census</source>
+			</trans-unit>
+			<trans-unit id="event.type.confirmation" resname="event.type.confirmation">
+				<source>Confirmation</source>
+			</trans-unit>
+			<trans-unit id="event.type.first_communion" resname="event.type.first_communion">
+				<source>First communion</source>
+			</trans-unit>
+			<trans-unit id="event.type.ordination" resname="event.type.ordination">
+				<source>Ordination</source>
+			</trans-unit>
+			<trans-unit id="event.type.military_service" resname="event.type.military_service">
+				<source>Military service</source>
+			</trans-unit>
+			<trans-unit id="event.type.graduation" resname="event.type.graduation">
+				<source>Graduation</source>
+			</trans-unit>
+			<trans-unit id="event.type.retirement" resname="event.type.retirement">
+				<source>Retirement</source>
+			</trans-unit>
+			<trans-unit id="event.type.adoption" resname="event.type.adoption">
+				<source>Adoption</source>
+			</trans-unit>
+			<trans-unit id="event.type.will" resname="event.type.will">
+				<source>Will</source>
+			</trans-unit>
+			<trans-unit id="event.type.probate" resname="event.type.probate">
+				<source>Probate</source>
+			</trans-unit>
+			<trans-unit id="event.type.cremation" resname="event.type.cremation">
+				<source>Cremation</source>
+			</trans-unit>
+			<trans-unit id="event.type.residence" resname="event.type.residence">
+				<source>Residence</source>
+			</trans-unit>
+			<trans-unit id="event.type.profession" resname="event.type.profession">
+				<source>Profession</source>
+			</trans-unit>
+			<trans-unit id="event.type.education" resname="event.type.education">
+				<source>Education</source>
+			</trans-unit>
+			<trans-unit id="event.type.engagement" resname="event.type.engagement">
+				<source>Engagement</source>
+			</trans-unit>
+			<trans-unit id="event.type.banns" resname="event.type.banns">
+				<source>Banns</source>
+			</trans-unit>
+			<trans-unit id="event.type.marriage_contract" resname="event.type.marriage_contract">
+				<source>Marriage contract</source>
+			</trans-unit>
+			<trans-unit id="event.type.marriage_licence" resname="event.type.marriage_licence">
+				<source>Marriage licence</source>
+			</trans-unit>
+			<trans-unit id="event.type.separation" resname="event.type.separation">
+				<source>Separation</source>
+			</trans-unit>
+			<trans-unit id="event.type.annulment" resname="event.type.annulment">
+				<source>Annulment</source>
+			</trans-unit>
+			<trans-unit id="event.type.other" resname="event.type.other">
+				<source>Other</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

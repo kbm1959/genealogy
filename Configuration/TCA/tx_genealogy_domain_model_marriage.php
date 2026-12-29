@@ -94,6 +94,24 @@ return [
                 ]
             ],
         ],
+        'events' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.events',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.events.description',
+            'config' => [
+                'type' => 'inline',
+                'foreign_table' => 'tx_genealogy_domain_model_event',
+                'foreign_field' => 'marriage',
+                'foreign_sortby' => 'sorting',
+                'maxitems' => 100,
+                'appearance' => [
+                    'collapseAll' => true,
+                    'expandSingle' => true,
+                    'useSortable' => true,
+                    'levelLinksPosition' => 'bottom',
+                ],
+            ],
+        ],
         'married' => [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.married',
@@ -667,6 +685,8 @@ return [
             --palette--;;marriage,
             --div--;LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:partners.tabs.divorce,
             --palette--;;divorce,
+            --div--;LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:partners.tabs.events,
+            events,
             --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:language, 
                 sys_language_uid, 
                 l10n_parent, 

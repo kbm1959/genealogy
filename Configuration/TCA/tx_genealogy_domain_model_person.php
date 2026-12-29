@@ -1384,6 +1384,23 @@ return [
             ],
 
         ],
+        'events' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.events',
+            'config' => [
+                'type' => 'inline',
+                'foreign_table' => 'tx_genealogy_domain_model_event',
+                'foreign_field' => 'person',
+                'foreign_sortby' => 'sorting',
+                'maxitems' => 100,
+                'appearance' => [
+                    'collapseAll' => true,
+                    'expandSingle' => true,
+                    'useSortable' => true,
+                    'levelLinksPosition' => 'bottom',
+                ],
+            ],
+        ],
         'partners' => [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.partners',
@@ -1516,6 +1533,10 @@ return [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.partners.description',
             'showitem' => 'partners,',
         ],
+        'events' => [
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.events.description',
+            'showitem' => 'events',
+        ],
     ],
     'types' => [
       0 => [
@@ -1535,6 +1556,8 @@ return [
               --palette--;;parents,
             --div--;LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.partners,
               --palette--;;partners,
+            --div--;LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.events,
+              --palette--;;events,
             --div--;LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.death,
               --palette--;;death_1,
               --palette--;;death_2,

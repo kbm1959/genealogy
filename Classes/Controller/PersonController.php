@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace KBM\Genealogy\Controller;
 
+use KBM\Genealogy\Domain\Model\Event;
+use KBM\Genealogy\Domain\Model\Marriage;
 use KBM\Genealogy\Domain\Model\Person;
 use KBM\Genealogy\Domain\Repository\PersonRepository;
 use KBM\Genealogy\Editing\EditPermissionService;
+use KBM\Genealogy\Service\EventTypeService;
 use KBM\Genealogy\Service\FamilyGraphService;
 use KBM\Genealogy\Service\LineageSortingService;
 use KBM\Genealogy\Service\LineageTraversalService;
@@ -38,7 +41,8 @@ class PersonController extends AbstractFrontendController
         protected readonly FamilyGraphService $familyGraphService,
         protected readonly LineageTraversalService $lineageTraversalService,
         protected readonly LineageSortingService $lineageSortingService,
-        protected readonly EditPermissionService $editPermissionService
+        protected readonly EditPermissionService $editPermissionService,
+        protected readonly EventTypeService $eventTypeService
     ) {
         parent::__construct($personRepository, $listAggregationService, $treeSettingsService);
     }
@@ -65,6 +69,7 @@ class PersonController extends AbstractFrontendController
             new CacheTag('tx_genealogy_domain_model_person'),
             new CacheTag('tx_genealogy_domain_model_marriage'),
             new CacheTag('tx_genealogy_domain_model_furtherrelation'),
+            new CacheTag('tx_genealogy_domain_model_event'),
             ...array_map(
                 static fn (string $tag): CacheTag => new CacheTag($tag),
                 $this->treeSettingsService->getCacheTags($this->resolveTreeFolders())
@@ -148,9 +153,15 @@ class PersonController extends AbstractFrontendController
         $people = [$person, ...$family['people']];
         $this->preparePeople($people);
         $this->personRelationLoader->load($people, withPlaces: true, withImages: true);
+        foreach ($family['spouseChildrenGroups'] as $group) {
+            if ($group['marriage'] !== null) {
+                $this->prepareEvents($group['marriage'], EventTypeService::COUPLE, (int)$person->getPid());
+            }
+        }
 
         $this->assignPersonAndNavigation($person);
         $this->view->assignMultiple([
+            'events' => $this->prepareEvents($person, EventTypeService::PERSON, (int)$person->getPid()),
             'spouseChildrenGroups' => $family['spouseChildrenGroups'],
             'father' => $family['father'],
             'mother' => $family['mother'],
@@ -244,6 +255,22 @@ class PersonController extends AbstractFrontendController
             $person->setAliveMaxAge($aliveMaxAge);
             $person->setLastModifiedDateFormat($lastModifiedDateFormat);
         }
+    }
+
+    /**
+     * Gives the events the labels of their types, which depend on the folder of the family tree.
+     *
+     * @param EventTypeService::PERSON|EventTypeService::COUPLE $kind
+     * @return list<Event>
+     */
+    private function prepareEvents(Person|Marriage $record, string $kind, int $folder): array
+    {
+        $events = $record->getSortedEvents();
+        foreach ($events as $event) {
+            $event->setTypeLabel($this->eventTypeService->getLabel($folder, $kind, $event->getEventType()));
+        }
+
+        return $events;
     }
 
     /**
