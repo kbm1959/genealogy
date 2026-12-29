@@ -17,13 +17,16 @@ return [
             'starttime' => 'starttime',
             'endtime' => 'endtime',
         ],
-        'searchFields' => 'source,s_comment,source_link',
+        'searchFields' => 'source,author,publication,archive,call_number,s_comment,source_link',
         'typeicon_classes' => [
             'default' => 'gy-source-icon',
         ],
     ],
     'types' => [
-        '1' => ['showitem' => 'source, s_comment, source_link, --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:language, sys_language_uid, l10n_parent, l10n_diffsource, --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access, hidden, starttime, endtime'],
+        '1' => ['showitem' => 'source, author, publication, --palette--;;archive, s_comment, source_link, --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:language, sys_language_uid, l10n_parent, l10n_diffsource, --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access, hidden, starttime, endtime'],
+    ],
+    'palettes' => [
+        'archive' => ['showitem' => 'archive, call_number'],
     ],
     'columns' => [
         'sys_language_uid' => [
@@ -107,6 +110,54 @@ return [
                 'eval' => 'trim',
                 'default' => ''
             ]
+        ],
+        'author' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_source.author',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_source.author.description',
+            'config' => [
+                'type' => 'input',
+                'size' => 30,
+                'max' => 255,
+                'eval' => 'trim',
+                'default' => ''
+            ],
+        ],
+        'publication' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_source.publication',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_source.publication.description',
+            'config' => [
+                'type' => 'text',
+                'cols' => 30,
+                'rows' => 2,
+                'eval' => 'trim',
+                'default' => ''
+            ],
+        ],
+        'archive' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_source.archive',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_source.archive.description',
+            'config' => [
+                'type' => 'input',
+                'size' => 30,
+                'max' => 255,
+                'eval' => 'trim',
+                'default' => ''
+            ],
+        ],
+        'call_number' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_source.call_number',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_source.call_number.description',
+            'config' => [
+                'type' => 'input',
+                'size' => 30,
+                'max' => 255,
+                'eval' => 'trim',
+                'default' => ''
+            ],
         ],
         's_comment' => [
             'exclude' => true,

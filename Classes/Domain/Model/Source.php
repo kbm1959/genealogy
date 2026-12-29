@@ -42,6 +42,34 @@ class Source extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     protected $sourceLink = '';
 
     /**
+     * author
+     *
+     * @var string
+     */
+    protected $author = '';
+
+    /**
+     * publication
+     *
+     * @var string
+     */
+    protected $publication = '';
+
+    /**
+     * archive
+     *
+     * @var string
+     */
+    protected $archive = '';
+
+    /**
+     * callNumber
+     *
+     * @var string
+     */
+    protected $callNumber = '';
+
+    /**
      * Returns the source
      *
      * @return string
@@ -102,5 +130,89 @@ class Source extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     public function setSourceLink(string $sourceLink)
     {
         $this->sourceLink = $sourceLink;
+    }
+
+    /**
+     * Returns the author
+     *
+     * @return string
+     */
+    public function getAuthor()
+    {
+        return $this->author;
+    }
+
+    /**
+     * Sets the author
+     *
+     * @param string $author
+     * @return void
+     */
+    public function setAuthor(string $author)
+    {
+        $this->author = $author;
+    }
+
+    /**
+     * Returns the publication
+     *
+     * @return string
+     */
+    public function getPublication()
+    {
+        return $this->publication;
+    }
+
+    /**
+     * Sets the publication
+     *
+     * @param string $publication
+     * @return void
+     */
+    public function setPublication(string $publication)
+    {
+        $this->publication = $publication;
+    }
+
+    /**
+     * Returns the archive
+     *
+     * @return string
+     */
+    public function getArchive()
+    {
+        return $this->archive;
+    }
+
+    /**
+     * Sets the archive
+     *
+     * @param string $archive
+     * @return void
+     */
+    public function setArchive(string $archive)
+    {
+        $this->archive = $archive;
+    }
+
+    /**
+     * Returns the callNumber
+     *
+     * @return string
+     */
+    public function getCallNumber()
+    {
+        return $this->callNumber;
+    }
+
+    /**
+     * Sets the callNumber
+     *
+     * @param string $callNumber
+     * @return void
+     */
+    public function setCallNumber(string $callNumber)
+    {
+        $this->callNumber = $callNumber;
     }
 }

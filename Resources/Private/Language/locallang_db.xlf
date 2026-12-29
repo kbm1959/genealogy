@@ -531,6 +531,30 @@
 			<trans-unit id="tx_genealogy_domain_model_source.source.description" resname="tx_genealogy_domain_model_source.source.description">
 				<source>Name of the source</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.author" resname="tx_genealogy_domain_model_source.author">
+				<source>Author</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.author.description" resname="tx_genealogy_domain_model_source.author.description">
+				<source>Person or organisation who wrote or collected the source</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.publication" resname="tx_genealogy_domain_model_source.publication">
+				<source>Publication</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.publication.description" resname="tx_genealogy_domain_model_source.publication.description">
+				<source>Publisher, place and year</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.archive" resname="tx_genealogy_domain_model_source.archive">
+				<source>Archive</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.archive.description" resname="tx_genealogy_domain_model_source.archive.description">
+				<source>Archive, library or person who keeps the source</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.call_number" resname="tx_genealogy_domain_model_source.call_number">
+				<source>Call number</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.call_number.description" resname="tx_genealogy_domain_model_source.call_number.description">
+				<source>Number of the source in this archive. The page or number of a single entry does not belong here, because many people share the source.</source>
+			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_source.s_comment" resname="tx_genealogy_domain_model_source.s_comment">
 				<source>Additional source comments</source>
 			</trans-unit>

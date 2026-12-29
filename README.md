@@ -119,6 +119,10 @@ tx_genealogy.nameTypes {
 
 Hidden people are only found by a further name if their names are displayed.
 
+## Sources
+
+A source has a name, author, publication (publisher, place and year), archive, call number, comment and link. These fields are edited in the backend only, because many people can share a source. On the website, editors choose a source by its name.
+
 ## Editing on the website
 
 Website users can edit people, their further names, parents, partnerships, events and photos, and add new people if their user group is listed in the page TSconfig of the main folder:
