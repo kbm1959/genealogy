@@ -7,3 +7,9 @@ services:
 
   KBM\Genealogy\:
     resource: '../Classes/*'
+
+  # The attribute for upgrade wizards has different names in TYPO3 13 and 14.
+  KBM\Genealogy\Updates\TitleSuffixWizard:
+    tags:
+      - name: install.upgradewizard
+        identifier: genealogy_titleSuffixes

@@ -33,10 +33,9 @@ final class PersonDataService
         EditableFields::GIVEN_NAMES => ['table' => 'tx_genealogy_domain_model_givennames', 'column' => 'gn_name'],
     ];
 
-    /** Titles and suffixes are connected in tables of their own, ordered by "sorting" */
+    /** Titles and name additions are connected in tables of their own, ordered by "sorting" */
     private const MM_TABLES = [
         'title' => 'tx_genealogy_person_titles_mm',
-        'title_suffix' => 'tx_genealogy_person_titlesuffixes_mm',
         'name_suffix' => 'tx_genealogy_person_namesuffixes_mm',
     ];
     /** Partnerships and relations contain both people, "field" is the field of the person with these records */

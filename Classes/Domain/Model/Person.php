@@ -485,14 +485,6 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     protected $nameSuffix = null;
 
     /**
-     * select title suffix
-     *
-     * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\TitleSuffixes>
-     */
-    #[Lazy]
-    protected $titleSuffix = null;
-
-    /**
      * select relation
      *
      * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\FurtherRelation>
@@ -1719,49 +1711,6 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
-     * Adds a TitleSuffixes
-     *
-     * @param \KBM\Genealogy\Domain\Model\TitleSuffixes $titleSuffix
-     * @return void
-     */
-    public function addTitleSuffix(\KBM\Genealogy\Domain\Model\TitleSuffixes $titleSuffix)
-    {
-        $this->titleSuffix->attach($titleSuffix);
-    }
-
-    /**
-     * Removes a TitleSuffixes
-     *
-     * @param \KBM\Genealogy\Domain\Model\TitleSuffixes $titleSuffixToRemove The TitleSuffixes to be removed
-     * @return void
-     */
-    public function removeTitleSuffix(\KBM\Genealogy\Domain\Model\TitleSuffixes $titleSuffixToRemove)
-    {
-        $this->titleSuffix->detach($titleSuffixToRemove);
-    }
-
-    /**
-     * Returns the titleSuffix
-     *
-     * @return \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\TitleSuffixes>
-     */
-    public function getTitleSuffix()
-    {
-        return $this->titleSuffix;
-    }
-
-    /**
-     * Sets the titleSuffix
-     *
-     * @param \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\TitleSuffixes> $titleSuffix
-     * @return void
-     */
-    public function setTitleSuffix(\TYPO3\CMS\Extbase\Persistence\ObjectStorage $titleSuffix)
-    {
-        $this->titleSuffix = $titleSuffix;
-    }
-
-    /**
      * Adds a Relation
      *
      * @param \KBM\Genealogy\Domain\Model\FurtherRelation $relation
@@ -2079,7 +2028,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
-     * Returns a frontend-ready display name with given names, surname and suffix.
+     * Returns a frontend-ready display name with given names, surname and all name additions, e.g. "Jr. MBA".
      *
      * @return string
      */
@@ -2090,7 +2039,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
             return 'Person #' . (int)$this->getUid();
         }
 
-        return trim($displayName . ' ' . $this->readRelatedValue($this->nameSuffix, 'getNameSuffixShort', 'getNameSuffixLong'));
+        return trim($displayName . ' ' . $this->joinRelatedValues($this->nameSuffix, 'getNameSuffixShort', 'getNameSuffixLong'));
     }
 
     /**
@@ -2098,20 +2047,20 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      */
     public function getTitleLabel(): string
     {
-        $titles = [];
-        foreach ($this->title ?? [] as $title) {
-            $titles[] = $this->readRelatedValue($title, 'getTitleShort', 'getTitleLong');
-        }
-
-        return implode(' ', array_filter($titles, static fn (string $title): bool => $title !== ''));
+        return $this->joinRelatedValues($this->title, 'getTitleShort', 'getTitleLong');
     }
 
     /**
-     * Returns the title behind the name, e.g. "MBA"
+     * Returns the texts of all records, separated by spaces.
      */
-    public function getTitleSuffixLabel(): string
+    private function joinRelatedValues(?iterable $records, string ...$getters): string
     {
-        return $this->readRelatedValue($this->titleSuffix, 'getTitleSuffixShort', 'getTitleSuffixLong');
+        $texts = [];
+        foreach ($records ?? [] as $record) {
+            $texts[] = $this->readRelatedValue($record, ...$getters);
+        }
+
+        return implode(' ', array_filter($texts, static fn (string $text): bool => $text !== ''));
     }
 
     /**

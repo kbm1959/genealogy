@@ -1352,43 +1352,6 @@ return [
             ],
             
         ],
-        'title_suffix' => [
-            'exclude' => true,
-            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.title_suffix',
-            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.title_suffix.description',
-            'config' => [
-                'type' => 'group',
-                'allowed' => 'tx_genealogy_domain_model_titlesuffixes',
-                'MM' => 'tx_genealogy_person_titlesuffixes_mm',
-                'size' => 2,
-                'autoSizeMax' => 3,
-                'maxitems' => 9999,
-                'multiple' => true,
-                'fieldWizard' => [
-                    'tableList' => [
-                        'disabled' => true,
-                    ],
-                    'recordsOverview' => [
-                        'disabled' => true,
-                    ],
-                ],
-                'fieldControl' => [
-                    'editPopup' => [
-                        'disabled' => false,
-                        'options' => [
-                            'windowOpenParameters' => 'height=500,width=800,status=0,menubar=0,scrollbars=1',
-                        ],
-                    ],
-                    'addRecord' => [
-                        'disabled' => false,
-                    ],
-                    'listModule' => [
-                        'disabled' => true,
-                    ],
-                ],
-            ],
-            
-        ],
         'relation' => [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.relation',
@@ -1440,8 +1403,8 @@ return [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.person.description',
             'showitem' => 
                 'first_name, birth_name, 
-                --linebreak--, gender, title,
-                --linebreak--, title_suffix, name_suffix',
+                --linebreak--, nickname, gender,
+                --linebreak--, title, name_suffix',
         ],
         'parents' => [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.parents.description',
@@ -1520,8 +1483,6 @@ return [
         'details' => [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.details.description',
             'showitem' => '
-            nickname,
-            --linebreak--,
             profession, life_location,,
             --linebreak--,
             education, source_general,

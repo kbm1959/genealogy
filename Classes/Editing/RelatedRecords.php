@@ -30,7 +30,6 @@ final class RelatedRecords
     /** Column with the text, and with an abbreviation that is also recognized */
     private const COLUMNS = [
         'titles' => ['title_long', 'title_short'],
-        'titlesuffixes' => ['title_suffix_long', 'title_suffix_short'],
         'namesuffixes' => ['name_suffix_long', 'name_suffix_short'],
         'denomination' => ['long_title', 'short_title'],
         'profession' => ['profession', null],
@@ -195,7 +194,7 @@ final class RelatedRecords
 
         [$column, $shortColumn] = self::COLUMNS[$table];
 
-        return in_array($table, ['titles', 'titlesuffixes', 'namesuffixes'], true) ? [$column => $text, $shortColumn => $text] : [$column => $text];
+        return in_array($table, ['titles', 'namesuffixes'], true) ? [$column => $text, $shortColumn => $text] : [$column => $text];
     }
 
     /**

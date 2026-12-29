@@ -284,7 +284,7 @@ final class EditFormBuilder
     private function buildSuggestions(int $personUid, int $birthYear, int $folder): array
     {
         $suggestions = [];
-        foreach (['givennames', 'surnames', 'titles', 'titlesuffixes', 'namesuffixes', 'profession', 'location', 'source', 'denomination'] as $table) {
+        foreach (['givennames', 'surnames', 'titles', 'namesuffixes', 'profession', 'location', 'source', 'denomination'] as $table) {
             $suggestions[$table] = $this->relatedRecords->getSuggestions($table, $folder);
         }
 

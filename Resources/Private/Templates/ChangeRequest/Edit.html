@@ -33,6 +33,9 @@
 			<div class="gy-form__columns">
 				<f:render partial="ChangeRequest/Field" arguments="{name: 'first_name', value: values.first_name, errors: errors, list: 'givennames', isNameList: 1, help: '{f:translate(key: \'{labels}edit.givenNames.help\')}'}" />
 				<f:render partial="ChangeRequest/Field" arguments="{name: 'birth_name', value: values.birth_name, errors: errors, list: 'surnames'}" />
+			</div>
+			<div class="gy-form__columns">
+				<f:render partial="ChangeRequest/Field" arguments="{name: 'nickname', value: values.nickname, errors: errors}" />
 				<div class="gy-form__field{f:if(condition: errors.gender, then: ' gy-form__field--error')}">
 					<label for="gy-gender"><f:translate key="{labelsDb}tx_genealogy_domain_model_person.gender" /></label>
 					<f:if condition="{values.gender}">
@@ -41,8 +44,9 @@
 					</f:if>
 					<f:if condition="{errors.gender}"><p class="gy-form__error"><f:translate key="{labels}error.{errors.gender}" /></p></f:if>
 				</div>
+			</div>
+			<div class="gy-form__columns">
 				<f:render partial="ChangeRequest/Field" arguments="{name: 'title', value: values.title, errors: errors, list: 'titles', isMultiple: 1}" />
-				<f:render partial="ChangeRequest/Field" arguments="{name: 'title_suffix', value: values.title_suffix, errors: errors, list: 'titlesuffixes', isMultiple: 1}" />
 				<f:render partial="ChangeRequest/Field" arguments="{name: 'name_suffix', value: values.name_suffix, errors: errors, list: 'namesuffixes', isMultiple: 1}" />
 			</div>
 			<f:if condition="{isNew}">
@@ -53,7 +57,6 @@
 		<section class="gy-form__tab" id="gy-tab-details">
 			<h3 class="gy-bar"><f:translate key="{labelsDb}person.tabs.details" /></h3>
 			<p><f:translate key="{labels}edit.references.help" /></p>
-			<f:render partial="ChangeRequest/Field" arguments="{name: 'nickname', value: values.nickname, errors: errors}" />
 			<div class="gy-form__columns">
 				<f:render partial="ChangeRequest/Field" arguments="{name: 'profession', value: values.profession, errors: errors, list: 'profession', isMultiple: 1}" />
 				<f:render partial="ChangeRequest/Field" arguments="{name: 'life_location', value: values.life_location, errors: errors, list: 'location', isMultiple: 1}" />

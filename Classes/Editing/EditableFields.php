@@ -45,7 +45,6 @@ final class EditableFields
     /** Table (without prefix) and whether several records are possible */
     private const PERSON_REFERENCES = [
         'title' => ['titles', true],
-        'title_suffix' => ['titlesuffixes', true],
         'name_suffix' => ['namesuffixes', true],
         'profession' => ['profession', true],
         'life_location' => ['location', true],

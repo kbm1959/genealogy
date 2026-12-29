@@ -29,7 +29,7 @@ return [
         --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access, hidden, starttime, endtime,',],
     ],
     'palettes' => [
-        'suffix' => ['showitem' => 'title_long, title_short, --linebreak--, title_comment,',],
+        'suffix' => ['showitem' => 'title_long, title_short, --linebreak--, is_nobility, --linebreak--, title_comment,',],
     ],
     'columns' => [
         'sys_language_uid' => [
@@ -125,6 +125,16 @@ return [
                 'eval' => 'trim',
                 'default' => '',
                 'multiple' => true
+            ],
+        ],
+        'is_nobility' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_titles.is_nobility',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_titles.is_nobility.description',
+            'config' => [
+                'type' => 'check',
+                'renderType' => 'checkboxToggle',
+                'default' => 0,
             ],
         ],
         'title_comment' => [

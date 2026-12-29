@@ -8,7 +8,7 @@
 <article class="gy-person">
 	<h2 class="gy-person__name">
 		<f:if condition="{person.gender}"><span class="gy-gender gy-gender--{person.gender -> f:format.case(mode: 'lower')}" title="{person.uid}">{person.gender -> f:format.case(mode: 'lower')}</span></f:if>
-		{person.titleLabel} {person.displayName}<f:if condition="{person.titleSuffixLabel}">, {person.titleSuffixLabel}</f:if>
+		{person.titleLabel} {person.displayName}
 		<f:if condition="{person.computedAgeLabel}"><span class="gy-age">{person.computedAgeLabel}</span></f:if>
 	</h2>
 

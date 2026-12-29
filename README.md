@@ -113,6 +113,14 @@ Supervisors who are no administrators additionally need the permission to modify
 
 All changes, including rejected ones and those saved directly, are stored in the table `tx_genealogy_changerequest` with the old and new values, the editor and the supervisor. The table can not be edited in the backend. After an update of the extension, create it with "Analyze Database Structure" in the maintenance module.
 
+## Update: titles behind the name
+
+The table for titles behind the name was merged with the name additions. So there is one field for everything before the name (title) and one for everything behind it (name addition, for example "Jr." or "MBA"). After the update:
+
+1. Clear all caches.
+2. Run the upgrade wizard "Genealogy: merge the titles behind the name with the name additions" in "Admin Tools > Upgrade", or `vendor/bin/typo3 upgrade:run genealogy_titleSuffixes`.
+3. Only then remove the old tables and the old field with "Analyze Database Structure".
+
 Typo3 extension to manage genealogical data
 
 - in development (february 2026)

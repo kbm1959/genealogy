@@ -41,11 +41,6 @@ return [
         // The source bitmap file
         'source' => 'EXT:genealogy/Resources/Public/Icons/tx_genealogy_domain_model_givennames.gif',
     ],
-    'gy-titlesuffix-icon' => [
-        'provider' => BitmapIconProvider::class,
-        // The source bitmap file
-        'source' => 'EXT:genealogy/Resources/Public/Icons/tx_genealogy_domain_model_titlesuffixes.gif',
-    ],
     'gy-title-icon' => [
         'provider' => BitmapIconProvider::class,
         // The source bitmap file

@@ -394,22 +394,16 @@
 				<source>Select denomination</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.title" resname="tx_genealogy_domain_model_person.title">
-				<source>Title (in front of name)</source>
+				<source>Title (before name)</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.title.description" resname="tx_genealogy_domain_model_person.title.description">
-				<source>Enter all titles in front of name</source>
+				<source>Enter all titles before the name (e.g. Prof., Dr.)</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.name_suffix" resname="tx_genealogy_domain_model_person.name_suffix">
-				<source>Name addition</source>
+				<source>Name addition (behind name)</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.name_suffix.description" resname="tx_genealogy_domain_model_person.name_suffix.description">
-				<source>Enter all name additions (e.g. Jr., Sr., III)</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_person.title_suffix" resname="tx_genealogy_domain_model_person.title_suffix">
-				<source>Title (behind name)</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_person.title_suffix.description" resname="tx_genealogy_domain_model_person.title_suffix.description">
-				<source>Enter all titles behind name</source>
+				<source>Enter all additions and titles behind the name (e.g. Jr., Sr., III, MBA)</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.relation" resname="tx_genealogy_domain_model_person.relation">
 				<source>Relation</source>
@@ -615,6 +609,12 @@
 			<trans-unit id="tx_genealogy_domain_model_titles.title_short.description" resname="tx_genealogy_domain_model_titles.title_short.description">
 				<source>Enter shortform of title</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_titles.is_nobility" resname="tx_genealogy_domain_model_titles.is_nobility">
+				<source>Nobility title</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_titles.is_nobility.description" resname="tx_genealogy_domain_model_titles.is_nobility.description">
+				<source>For example "Marquess of Hartington". GEDCOM files have a separate field for nobility titles.</source>
+			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_titles.title_comment" resname="tx_genealogy_domain_model_titles.title_comment">
 				<source>Title Comment</source>
 			</trans-unit>
@@ -622,52 +622,28 @@
 				<source>Enter title comment</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_namesuffixes" resname="tx_genealogy_domain_model_namesuffixes">
-				<source>Name Suffixes</source>
+				<source>Name Additions</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_namesuffixes.description" resname="tx_genealogy_domain_model_namesuffixes.description">
-				<source>Name Suffixes</source>
+				<source>Name Additions</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_namesuffixes.name_suffix_short" resname="tx_genealogy_domain_model_namesuffixes.name_suffix_short">
-				<source>Name Suffix Short</source>
+				<source>Name Addition Short</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_namesuffixes.name_suffix_short.description" resname="tx_genealogy_domain_model_namesuffixes.name_suffix_short.description">
-				<source>Enter shortform of name suffix</source>
+				<source>Enter shortform of name addition</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_namesuffixes.name_suffix_long" resname="tx_genealogy_domain_model_namesuffixes.name_suffix_long">
-				<source>Name Suffix Long</source>
+				<source>Name Addition Long</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_namesuffixes.name_suffix_long.description" resname="tx_genealogy_domain_model_namesuffixes.name_suffix_long.description">
-				<source>Enter longform of name suffix</source>
+				<source>Enter longform of name addition</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_namesuffixes.name_suffix_comment" resname="tx_genealogy_domain_model_namesuffixes.name_suffix_comment">
-				<source>Name Suffix Comment</source>
+				<source>Name Addition Comment</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_namesuffixes.name_suffix_comment.description" resname="tx_genealogy_domain_model_namesuffixes.name_suffix_comment.description">
-				<source>Enter name suffix comment</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_titlesuffixes" resname="tx_genealogy_domain_model_titlesuffixes">
-				<source>Title Suffixes</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_titlesuffixes.description" resname="tx_genealogy_domain_model_titlesuffixes.description">
-				<source>Title Suffixes</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_titlesuffixes.title_suffix_short" resname="tx_genealogy_domain_model_titlesuffixes.title_suffix_short">
-				<source>Title Suffix Short</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_titlesuffixes.title_suffix_short.description" resname="tx_genealogy_domain_model_titlesuffixes.title_suffix_short.description">
-				<source>Enter shortform of title suffix</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_titlesuffixes.title_suffix_long" resname="tx_genealogy_domain_model_titlesuffixes.title_suffix_long">
-				<source>Title Suffix Long</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_titlesuffixes.title_suffix_long.description" resname="tx_genealogy_domain_model_titlesuffixes.title_suffix_long.description">
-				<source>Enter longform of title suffix</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_titlesuffixes.title_suffix_comment" resname="tx_genealogy_domain_model_titlesuffixes.title_suffix_comment">
-				<source>Title Suffix Comment</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_titlesuffixes.title_suffix_comment.description" resname="tx_genealogy_domain_model_titlesuffixes.title_suffix_comment.description">
-				<source>Enter title suffix comment</source>
+				<source>Enter name addition comment</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_furtherrelation" resname="tx_genealogy_domain_model_furtherrelation">
 				<source>Further Relation</source>

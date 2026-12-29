@@ -160,9 +160,6 @@
 			<trans-unit id="name_suffix.description" resname="name_suffix.description">
 				<source>select profession</source>
 			</trans-unit>
-			<trans-unit id="title_suffix.description" resname="title_suffix.description">
-				<source>select profession</source>
-			</trans-unit>
 			<trans-unit id="relation.description" resname="relation.description">
 				<source>select profession</source>
 			</trans-unit>

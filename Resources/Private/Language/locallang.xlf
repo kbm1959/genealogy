@@ -324,12 +324,6 @@
 			<trans-unit id="tx_genealogy_domain_model_person.name_suffix.description" resname="tx_genealogy_domain_model_person.name_suffix.description">
 				<source>Select Profession</source>
 			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_person.title_suffix" resname="tx_genealogy_domain_model_person.title_suffix">
-				<source>Title Suffix</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_person.title_suffix.description" resname="tx_genealogy_domain_model_person.title_suffix.description">
-				<source>Select Profession</source>
-			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.relation" resname="tx_genealogy_domain_model_person.relation">
 				<source>Relation</source>
 			</trans-unit>
@@ -563,30 +557,6 @@
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_namesuffixes.bane_suffix_comment.description" resname="tx_genealogy_domain_model_namesuffixes.bane_suffix_comment.description">
 				<source>Bane Suffix Comment</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_titlesuffixes" resname="tx_genealogy_domain_model_titlesuffixes">
-				<source>Title Suffixes</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_titlesuffixes.description" resname="tx_genealogy_domain_model_titlesuffixes.description">
-				<source>Title Suffixes</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_titlesuffixes.title_suffix_short" resname="tx_genealogy_domain_model_titlesuffixes.title_suffix_short">
-				<source>Title Suffix Short</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_titlesuffixes.title_suffix_short.description" resname="tx_genealogy_domain_model_titlesuffixes.title_suffix_short.description">
-				<source>Title Suffix Short</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_titlesuffixes.title_suffix_long" resname="tx_genealogy_domain_model_titlesuffixes.title_suffix_long">
-				<source>Title Suffix Long</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_titlesuffixes.title_suffix_long.description" resname="tx_genealogy_domain_model_titlesuffixes.title_suffix_long.description">
-				<source>Title Suffix Long</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_titlesuffixes.title_suffix_comment" resname="tx_genealogy_domain_model_titlesuffixes.title_suffix_comment">
-				<source>Title Suffix Comment</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_titlesuffixes.title_suffix_comment.description" resname="tx_genealogy_domain_model_titlesuffixes.title_suffix_comment.description">
-				<source>Title Suffix Comment</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_furtherrelation" resname="tx_genealogy_domain_model_furtherrelation">
 				<source>Further Relation</source>
