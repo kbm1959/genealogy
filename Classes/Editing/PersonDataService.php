@@ -7,7 +7,9 @@ namespace KBM\Genealogy\Editing;
 use Doctrine\DBAL\ArrayParameterType;
 use KBM\Genealogy\EventListener\DataFolderTsConfigListener;
 use KBM\Genealogy\Service\EventTypeService;
+use KBM\Genealogy\Service\NameTypeService;
 use KBM\Genealogy\UserFuncs\EventTypeUserFunc;
+use KBM\Genealogy\UserFuncs\NameTypeUserFunc;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Core\Database\Connection;
@@ -56,7 +58,11 @@ final class PersonDataService
         ],
     ];
 
-    private const EVENT_TABLE = RelatedRecords::TABLE_PREFIX . 'event';
+    /** Records that belong to a person or a partnership, "field" is the field of the owner with these records */
+    private const CHILD_TABLES = [
+        EditableFields::EVENT => ['table' => RelatedRecords::TABLE_PREFIX . 'event', 'field' => 'events'],
+        EditableFields::NAME => ['table' => RelatedRecords::TABLE_PREFIX . 'furthername', 'field' => 'further_names'],
+    ];
 
     public const MAX_PHOTOS = 25;
     private const METADATA_TABLE = 'sys_file_metadata';
@@ -73,14 +79,16 @@ final class PersonDataService
         private readonly RelatedRecords $relatedRecords,
         private readonly PhotoUploads $photoUploads,
         private readonly EventTypeService $eventTypeService,
-        private readonly EventTypeUserFunc $eventTypeUserFunc
+        private readonly EventTypeUserFunc $eventTypeUserFunc,
+        private readonly NameTypeService $nameTypeService,
+        private readonly NameTypeUserFunc $nameTypeUserFunc
     ) {
     }
 
     /**
      * Returns the values of all editable fields, or null if the person does not exist.
      *
-     * The result also contains empty fields for new partnerships, relations and events.
+     * The result also contains empty fields for new partnerships, relations, events and further names.
      *
      * @return array<string, string>|null
      */
@@ -107,7 +115,8 @@ final class PersonDataService
             ...$this->convertRow($row),
             ...$this->getRowValues($personUid, EditableFields::MARRIAGE),
             ...$this->getRowValues($personUid, EditableFields::RELATION),
-            ...$this->getEventValues('person', $personUid),
+            ...$this->getChildValues(EditableFields::EVENT, 'person', $personUid),
+            ...$this->getChildValues(EditableFields::NAME, 'person', $personUid),
             ...$this->getPhotoValues($personUid),
         ];
     }
@@ -128,7 +137,8 @@ final class PersonDataService
             ...$values,
             ...$this->getRowValues(0, EditableFields::MARRIAGE),
             ...$this->getRowValues(0, EditableFields::RELATION),
-            ...$this->getEventValues('person', 0),
+            ...$this->getChildValues(EditableFields::EVENT, 'person', 0),
+            ...$this->getChildValues(EditableFields::NAME, 'person', 0),
             ...$this->getPhotoValues(0),
         ];
     }
@@ -220,20 +230,22 @@ final class PersonDataService
     }
 
     /**
-     * Returns the events of a person or a partnership in the order of the backend form.
+     * Returns the events or further names of a person or a partnership in the order of the backend form.
      *
+     * @param EditableFields::EVENT|EditableFields::NAME $kind
      * @param 'person'|'marriage' $owner
      * @return array<int, array<string, mixed>> Records by uid
      */
-    public function findEvents(string $owner, int $ownerUid, bool $includeHidden = false): array
+    private function findChildRecords(string $kind, string $owner, int $ownerUid, bool $includeHidden = false): array
     {
         if ($ownerUid === 0) {
             return [];
         }
-        $queryBuilder = $this->createQueryBuilder(self::EVENT_TABLE);
+        $table = self::CHILD_TABLES[$kind]['table'];
+        $queryBuilder = $this->createQueryBuilder($table);
         $rows = $queryBuilder
             ->select('*')
-            ->from(self::EVENT_TABLE)
+            ->from($table)
             ->where(
                 $queryBuilder->expr()->eq($owner, $queryBuilder->createNamedParameter($ownerUid, Connection::PARAM_INT)),
                 $queryBuilder->expr()->in('hidden', $includeHidden ? [0, 1] : [0]),
@@ -248,28 +260,42 @@ final class PersonDataService
     }
 
     /**
-     * Returns a title like "Profession: Teacher, 1920 – 1935, Trier", even if the event is deleted by now.
+     * Returns a title like "Profession: Teacher, 1920 – 1935, Trier" or "Also known as: Johann Muster", even if the record is
+     * deleted by now.
+     *
+     * @param EditableFields::EVENT|EditableFields::NAME $kind
      */
-    public function findEventTitle(int $uid): string
+    public function findTitle(string $kind, int $uid): string
     {
-        $parameters = ['table' => self::EVENT_TABLE, 'row' => BackendUtility::getRecord(self::EVENT_TABLE, $uid, '*', '', false) ?? [], 'title' => ''];
-        $this->eventTypeUserFunc->buildRecordTitle($parameters);
+        $table = self::CHILD_TABLES[$kind]['table'];
+        $parameters = ['table' => $table, 'row' => BackendUtility::getRecord($table, $uid, '*', '', false) ?? [], 'title' => ''];
+        if ($kind === EditableFields::NAME) {
+            $this->nameTypeUserFunc->buildRecordTitle($parameters);
+        } else {
+            $this->eventTypeUserFunc->buildRecordTitle($parameters);
+        }
 
         return $parameters['title'] ?: '[' . $uid . ']';
     }
 
     /**
-     * Checks whether the types of new and changed events exist.
+     * Checks whether the types of new and changed events and further names exist.
      *
      * @param array<string, array{old:string,new:string}> $changes
      * @return array<string, string> Message key by field
      */
-    public function validateEvents(int $folder, array $changes): array
+    public function validateTypes(int $folder, array $changes): array
     {
         $errors = [];
         foreach ($changes as $field => $change) {
             $row = EditableFields::parseRowField($field);
-            if ($row === null || $row['name'] !== EditableFields::EVENT_TYPE || $change['new'] === '') {
+            if ($row === null || $change['new'] === '') {
+                continue;
+            }
+            if ($row['name'] === EditableFields::NAME_TYPE && !isset($this->nameTypeService->getTypes($folder)[$change['new']])) {
+                $errors[$field] = 'nameType';
+            }
+            if ($row['name'] !== EditableFields::EVENT_TYPE) {
                 continue;
             }
             $kind = $row['kind'] === EditableFields::COUPLE_EVENT ? EventTypeService::COUPLE : EventTypeService::PERSON;
@@ -343,7 +369,7 @@ final class PersonDataService
         $this->relatedRecords->clearCache();
         $errors = [
             ...$this->relatedRecords->validatePeople($personUid, $folder, $changes),
-            ...$this->validateEvents($folder, $changes),
+            ...$this->validateTypes($folder, $changes),
         ];
         if ($errors !== []) {
             return new SaveResult(array_map(
@@ -358,6 +384,7 @@ final class PersonDataService
         $record = $personUid === 0 ? ['pid' => $folder, 'sys_language_uid' => 0] : [];
         $rows = [];
         $events = [];
+        $furtherNames = [];
         $children = [];
         $photoOrder = $changes[EditableFields::PHOTO_ORDER]['new'] ?? '';
         if ($photoOrder !== '') {
@@ -385,6 +412,8 @@ final class PersonDataService
                 $record[$field] = $value;
             } elseif (EditableFields::isEventKind($row['kind'])) {
                 $events[$row['parent']][$row['uid']][$row['name']] = $value;
+            } elseif ($row['kind'] === EditableFields::NAME) {
+                $furtherNames[$row['uid']][$row['name']] = $value;
             } else {
                 $rows[$row['kind']][$row['uid']][$row['name']] = $value;
             }
@@ -400,7 +429,10 @@ final class PersonDataService
             $this->saveRows($personUid, $folder, $kind, $rowsOfKind, $data, $commands, $record, $errors);
         }
         foreach ($events as $marriage => $eventRows) {
-            $this->saveEvents($personUid, $folder, (string)$marriage, $eventRows, $data, $commands, $record, $errors);
+            $this->saveChildRecords(EditableFields::EVENT, $personUid, $folder, (string)$marriage, $eventRows, $data, $commands, $record, $errors);
+        }
+        if ($furtherNames !== []) {
+            $this->saveChildRecords(EditableFields::NAME, $personUid, $folder, '', $furtherNames, $data, $commands, $record, $errors);
         }
         if ($errors !== []) {
             return new SaveResult(array_values($errors));
@@ -656,17 +688,19 @@ final class PersonDataService
     }
 
     /**
-     * Adds the changes of events to the data for DataHandler.
+     * Adds the changes of events or further names to the data for DataHandler.
      *
-     * @param string $marriage For example "marriage_12" or "marriage_new1", empty for events of the person
+     * @param EditableFields::EVENT|EditableFields::NAME $kind
+     * @param string $marriage For example "marriage_12" or "marriage_new1", empty for records of the person
      * @param array<string|int, array<string, string>> $rows
      * @param array<string, mixed> $data
      * @param array<string, mixed> $commands
      * @param array<string, string> $record Fields of the person
      * @param array<string, string> $errors
      */
-    private function saveEvents(int $personUid, int $folder, string $marriage, array $rows, array &$data, array &$commands, array &$record, array &$errors): void
+    private function saveChildRecords(string $kind, int $personUid, int $folder, string $marriage, array $rows, array &$data, array &$commands, array &$record, array &$errors): void
     {
+        ['table' => $table, 'field' => $ownerField] = self::CHILD_TABLES[$kind];
         $marriageTable = self::ROW_TABLES[EditableFields::MARRIAGE]['table'];
         $marriageUid = $marriage === '' ? '' : substr($marriage, strlen(EditableFields::MARRIAGE . '_'));
         $marriageId = ctype_digit($marriageUid) ? (int)$marriageUid : $this->buildNewRowId(EditableFields::MARRIAGE, $marriageUid);
@@ -679,34 +713,34 @@ final class PersonDataService
         }
 
         $existingUids = array_keys($marriage === ''
-            ? $this->findEvents('person', $personUid, includeHidden: true)
-            : $this->findEvents('marriage', is_int($marriageId) ? $marriageId : 0, includeHidden: true));
+            ? $this->findChildRecords($kind, 'person', $personUid, includeHidden: true)
+            : $this->findChildRecords($kind, 'marriage', is_int($marriageId) ? $marriageId : 0, includeHidden: true));
         $remainingUids = $existingUids;
         foreach ($rows as $uid => $values) {
             $isNew = !ctype_digit((string)$uid);
             if (!$isNew && !in_array((int)$uid, $existingUids, true)) {
-                $errors['event' . $uid] = sprintf('The event %d does not exist any more.', $uid);
+                $errors[$kind . $uid] = sprintf('The record %s:%d does not exist any more.', $kind, $uid);
                 continue;
             }
             if (($values[EditableFields::ROW_DELETE] ?? '0') === '1') {
-                $commands[self::EVENT_TABLE][(int)$uid]['delete'] = 1;
+                $commands[$table][(int)$uid]['delete'] = 1;
                 $remainingUids = array_diff($remainingUids, [(int)$uid]);
                 continue;
             }
             unset($values[EditableFields::ROW_DELETE]);
             if ($isNew) {
-                $uid = $this->buildNewRowId($marriage . EditableFields::EVENT, (string)$uid);
+                $uid = $this->buildNewRowId($marriage . $kind, (string)$uid);
                 $values = ['pid' => RelatedRecords::getDataFolder($folder), 'sys_language_uid' => 0, ...$values];
                 $remainingUids[] = $uid;
             }
-            $data[self::EVENT_TABLE][$uid] = $values;
+            $data[$table][$uid] = $values;
         }
 
-        // DataHandler connects new events and updates the order and the number of the events.
+        // DataHandler connects new records and updates the order and the number of the records.
         if ($marriage === '') {
-            $record['events'] = implode(',', $remainingUids);
+            $record[$ownerField] = implode(',', $remainingUids);
         } else {
-            $data[$marriageTable][$marriageId]['events'] = implode(',', $remainingUids);
+            $data[$marriageTable][$marriageId][$ownerField] = implode(',', $remainingUids);
         }
     }
 
@@ -850,7 +884,7 @@ final class PersonDataService
             }
             $values[$prefix . EditableFields::ROW_DELETE] = '0';
             if ($kind === EditableFields::MARRIAGE) {
-                $values += $this->getEventValues($kind, $uid, $prefix);
+                $values += $this->getChildValues(EditableFields::EVENT, $kind, $uid, $prefix);
             }
         }
         for ($number = 1; $number <= EditableFields::MAX_NEW_ROWS; $number++) {
@@ -859,7 +893,7 @@ final class PersonDataService
                 $values[$kind . '_new' . $number . '_' . $name] = $value;
             }
             if ($kind === EditableFields::MARRIAGE) {
-                $values += $this->getEventValues($kind, 0, $kind . '_new' . $number . '_');
+                $values += $this->getChildValues(EditableFields::EVENT, $kind, 0, $kind . '_new' . $number . '_');
             }
         }
 
@@ -867,27 +901,32 @@ final class PersonDataService
     }
 
     /**
-     * Returns the values of the events of a person or a partnership, and empty fields for new events.
+     * Returns the values of the events or further names of a person or a partnership, and empty fields for new ones.
      *
+     * @param EditableFields::EVENT|EditableFields::NAME $kind
      * @param 'person'|'marriage' $owner
      * @param string $prefix Empty or the partnership, for example "marriage_12_"
      * @return array<string, string>
      */
-    private function getEventValues(string $owner, int $ownerUid, string $prefix = ''): array
+    private function getChildValues(string $kind, string $owner, int $ownerUid, string $prefix = ''): array
     {
-        $defaults = EditableFields::getRowDefaults(EditableFields::EVENT);
+        $defaults = EditableFields::getRowDefaults($kind);
         $values = [];
-        foreach ($this->findEvents($owner, $ownerUid) as $uid => $record) {
-            $row = $prefix . EditableFields::EVENT . '_' . $uid . '_';
+        foreach ($this->findChildRecords($kind, $owner, $ownerUid) as $uid => $record) {
+            $row = $prefix . $kind . '_' . $uid . '_';
             foreach (array_keys($defaults) as $name) {
                 $values[$row . $name] = $record[$name];
             }
             $values[$row . EditableFields::ROW_DELETE] = '0';
         }
-        $newRows = $prefix === '' ? EditableFields::MAX_NEW_ROWS : EditableFields::MAX_NEW_COUPLE_EVENTS;
+        $newRows = match (true) {
+            $kind === EditableFields::NAME => EditableFields::MAX_NEW_NAMES,
+            $prefix === '' => EditableFields::MAX_NEW_ROWS,
+            default => EditableFields::MAX_NEW_COUPLE_EVENTS,
+        };
         for ($number = 1; $number <= $newRows; $number++) {
             foreach ($defaults as $name => $value) {
-                $values[$prefix . EditableFields::EVENT . '_new' . $number . '_' . $name] = $value;
+                $values[$prefix . $kind . '_new' . $number . '_' . $name] = $value;
             }
         }
 

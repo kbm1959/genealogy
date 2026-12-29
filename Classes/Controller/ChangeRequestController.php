@@ -157,7 +157,7 @@ class ChangeRequestController extends AbstractFrontendController
         $errors = [
             ...$errors,
             ...array_diff_key($this->relatedRecords->validatePeople($personUid, $folder, $changes), $errors),
-            ...array_diff_key($this->personDataService->validateEvents($folder, $changes), $errors),
+            ...array_diff_key($this->personDataService->validateTypes($folder, $changes), $errors),
             ...$this->validatePhotoCount($personUid, $values),
             ...$uploadErrors,
             ...$context->isNew() ? $this->validateNewPerson($values) : [],

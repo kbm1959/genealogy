@@ -2,7 +2,7 @@
 <f:layout name="Default" />
 
 <f:section name="content">
-	<f:render partial="Person/MainPerson" arguments="{person: person, view: 'progeny', destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
+	<f:render partial="Person/MainPerson" arguments="{person: person, furtherNames: furtherNames, view: 'progeny', destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
 
 	<section>
 		<h3 class="gy-bar"><f:translate key="tx_genealogy.lineage.progenyOf" arguments="{0: person.displayName}" /> <span class="gy-count">{lineageCount}</span></h3>

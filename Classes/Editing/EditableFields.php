@@ -14,7 +14,7 @@ use KBM\Genealogy\Service\EventTypeService;
  * All values are strings, numbers included. Names are plain text, given names are separated by commas, see
  * {@see PersonDataService}. References to other records are explained in {@see RelatedRecords}.
  *
- * Partnerships, further relations, events and photos are records of their own ("rows"). Their fields have a prefix with
+ * Partnerships, further relations, events, further names and photos are records of their own ("rows"). Their fields have a prefix with
  * the kind and the uid of the record, for example "marriage_12_married". New records have "new1", "new2" and so on
  * instead of the uid. Events of a couple are part of the partnership: "marriage_12_event_new1_event_type".
  */
@@ -35,12 +35,16 @@ final class EditableFields
     public const EVENT = 'event';
     /** Event of a couple */
     public const COUPLE_EVENT = 'marriage_event';
+    /** Further name of the person */
+    public const NAME = 'name';
     /** Uids of the file references and names of new photos like "new1", separated by commas */
     public const PHOTO_ORDER = 'photo_order';
     /** Number of partnerships, relations and photos that can be added with one form */
     public const MAX_NEW_ROWS = 5;
     /** Number of events that can be added to each partnership with one form */
     public const MAX_NEW_COUPLE_EVENTS = 2;
+    /** Number of further names that can be added with one form */
+    public const MAX_NEW_NAMES = 3;
     /** The other person of a partnership or relation, only editable for new ones */
     public const ROW_PERSON = 'person';
     /** Name of an uploaded photo, see {@see PhotoUploads} */
@@ -48,6 +52,8 @@ final class EditableFields
     public const ROW_DELETE = 'delete';
     /** Type of an event, see {@see \KBM\Genealogy\Service\EventTypeService} */
     public const EVENT_TYPE = 'event_type';
+    /** Type of a further name, see {@see \KBM\Genealogy\Service\NameTypeService} */
+    public const NAME_TYPE = 'name_type';
     /** Date of a photo, see {@see PhotoDate} */
     public const PHOTO_DATE = 'date';
     /** Only for new people: the child whose father or mother is the new person */
@@ -82,6 +88,7 @@ final class EditableFields
         'divorce_source' => ['source', true],
         'event_location' => ['location', false],
         'event_source' => ['source', true],
+        'name_source' => ['source', true],
     ];
 
     /** "between" and "timespan" have a second date */
@@ -108,6 +115,8 @@ final class EditableFields
         'alternative' => 1000,
         'event_name' => 100,
         'event_text' => 255,
+        'given_names' => 255,
+        'surname' => 255,
         'comment' => 5000,
     ];
     private const MAX_NAME_LENGTH = 100;
@@ -138,7 +147,7 @@ final class EditableFields
     }
 
     /**
-     * Returns the fields of a partnership, relation, event or photo with their value for a new record.
+     * Returns the fields of a partnership, relation, event, further name or photo with their value for a new record.
      *
      * The other person, the uploaded photo and the mark for deleting are not part of the result.
      *
@@ -151,6 +160,10 @@ final class EditableFields
         }
         if ($kind === self::PHOTO) {
             return ['title' => '', 'description' => '', 'alternative' => '', self::PHOTO_DATE => ''];
+        }
+
+        if ($kind === self::NAME) {
+            return [self::NAME_TYPE => '', 'given_names' => '', 'surname' => '', 'name_source' => '', 'comment' => ''];
         }
 
         if (self::isEventKind($kind)) {
@@ -193,7 +206,7 @@ final class EditableFields
     }
 
     /**
-     * Splits the field of a partnership, relation, event or photo.
+     * Splits the field of a partnership, relation, event, further name or photo.
      *
      * @return array{kind:string,uid:string,name:string,row:string,parent:string}|null Null for the fields of the person.
      *         "parent" is the partnership of an event, for example "marriage_12", otherwise it is empty.
@@ -204,7 +217,7 @@ final class EditableFields
             return ['kind' => self::COUPLE_EVENT, 'uid' => $matches[3], 'name' => $matches[4], 'row' => $matches[1], 'parent' => $matches[2]];
         }
 
-        return preg_match('/^((marriage|relation|photo|event)_(\d+|new\d+))_(.+)$/', $field, $matches) === 1
+        return preg_match('/^((marriage|relation|photo|event|name)_(\d+|new\d+))_(.+)$/', $field, $matches) === 1
             ? ['kind' => $matches[2], 'uid' => $matches[3], 'name' => $matches[4], 'row' => $matches[1], 'parent' => '']
             : null;
     }
@@ -302,6 +315,7 @@ final class EditableFields
             $requiredFields = match (true) {
                 $row['kind'] === self::PHOTO => [self::ROW_FILE => 'photoRequired', 'title' => 'titleRequired'],
                 self::isEventKind($row['kind']) => [self::EVENT_TYPE => 'eventType'],
+                $row['kind'] === self::NAME => [self::NAME_TYPE => 'nameType'],
                 default => [self::ROW_PERSON => 'required'],
             };
             foreach ($requiredFields as $name => $message) {
@@ -309,6 +323,12 @@ final class EditableFields
                     $errors[$row['row'] . '_' . $name] = $message;
                     break;
                 }
+            }
+            if (
+                $row['kind'] === self::NAME && $values[$row['row'] . '_given_names'] === '' && $values[$row['row'] . '_surname'] === ''
+                && ($values[$row['row'] . '_' . self::ROW_DELETE] ?? '0') !== '1'
+            ) {
+                $errors[$row['row'] . '_given_names'] = 'nameRequired';
             }
         }
         foreach ($changedEvents as $event) {
@@ -460,6 +480,9 @@ final class EditableFields
             $value = trim((string)preg_replace('/\s+/u', ' ', $value));
             return $field === self::GIVEN_NAMES ? implode(', ', self::splitGivenNames($value)) : $value;
         }
+        if (self::isFurtherName($field)) {
+            return trim((string)preg_replace('/\s+/u', ' ', $value));
+        }
 
         return $value;
     }
@@ -467,6 +490,16 @@ final class EditableFields
     private static function isNumeric(string $field): bool
     {
         return self::isFlag($field) || self::getEvent($field) !== '';
+    }
+
+    /**
+     * Returns whether a field contains the given names or the surname of a further name.
+     */
+    private static function isFurtherName(string $field): bool
+    {
+        $row = self::parseRowField($field);
+
+        return $row !== null && $row['kind'] === self::NAME && in_array($row['name'], ['given_names', 'surname'], true);
     }
 
     private static function isPhotoDate(string $field): bool
@@ -505,6 +538,9 @@ final class EditableFields
         $maxLength = self::TEXTS[$field] ?? self::ROW_TEXTS[self::parseRowField($field)['name'] ?? ''] ?? null;
         if ($maxLength !== null && mb_strlen($value) > $maxLength) {
             return 'tooLong';
+        }
+        if (self::isFurtherName($field) && $value !== '' && (preg_match('/[<>|{}\\\\"]/', $value) === 1 || preg_match('/\p{L}/u', $value) !== 1)) {
+            return 'name';
         }
         if ($field === 'email' && $value !== '' && filter_var($value, FILTER_VALIDATE_EMAIL) === false) {
             return 'email';

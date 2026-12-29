@@ -80,6 +80,10 @@ class ListTopicsController extends AbstractFrontendController
     private function redirectToSearchResult(string $displayMode, string $search): ResponseInterface
     {
         $destinationPage = $this->resolveDestinationPage();
+        if ($displayMode === 'surnames' && $this->personRepository->isFurtherSurname($search, $this->resolveStoragePageIds())) {
+            // The list of the surname would not contain the people who have it as a further name.
+            return $this->redirectToPersonAction('list', ['displayMode' => $displayMode, 'search' => $search], $destinationPage);
+        }
 
         $topicUid = $this->findTopicUidByExactLabel($displayMode, $search);
         if ($topicUid > 0) {

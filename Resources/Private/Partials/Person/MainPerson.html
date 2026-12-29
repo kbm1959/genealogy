@@ -1,7 +1,7 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>
 	The person a detail view is about: name, photo, links to the other views and facts.
-	Arguments: person, destinationPage, backPageUid, backArguments,
+	Arguments: person, furtherNames, destinationPage, backPageUid, backArguments,
 	view ("show", "progeny" or "ancestors"; the contact data is only part of "show"),
 	canEdit (optional, shows the links to edit the person and to add a relative)
 </f:comment>
@@ -57,6 +57,13 @@
 				<dt class="gy-icon gy-icon--nickname"><f:translate key="tx_genealogy_domain_model_person.nickname" /></dt>
 				<dd>{person.nickname}</dd>
 			</f:if>
+			<f:for each="{furtherNames}" as="name">
+				<dt class="gy-icon gy-icon--nickname">{name.typeLabel}</dt>
+				<dd>
+					{name.fullName}
+					<f:if condition="{name.comment}"><div class="gy-event__comment"><f:format.nl2br>{name.comment}</f:format.nl2br></div></f:if>
+				</dd>
+			</f:for>
 			<f:if condition="{person.formattedBirthDate} || {person.birthLocationDetails}">
 				<dt class="gy-icon gy-icon--birth"><f:translate key="tx_genealogy.lineage.birth" /></dt>
 				<dd>{person.formattedBirthDate} {person.birthLocationDetails}</dd>

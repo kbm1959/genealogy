@@ -21,6 +21,12 @@ CREATE TABLE tx_genealogy_domain_model_event (
 	KEY marriage (marriage)
 );
 
+CREATE TABLE tx_genealogy_domain_model_furthername (
+	person int(11) unsigned NOT NULL DEFAULT 0,
+
+	KEY person (person)
+);
+
 CREATE TABLE pages (
 	tx_genealogy_data_folder int(11) unsigned NOT NULL DEFAULT 0,
 );

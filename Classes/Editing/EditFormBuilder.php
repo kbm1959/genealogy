@@ -7,6 +7,7 @@ namespace KBM\Genealogy\Editing;
 use KBM\Genealogy\Domain\Model\Person;
 use KBM\Genealogy\Domain\Repository\PersonRepository;
 use KBM\Genealogy\Service\EventTypeService;
+use KBM\Genealogy\Service\NameTypeService;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
 
 /**
@@ -19,7 +20,8 @@ final class EditFormBuilder
         private readonly PersonDataService $personDataService,
         private readonly RelatedRecords $relatedRecords,
         private readonly PhotoUploads $photoUploads,
-        private readonly EventTypeService $eventTypeService
+        private readonly EventTypeService $eventTypeService,
+        private readonly NameTypeService $nameTypeService
     ) {
     }
 
@@ -136,6 +138,7 @@ final class EditFormBuilder
             'hiddenParents' => $this->findHiddenParents($personUid, $values),
             'marriages' => $this->addEventRows($this->buildRows($personUid, EditableFields::MARRIAGE, $values, $errors), $context->folder, $values, $errors),
             'personEvents' => $this->buildEventRows($context->folder, '', $values, $errors),
+            'furtherNames' => $this->buildTypedRows(EditableFields::NAME, '', $this->nameTypeService->getTypes($context->folder), $values, $errors),
             'relations' => $this->buildRows($personUid, EditableFields::RELATION, $values, $errors),
             'photos' => $this->buildPhotos($personUid, $values, $errors),
             'suggestions' => $this->buildSuggestions($personUid, (int)$values['birth_year'], $context->folder),
@@ -271,26 +274,40 @@ final class EditFormBuilder
     private function buildEventRows(int $folder, string $marriage, array $values, array $errors): array
     {
         $types = $this->eventTypeService->getTypes($folder, $marriage === '' ? EventTypeService::PERSON : EventTypeService::COUPLE);
+
+        return $this->buildTypedRows(EditableFields::EVENT, $marriage, $types, $values, $errors);
+    }
+
+    /**
+     * Returns the events or further names of the form.
+     *
+     * @param EditableFields::EVENT|EditableFields::NAME $kind
+     * @param string $marriage For example "marriage_12", empty for the records of the person
+     * @param array<string, array{label:string,gedcom:string,isDisabled:bool}> $types
+     * @param array<string, string> $values
+     * @param array<string, string> $errors
+     * @return array{existing:list<array<string, mixed>>,new:list<array<string, mixed>>}
+     */
+    private function buildTypedRows(string $kind, string $marriage, array $types, array $values, array $errors): array
+    {
+        $typeField = $kind === EditableFields::NAME ? EditableFields::NAME_TYPE : EditableFields::EVENT_TYPE;
         $rows = ['existing' => [], 'new' => []];
         foreach ($values as $field => $type) {
             $row = EditableFields::parseRowField($field);
-            if (
-                $row === null || !EditableFields::isEventKind($row['kind']) || $row['parent'] !== $marriage
-                || $row['name'] !== EditableFields::EVENT_TYPE
-            ) {
+            if ($row === null || $row['parent'] !== $marriage || $row['name'] !== $typeField) {
                 continue;
             }
             $isNew = !ctype_digit($row['uid']);
             $options = array_map(
-                static fn (array $eventType): string => $eventType['label'],
-                array_filter($types, static fn (array $eventType, string|int $key): bool => !$eventType['isDisabled'] || (string)$key === $type, ARRAY_FILTER_USE_BOTH)
+                static fn (array $configuration): string => $configuration['label'],
+                array_filter($types, static fn (array $configuration, string|int $key): bool => !$configuration['isDisabled'] || (string)$key === $type, ARRAY_FILTER_USE_BOTH)
             );
             $rows[$isNew ? 'new' : 'existing'][] = [
                 'id' => $row['row'],
-                'title' => $isNew ? '' : $this->personDataService->findEventTitle((int)$row['uid']),
+                'title' => $isNew ? '' : $this->personDataService->findTitle($kind, (int)$row['uid']),
                 // The current type is always part of the list, even if it is not configured any more.
                 'types' => ['' => ''] + $options + [$type => $type],
-                'isOpen' => $this->hasError($row['row'], $errors) || ($isNew && $this->hasValue($row['row'], $values)),
+                'isOpen' => $this->hasError($row['row'], $errors) || ($isNew && $this->hasValue($kind, $row['row'], $values)),
             ];
         }
 
@@ -298,13 +315,14 @@ final class EditFormBuilder
     }
 
     /**
-     * Returns whether any field of a new event is filled in.
+     * Returns whether any field of a new event or further name is filled in.
      *
+     * @param EditableFields::EVENT|EditableFields::NAME $kind
      * @param array<string, string> $values
      */
-    private function hasValue(string $rowId, array $values): bool
+    private function hasValue(string $kind, string $rowId, array $values): bool
     {
-        foreach (EditableFields::getRowDefaults(EditableFields::EVENT) as $name => $default) {
+        foreach (EditableFields::getRowDefaults($kind) as $name => $default) {
             if ($values[$rowId . '_' . $name] !== $default) {
                 return true;
             }

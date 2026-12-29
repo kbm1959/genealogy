@@ -313,6 +313,14 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     protected ?ObjectStorage $image = null;
 
     /**
+     * Names besides the name at birth, the married name and the nickname
+     *
+     * @var ObjectStorage<FurtherName>
+     */
+    #[Lazy]
+    protected ?ObjectStorage $furtherNames = null;
+
+    /**
      * Further events, see getSortedEvents()
      *
      * @var ObjectStorage<Event>
@@ -1353,6 +1361,14 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     public function setDeathReason(string $deathReason)
     {
         $this->deathReason = $deathReason;
+    }
+
+    /**
+     * @return ObjectStorage<FurtherName>|null
+     */
+    public function getFurtherNames(): ?ObjectStorage
+    {
+        return $this->furtherNames;
     }
 
     /**

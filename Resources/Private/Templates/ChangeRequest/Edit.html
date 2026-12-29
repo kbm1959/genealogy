@@ -49,6 +49,9 @@
 				<f:render partial="ChangeRequest/Field" arguments="{name: 'title', value: values.title, errors: errors, list: 'titles', isMultiple: 1}" />
 				<f:render partial="ChangeRequest/Field" arguments="{name: 'name_suffix', value: values.name_suffix, errors: errors, list: 'namesuffixes', isMultiple: 1}" />
 			</div>
+			<h4><f:translate key="{labelsDb}tx_genealogy_domain_model_person.further_names" /></h4>
+			<p><f:translate key="{labels}edit.names.help" /></p>
+			<f:render partial="ChangeRequest/NameRows" arguments="{rows: furtherNames, values: values, errors: errors}" />
 			<f:if condition="{isNew}">
 				<f:render partial="ChangeRequest/Field" arguments="{name: 'parent_of', value: values.parent_of, errors: errors, list: 'relation', help: '{f:translate(key: \'{labels}new.parentOf.help\')}'}" />
 			</f:if>

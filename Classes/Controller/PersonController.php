@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace KBM\Genealogy\Controller;
 
 use KBM\Genealogy\Domain\Model\Event;
+use KBM\Genealogy\Domain\Model\FurtherName;
 use KBM\Genealogy\Domain\Model\Marriage;
 use KBM\Genealogy\Domain\Model\Person;
 use KBM\Genealogy\Domain\Repository\PersonRepository;
@@ -13,6 +14,7 @@ use KBM\Genealogy\Service\EventTypeService;
 use KBM\Genealogy\Service\FamilyGraphService;
 use KBM\Genealogy\Service\LineageSortingService;
 use KBM\Genealogy\Service\LineageTraversalService;
+use KBM\Genealogy\Service\NameTypeService;
 use KBM\Genealogy\Service\ListAggregationService;
 use KBM\Genealogy\Service\PersonRelationLoader;
 use KBM\Genealogy\Service\TreeSettingsService;
@@ -42,7 +44,8 @@ class PersonController extends AbstractFrontendController
         protected readonly LineageTraversalService $lineageTraversalService,
         protected readonly LineageSortingService $lineageSortingService,
         protected readonly EditPermissionService $editPermissionService,
-        protected readonly EventTypeService $eventTypeService
+        protected readonly EventTypeService $eventTypeService,
+        protected readonly NameTypeService $nameTypeService
     ) {
         parent::__construct($personRepository, $listAggregationService, $treeSettingsService);
     }
@@ -70,6 +73,7 @@ class PersonController extends AbstractFrontendController
             new CacheTag('tx_genealogy_domain_model_marriage'),
             new CacheTag('tx_genealogy_domain_model_furtherrelation'),
             new CacheTag('tx_genealogy_domain_model_event'),
+            new CacheTag('tx_genealogy_domain_model_furthername'),
             ...array_map(
                 static fn (string $tag): CacheTag => new CacheTag($tag),
                 $this->treeSettingsService->getCacheTags($this->resolveTreeFolders())
@@ -274,6 +278,22 @@ class PersonController extends AbstractFrontendController
     }
 
     /**
+     * Gives the further names the labels of their types, which depend on the folder of the family tree.
+     *
+     * @return list<FurtherName>
+     */
+    private function prepareFurtherNames(Person $person): array
+    {
+        $names = [];
+        foreach ($person->getFurtherNames() ?? [] as $name) {
+            $name->setTypeLabel($this->nameTypeService->getLabel((int)$person->getPid(), $name->getNameType()));
+            $names[] = $name;
+        }
+
+        return $names;
+    }
+
+    /**
      * Assigns the main person of a detail view and the way back to the list the visitor came from.
      */
     private function assignPersonAndNavigation(Person $person): void
@@ -283,6 +303,7 @@ class PersonController extends AbstractFrontendController
 
         $this->view->assignMultiple([
             'person' => $person,
+            'furtherNames' => $this->prepareFurtherNames($person),
             'destinationPage' => $destinationPage,
             'backPageUid' => $returnPageUid > 0 ? $returnPageUid : $destinationPage,
             'backArguments' => [

@@ -1,5 +1,5 @@
 /**
- * Edit form: adds fields for further entries, shows the forms for new partnerships, relations, events and photos one after
+ * Edit form: adds fields for further entries, shows the forms for new partnerships, relations, events, names and photos one after
  * another, and checks the size of photos before they are sent.
  *
  * Without JavaScript each field has one empty entry, and all forms for new records are visible.

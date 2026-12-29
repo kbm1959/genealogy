@@ -1113,6 +1113,54 @@
 			<trans-unit id="event.type.other" resname="event.type.other">
 				<source>Other</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furthername" resname="tx_genealogy_domain_model_furthername">
+				<source>Further name</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furthername.name_type" resname="tx_genealogy_domain_model_furthername.name_type">
+				<source>Type</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furthername.name_type.description" resname="tx_genealogy_domain_model_furthername.name_type.description">
+				<source>The list can be changed in the page TSconfig, see README.md of the extension.</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furthername.given_names" resname="tx_genealogy_domain_model_furthername.given_names">
+				<source>Given names</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furthername.surname" resname="tx_genealogy_domain_model_furthername.surname">
+				<source>Surname</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furthername.name_source" resname="tx_genealogy_domain_model_furthername.name_source">
+				<source>Sources</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furthername.comment" resname="tx_genealogy_domain_model_furthername.comment">
+				<source>Comment</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.further_names" resname="tx_genealogy_domain_model_person.further_names">
+				<source>Further names</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.further_names.description" resname="tx_genealogy_domain_model_person.further_names.description">
+				<source>Other names of the person, for example an alias or the name of a farm. The surname at birth, the married name and the nickname have fields of their own.</source>
+			</trans-unit>
+			<trans-unit id="name.type.aka" resname="name.type.aka">
+				<source>Also known as</source>
+			</trans-unit>
+			<trans-unit id="name.type.name_change" resname="name.type.name_change">
+				<source>Name after a name change</source>
+			</trans-unit>
+			<trans-unit id="name.type.immigration" resname="name.type.immigration">
+				<source>Name after immigration</source>
+			</trans-unit>
+			<trans-unit id="name.type.house_name" resname="name.type.house_name">
+				<source>House or farm name</source>
+			</trans-unit>
+			<trans-unit id="name.type.religious_name" resname="name.type.religious_name">
+				<source>Religious name</source>
+			</trans-unit>
+			<trans-unit id="name.type.stage_name" resname="name.type.stage_name">
+				<source>Stage name</source>
+			</trans-unit>
+			<trans-unit id="name.type.other" resname="name.type.other">
+				<source>Other name</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

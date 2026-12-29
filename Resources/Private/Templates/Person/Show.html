@@ -2,7 +2,7 @@
 <f:layout name="Default" />
 
 <f:section name="content">
-	<f:render partial="Person/MainPerson" arguments="{person: person, view: 'show', canEdit: canEdit, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
+	<f:render partial="Person/MainPerson" arguments="{person: person, furtherNames: furtherNames, view: 'show', canEdit: canEdit, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
 
 	<f:if condition="{events}">
 		<section>

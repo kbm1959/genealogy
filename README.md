@@ -99,9 +99,29 @@ The type "Other" always exists. Its events can have a name of their own.
 
 The form on the website has the tab "Events", too. Events of a couple are part of the partnership in the tab "Partners". One form can add up to 5 events of the person and 2 events to each partnership. Afterwards, more events can be added.
 
+## Further names
+
+The tab "Person" in the form of a person has a list for further names, for example an alias, the name after an immigration or the name of a farm. The surname at birth, the married name and the nickname have fields of their own. The website shows the further names below the name of the person, for example "Also known as: Johann Muster". The search for people finds them, too. The list of surnames only contains the surnames at birth.
+
+The types are configured in the page TSconfig, in the same way as the types of the events:
+
+```
+tx_genealogy.nameTypes {
+    # A new type
+    pen_name.label = Pen name
+
+    # Do not offer this type any more. Existing names of this type remain.
+    house_name.disabled = 1
+}
+```
+
+`gedcom` is the type of the name in GEDCOM files, for example `aka`. The type "Other name" always exists.
+
+Hidden people are only found by a further name if their names are displayed.
+
 ## Editing on the website
 
-Website users can edit people, their parents, partnerships, events and photos, and add new people if their user group is listed in the page TSconfig of the main folder:
+Website users can edit people, their further names, parents, partnerships, events and photos, and add new people if their user group is listed in the page TSconfig of the main folder:
 
 ```
 tx_genealogy {

@@ -489,6 +489,30 @@
 			<trans-unit id="error.eventType" resname="error.eventType">
 				<source>Please choose the type of the event.</source>
 			</trans-unit>
+			<trans-unit id="edit.names.help" resname="edit.names.help">
+				<source>For example an alias or the name of a farm. The surname at birth, the married name and the nickname have fields of their own.</source>
+			</trans-unit>
+			<trans-unit id="edit.add.name" resname="edit.add.name">
+				<source>Add a further name</source>
+			</trans-unit>
+			<trans-unit id="edit.new.name" resname="edit.new.name">
+				<source>New further name</source>
+			</trans-unit>
+			<trans-unit id="row.name" resname="row.name">
+				<source>Further name "%s"</source>
+			</trans-unit>
+			<trans-unit id="row.name.new" resname="row.name.new">
+				<source>New further name %s</source>
+			</trans-unit>
+			<trans-unit id="row.delete.name" resname="row.delete.name">
+				<source>Remove this name</source>
+			</trans-unit>
+			<trans-unit id="error.nameType" resname="error.nameType">
+				<source>Please choose the type of the name.</source>
+			</trans-unit>
+			<trans-unit id="error.nameRequired" resname="error.nameRequired">
+				<source>Please enter given names or a surname.</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

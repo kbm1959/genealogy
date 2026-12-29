@@ -1,0 +1,21 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+	The fields of a further name. The order is the same as in the backend.
+	Arguments: row (id, types), values, errors
+</f:comment>
+<f:variable name="labelsName" value="tx_genealogy_domain_model_furthername." />
+<f:variable name="error" value="{errors.{row.id}_name_type}" />
+<div class="gy-form__field{f:if(condition: error, then: ' gy-form__field--error')}">
+	<label for="gy-{row.id}_name_type"><f:translate key="LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:{labelsName}name_type" /> *</label>
+	<f:form.select id="gy-{row.id}_name_type" name="data[{row.id}_name_type]" value="{values.{row.id}_name_type}" options="{row.types}" />
+	<f:if condition="{error}"><p class="gy-form__error"><f:translate key="LLL:EXT:genealogy/Resources/Private/Language/locallang_edit.xlf:error.{error}" /></p></f:if>
+</div>
+<div class="gy-form__columns">
+	<f:render partial="ChangeRequest/Field" arguments="{name: '{row.id}_given_names', label: '{labelsName}given_names', value: '{values.{row.id}_given_names}', errors: errors}" />
+	<f:render partial="ChangeRequest/Field" arguments="{name: '{row.id}_surname', label: '{labelsName}surname', value: '{values.{row.id}_surname}', errors: errors}" />
+</div>
+<div class="gy-form__columns">
+	<f:render partial="ChangeRequest/Field" arguments="{name: '{row.id}_name_source', label: '{labelsName}name_source', value: '{values.{row.id}_name_source}', errors: errors, list: 'source', isMultiple: 1}" />
+	<f:render partial="ChangeRequest/Field" arguments="{name: '{row.id}_comment', label: '{labelsName}comment', value: '{values.{row.id}_comment}', errors: errors, rows: 2}" />
+</div>
+</html>

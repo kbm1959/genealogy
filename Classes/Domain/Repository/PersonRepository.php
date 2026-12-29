@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace KBM\Genealogy\Domain\Repository;
 
 use Doctrine\DBAL\ArrayParameterType;
+use Doctrine\DBAL\Exception\TableNotFoundException;
 use Doctrine\DBAL\ParameterType;
 use KBM\Genealogy\Domain\Model\FurtherRelation;
 use KBM\Genealogy\Domain\Model\Marriage;
@@ -34,6 +35,7 @@ use TYPO3\CMS\Extbase\Persistence\Repository;
 class PersonRepository extends Repository
 {
     private const PERSON_TABLE = 'tx_genealogy_domain_model_person';
+    private const FURTHER_NAME_TABLE = 'tx_genealogy_domain_model_furthername';
 
     /**
      * Describes where each list mode finds its topics.
@@ -376,6 +378,35 @@ class PersonRepository extends Repository
     }
 
     /**
+     * Returns whether a search for this surname finds people who have it as a further name.
+     *
+     * @param array<int, int>|null $storagePageIds
+     */
+    public function isFurtherSurname(string $surname, ?array $storagePageIds = null): bool
+    {
+        $queryBuilder = $this->createPersonQueryBuilder();
+        $queryBuilder
+            ->select('p.uid')
+            ->innerJoin('p', self::FURTHER_NAME_TABLE, 'name', 'name.person = p.uid')
+            ->where($queryBuilder->expr()->eq('name.surname', $queryBuilder->createNamedParameter(trim($surname))))
+            ->setMaxResults(1);
+        $storagePageIds = $this->resolveStoragePageIds($storagePageIds);
+        if ($storagePageIds !== []) {
+            $queryBuilder->andWhere(
+                $queryBuilder->expr()->in('p.pid', $queryBuilder->createNamedParameter($storagePageIds, ArrayParameterType::INTEGER))
+            );
+        }
+        $this->removeHiddenPeopleFromSearch($queryBuilder, $surname);
+
+        try {
+            return $queryBuilder->executeQuery()->fetchOne() !== false;
+        } catch (TableNotFoundException) {
+            // The database structure was not updated after an update of the extension.
+            return false;
+        }
+    }
+
+    /**
      * Counts matching persons for a list mode filter.
      *
      * @param array<int, int>|null $storagePageIds
@@ -436,16 +467,60 @@ class PersonRepository extends Repository
         $searchTerm = trim($searchTerm);
         if ($searchTerm !== '') {
             $searchColumn = $searchInLabelNameOnly ? 'p.label_name' : ($topic['label'] ?? 'p.label_name');
-            $queryBuilder->andWhere(
-                $queryBuilder->expr()->like($searchColumn, $queryBuilder->createNamedParameter($this->buildSearchPattern($searchTerm)))
-            );
+            $pattern = $this->buildSearchPattern($searchTerm);
+            $condition = $queryBuilder->expr()->like($searchColumn, $queryBuilder->createNamedParameter($pattern));
+            $furtherNameUids = $searchColumn === 'p.label_name' ? $this->findUidsByFurtherName($pattern) : [];
+            if ($furtherNameUids !== []) {
+                $condition = $queryBuilder->expr()->or($condition, $queryBuilder->expr()->in('p.uid', $furtherNameUids));
+            }
+            $queryBuilder->andWhere($condition);
         }
 
-        if ($searchTerm !== '' && (!$this->privacyPolicy?->showsNames() || preg_match('/\d/', $searchTerm) === 1)) {
-            $this->privacyPolicy?->applyTo($queryBuilder, 'p');
+        if ($searchTerm !== '') {
+            $this->removeHiddenPeopleFromSearch($queryBuilder, $searchTerm);
         }
 
         return $queryBuilder;
+    }
+
+    /**
+     * A search must not reveal what is hidden, see {@see self::createListModeQueryBuilder()}.
+     */
+    private function removeHiddenPeopleFromSearch(QueryBuilder $queryBuilder, string $searchTerm): void
+    {
+        if (!$this->privacyPolicy?->showsNames() || preg_match('/\d/', $searchTerm) === 1) {
+            $this->privacyPolicy?->applyTo($queryBuilder, 'p');
+        }
+    }
+
+    /**
+     * Finds the people with a further name like "Muster, Johann" or "Johann Muster".
+     *
+     * The result contains hidden people, the calling query has to remove them.
+     *
+     * @return list<int>
+     */
+    private function findUidsByFurtherName(string $pattern): array
+    {
+        $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)->getQueryBuilderForTable(self::FURTHER_NAME_TABLE);
+        $surname = $queryBuilder->quoteIdentifier('surname');
+        $givenNames = $queryBuilder->quoteIdentifier('given_names');
+        $parameter = $queryBuilder->createNamedParameter($pattern);
+        $queryBuilder
+            ->select('person')
+            ->distinct()
+            ->from(self::FURTHER_NAME_TABLE)
+            ->where($queryBuilder->expr()->or(
+                sprintf('CONCAT(%s, %s, %s) LIKE %s', $surname, $queryBuilder->quote(', '), $givenNames, $parameter),
+                sprintf('CONCAT(%s, %s, %s) LIKE %s', $givenNames, $queryBuilder->quote(' '), $surname, $parameter)
+            ));
+
+        try {
+            return array_map(intval(...), $queryBuilder->executeQuery()->fetchFirstColumn());
+        } catch (TableNotFoundException) {
+            // The database structure was not updated after an update of the extension.
+            return [];
+        }
     }
 
     /**
