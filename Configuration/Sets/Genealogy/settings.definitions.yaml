@@ -78,6 +78,12 @@ settings:
     type: int
     default: 0
 
+  Genealogy.showSources:
+    label: 'LLL:EXT:genealogy/Configuration/Sets/Genealogy/labels.xlf:setting.showSources'
+    category: Genealogy.frontendSettings
+    type: int
+    default: 0
+
   Genealogy.aliveMaxAge:
     label: 'LLL:EXT:genealogy/Configuration/Sets/Genealogy/labels.xlf:setting.aliveMaxAge'
     category: Genealogy.frontendSettings

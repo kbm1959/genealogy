@@ -841,6 +841,30 @@
 			<trans-unit id="tx_genealogy.events" resname="tx_genealogy.events">
 				<source>Events</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy.sources" resname="tx_genealogy.sources">
+				<source>Sources</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.sources.birth" resname="tx_genealogy.sources.birth">
+				<source>Birth</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.sources.baptism" resname="tx_genealogy.sources.baptism">
+				<source>Baptism</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.sources.death" resname="tx_genealogy.sources.death">
+				<source>Death</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.sources.burial" resname="tx_genealogy.sources.burial">
+				<source>Burial</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.sources.marriage" resname="tx_genealogy.sources.marriage">
+				<source>Marriage</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.sources.divorce" resname="tx_genealogy.sources.divorce">
+				<source>Divorce</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.sources.general" resname="tx_genealogy.sources.general">
+				<source>General</source>
+			</trans-unit>
 			<trans-unit id="tx_genealogy.date.exactly" resname="tx_genealogy.date.exactly">
 				<source>%1$s</source>
 			</trans-unit>

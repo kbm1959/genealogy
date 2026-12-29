@@ -82,6 +82,8 @@
 		</section>
 	</f:if>
 
+	<f:if condition="{sourceGroups}"><f:render partial="Person/Sources" arguments="{sourceGroups: sourceGroups}" /></f:if>
+
 	<f:render partial="BackLinks" arguments="{destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
 </f:section>
 </html>

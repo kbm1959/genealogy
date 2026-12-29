@@ -46,6 +46,8 @@ tx_genealogy {
     privacyBirthAgo = 110
     # 1: show the name of hidden people, 0: only the note that the data may not be viewed
     showNameOfHiddenPerson = 1
+    # 1: show the sources at the end of the page of a person, 0: do not show them (default)
+    showSources = 1
 
     # People without a year of death are considered to be alive up to this age, unless "Deceased, year unknown" is checked
     aliveMaxAge = 100
@@ -122,6 +124,8 @@ Hidden people are only found by a further name if their names are displayed.
 ## Sources
 
 A source has a name, author, publication (publisher, place and year), archive, call number, comment and link. These fields are edited in the backend only, because many people can share a source. On the website, editors choose a source by its name.
+
+With the setting `showSources = 1` (site settings or page TSconfig of a family tree), the page of a person ends with a closed box "Sources". It lists the sources of the names, dates, events and marriages, and the general sources of the person. The box is switched off by default, because sources can name private people. People hidden by the privacy policy have no page and therefore no box. The sources of a marriage are missing if the partner is hidden. The comment of a source is never shown.
 
 ## Editing on the website
 

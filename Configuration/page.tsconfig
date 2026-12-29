@@ -2,8 +2,8 @@
 # To change these values for a family tree, copy them to the page TSconfig of its main folder.
 #
 # The main folder can also override these site settings for its family tree on the website, see README.md:
-# privacyEnabled, privacyDeathAgo, privacyBirthAgo, showNameOfHiddenPerson, aliveMaxAge, listTopicsPerPage,
-# searchBoxMinItemsToDisplay
+# privacyEnabled, privacyDeathAgo, privacyBirthAgo, showNameOfHiddenPerson, showSources, aliveMaxAge,
+# listTopicsPerPage, searchBoxMinItemsToDisplay
 # There are no default values here, otherwise the site settings would never apply.
 tx_genealogy {
     # 1: suggest only people with a suitable age at the birth of the person, 0: do not check the age

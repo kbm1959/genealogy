@@ -20,9 +20,9 @@ final class TreeSettingsService
     private const PRIVACY_SETTINGS = ['privacyEnabled', 'privacyDeathAgo', 'privacyBirthAgo'];
 
     /**
-     * If several trees are shown together, the names are only shown if all of them allow it
+     * If several trees are shown together, names and sources are only shown if all of them allow it
      */
-    private const SHOW_NAMES_SETTING = 'showNameOfHiddenPerson';
+    private const SHOW_SETTINGS = ['showNameOfHiddenPerson', 'showSources'];
 
     /**
      * If several trees are shown together, the value of the site is used
@@ -41,14 +41,14 @@ final class TreeSettingsService
         $treeSettings = array_map($this->readFolder(...), $folderUids);
         $settings = $siteSettings;
 
-        foreach ([...self::PRIVACY_SETTINGS, self::SHOW_NAMES_SETTING] as $name) {
+        foreach ([...self::PRIVACY_SETTINGS, ...self::SHOW_SETTINGS] as $name) {
             $values = array_filter(
                 array_map(static fn (array $tree): mixed => $tree[$name] ?? $siteSettings[$name] ?? null, $treeSettings),
                 static fn (mixed $value): bool => $value !== null
             );
             if ($values !== []) {
                 $values = array_map(intval(...), $values);
-                $settings[$name] = $name === self::SHOW_NAMES_SETTING ? min($values) : max($values);
+                $settings[$name] = in_array($name, self::SHOW_SETTINGS, true) ? min($values) : max($values);
             }
         }
 
@@ -90,7 +90,7 @@ final class TreeSettingsService
     private function readFolder(int $folderUid): array
     {
         $tsConfig = BackendUtility::getPagesTSconfig($folderUid)['tx_genealogy.'] ?? [];
-        $tsConfig = array_intersect_key($tsConfig, array_flip([...self::PRIVACY_SETTINGS, self::SHOW_NAMES_SETTING, ...self::DISPLAY_SETTINGS]));
+        $tsConfig = array_intersect_key($tsConfig, array_flip([...self::PRIVACY_SETTINGS, ...self::SHOW_SETTINGS, ...self::DISPLAY_SETTINGS]));
         $tsConfig = array_map(
             static fn (mixed $value): mixed => ['true' => 1, 'false' => 0][is_string($value) ? strtolower(trim($value)) : ''] ?? $value,
             $tsConfig

@@ -1,0 +1,23 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+	Closed box with the sources of the data on the page, only with the setting showSources.
+	Arguments: sourceGroups (see SourceListService)
+</f:comment>
+<details class="gy-sources">
+	<summary class="gy-bar"><f:translate key="tx_genealogy.sources" /></summary>
+	<dl class="gy-facts">
+		<f:for each="{sourceGroups}" as="group">
+			<dt><f:if condition="{group.key}"><f:then><f:translate key="tx_genealogy.sources.{group.key}" /></f:then><f:else>{group.label}</f:else></f:if><f:if condition="{group.detail}"> ({group.detail})</f:if></dt>
+			<dd>
+				<f:for each="{group.sources}" as="source">
+					<div>
+						<f:if condition="{source.link}"><f:then><f:link.typolink parameter="{source.link}">{source.title}</f:link.typolink></f:then><f:else>{source.title}</f:else></f:if>
+						<f:if condition="{source.details}"><div class="gy-sources__details">{source.details}</div></f:if>
+					</div>
+				</f:for>
+				<f:if condition="{group.text}"><f:format.nl2br>{group.text}</f:format.nl2br></f:if>
+			</dd>
+		</f:for>
+	</dl>
+</details>
+</html>

@@ -17,6 +17,7 @@ use KBM\Genealogy\Service\LineageTraversalService;
 use KBM\Genealogy\Service\NameTypeService;
 use KBM\Genealogy\Service\ListAggregationService;
 use KBM\Genealogy\Service\PersonRelationLoader;
+use KBM\Genealogy\Service\SourceListService;
 use KBM\Genealogy\Service\TreeSettingsService;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Core\Cache\CacheTag;
@@ -45,7 +46,8 @@ class PersonController extends AbstractFrontendController
         protected readonly LineageSortingService $lineageSortingService,
         protected readonly EditPermissionService $editPermissionService,
         protected readonly EventTypeService $eventTypeService,
-        protected readonly NameTypeService $nameTypeService
+        protected readonly NameTypeService $nameTypeService,
+        protected readonly SourceListService $sourceListService
     ) {
         parent::__construct($personRepository, $listAggregationService, $treeSettingsService);
     }
@@ -74,6 +76,7 @@ class PersonController extends AbstractFrontendController
             new CacheTag('tx_genealogy_domain_model_furtherrelation'),
             new CacheTag('tx_genealogy_domain_model_event'),
             new CacheTag('tx_genealogy_domain_model_furthername'),
+            new CacheTag('tx_genealogy_domain_model_source'),
             ...array_map(
                 static fn (string $tag): CacheTag => new CacheTag($tag),
                 $this->treeSettingsService->getCacheTags($this->resolveTreeFolders())
@@ -163,9 +166,13 @@ class PersonController extends AbstractFrontendController
             }
         }
 
-        $this->assignPersonAndNavigation($person);
+        $events = $this->prepareEvents($person, EventTypeService::PERSON, (int)$person->getPid());
+        $furtherNames = $this->assignPersonAndNavigation($person);
         $this->view->assignMultiple([
-            'events' => $this->prepareEvents($person, EventTypeService::PERSON, (int)$person->getPid()),
+            'events' => $events,
+            'sourceGroups' => $this->resolveIntSetting('showSources', 0) === 1
+                ? $this->sourceListService->build($person, $furtherNames, $events, $family['spouseChildrenGroups'])
+                : [],
             'spouseChildrenGroups' => $family['spouseChildrenGroups'],
             'father' => $family['father'],
             'mother' => $family['mother'],
@@ -295,15 +302,18 @@ class PersonController extends AbstractFrontendController
 
     /**
      * Assigns the main person of a detail view and the way back to the list the visitor came from.
+     *
+     * @return list<FurtherName> Further names of the person
      */
-    private function assignPersonAndNavigation(Person $person): void
+    private function assignPersonAndNavigation(Person $person): array
     {
+        $furtherNames = $this->prepareFurtherNames($person);
         $destinationPage = $this->resolveDestinationPage();
         $returnPageUid = $this->resolveIntArgument('returnPageUid');
 
         $this->view->assignMultiple([
             'person' => $person,
-            'furtherNames' => $this->prepareFurtherNames($person),
+            'furtherNames' => $furtherNames,
             'destinationPage' => $destinationPage,
             'backPageUid' => $returnPageUid > 0 ? $returnPageUid : $destinationPage,
             'backArguments' => [
@@ -313,6 +323,8 @@ class PersonController extends AbstractFrontendController
                 'page' => max(1, $this->resolveIntArgument('returnListPage', 1)),
             ],
         ]);
+
+        return $furtherNames;
     }
 
     /**

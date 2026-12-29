@@ -507,6 +507,24 @@
 	font-size: 0.9em;
 }
 
+/* Closed box with the sources */
+.gy-sources {
+	& > summary {
+		cursor: pointer;
+	}
+
+	& > .gy-facts {
+		grid-template-columns: fit-content(40%) minmax(0, 1fr);
+		padding: 0.7em 0.9em;
+		overflow-wrap: anywhere;
+	}
+}
+
+.gy-sources__details {
+	color: var(--gy-muted);
+	font-size: 0.9em;
+}
+
 /* --- Family --------------------------------------------------------------------------------- */
 
 /* A row with two sections: spouse and children, parents and siblings */
