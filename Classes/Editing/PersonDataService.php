@@ -5,11 +5,13 @@ declare(strict_types=1);
 namespace KBM\Genealogy\Editing;
 
 use Doctrine\DBAL\ArrayParameterType;
+use KBM\Genealogy\Domain\SourceDetails;
 use KBM\Genealogy\EventListener\DataFolderTsConfigListener;
 use KBM\Genealogy\Service\EventTypeService;
 use KBM\Genealogy\Service\NameTypeService;
 use KBM\Genealogy\UserFuncs\EventTypeUserFunc;
 use KBM\Genealogy\UserFuncs\NameTypeUserFunc;
+use KBM\Genealogy\UserFuncs\SourceDetailUserFunc;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Core\Database\Connection;
@@ -81,14 +83,15 @@ final class PersonDataService
         private readonly EventTypeService $eventTypeService,
         private readonly EventTypeUserFunc $eventTypeUserFunc,
         private readonly NameTypeService $nameTypeService,
-        private readonly NameTypeUserFunc $nameTypeUserFunc
+        private readonly NameTypeUserFunc $nameTypeUserFunc,
+        private readonly SourceDetailUserFunc $sourceDetailUserFunc
     ) {
     }
 
     /**
      * Returns the values of all editable fields, or null if the person does not exist.
      *
-     * The result also contains empty fields for new partnerships, relations, events and further names.
+     * The result also contains empty fields for new partnerships, relations, events, further names and source details.
      *
      * @return array<string, string>|null
      */
@@ -109,7 +112,7 @@ final class PersonDataService
             $row[$field] = implode(',', $this->findMmUids($personUid, $field));
         }
 
-        return [
+        $values = [
             EditableFields::GIVEN_NAMES => implode(', ', $this->getNameRecords($personUid, EditableFields::GIVEN_NAMES)),
             EditableFields::SURNAME => implode(', ', $this->getNameRecords($personUid, EditableFields::SURNAME)),
             ...$this->convertRow($row),
@@ -119,6 +122,8 @@ final class PersonDataService
             ...$this->getChildValues(EditableFields::NAME, 'person', $personUid),
             ...$this->getPhotoValues($personUid),
         ];
+
+        return [...$values, ...$this->getDetailValues($personUid, $values)];
     }
 
     /**
@@ -139,6 +144,7 @@ final class PersonDataService
             ...$this->getRowValues(0, EditableFields::RELATION),
             ...$this->getChildValues(EditableFields::EVENT, 'person', 0),
             ...$this->getChildValues(EditableFields::NAME, 'person', 0),
+            ...$this->getDetailValues(0, []),
             ...$this->getPhotoValues(0),
         ];
     }
@@ -279,6 +285,42 @@ final class PersonDataService
     }
 
     /**
+     * Returns a text like "Hermeskeil, 174/67", even if the source details are deleted by now.
+     */
+    public function findDetailText(int $uid): string
+    {
+        $record = BackendUtility::getRecord(SourceDetails::TABLE, $uid, '*', '', false) ?? [];
+
+        return $this->sourceDetailUserFunc->buildText($record) ?: '[' . $uid . ']';
+    }
+
+    /**
+     * Returns what source details belong to, even if they are deleted by now.
+     *
+     * @return string See {@see EditableFields::DETAIL_TARGET}, empty if it is unknown
+     */
+    public function findDetailTarget(int $uid): string
+    {
+        return $this->buildDetailTarget(BackendUtility::getRecord(SourceDetails::TABLE, $uid, '*', '', false) ?? []);
+    }
+
+    /**
+     * @param array<string, mixed> $record
+     */
+    private function buildDetailTarget(array $record): string
+    {
+        [$table, $uid] = SourceDetails::findRecord($record);
+        $marriage = (int)($record['marriage'] ?? 0) > 0 ? EditableFields::MARRIAGE . '_' . $record['marriage'] . '_' : '';
+
+        return match ($table) {
+            '' => '',
+            'event' => $marriage . EditableFields::EVENT . '_' . $uid,
+            'furthername' => EditableFields::NAME . '_' . $uid,
+            default => $marriage . $record['fact'],
+        };
+    }
+
+    /**
      * Checks whether the types of new and changed events and further names exist.
      *
      * @param array<string, array{old:string,new:string}> $changes
@@ -385,6 +427,7 @@ final class PersonDataService
         $rows = [];
         $events = [];
         $furtherNames = [];
+        $sourceDetails = [];
         $children = [];
         $photoOrder = $changes[EditableFields::PHOTO_ORDER]['new'] ?? '';
         if ($photoOrder !== '') {
@@ -414,6 +457,8 @@ final class PersonDataService
                 $events[$row['parent']][$row['uid']][$row['name']] = $value;
             } elseif ($row['kind'] === EditableFields::NAME) {
                 $furtherNames[$row['uid']][$row['name']] = $value;
+            } elseif ($row['kind'] === EditableFields::SOURCE_DETAIL) {
+                $sourceDetails[$row['uid']][$row['name']] = $value;
             } else {
                 $rows[$row['kind']][$row['uid']][$row['name']] = $value;
             }
@@ -433,6 +478,9 @@ final class PersonDataService
         }
         if ($furtherNames !== []) {
             $this->saveChildRecords(EditableFields::NAME, $personUid, $folder, '', $furtherNames, $data, $commands, $record, $errors);
+        }
+        if ($sourceDetails !== []) {
+            $this->saveDetails($personUid, $folder, $sourceDetails, $data, $commands, $record, $errors);
         }
         if ($errors !== []) {
             return new SaveResult(array_values($errors));
@@ -745,6 +793,100 @@ final class PersonDataService
     }
 
     /**
+     * Adds the changes of source details to the data for DataHandler. {@see \KBM\Genealogy\Backend\SourceDetailsHook} adds
+     * the sources to the lists of sources.
+     *
+     * @param array<string|int, array<string, string>> $rows
+     * @param array<string, mixed> $data
+     * @param array<string, mixed> $commands
+     * @param array<string, string> $record Fields of the person
+     * @param array<string, string> $errors
+     */
+    private function saveDetails(int $personUid, int $folder, array $rows, array &$data, array &$commands, array &$record, array &$errors): void
+    {
+        $values = $personUid === 0 ? [] : $this->getValues($personUid) ?? [];
+        $targets = EditableFields::findDetailTargets($values);
+        $ownerUids = $this->findDetailOwners($personUid, $values);
+        $existingRecords = $this->findDetailRecords($ownerUids);
+        // Uids by owner and its uid, including hidden source details
+        $remainingUids = [];
+        foreach ($this->findDetailRecords($ownerUids, includeHidden: true) as $uid => $detail) {
+            foreach (SourceDetails::OWNERS as $owner) {
+                if ((int)$detail[$owner] > 0) {
+                    $remainingUids[$owner][(int)$detail[$owner]][$uid] = $uid;
+                }
+            }
+        }
+
+        $changedOwners = [];
+        foreach ($rows as $uid => $rowValues) {
+            $target = $rowValues[EditableFields::DETAIL_TARGET] ?? '';
+            unset($rowValues[EditableFields::DETAIL_TARGET]);
+            if (ctype_digit((string)$uid)) {
+                if (!isset($existingRecords[$uid])) {
+                    $errors['detail' . $uid] = sprintf('The source details %d do not exist any more.', $uid);
+                } elseif (($rowValues[EditableFields::ROW_DELETE] ?? '0') === '1') {
+                    $commands[SourceDetails::TABLE][(int)$uid]['delete'] = 1;
+                    foreach (SourceDetails::OWNERS as $owner) {
+                        $ownerUid = (int)$existingRecords[$uid][$owner];
+                        if ($ownerUid > 0) {
+                            unset($remainingUids[$owner][$ownerUid][$uid]);
+                            $changedOwners[$owner][$ownerUid] = true;
+                        }
+                    }
+                } else {
+                    unset($rowValues[EditableFields::ROW_DELETE]);
+                    $data[SourceDetails::TABLE][(int)$uid] = $rowValues;
+                }
+                continue;
+            }
+
+            if (!in_array($target, $targets, true)) {
+                $errors['detail' . $uid] = sprintf('The record %s for the source details does not exist any more.', $target);
+                continue;
+            }
+            [$owner, $ownerUid, $fact] = $this->parseDetailTarget($target, $personUid);
+            $id = $this->buildNewRowId(EditableFields::SOURCE_DETAIL, (string)$uid);
+            $data[SourceDetails::TABLE][$id] = [
+                'pid' => RelatedRecords::getDataFolder($folder),
+                'sys_language_uid' => 0,
+                ...$fact,
+                ...$rowValues,
+            ];
+            $remainingUids[$owner][$ownerUid][$id] = $id;
+            $changedOwners[$owner][$ownerUid] = true;
+        }
+
+        // DataHandler connects new records and updates the order and the number of the records.
+        foreach ($changedOwners as $owner => $uids) {
+            foreach (array_keys($uids) as $uid) {
+                $list = implode(',', $remainingUids[$owner][$uid] ?? []);
+                if ($owner === 'person') {
+                    $record[SourceDetails::FIELD] = $list;
+                } else {
+                    $data[RelatedRecords::TABLE_PREFIX . $owner][$uid][SourceDetails::FIELD] = $list;
+                }
+            }
+        }
+    }
+
+    /**
+     * @param string $target See {@see EditableFields::DETAIL_TARGET}
+     * @return array{string, int, array<string, string|int>} Table of the owner (without prefix), its uid and the columns with the fact
+     */
+    private function parseDetailTarget(string $target, int $personUid): array
+    {
+        preg_match('/^(?:marriage_(\d+)_)?(?:(event|name)_(\d+)|([a-z]+))$/', $target, $matches);
+        $fact = match ($matches[2] ?? '') {
+            'event' => ['event' => (int)$matches[3]],
+            'name' => ['furthername' => (int)$matches[3]],
+            default => ['fact' => $matches[4] ?? ''],
+        };
+
+        return ($matches[1] ?? '') === '' ? ['person', $personUid, $fact] : ['marriage', (int)$matches[1], $fact];
+    }
+
+    /**
      * @param string $row Name of the new row like "new1"
      */
     private function buildNewRowId(string $kind, string $row): string
@@ -932,6 +1074,89 @@ final class PersonDataService
 
         // The values of a partnership are converted together with the partnership.
         return $prefix === '' ? $this->convertRow($values) : $values;
+    }
+
+    /**
+     * Returns the values of the source details of a person, its partnerships, events and further names, and empty fields
+     * for new ones.
+     *
+     * @param array<string, string> $values Values of the partnerships, events and further names
+     * @return array<string, string>
+     */
+    private function getDetailValues(int $personUid, array $values): array
+    {
+        $owners = $this->findDetailOwners($personUid, $values);
+        $records = $this->findDetailRecords($owners);
+        $positions = array_flip(EditableFields::findDetailTargets($values));
+        $targets = array_filter(
+            array_map($this->buildDetailTarget(...), $records),
+            static fn (string $target): bool => isset($positions[$target])
+        );
+        uasort($targets, static fn (string $first, string $second): int => $positions[$first] <=> $positions[$second]);
+
+        $defaults = EditableFields::getRowDefaults(EditableFields::SOURCE_DETAIL);
+        $detailValues = [];
+        foreach ($targets as $uid => $target) {
+            $row = EditableFields::SOURCE_DETAIL . '_' . $uid . '_';
+            foreach (array_keys($defaults) as $name) {
+                $detailValues[$row . $name] = $name === EditableFields::DETAIL_TARGET ? $target : $records[$uid][$name];
+            }
+            $detailValues[$row . EditableFields::ROW_DELETE] = '0';
+        }
+        for ($number = 1; $number <= EditableFields::MAX_NEW_ROWS; $number++) {
+            foreach ($defaults as $name => $value) {
+                $detailValues[EditableFields::SOURCE_DETAIL . '_new' . $number . '_' . $name] = $value;
+            }
+        }
+
+        return $this->convertRow($detailValues);
+    }
+
+    /**
+     * @param array<string, string> $values Values of the partnerships
+     * @return array<string, list<int>> Uids by table (without prefix)
+     */
+    private function findDetailOwners(int $personUid, array $values): array
+    {
+        $owners = $personUid === 0 ? [] : ['person' => [$personUid]];
+        foreach (array_keys($values) as $field) {
+            $row = EditableFields::parseRowField($field);
+            if ($row !== null && $row['kind'] === EditableFields::MARRIAGE && $row['name'] === EditableFields::ROW_DELETE) {
+                $owners['marriage'][] = (int)$row['uid'];
+            }
+        }
+
+        return $owners;
+    }
+
+    /**
+     * @param array<string, list<int>> $owners See {@see self::findDetailOwners()}
+     * @return array<int, array<string, mixed>> By uid
+     */
+    private function findDetailRecords(array $owners, bool $includeHidden = false): array
+    {
+        if ($owners === []) {
+            return [];
+        }
+        $queryBuilder = $this->createQueryBuilder(SourceDetails::TABLE);
+        $conditions = [];
+        foreach ($owners as $owner => $uids) {
+            $conditions[] = $queryBuilder->expr()->in($owner, $uids);
+        }
+        $records = $queryBuilder
+            ->select('*')
+            ->from(SourceDetails::TABLE)
+            ->where(
+                $queryBuilder->expr()->or(...$conditions),
+                $queryBuilder->expr()->in('hidden', $includeHidden ? [0, 1] : [0]),
+                $queryBuilder->expr()->lte('sys_language_uid', 0)
+            )
+            ->orderBy('sorting')
+            ->addOrderBy('uid')
+            ->executeQuery()
+            ->fetchAllAssociative();
+
+        return array_column($records, null, 'uid');
     }
 
     /**

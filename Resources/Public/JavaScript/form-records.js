@@ -1,6 +1,6 @@
 /**
  * Edit form: adds fields for further entries, shows the forms for new partnerships, relations, events, names and photos one after
- * another, and checks the size of photos before they are sent.
+ * another, offers the sources of the form for new source details, and checks the size of photos before they are sent.
  *
  * Without JavaScript each field has one empty entry, and all forms for new records are visible.
  */
@@ -50,6 +50,41 @@ for (const container of document.querySelectorAll('.gy-form__new')) {
 		button.hidden = forms.every((candidate) => !candidate.hidden);
 	});
 	container.append(button);
+}
+
+for (const container of document.querySelectorAll('[data-gy-targets]')) {
+	const form = container.closest('form');
+	const targets = JSON.parse(container.dataset.gyTargets);
+	const selects = container.querySelectorAll('select[data-gy-target]');
+	const findFields = (name) => Array.from(form.querySelectorAll(`[name*="[${name}]"]:not([type="hidden"])`));
+
+	// The options are the same as in EditFormBuilder::buildDetailRows().
+	const isDeleted = (record) => record !== undefined && findFields(`${record}_delete`).some((field) => field.checked);
+	const buildOptions = (target) => {
+		const marriage = target.value.match(/^marriage_\d+/)?.[0];
+		const child = target.value.match(/^.*(?:event|name)_\d+$/)?.[0];
+		if (isDeleted(marriage) || isDeleted(child)) {
+			return [];
+		}
+		const sources = findFields(target.source).map((field) => field.value.trim().replace(/\s+/g, ' ')).filter((source) => source !== '');
+		return [...new Set(sources)].map((source) => [`${target.label} – ${source}`, `${target.value}|${source}`]);
+	};
+	const update = () => {
+		const options = targets.flatMap(buildOptions);
+		for (const select of selects) {
+			const value = select.value;
+			select.replaceChildren(new Option('', ''), ...options.map(([text, optionValue]) => new Option(text, optionValue)));
+			select.value = options.some(([, optionValue]) => optionValue === value) ? value : '';
+		}
+	};
+	form.addEventListener('change', (event) => {
+		if (!container.contains(event.target)) {
+			update();
+		}
+	});
+	// Browsers restore the fields after "back" and "reload".
+	window.addEventListener('pageshow', update);
+	update();
 }
 
 for (const form of document.querySelectorAll('form[data-gy-max-file]')) {

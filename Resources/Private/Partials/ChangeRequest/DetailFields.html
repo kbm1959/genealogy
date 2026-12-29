@@ -1,0 +1,24 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+	The fields of source details. The order is the same as in the backend.
+	Arguments: row (id, isNew, option), options, values, errors
+</f:comment>
+<f:variable name="labelsDetail" value="tx_genealogy_domain_model_sourcedetail." />
+<f:variable name="labelsFile" value="LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:" />
+<f:if condition="{row.isNew}">
+	<f:variable name="error" value="{errors.{row.id}_target}" />
+	<div class="gy-form__field{f:if(condition: error, then: ' gy-form__field--error')}">
+		<label for="gy-{row.id}_target"><f:translate key="{labelsFile}{labelsDetail}fact" /> *</label>
+		<f:form.select id="gy-{row.id}_target" name="data[{row.id}_target]" value="{row.option}" options="{options}" additionalAttributes="{data-gy-target: 1}" />
+		<f:if condition="{error}"><p class="gy-form__error"><f:translate key="LLL:EXT:genealogy/Resources/Private/Language/locallang_edit.xlf:error.{error}" /></p></f:if>
+	</div>
+</f:if>
+<div class="gy-form__columns">
+	<f:render partial="ChangeRequest/Field" arguments="{name: '{row.id}_page', label: '{labelsDetail}page', value: '{values.{row.id}_page}', errors: errors, help: '{f:translate(key: \'{labelsFile}{labelsDetail}page.description\')}'}" />
+	<f:render partial="ChangeRequest/Field" arguments="{name: '{row.id}_source_link', label: '{labelsDetail}source_link', value: '{values.{row.id}_source_link}', errors: errors, help: '{f:translate(key: \'{labelsFile}{labelsDetail}source_link.description\')}'}" />
+</div>
+<div class="gy-form__columns">
+	<f:render partial="ChangeRequest/Field" arguments="{name: '{row.id}_quote', label: '{labelsDetail}quote', value: '{values.{row.id}_quote}', errors: errors, rows: 2}" />
+	<f:render partial="ChangeRequest/Field" arguments="{name: '{row.id}_comment', label: '{labelsDetail}comment', value: '{values.{row.id}_comment}', errors: errors, rows: 2, help: '{f:translate(key: \'{labelsFile}{labelsDetail}comment.description\')}'}" />
+</div>
+</html>

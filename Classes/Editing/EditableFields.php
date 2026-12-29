@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KBM\Genealogy\Editing;
 
+use KBM\Genealogy\Domain\SourceDetails;
 use KBM\Genealogy\Service\EventTypeService;
 
 /**
@@ -14,7 +15,7 @@ use KBM\Genealogy\Service\EventTypeService;
  * All values are strings, numbers included. Names are plain text, given names are separated by commas, see
  * {@see PersonDataService}. References to other records are explained in {@see RelatedRecords}.
  *
- * Partnerships, further relations, events, further names and photos are records of their own ("rows"). Their fields have a prefix with
+ * Partnerships, further relations, events, further names, source details and photos are records of their own ("rows"). Their fields have a prefix with
  * the kind and the uid of the record, for example "marriage_12_married". New records have "new1", "new2" and so on
  * instead of the uid. Events of a couple are part of the partnership: "marriage_12_event_new1_event_type".
  */
@@ -37,6 +38,8 @@ final class EditableFields
     public const COUPLE_EVENT = 'marriage_event';
     /** Further name of the person */
     public const NAME = 'name';
+    /** Details of a source, they can belong to the person, a partnership, an event or a further name */
+    public const SOURCE_DETAIL = 'detail';
     /** Uids of the file references and names of new photos like "new1", separated by commas */
     public const PHOTO_ORDER = 'photo_order';
     /** Number of partnerships, relations and photos that can be added with one form */
@@ -54,6 +57,12 @@ final class EditableFields
     public const EVENT_TYPE = 'event_type';
     /** Type of a further name, see {@see \KBM\Genealogy\Service\NameTypeService} */
     public const NAME_TYPE = 'name_type';
+    /**
+     * What source details belong to: a fact of the person like "birth", a fact of a partnership like "marriage_12_divorce",
+     * or an event or further name like "event_5" or "marriage_12_event_6". It can only be chosen for new details, together
+     * with one of its sources, see {@see RelatedRecords::parseInput()}.
+     */
+    public const DETAIL_TARGET = 'target';
     /** Date of a photo, see {@see PhotoDate} */
     public const PHOTO_DATE = 'date';
     /** Only for new people: the child whose father or mother is the new person */
@@ -66,6 +75,7 @@ final class EditableFields
         'profession' => ['profession', true],
         'life_location' => ['location', true],
         'city' => ['location', false],
+        'birth_name_source' => ['source', true],
         'birth_location' => ['location', false],
         'birth_source' => ['source', true],
         'denomination' => ['denomination', false],
@@ -89,6 +99,8 @@ final class EditableFields
         'event_location' => ['location', false],
         'event_source' => ['source', true],
         'name_source' => ['source', true],
+        // Source details
+        'source' => ['source', false],
     ];
 
     /** "between" and "timespan" have a second date */
@@ -117,6 +129,9 @@ final class EditableFields
         'event_text' => 255,
         'given_names' => 255,
         'surname' => 255,
+        'page' => 255,
+        'quote' => 5000,
+        'source_link' => 1000,
         'comment' => 5000,
     ];
     private const MAX_NAME_LENGTH = 100;
@@ -147,7 +162,7 @@ final class EditableFields
     }
 
     /**
-     * Returns the fields of a partnership, relation, event, further name or photo with their value for a new record.
+     * Returns the fields of a partnership, relation, event, further name, photo or source details with their value for a new record.
      *
      * The other person, the uploaded photo and the mark for deleting are not part of the result.
      *
@@ -164,6 +179,10 @@ final class EditableFields
 
         if ($kind === self::NAME) {
             return [self::NAME_TYPE => '', 'given_names' => '', 'surname' => '', 'name_source' => '', 'comment' => ''];
+        }
+
+        if ($kind === self::SOURCE_DETAIL) {
+            return [self::DETAIL_TARGET => '', 'source' => '', 'page' => '', 'quote' => '', 'source_link' => '', 'comment' => ''];
         }
 
         if (self::isEventKind($kind)) {
@@ -206,7 +225,7 @@ final class EditableFields
     }
 
     /**
-     * Splits the field of a partnership, relation, event, further name or photo.
+     * Splits the field of a partnership, relation, event, further name, photo or source details.
      *
      * @return array{kind:string,uid:string,name:string,row:string,parent:string}|null Null for the fields of the person.
      *         "parent" is the partnership of an event, for example "marriage_12", otherwise it is empty.
@@ -217,9 +236,58 @@ final class EditableFields
             return ['kind' => self::COUPLE_EVENT, 'uid' => $matches[3], 'name' => $matches[4], 'row' => $matches[1], 'parent' => $matches[2]];
         }
 
-        return preg_match('/^((marriage|relation|photo|event|name)_(\d+|new\d+))_(.+)$/', $field, $matches) === 1
+        return preg_match('/^((marriage|relation|photo|event|name|detail)_(\d+|new\d+))_(.+)$/', $field, $matches) === 1
             ? ['kind' => $matches[2], 'uid' => $matches[3], 'name' => $matches[4], 'row' => $matches[1], 'parent' => '']
             : null;
+    }
+
+    /**
+     * Returns what new source details can belong to: everything in the form except for new records and records that get
+     * deleted.
+     *
+     * @param array<string, string> $values
+     * @return list<string> See {@see self::DETAIL_TARGET}
+     */
+    public static function findDetailTargets(array $values): array
+    {
+        // Those of the person come first.
+        $targets = array_keys(SourceDetails::LISTS['person']);
+        $partnerTargets = [];
+        foreach ($values as $field => $isDeleted) {
+            $row = self::parseRowField($field);
+            if (
+                $row === null || $row['name'] !== self::ROW_DELETE || $isDeleted === '1'
+                || ($values[$row['parent'] . '_' . self::ROW_DELETE] ?? '0') === '1'
+            ) {
+                continue;
+            }
+            if ($row['kind'] === self::MARRIAGE) {
+                foreach (array_keys(SourceDetails::LISTS['marriage']) as $fact) {
+                    $partnerTargets[] = $row['row'] . '_' . $fact;
+                }
+            } elseif ($row['kind'] === self::COUPLE_EVENT) {
+                $partnerTargets[] = $row['row'];
+            } elseif ($row['kind'] === self::NAME || $row['kind'] === self::EVENT) {
+                $targets[] = $row['row'];
+            }
+        }
+
+        return [...$targets, ...$partnerTargets];
+    }
+
+    /**
+     * Returns the field with the list of sources, for example "marriage_12_event_5_event_source".
+     *
+     * @param string $target See {@see self::DETAIL_TARGET}
+     */
+    public static function getSourceField(string $target): string
+    {
+        $row = self::parseRowField($target . '_' . self::ROW_DELETE);
+        if ($row !== null && $row['kind'] !== self::MARRIAGE) {
+            return $target . '_' . SourceDetails::LISTS[$row['kind'] === self::NAME ? 'furthername' : 'event'][''];
+        }
+
+        return SourceDetails::LISTS['person'][$target] ?? $target . '_source';
     }
 
     /**
@@ -259,6 +327,11 @@ final class EditableFields
             if (!isset($input[$field]) || !is_scalar($input[$field])) {
                 continue;
             }
+            $row = self::parseRowField($field);
+            if ($row !== null && $row['kind'] === self::SOURCE_DETAIL && in_array($row['name'], [self::DETAIL_TARGET, 'source'], true) && ctype_digit($row['uid'])) {
+                // The form does not have these fields for existing source details.
+                continue;
+            }
             $value = self::normalize($field, (string)$input[$field]);
             $originalValue = is_string($original[$field] ?? null) ? $original[$field] : $currentValue;
             // Existing values may contain spaces that get lost in the form, this is not a change.
@@ -295,6 +368,7 @@ final class EditableFields
             },
             ARRAY_FILTER_USE_BOTH
         ));
+        $detailTargets = self::findDetailTargets($values);
         $changedEvents = array_values(array_intersect($events, array_map(self::getEvent(...), $changedFields)));
 
         $errors = [];
@@ -316,6 +390,7 @@ final class EditableFields
                 $row['kind'] === self::PHOTO => [self::ROW_FILE => 'photoRequired', 'title' => 'titleRequired'],
                 self::isEventKind($row['kind']) => [self::EVENT_TYPE => 'eventType'],
                 $row['kind'] === self::NAME => [self::NAME_TYPE => 'nameType'],
+                $row['kind'] === self::SOURCE_DETAIL => [self::DETAIL_TARGET => 'detailTarget', 'source' => 'detailSource'],
                 default => [self::ROW_PERSON => 'required'],
             };
             foreach ($requiredFields as $name => $message) {
@@ -328,7 +403,19 @@ final class EditableFields
                 $row['kind'] === self::NAME && $values[$row['row'] . '_given_names'] === '' && $values[$row['row'] . '_surname'] === ''
                 && ($values[$row['row'] . '_' . self::ROW_DELETE] ?? '0') !== '1'
             ) {
-                $errors[$row['row'] . '_given_names'] = 'nameRequired';
+                $errors[$row['row'] . '_given_names'] = 'furtherNameRequired';
+            }
+            if ($row['kind'] === self::SOURCE_DETAIL && !ctype_digit($row['uid'])) {
+                $target = $row['row'] . '_' . self::DETAIL_TARGET;
+                if ($values[$target] !== '' && !in_array($values[$target], $detailTargets, true)) {
+                    $errors[$target] = 'detailTarget';
+                }
+            }
+            if (
+                $row['kind'] === self::SOURCE_DETAIL && ($values[$row['row'] . '_' . self::ROW_DELETE] ?? '0') !== '1'
+                && implode('', array_map(static fn (string $name): string => $values[$row['row'] . '_' . $name], ['page', 'quote', 'source_link', 'comment'])) === ''
+            ) {
+                $errors[$row['row'] . '_page'] ??= 'detailEmpty';
             }
         }
         foreach ($changedEvents as $event) {
@@ -541,6 +628,12 @@ final class EditableFields
         }
         if (self::isFurtherName($field) && $value !== '' && (preg_match('/[<>|{}\\\\"]/', $value) === 1 || preg_match('/\p{L}/u', $value) !== 1)) {
             return 'name';
+        }
+        if (
+            (self::parseRowField($field)['name'] ?? '') === 'source_link' && $value !== ''
+            && preg_match('#^https?://[^\s"<>]+$#i', $value) !== 1
+        ) {
+            return 'link';
         }
         if ($field === 'email' && $value !== '' && filter_var($value, FILTER_VALIDATE_EMAIL) === false) {
             return 'email';

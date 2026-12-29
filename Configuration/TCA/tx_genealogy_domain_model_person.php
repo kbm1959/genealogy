@@ -1114,6 +1114,37 @@ return [
                 'size' => 25,
             ]
         ],
+        'birth_name_source' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.birth_name_source',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.birth_name_source.description',
+            'config' => [
+                'type' => 'group',
+                'allowed' => 'tx_genealogy_domain_model_source',
+                'size' => 2,
+                'maxitems' => 9999,
+                'multiple' => false,
+                'fieldWizard' => [
+                    'tableList' => [
+                        'disabled' => true,
+                    ],
+                    'recordsOverview' => [
+                        'disabled' => true,
+                    ],
+                ],
+                'fieldControl' => [
+                    'editPopup' => [
+                        'disabled' => false,
+                    ],
+                    'addRecord' => [
+                        'disabled' => false,
+                    ],
+                    'listModule' => [
+                        'disabled' => true,
+                    ],
+                ],
+            ],
+        ],
         'birth_name' => [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.birth_name',
@@ -1384,6 +1415,29 @@ return [
             ],
 
         ],
+        'source_details' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_sourcedetail.list',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_sourcedetail.list.description',
+            'config' => [
+                'type' => 'inline',
+                'foreign_table' => 'tx_genealogy_domain_model_sourcedetail',
+                'foreign_field' => 'person',
+                'foreign_sortby' => 'sorting',
+                'maxitems' => 100,
+                'appearance' => [
+                    'collapseAll' => true,
+                    'expandSingle' => true,
+                    'useSortable' => true,
+                    'levelLinksPosition' => 'bottom',
+                ],
+                'overrideChildTca' => [
+                    'columns' => [
+                        'fact' => ['config' => ['required' => true]],
+                    ],
+                ],
+            ],
+        ],
         'further_names' => [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.further_names',
@@ -1448,6 +1502,7 @@ return [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.person.description',
             'showitem' => 
                 'first_name, birth_name, 
+                --linebreak--, birth_name_source,
                 --linebreak--, nickname, gender,
                 --linebreak--, title, name_suffix,
                 --linebreak--, further_names',
@@ -1582,6 +1637,8 @@ return [
               --palette--;;death_2,
               --palette--;;burial_1,
               --palette--;;burial_2,
+            --div--;LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.sources,
+              source_details,
             --div--;LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.media,
               --palette--;;images,
               --palette--;;media,

@@ -32,9 +32,10 @@ final class ChangePresenter
      * Adds the texts of references and types to a change, so the log stays readable if they get changed or deleted.
      *
      * @param array<string, array{old:string,new:string}> $changes
+     * @param int $personUid The changed person, 0 for a new one
      * @return array<string, array{old:string,new:string,oldText?:string,newText?:string}>
      */
-    public function addTexts(array $changes, int $folder): array
+    public function addTexts(array $changes, int $folder, int $personUid): array
     {
         foreach ($changes as $field => $change) {
             $row = EditableFields::parseRowField($field);
@@ -47,6 +48,11 @@ final class ChangePresenter
             if (($row['name'] ?? '') === EditableFields::NAME_TYPE) {
                 foreach (['old', 'new'] as $version) {
                     $changes[$field][$version . 'Text'] = $change[$version] === '' ? '' : $this->nameTypeService->getLabel($folder, $change[$version]);
+                }
+            }
+            if (($row['name'] ?? '') === EditableFields::DETAIL_TARGET) {
+                foreach (['old', 'new'] as $version) {
+                    $changes[$field][$version . 'Text'] = $this->buildTargetLabel($change[$version], $personUid);
                 }
             }
             if (EditableFields::getReference($field) !== null) {
@@ -91,18 +97,23 @@ final class ChangePresenter
             $old = array_map(static fn (string $name): string => $changes[$name]['old'] ?? '0', $fields);
             $new = array_map(static fn (string $name): string => $changes[$name]['new'] ?? '0', $fields);
             $now = $current === null ? $old : array_map(static fn (string $name): string => $current[$name] ?? '', $fields);
-            $useSavedText = !$applyPrivacy || (EditableFields::getReference($field)['table'] ?? '') !== 'person';
             $row = EditableFields::parseRowField($field);
+            $isTarget = ($row['name'] ?? '') === EditableFields::DETAIL_TARGET;
+            // These texts contain names of people.
+            $useSavedText = !$applyPrivacy || (!$isTarget && (EditableFields::getReference($field)['table'] ?? '') !== 'person');
+            $format = fn (array $values): string => $isTarget
+                ? $this->buildTargetLabel($values[0], $personUid, $applyPrivacy)
+                : $this->format($field, $values, $applyPrivacy);
             // Only the first row of a photo shows it.
             $photo = ($row['kind'] ?? '') === EditableFields::PHOTO && isset($photos[(int)$row['uid']]) ? (int)$row['uid'] : 0;
             unset($photos[$photo]);
-            $oldText = ($useSavedText ? $changes[$field]['oldText'] ?? null : null) ?? $this->format($field, $old, $applyPrivacy);
+            $oldText = ($useSavedText ? $changes[$field]['oldText'] ?? null : null) ?? $format($old);
             $rows[$key] = [
                 'field' => $key,
                 'label' => $this->buildLabel($field, $event, $changes, $personUid, $applyPrivacy),
                 'old' => $oldText,
-                'new' => ($useSavedText ? $changes[$field]['newText'] ?? null : null) ?? $this->format($field, $new, $applyPrivacy),
-                'current' => in_array($row['name'] ?? '', [EditableFields::EVENT_TYPE, EditableFields::NAME_TYPE], true) && $now === $old ? $oldText : $this->format($field, $now, $applyPrivacy),
+                'new' => ($useSavedText ? $changes[$field]['newText'] ?? null : null) ?? $format($new),
+                'current' => in_array($row['name'] ?? '', [EditableFields::EVENT_TYPE, EditableFields::NAME_TYPE], true) && $now === $old ? $oldText : $format($now),
                 'isConflict' => $now !== $old && $now !== $new,
                 'upload' => ($row['name'] ?? '') === EditableFields::ROW_FILE ? $new[0] : '',
                 'photo' => $photo,
@@ -179,6 +190,8 @@ final class ChangePresenter
             $name === EditableFields::ROW_PERSON => self::LABELS . 'row.person.' . $row['kind'],
             EditableFields::isEventKind($row['kind']) => self::LABELS_DB . 'tx_genealogy_domain_model_event.' . $name,
             $row['kind'] === EditableFields::NAME => self::LABELS_DB . 'tx_genealogy_domain_model_furthername.' . $name,
+            $name === EditableFields::DETAIL_TARGET => self::LABELS_DB . 'tx_genealogy_domain_model_sourcedetail.fact',
+            $row['kind'] === EditableFields::SOURCE_DETAIL => self::LABELS_DB . 'tx_genealogy_domain_model_sourcedetail.' . $name,
             $row['kind'] === EditableFields::RELATION => self::LABELS_DB . 'tx_genealogy_domain_model_furtherrelation.' . $name,
             default => self::LABELS_DB . 'tx_genealogy_domain_model_marriage.' . $name,
         });
@@ -188,6 +201,15 @@ final class ChangePresenter
         if ($row['kind'] === EditableFields::EVENT || $row['kind'] === EditableFields::NAME) {
             return $this->buildChildLabel($row['kind'], $row['uid']) . ': ' . $label;
         }
+        if ($row['kind'] === EditableFields::SOURCE_DETAIL) {
+            return (ctype_digit($row['uid'])
+                ? sprintf(
+                    $this->translate(self::LABELS . 'row.detail'),
+                    $this->personDataService->findDetailText((int)$row['uid']),
+                    $this->buildTargetLabel($this->personDataService->findDetailTarget((int)$row['uid']), $personUid, $applyPrivacy)
+                )
+                : sprintf($this->translate(self::LABELS . 'row.detail.new'), substr($row['uid'], 3))) . ': ' . $label;
+        }
         if ($row['kind'] === EditableFields::COUPLE_EVENT) {
             $marriageUid = substr($row['parent'], strlen(EditableFields::MARRIAGE . '_'));
 
@@ -196,6 +218,30 @@ final class ChangePresenter
         }
 
         return $this->buildPeopleLabel($row['kind'], $row['uid'], $changes, $personUid, $applyPrivacy) . ': ' . $label;
+    }
+
+    /**
+     * Returns what source details belong to, for example "Person: Birth" or "Partner Muster, Anna #12: Marriage".
+     *
+     * @param string $target See {@see EditableFields::DETAIL_TARGET}
+     */
+    public function buildTargetLabel(string $target, int $personUid, bool $applyPrivacy = false): string
+    {
+        if (preg_match('/^(?:marriage_(\d+)_)?(?:(event|name)_(\d+)|([a-z]+))$/', $target, $matches) !== 1) {
+            return $target;
+        }
+        $label = $matches[2] === '' ? $this->translateFact($matches[4]) : $this->buildChildLabel($matches[2], $matches[3]);
+        if ($matches[1] === '') {
+            return sprintf($this->translate(self::LABELS . 'target.person'), $label);
+        }
+        $partner = $this->personDataService->findOtherPerson($personUid, EditableFields::MARRIAGE, (int)$matches[1]);
+
+        return sprintf($this->translate(self::LABELS . 'target.marriage'), $this->formatPeople('#' . $partner, $applyPrivacy), $label);
+    }
+
+    private function translateFact(string $fact): string
+    {
+        return $this->translate(self::LABELS_DB . 'tx_genealogy_domain_model_sourcedetail.fact.' . $fact);
     }
 
     /**

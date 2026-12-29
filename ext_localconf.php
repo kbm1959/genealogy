@@ -5,15 +5,20 @@ declare(strict_types=1);
 use KBM\Genealogy\Backend\Form\DataFolderFormDataProvider;
 use KBM\Genealogy\Backend\Form\Element\PartnerElement;
 use KBM\Genealogy\Backend\Form\PhotoTitleFormDataProvider;
+use KBM\Genealogy\Backend\Form\SourceDetailFormDataProvider;
 use KBM\Genealogy\Backend\PhotoTextsHook;
+use KBM\Genealogy\Backend\SourceDetailsHook;
 use KBM\Genealogy\Controller\ChangeRequestController;
 use KBM\Genealogy\Controller\PersonController;
 use KBM\Genealogy\Controller\ListTopicsController;
 use KBM\Genealogy\Resource\PhotoDateExtractor;
 use KBM\Genealogy\UserFuncs\PostProcessLabel;
 use Psr\Log\LogLevel;
+use TYPO3\CMS\Backend\Form\FormDataProvider\DatabaseRowDefaultValues;
 use TYPO3\CMS\Backend\Form\FormDataProvider\TcaGroup;
 use TYPO3\CMS\Backend\Form\FormDataProvider\TcaInputPlaceholders;
+use TYPO3\CMS\Backend\Form\FormDataProvider\TcaRecordTitle;
+use TYPO3\CMS\Backend\Form\FormDataProvider\TcaSelectItems;
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Log\Writer\FileWriter;
 use TYPO3\CMS\Core\Resource\Index\ExtractorRegistry;
@@ -38,6 +43,10 @@ $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['proc
 // Alternative text of photos, texts entered in the form of a person
 $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass'][] = PhotoTextsHook::class;
 
+// Lists of sources and source details
+$GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass'][] = SourceDetailsHook::class;
+$GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processCmdmapClass'][] = SourceDetailsHook::class;
+
 // Date of photos uploaded in the backend
 GeneralUtility::makeInstance(ExtractorRegistry::class)->registerExtractionService(PhotoDateExtractor::class);
 
@@ -49,6 +58,12 @@ $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['formDataGroup']['tcaDatabaseRe
 // Mandatory title of photos in the form of a person
 $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['formDataGroup']['tcaDatabaseRecord'][PhotoTitleFormDataProvider::class] = [
     'depends' => [TcaInputPlaceholders::class],
+];
+
+// Source details: one field for the fact and the source
+$GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['formDataGroup']['tcaDatabaseRecord'][SourceDetailFormDataProvider::class] = [
+    'depends' => [DatabaseRowDefaultValues::class],
+    'before' => [TcaSelectItems::class, TcaRecordTitle::class],
 ];
 
 // Field for the partner in a marriage record

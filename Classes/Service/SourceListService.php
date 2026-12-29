@@ -9,6 +9,7 @@ use KBM\Genealogy\Domain\Model\Event;
 use KBM\Genealogy\Domain\Model\FurtherName;
 use KBM\Genealogy\Domain\Model\Person;
 use KBM\Genealogy\Domain\Model\Source;
+use KBM\Genealogy\Domain\SourceDetails;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Extbase\Persistence\PersistenceManagerInterface;
 
@@ -17,7 +18,7 @@ use TYPO3\CMS\Extbase\Persistence\PersistenceManagerInterface;
  *
  * Only call this for people and partners who are not hidden by the privacy policy.
  *
- * @phpstan-type SourceEntry array{title:string, link:string, details:string}
+ * @phpstan-type SourceEntry array{title:string, link:string, details:string, page:string, quote:string, entryLink:string}
  * @phpstan-type SourceGroup array{key:string, label:string, detail:string, sources:list<SourceEntry>, text:string}
  * @phpstan-import-type SpouseChildrenGroup from FamilyGraphService
  */
@@ -43,7 +44,7 @@ final class SourceListService
     public function build(Person $person, array $furtherNames, array $events, array $spouseGroups): array
     {
         $personUid = (int)$person->getUid();
-        $personRow = $this->fetchColumns('person', [$personUid], ['birth_source', 'baptism_source', 'death_source', 'burial_source', 'source_general'])[$personUid] ?? [];
+        $personRow = $this->fetchColumns('person', [$personUid], [...array_values(SourceDetails::LISTS['person']), 'source_general'])[$personUid] ?? [];
         $nameRows = $this->fetchColumns('furthername', $this->getUids($furtherNames), ['name_source']);
 
         // With one partner, it is clear whom a marriage is about.
@@ -55,34 +56,49 @@ final class SourceListService
         $coupleEvents = array_map(static fn (array $group): array => $group['marriage']->getSortedEvents(), $spouseGroups);
         $eventRows = $this->fetchColumns('event', $this->getUids([...$events, ...array_merge(...$coupleEvents)]), ['event_source']);
 
+        $uses = $this->findUses(['person' => [$personUid], 'marriage' => array_keys($marriageRows)]);
+
         $groups = [];
-        $add = function (string $key, string $label, string $detail, mixed $value) use (&$groups): void {
-            $groups[] = ['key' => $key, 'label' => $label, 'detail' => $detail, 'uids' => $this->parseUids($value)];
+        $add = static function (string $key, string $label, string $detail, mixed $value, string $use) use (&$groups, $uses): void {
+            $groups[] = [
+                'key' => $key,
+                'label' => $label,
+                'detail' => $detail,
+                'uids' => array_values(array_unique([...SourceDetails::parseUids($value), ...array_keys($uses[$use] ?? [])])),
+                'uses' => $uses[$use] ?? [],
+            ];
         };
+        $add('name', '', '', $personRow['birth_name_source'] ?? '', 'person-' . $personUid . '-' . SourceDetails::NAME);
         foreach ($furtherNames as $name) {
-            $add('', $name->getTypeLabel(), $name->getFullName(), $nameRows[(int)$name->getUid()]['name_source'] ?? '');
+            $add('', $name->getTypeLabel(), $name->getFullName(), $nameRows[(int)$name->getUid()]['name_source'] ?? '', 'furthername-' . $name->getUid() . '-');
         }
         foreach (['birth', 'baptism', 'death', 'burial'] as $event) {
-            $add($event, '', '', $personRow[$event . '_source'] ?? '');
+            $add($event, '', '', $personRow[$event . '_source'] ?? '', 'person-' . $personUid . '-' . $event);
         }
         foreach ($events as $event) {
-            $add('', $event->getLabel(), $event->getEventText(), $eventRows[(int)$event->getUid()]['event_source'] ?? '');
+            $add('', $event->getLabel(), $event->getEventText(), $eventRows[(int)$event->getUid()]['event_source'] ?? '', 'event-' . $event->getUid() . '-');
         }
         foreach ($spouseGroups as $index => $group) {
             $partner = $hasSeveralPartners && $group['spouse'] !== null ? $group['spouse']['person']->getDisplayName() : '';
             foreach (['marriage', 'divorce'] as $event) {
-                $add($event, '', $partner, $marriageRows[(int)$group['marriage']->getUid()][$event . '_source'] ?? '');
+                $add($event, '', $partner, $marriageRows[(int)$group['marriage']->getUid()][$event . '_source'] ?? '', 'marriage-' . $group['marriage']->getUid() . '-' . $event);
             }
             foreach ($coupleEvents[$index] as $event) {
-                $add('', $event->getLabel(), $partner, $eventRows[(int)$event->getUid()]['event_source'] ?? '');
+                $add('', $event->getLabel(), $partner, $eventRows[(int)$event->getUid()]['event_source'] ?? '', 'event-' . $event->getUid() . '-');
             }
         }
 
         $sources = $this->findSources(array_values(array_unique(array_merge(...array_column($groups, 'uids')))));
         $result = [];
-        foreach ($groups as ['key' => $key, 'label' => $label, 'detail' => $detail, 'uids' => $uids]) {
-            // Hidden and deleted sources are missing.
-            $entries = array_values(array_filter(array_map(static fn (int $uid): ?array => $sources[$uid] ?? null, array_unique($uids))));
+        foreach ($groups as ['key' => $key, 'label' => $label, 'detail' => $detail, 'uids' => $uids, 'uses' => $usesOfGroup]) {
+            $entries = [];
+            foreach ($uids as $uid) {
+                // Hidden and deleted sources are missing.
+                foreach (isset($sources[$uid]) ? $usesOfGroup[$uid] ?? [['page' => '', 'quote' => '', 'entryLink' => '']] : [] as $index => $use) {
+                    // The description of the source is only needed once.
+                    $entries[] = [...$sources[$uid], ...$use, ...($index === 0 ? [] : ['details' => ''])];
+                }
+            }
             if ($entries !== []) {
                 $result[] = ['key' => $key, 'label' => $label, 'detail' => $detail, 'sources' => $entries, 'text' => ''];
             }
@@ -126,20 +142,44 @@ final class SourceListService
     }
 
     /**
-     * Reads lists like "12,13" or "tx_genealogy_domain_model_source_12". An empty list can be stored as 0.
+     * Returns the source details. The comment is not shown, because it is meant for the editors.
      *
-     * @return list<int>
+     * @param array<string, list<int>> $owners Uids by table (without prefix)
+     * @return array<string, array<int, list<array{page:string, quote:string, entryLink:string}>>> By key like
+     *         "person-12-birth" or "event-5-" and uid of the source
      */
-    private function parseUids(mixed $value): array
+    private function findUses(array $owners): array
     {
-        preg_match_all('/(\d+)\s*(?:,|$)/', (string)$value, $matches);
+        $queryBuilder = $this->connectionPool->getQueryBuilderForTable(SourceDetails::TABLE);
+        $conditions = [];
+        foreach (array_filter($owners) as $owner => $uids) {
+            $conditions[] = $queryBuilder->expr()->in($owner, $queryBuilder->createNamedParameter($uids, ArrayParameterType::INTEGER));
+        }
+        $rows = $queryBuilder
+            ->select('*')
+            ->from(SourceDetails::TABLE)
+            ->where($queryBuilder->expr()->or(...$conditions), $queryBuilder->expr()->lte('sys_language_uid', 0))
+            ->orderBy('sorting')
+            ->addOrderBy('uid')
+            ->executeQuery()
+            ->fetchAllAssociative();
 
-        return array_values(array_filter(array_map(intval(...), $matches[1])));
+        $uses = [];
+        foreach ($rows as $row) {
+            [$table, $uid] = SourceDetails::findRecord($row);
+            $uses[$table . '-' . $uid . '-' . $row['fact']][(int)$row['source']][] = [
+                'page' => trim((string)$row['page']),
+                'quote' => trim((string)$row['quote']),
+                'entryLink' => trim((string)$row['source_link']),
+            ];
+        }
+
+        return $uses;
     }
 
     /**
      * @param list<int> $uids
-     * @return array<int, SourceEntry> By uid
+     * @return array<int, array{title:string, link:string, details:string}> By uid
      */
     private function findSources(array $uids): array
     {

@@ -103,7 +103,7 @@ final class RelatedRecords
             $texts = array_filter($reference['multiple'] ? (array)$input[$field] : [$input[$field]], is_scalar(...));
             $references = [];
             foreach ($texts as $text) {
-                $text = trim((string)preg_replace('/\s+/u', ' ', EditableFields::cleanText((string)$text)));
+                $text = self::normalizeSpaces((string)$text);
                 $references[] = $reference['table'] === 'person'
                     ? $this->parsePerson($text, $currentValue, $people)
                     : $this->parseText($reference['table'], $folder, $text, $currentValue);
@@ -111,7 +111,40 @@ final class RelatedRecords
             $input[$field] = implode("\n", array_unique(array_filter($references, static fn (string $item): bool => $item !== '')));
         }
 
+        return $this->parseDetailTargets($input, $current);
+    }
+
+    /**
+     * New source details have one field for what they belong to and the source, for example "birth|Hermeskeil". The source
+     * must be one of those in the form, otherwise both values are empty.
+     *
+     * @param array<mixed> $input
+     * @param array<string, string> $current
+     * @return array<mixed>
+     */
+    private function parseDetailTargets(array $input, array $current): array
+    {
+        foreach (array_keys($current) as $field) {
+            $row = EditableFields::parseRowField($field);
+            if ($row === null || $row['name'] !== EditableFields::DETAIL_TARGET || ctype_digit($row['uid'])) {
+                continue;
+            }
+            [$target, $text] = [...explode('|', is_string($input[$field] ?? null) ? $input[$field] : '', 2), ''];
+            $sourceField = EditableFields::getSourceField($target);
+            $sources = array_filter(
+                self::split((string)($input[$sourceField] ?? $current[$sourceField] ?? '')),
+                fn (string $reference): bool => self::normalizeSpaces($this->getText('source', $reference)) === self::normalizeSpaces($text)
+            );
+            $input[$field] = $sources === [] ? '' : $target;
+            $input[$row['row'] . '_source'] = array_values($sources)[0] ?? '';
+        }
+
         return $input;
+    }
+
+    private static function normalizeSpaces(string $text): string
+    {
+        return trim((string)preg_replace('/\s+/u', ' ', EditableFields::cleanText($text)));
     }
 
     /**

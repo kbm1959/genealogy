@@ -200,7 +200,7 @@ class ChangeRequestController extends AbstractFrontendController
                 $connection->rollBack();
                 return $this->redirectToList('notOpen', ['changeRequest' => $openRequest['uid']]);
             }
-            $requestUid = $this->changeRequestRepository->add($folder, $personUid, $userUid, $this->permissionService->getUserName(), $this->changePresenter->addTexts($changes, $folder), $message, $isDirect);
+            $requestUid = $this->changeRequestRepository->add($folder, $personUid, $userUid, $this->permissionService->getUserName(), $this->changePresenter->addTexts($changes, $folder, $personUid), $message, $isDirect);
             if ($isDirect) {
                 $result = $this->personDataService->saveAsWebsiteUser($personUid, $folder, $changes);
                 if ($result->errors !== []) {

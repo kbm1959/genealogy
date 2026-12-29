@@ -510,8 +510,44 @@
 			<trans-unit id="error.nameType" resname="error.nameType">
 				<source>Please choose the type of the name.</source>
 			</trans-unit>
-			<trans-unit id="error.nameRequired" resname="error.nameRequired">
+			<trans-unit id="error.furtherNameRequired" resname="error.furtherNameRequired">
 				<source>Please enter given names or a surname.</source>
+			</trans-unit>
+			<trans-unit id="edit.details.help" resname="edit.details.help">
+				<source>Page or number, quote, link and comment for the sources of this form. &quot;Belongs to&quot; lists every source that is entered in the other tabs. If a source is removed from its field, its details are deleted. Sources of a new partnership, event or further name can get details after they were saved.</source>
+			</trans-unit>
+			<trans-unit id="edit.add.detail" resname="edit.add.detail">
+				<source>Add source details</source>
+			</trans-unit>
+			<trans-unit id="edit.new.detail" resname="edit.new.detail">
+				<source>New source details</source>
+			</trans-unit>
+			<trans-unit id="target.person" resname="target.person">
+				<source>Person: %s</source>
+			</trans-unit>
+			<trans-unit id="target.marriage" resname="target.marriage">
+				<source>Partner %s: %s</source>
+			</trans-unit>
+			<trans-unit id="row.detail" resname="row.detail">
+				<source>Source "%s" (%s)</source>
+			</trans-unit>
+			<trans-unit id="row.detail.new" resname="row.detail.new">
+				<source>New source details %s</source>
+			</trans-unit>
+			<trans-unit id="row.delete.detail" resname="row.delete.detail">
+				<source>Remove these source details</source>
+			</trans-unit>
+			<trans-unit id="error.detailTarget" resname="error.detailTarget">
+				<source>Please choose the source. It must not be removed from its field at the same time.</source>
+			</trans-unit>
+			<trans-unit id="error.detailSource" resname="error.detailSource">
+				<source>Please choose the source.</source>
+			</trans-unit>
+			<trans-unit id="error.detailEmpty" resname="error.detailEmpty">
+				<source>Please enter a page or number, a quote, a link or a comment.</source>
+			</trans-unit>
+			<trans-unit id="error.link" resname="error.link">
+				<source>Please enter an address that starts with https:// or http://.</source>
 			</trans-unit>
 		</body>
 	</file>

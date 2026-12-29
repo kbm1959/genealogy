@@ -520,6 +520,13 @@
 	}
 }
 
+.gy-sources__quote {
+	margin: 0.2em 0;
+	padding-left: 0.6em;
+	border-left: 2px solid var(--gy-muted);
+	font-style: italic;
+}
+
 .gy-sources__details {
 	color: var(--gy-muted);
 	font-size: 0.9em;

@@ -21,7 +21,8 @@ final class EditFormBuilder
         private readonly RelatedRecords $relatedRecords,
         private readonly PhotoUploads $photoUploads,
         private readonly EventTypeService $eventTypeService,
-        private readonly NameTypeService $nameTypeService
+        private readonly NameTypeService $nameTypeService,
+        private readonly ChangePresenter $changePresenter
     ) {
     }
 
@@ -51,6 +52,16 @@ final class EditFormBuilder
                     $prefix = $kind . '_' . $uid . '_';
                     $values = array_filter($values, static fn (string $field): bool => !str_starts_with($field, $prefix), ARRAY_FILTER_USE_KEY);
                 }
+            }
+        }
+
+        // Source details of partnerships that were left out
+        $targets = EditableFields::findDetailTargets($values);
+        foreach ($values as $field => $target) {
+            $row = EditableFields::parseRowField($field);
+            if ($row !== null && $row['name'] === EditableFields::DETAIL_TARGET && $target !== '' && !in_array($target, $targets, true)) {
+                $prefix = $row['row'] . '_';
+                $values = array_filter($values, static fn (string $field): bool => !str_starts_with($field, $prefix), ARRAY_FILTER_USE_KEY);
             }
         }
 
@@ -139,6 +150,7 @@ final class EditFormBuilder
             'marriages' => $this->addEventRows($this->buildRows($personUid, EditableFields::MARRIAGE, $values, $errors), $context->folder, $values, $errors),
             'personEvents' => $this->buildEventRows($context->folder, '', $values, $errors),
             'furtherNames' => $this->buildTypedRows(EditableFields::NAME, '', $this->nameTypeService->getTypes($context->folder), $values, $errors),
+            'sourceDetails' => $this->buildDetailRows($personUid, $values, $errors),
             'relations' => $this->buildRows($personUid, EditableFields::RELATION, $values, $errors),
             'photos' => $this->buildPhotos($personUid, $values, $errors),
             'suggestions' => $this->buildSuggestions($personUid, (int)$values['birth_year'], $context->folder),
@@ -315,9 +327,70 @@ final class EditFormBuilder
     }
 
     /**
-     * Returns whether any field of a new event or further name is filled in.
+     * @param array<string, string> $values
+     * @param array<string, string> $errors
+     * @return array{existing:list<array<string, mixed>>,new:list<array<string, mixed>>,options:array<string, string>,targets:string}
+     */
+    private function buildDetailRows(int $personUid, array $values, array $errors): array
+    {
+        // form-records.js updates the options as soon as a source is entered or removed, so it needs all targets.
+        $labels = [];
+        foreach (EditableFields::findDetailTargets([...$values, ...array_fill_keys($this->findDeleteFields($values), '0')]) as $target) {
+            $labels[$target] = $this->changePresenter->buildTargetLabel($target, $personUid);
+        }
+        $counts = array_count_values($labels);
+        $targets = [];
+        foreach ($labels as $target => $label) {
+            // Two events can have the same title.
+            $targets[] = [
+                'value' => $target,
+                'label' => $counts[$label] > 1 ? $label . ' #' . (EditableFields::parseRowField($target . '_' . EditableFields::ROW_DELETE)['uid'] ?? $target) : $label,
+                'source' => EditableFields::getSourceField($target),
+            ];
+        }
+        $options = ['' => ''];
+        $offeredTargets = EditableFields::findDetailTargets($values);
+        foreach ($targets as ['value' => $target, 'label' => $label, 'source' => $sourceField]) {
+            foreach (in_array($target, $offeredTargets, true) ? RelatedRecords::split($values[$sourceField] ?? '') : [] as $reference) {
+                $source = $this->relatedRecords->getText('source', $reference);
+                $options[$target . '|' . $source] = $label . ' – ' . $source;
+            }
+        }
+        $rows = ['existing' => [], 'new' => [], 'options' => $options, 'targets' => json_encode($targets, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE)];
+        foreach ($values as $field => $target) {
+            $row = EditableFields::parseRowField($field);
+            if ($row === null || $row['name'] !== EditableFields::DETAIL_TARGET) {
+                continue;
+            }
+            $isNew = !ctype_digit($row['uid']);
+            $rows[$isNew ? 'new' : 'existing'][] = [
+                'id' => $row['row'],
+                'title' => $isNew ? '' : $this->changePresenter->buildTargetLabel($target, $personUid) . ' – ' . $this->personDataService->findDetailText((int)$row['uid']),
+                'option' => $target === '' ? '' : $target . '|' . $this->relatedRecords->getText('source', $values[$row['row'] . '_source']),
+                'isNew' => $isNew,
+                'isOpen' => $this->hasError($row['row'], $errors) || ($isNew && $this->hasValue(EditableFields::SOURCE_DETAIL, $row['row'], $values)),
+            ];
+        }
+
+        return $rows;
+    }
+
+    /**
+     * @param array<string, string> $values
+     * @return list<string> For example "event_5_delete"
+     */
+    private function findDeleteFields(array $values): array
+    {
+        return array_values(array_filter(
+            array_keys($values),
+            static fn (string $field): bool => (EditableFields::parseRowField($field)['name'] ?? '') === EditableFields::ROW_DELETE
+        ));
+    }
+
+    /**
+     * Returns whether any field of a new event, further name or of new source details is filled in.
      *
-     * @param EditableFields::EVENT|EditableFields::NAME $kind
+     * @param EditableFields::EVENT|EditableFields::NAME|EditableFields::SOURCE_DETAIL $kind
      * @param array<string, string> $values
      */
     private function hasValue(string $kind, string $rowId, array $values): bool

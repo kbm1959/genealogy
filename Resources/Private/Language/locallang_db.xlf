@@ -330,6 +330,12 @@
 			<trans-unit id="tx_genealogy_domain_model_person.birth_location.description" resname="tx_genealogy_domain_model_person.birth_location.description">
 				<source>Select birth location</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_name_source" resname="tx_genealogy_domain_model_person.birth_name_source">
+				<source>Source of the name</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_name_source.description" resname="tx_genealogy_domain_model_person.birth_name_source.description">
+				<source>Source(s) that prove the birth name, only if they are not the same as for the birth</source>
+			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.birth_source" resname="tx_genealogy_domain_model_person.birth_source">
 				<source>Birth Source</source>
 			</trans-unit>
@@ -1184,6 +1190,84 @@
 			</trans-unit>
 			<trans-unit id="name.type.other" resname="name.type.other">
 				<source>Other name</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail" resname="tx_genealogy_domain_model_sourcedetail">
+				<source>Source details</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.list" resname="tx_genealogy_domain_model_sourcedetail.list">
+				<source>Source details</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.list.description" resname="tx_genealogy_domain_model_sourcedetail.list.description">
+				<source>Page or number, quote, link and comment for a source of this form. First enter the source and save, then add its details here. If a source is removed from its field, its details are deleted.</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.fact" resname="tx_genealogy_domain_model_sourcedetail.fact">
+				<source>Belongs to</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.fact.description" resname="tx_genealogy_domain_model_sourcedetail.fact.description">
+				<source>Only sources that are already saved in this form</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.owner.person" resname="tx_genealogy_domain_model_sourcedetail.owner.person">
+				<source>Person</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.owner.marriage" resname="tx_genealogy_domain_model_sourcedetail.owner.marriage">
+				<source>Partner</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.fact.event" resname="tx_genealogy_domain_model_sourcedetail.fact.event">
+				<source>Event &quot;%s&quot;</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.fact.furthername" resname="tx_genealogy_domain_model_sourcedetail.fact.furthername">
+				<source>Further name &quot;%s&quot;</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.fact.name" resname="tx_genealogy_domain_model_sourcedetail.fact.name">
+				<source>Name at birth</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.fact.birth" resname="tx_genealogy_domain_model_sourcedetail.fact.birth">
+				<source>Birth</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.fact.baptism" resname="tx_genealogy_domain_model_sourcedetail.fact.baptism">
+				<source>Baptism</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.fact.death" resname="tx_genealogy_domain_model_sourcedetail.fact.death">
+				<source>Death</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.fact.burial" resname="tx_genealogy_domain_model_sourcedetail.fact.burial">
+				<source>Burial</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.fact.marriage" resname="tx_genealogy_domain_model_sourcedetail.fact.marriage">
+				<source>Marriage</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.fact.divorce" resname="tx_genealogy_domain_model_sourcedetail.fact.divorce">
+				<source>Divorce</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.source" resname="tx_genealogy_domain_model_sourcedetail.source">
+				<source>Source</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.page" resname="tx_genealogy_domain_model_sourcedetail.page">
+				<source>Page or number</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.page.description" resname="tx_genealogy_domain_model_sourcedetail.page.description">
+				<source>Where to find the entry in the source, for example 174/67</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.quote" resname="tx_genealogy_domain_model_sourcedetail.quote">
+				<source>Quote</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.quote.description" resname="tx_genealogy_domain_model_sourcedetail.quote.description">
+				<source>Text of the entry in the source</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.source_link" resname="tx_genealogy_domain_model_sourcedetail.source_link">
+				<source>Link</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.source_link.description" resname="tx_genealogy_domain_model_sourcedetail.source_link.description">
+				<source>Link to the entry, for example to a scan of the page</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.comment" resname="tx_genealogy_domain_model_sourcedetail.comment">
+				<source>Comment</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.comment.description" resname="tx_genealogy_domain_model_sourcedetail.comment.description">
+				<source>For editors, not shown on the website</source>
+			</trans-unit>
+			<trans-unit id="person.tabs.sources" resname="person.tabs.sources">
+				<source>Sources</source>
 			</trans-unit>
 		</body>
 	</file>

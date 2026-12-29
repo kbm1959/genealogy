@@ -27,6 +27,21 @@ CREATE TABLE tx_genealogy_domain_model_furthername (
 	KEY person (person)
 );
 
+# Every record belongs to a person or a marriage, and it can belong to one of their events or further names, see SourceDetails.
+CREATE TABLE tx_genealogy_domain_model_sourcedetail (
+	person int(11) unsigned NOT NULL DEFAULT 0,
+	marriage int(11) unsigned NOT NULL DEFAULT 0,
+	event int(11) unsigned NOT NULL DEFAULT 0,
+	furthername int(11) unsigned NOT NULL DEFAULT 0,
+	source int(11) unsigned NOT NULL DEFAULT 0,
+
+	KEY person (person),
+	KEY marriage (marriage),
+	KEY event (event),
+	KEY furthername (furthername),
+	KEY source (source)
+);
+
 CREATE TABLE pages (
 	tx_genealogy_data_folder int(11) unsigned NOT NULL DEFAULT 0,
 );

@@ -907,6 +907,12 @@
 			<trans-unit id="tx_genealogy.family.relations" resname="tx_genealogy.family.relations">
 				<source>Relations</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy.sources.name" resname="tx_genealogy.sources.name">
+				<source>Name at birth</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.sources.entry" resname="tx_genealogy.sources.entry">
+				<source>Entry</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

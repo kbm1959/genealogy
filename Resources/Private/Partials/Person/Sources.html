@@ -11,7 +11,12 @@
 			<dd>
 				<f:for each="{group.sources}" as="source">
 					<div>
-						<f:if condition="{source.link}"><f:then><f:link.typolink parameter="{source.link}">{source.title}</f:link.typolink></f:then><f:else>{source.title}</f:else></f:if>
+						<f:if condition="{source.link}"><f:then><f:link.typolink parameter="{source.link}">{source.title}</f:link.typolink></f:then><f:else>{source.title}</f:else></f:if><f:comment>
+						</f:comment><f:if condition="{source.entryLink}">
+							<f:then>, <f:link.typolink parameter="{source.entryLink}"><f:if condition="{source.page}"><f:then>{source.page}</f:then><f:else><f:translate key="tx_genealogy.sources.entry" /></f:else></f:if></f:link.typolink></f:then>
+							<f:else if="{source.page}">, {source.page}</f:else>
+						</f:if>
+						<f:if condition="{source.quote}"><blockquote class="gy-sources__quote"><f:format.nl2br>{source.quote}</f:format.nl2br></blockquote></f:if>
 						<f:if condition="{source.details}"><div class="gy-sources__details">{source.details}</div></f:if>
 					</div>
 				</f:for>

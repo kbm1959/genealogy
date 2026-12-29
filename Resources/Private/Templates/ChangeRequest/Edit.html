@@ -34,6 +34,7 @@
 				<f:render partial="ChangeRequest/Field" arguments="{name: 'first_name', value: values.first_name, errors: errors, list: 'givennames', isNameList: 1, help: '{f:translate(key: \'{labels}edit.givenNames.help\')}'}" />
 				<f:render partial="ChangeRequest/Field" arguments="{name: 'birth_name', value: values.birth_name, errors: errors, list: 'surnames'}" />
 			</div>
+			<f:render partial="ChangeRequest/Field" arguments="{name: 'birth_name_source', value: values.birth_name_source, errors: errors, list: 'source', isMultiple: 1}" />
 			<div class="gy-form__columns">
 				<f:render partial="ChangeRequest/Field" arguments="{name: 'nickname', value: values.nickname, errors: errors}" />
 				<div class="gy-form__field{f:if(condition: errors.gender, then: ' gy-form__field--error')}">
@@ -146,6 +147,12 @@
 				<f:render partial="ChangeRequest/Field" arguments="{name: 'burial_location', value: values.burial_location, errors: errors, list: 'location'}" />
 				<f:render partial="ChangeRequest/Field" arguments="{name: 'burial_source', value: values.burial_source, errors: errors, list: 'source', isMultiple: 1}" />
 			</div>
+		</section>
+
+		<section class="gy-form__tab" id="gy-tab-sources">
+			<h3 class="gy-bar"><f:translate key="{labelsDb}person.tabs.sources" /></h3>
+			<p><f:translate key="{labels}edit.details.help" /></p>
+			<f:render partial="ChangeRequest/DetailRows" arguments="{rows: sourceDetails, values: values, errors: errors}" />
 		</section>
 
 		<section class="gy-form__tab" id="gy-tab-media">
