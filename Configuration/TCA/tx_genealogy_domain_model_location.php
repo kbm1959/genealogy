@@ -238,9 +238,12 @@ return [
                 'foreign_table' => 'static_country_zones',
                 'foreign_table_where' => "AND static_country_zones.zn_country_iso_nr = (SELECT cn_iso_nr from static_countries WHERE static_countries.uid = ###REC_FIELD_country###) ORDER BY static_country_zones.zn_code",
                 'items' => [
-                    ['', 0],
+                    // With 0 instead of an empty text, TYPO3 would save the default value for a place without a region.
+                    ['', ''],
                 ],
                 'default' => 89,
+                // No additional entry "INVALID VALUE" for a place without a region
+                'disableNoMatchingValueElement' => true,
                 'minitems' => 0,
                 'maxitems' => 1,
             ],

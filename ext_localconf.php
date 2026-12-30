@@ -10,6 +10,7 @@ use KBM\Genealogy\Backend\Form\Element\ReloadIfNeededResolver;
 use KBM\Genealogy\Backend\Form\PhotoTitleFormDataProvider;
 use KBM\Genealogy\Backend\Form\SourceDetailFormDataProvider;
 use KBM\Genealogy\Backend\PhotoTextsHook;
+use KBM\Genealogy\Backend\RegionHook;
 use KBM\Genealogy\Backend\SourceDetailsHook;
 use KBM\Genealogy\Controller\ChangeRequestController;
 use KBM\Genealogy\Controller\PersonController;
@@ -49,6 +50,9 @@ $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['proc
 
 // Coordinates of addresses, old address as event
 $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass'][] = AddressHook::class;
+
+// Region that is not part of the country of a place
+$GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass'][] = RegionHook::class;
 
 // Lists of sources and source details
 $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass'][] = SourceDetailsHook::class;

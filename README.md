@@ -226,6 +226,7 @@ The button "+" next to these fields opens a window in which a new entry can be d
 
 - Nothing is created before the change is saved or accepted. The backend module and the log contain all fields of the new entries.
 - A new place needs a country, also in the backend form. A place that is only typed into a field, without the window, still has none.
+- If the country of a place changes in the backend, a region that is not part of the new country is emptied.
 - Two entries can not have the same label, for example `54411 Hermeskeil (DEU, RP)`. A place with the same name needs another ZIP code, country or region.
 - If the same entry was created after a change was proposed, the existing one is used and the module shows a warning.
 - With one form, up to five new entries of each kind can be described.
