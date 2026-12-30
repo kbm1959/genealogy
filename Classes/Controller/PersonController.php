@@ -169,7 +169,8 @@ class PersonController extends AbstractFrontendController
         $events = $this->prepareEvents($person, EventTypeService::PERSON, (int)$person->getPid());
         $furtherNames = $this->assignPersonAndNavigation($person);
         $this->view->assignMultiple([
-            'events' => $events,
+            // The others are part of the line "Living places".
+            'events' => array_values(array_filter($events, static fn (Event $event): bool => !$event->isOnlyLivingPlace())),
             'sourceGroups' => $this->resolveIntSetting('showSources', 0) === 1
                 ? $this->sourceListService->build($person, $furtherNames, $events, $family['spouseChildrenGroups'])
                 : [],

@@ -115,6 +115,12 @@ Both forms, in the backend and on the website, make moving easier:
 - A button takes over the address of a partner or parent, if it is in use. On the website, only people the editor may see are offered.
 - "Keep the old address as a residence" adds the old address to the events, with the type "Residence". Without a new address, the fields are emptied. Add the years to the event later, if you know them.
 
+### Living places
+
+There is no field for living places. They are events of the type "Residence", with or without years. The text of the event can contain the street. The page of a person shows all of them in the line "Living places", together with the city of the current address. Residences that only have a place are not repeated in the box "Events". The overview list "Living places" uses the same data.
+
+### Notes
+
 If an address changes and its coordinates do not, the old coordinates are removed.
 
 After an update of the extension, run "Analyze Database Structure" in the maintenance module, because the table of people has three new columns. Editors without admin rights need the new fields in the "Allowed excludefields" of their user group.
@@ -213,6 +219,20 @@ The table for titles behind the name was merged with the name additions. So ther
 1. Clear all caches.
 2. Run the upgrade wizard "Genealogy: merge the titles behind the name with the name additions" in "Admin Tools > Upgrade", or `vendor/bin/typo3 upgrade:run genealogy_titleSuffixes`.
 3. Only then remove the old tables and the old field with "Analyze Database Structure".
+
+## Update: living places
+
+The field "Living place" was replaced by events of the type "Residence", and addresses that are not in use become such events, too. After the update:
+
+1. Make a backup of the database and clear all caches.
+2. Run the upgrade wizard "Genealogy: turn living places and former addresses into events" in "Admin Tools > Upgrade", or `vendor/bin/typo3 upgrade:run genealogy_livingPlaces`. Until then, the website does not show the old living places.
+3. Check the result. Only then remove the old field `life_location` with "Analyze Database Structure".
+
+The wizard follows these rules:
+
+- A living place that is the city of the address in use needs no event.
+- An address that is not in use becomes a residence with the street, and the zip code if it differs from the one of the place. Its fields are emptied.
+- If a street has no city and the person has exactly one living place, this place becomes the city of the street.
 
 Typo3 extension to manage genealogical data
 

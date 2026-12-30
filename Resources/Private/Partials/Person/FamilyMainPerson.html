@@ -29,7 +29,7 @@
 
 <f:if condition="{person.professionLabel}"><p>{person.professionLabel}</p></f:if>
 <f:if condition="{person.education}"><p>{person.education}</p></f:if>
-<f:if condition="{person.lifeLocationDetails}"><p>{person.lifeLocationDetails}</p></f:if>
+<f:if condition="{person.livingPlaceDetails}"><p>{person.livingPlaceDetails -> f:join(separator: '; ')}</p></f:if>
 <f:if condition="{person.addressLines}"><p>{person.addressLines -> f:join(separator: ', ')}</p></f:if>
 <f:if condition="{person.phone}"><p>{person.phone}</p></f:if>
 <f:if condition="{person.mobile}"><p>{person.mobile}</p></f:if>

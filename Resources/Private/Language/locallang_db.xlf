@@ -425,12 +425,10 @@
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.life_location" resname="tx_genealogy_domain_model_person.life_location">
 				<source>Life Location</source>
+				<note>Former field, only for the log of old proposals</note>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.life" resname="tx_genealogy_domain_model_person.life">
 				<source>Life</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_person.life_location.description" resname="tx_genealogy_domain_model_person.life_location.description">
-				<source>Enter locations where the person lived</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.denomination" resname="tx_genealogy_domain_model_person.denomination">
 				<source>Denomination</source>

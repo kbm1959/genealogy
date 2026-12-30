@@ -29,8 +29,8 @@
 					<f:if condition="{relative.person.formattedDeathDate} || {relative.person.deathLocationDetails} || {relative.person.deceased}">
 						<li class="gy-event gy-icon gy-icon--death"><span><span class="gy-hidden"><f:translate key="tx_genealogy.lineage.death" /></span> {relative.person.formattedDeathDate}<f:if condition="{relative.person.deceased} && !{relative.person.formattedDeathDate}"><span class="gy-unknown"><f:translate key="tx_genealogy_domain_model.unknown" /></span></f:if> {relative.person.deathLocationDetails}</span></li>
 					</f:if>
-					<f:if condition="{relative.person.lifeLocationDetails}">
-						<li class="gy-event gy-icon gy-icon--place"><span><span class="gy-hidden"><f:translate key="tx_genealogy.lineage.livingPlace" /></span> {relative.person.lifeLocationDetails}</span></li>
+					<f:if condition="{relative.person.livingPlaceDetails}">
+						<li class="gy-event gy-icon gy-icon--place"><span><span class="gy-hidden"><f:translate key="tx_genealogy.lineage.livingPlace" /></span> {relative.person.livingPlaceDetails -> f:join(separator: '; ')}</span></li>
 					</f:if>
 				</ul>
 				<f:if condition="{marriage}"><f:render partial="Person/Marriage" arguments="{marriage: marriage, marriageName: marriageName}" /></f:if>

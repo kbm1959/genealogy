@@ -975,38 +975,6 @@ return [
             ],
             
         ],
-        'life_location' => [
-            'exclude' => true,
-            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.life_location',
-            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.life_location.description',
-            'config' => [
-                'type' => 'group',
-                'allowed' => 'tx_genealogy_domain_model_location',
-                'size' => 2,
-                'maxitems' => 9999,
-                'fieldWizard' => [
-                    'tableList' => [
-                        'disabled' => true,
-                    ],
-                    'recordsOverview' => [
-                        'disabled' => true,
-                    ],
-                ],
-                'fieldControl' => [
-                    'editPopup' => [
-                        'disabled' => false,
-                        'windowOpenParameters' => 'height=500,width=800,status=0,menubar=0,scrollbars=1',
-                    ],
-                    'addRecord' => [
-                        'disabled' => false,
-                    ],
-                    'listModule' => [
-                        'disabled' => true,
-                    ],
-                ],
-            ],
-            
-        ],
         'phone' => [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.phone',
@@ -1634,7 +1602,7 @@ return [
         'details' => [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.details.description',
             'showitem' => '
-            profession, life_location,,
+            profession,
             --linebreak--,
             education, source_general,
             --linebreak--,

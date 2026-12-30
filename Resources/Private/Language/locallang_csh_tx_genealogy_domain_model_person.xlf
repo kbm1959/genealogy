@@ -148,9 +148,6 @@
 			<trans-unit id="city.description" resname="city.description">
 				<source>select profession</source>
 			</trans-unit>
-			<trans-unit id="life_location.description" resname="life_location.description">
-				<source>select profession</source>
-			</trans-unit>
 			<trans-unit id="denomination.description" resname="denomination.description">
 				<source>select profession</source>
 			</trans-unit>

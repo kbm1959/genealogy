@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KBM\Genealogy\Domain\Model;
 
+use KBM\Genealogy\Domain\Address;
 use KBM\Genealogy\Service\EventTypeService;
 use TYPO3\CMS\Extbase\Annotation\ORM\Lazy;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
@@ -71,6 +72,15 @@ class Event extends AbstractEntity
         $name = $this->eventType === EventTypeService::OTHER ? trim($this->eventName) : '';
 
         return $name !== '' ? $name : ($this->typeLabel !== '' ? $this->typeLabel : $this->eventType);
+    }
+
+    /**
+     * Returns whether this is a residence without any details except for its place. The line "Living places" shows it.
+     */
+    public function isOnlyLivingPlace(): bool
+    {
+        return $this->eventType === Address::RESIDENCE && trim($this->eventText) === '' && trim($this->comment) === ''
+            && $this->getFormattedDate() === '' && $this->eventYearTwo === 0 && count($this->eventLocation ?? []) > 0;
     }
 
     public function getEventText(): string

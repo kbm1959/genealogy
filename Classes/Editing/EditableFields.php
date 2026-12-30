@@ -74,7 +74,6 @@ final class EditableFields
         'title' => ['titles', true],
         'name_suffix' => ['namesuffixes', true],
         'profession' => ['profession', true],
-        'life_location' => ['location', true],
         'city' => ['location', false],
         'birth_name_source' => ['source', true],
         'birth_location' => ['location', false],

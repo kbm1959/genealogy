@@ -7,6 +7,7 @@ namespace KBM\Genealogy\Domain\Repository;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Exception\TableNotFoundException;
 use Doctrine\DBAL\ParameterType;
+use KBM\Genealogy\Domain\Address;
 use KBM\Genealogy\Domain\Model\FurtherRelation;
 use KBM\Genealogy\Domain\Model\Marriage;
 use KBM\Genealogy\Domain\Model\Person;
@@ -35,6 +36,7 @@ use TYPO3\CMS\Extbase\Persistence\Repository;
 class PersonRepository extends Repository
 {
     private const PERSON_TABLE = 'tx_genealogy_domain_model_person';
+    private const EVENT_TABLE = 'tx_genealogy_domain_model_event';
     private const FURTHER_NAME_TABLE = 'tx_genealogy_domain_model_furthername';
 
     /**
@@ -44,6 +46,7 @@ class PersonRepository extends Repository
      * - table: table with the topic records, joined as "topic"
      * - personColumn: column of the person table that contains the topic uid
      * - mmTable: relation table, if a person can have several topics
+     * - isResidence: the topics are the places of the current address and of all events of the type "Residence"
      */
     private const TOPICS = [
         'surnames' => [
@@ -68,7 +71,7 @@ class PersonRepository extends Repository
             'uid' => 'topic.uid',
             'label' => 'topic.city',
             'table' => 'tx_genealogy_domain_model_location',
-            'personColumn' => 'life_location',
+            'isResidence' => true,
         ],
         'professions' => [
             'uid' => 'topic.uid',
@@ -458,6 +461,17 @@ class PersonRepository extends Repository
             $queryBuilder
                 ->innerJoin('p', $topic['mmTable'], 'mm', 'mm.uid_local = p.uid')
                 ->innerJoin('mm', $topic['table'], 'topic', 'mm.uid_foreign = topic.uid');
+        } elseif (isset($topic['isResidence'])) {
+            $expression = $queryBuilder->expr();
+            $queryBuilder
+                ->leftJoin('p', self::EVENT_TABLE, 'residence', (string)$expression->and(
+                    'residence.person = p.uid',
+                    $expression->eq('residence.event_type', $queryBuilder->createNamedParameter(Address::RESIDENCE))
+                ))
+                ->innerJoin('p', $topic['table'], 'topic', (string)$expression->or(
+                    'topic.uid = residence.event_location',
+                    '(p.address_in_use = 1 AND topic.uid = p.city)'
+                ));
         } elseif (isset($topic['table'])) {
             $queryBuilder->innerJoin('p', $topic['table'], 'topic', 'p.' . $topic['personColumn'] . ' = topic.uid');
         }

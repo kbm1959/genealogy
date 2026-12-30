@@ -13,3 +13,8 @@ services:
     tags:
       - name: install.upgradewizard
         identifier: genealogy_titleSuffixes
+
+  KBM\Genealogy\Updates\LivingPlaceWizard:
+    tags:
+      - name: install.upgradewizard
+        identifier: genealogy_livingPlaces

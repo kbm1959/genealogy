@@ -300,12 +300,6 @@
 			<trans-unit id="tx_genealogy_domain_model_person.city.description" resname="tx_genealogy_domain_model_person.city.description">
 				<source>Select Profession</source>
 			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_person.life_location" resname="tx_genealogy_domain_model_person.life_location">
-				<source>Life Location</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_person.life_location.description" resname="tx_genealogy_domain_model_person.life_location.description">
-				<source>Select Profession</source>
-			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.denomination" resname="tx_genealogy_domain_model_person.denomination">
 				<source>Denomination</source>
 			</trans-unit>
@@ -776,7 +770,7 @@
 				<source>Profession</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy.lineage.livingPlace" resname="tx_genealogy.lineage.livingPlace">
-				<source>Living place</source>
+				<source>Living places</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy.person.map" resname="tx_genealogy.person.map">
 				<source>Show on map</source>

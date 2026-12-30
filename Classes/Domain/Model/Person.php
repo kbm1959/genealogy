@@ -488,12 +488,11 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     protected $city = null;
 
     /**
-     * select life location
+     * Runtime-only: places of the current address and of all residences. Null as long as they are not loaded, see getLivingPlaces()
      *
-     * @var \TYPO3\CMS\Extbase\Persistence\ObjectStorage<\KBM\Genealogy\Domain\Model\Location>
+     * @var ObjectStorage<Location>|null
      */
-    #[Lazy]
-    protected $lifeLocation = null;
+    protected ?ObjectStorage $livingPlaces = null;
 
     /**
      * select denomination
@@ -2103,24 +2102,39 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
-     * Returns the lifeLocation
+     * Returns the places where the person lives or lived: the place of the current address and those of the residences.
      *
-     * @return \KBM\Genealogy\Domain\Model\Location
+     * @return ObjectStorage<Location>
      */
-    public function getLifeLocation()
+    public function getLivingPlaces(): ObjectStorage
     {
-        return $this->lifeLocation;
+        if ($this->livingPlaces === null) {
+            $this->livingPlaces = new ObjectStorage();
+            $city = $this->isAddressInUse() ? $this->resolveSingleRelatedItem($this->city) : null;
+            foreach ([$city, ...$this->findResidencePlaces()] as $place) {
+                if ($place instanceof Location) {
+                    $this->livingPlaces->attach($place);
+                }
+            }
+        }
+
+        return $this->livingPlaces;
     }
 
     /**
-     * Sets the lifeLocation
-     *
-     * @param \KBM\Genealogy\Domain\Model\Location $lifeLocation
-     * @return void
+     * @return list<Location>
      */
-    public function setLifeLocation(\KBM\Genealogy\Domain\Model\Location $lifeLocation)
+    private function findResidencePlaces(): array
     {
-        $this->lifeLocation = $lifeLocation;
+        $places = [];
+        foreach ($this->getSortedEvents() as $event) {
+            $place = $event->getEventType() === Address::RESIDENCE ? $this->resolveSingleRelatedItem($event->getEventLocation()) : null;
+            if ($place instanceof Location) {
+                $places[(int)$place->getUid()] = $place;
+            }
+        }
+
+        return array_values($places);
     }
 
     /**
@@ -2377,16 +2391,6 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
-     * Returns living location label.
-     *
-     * @return string
-     */
-    public function getLifeLocationLabel(): string
-    {
-        return $this->readRelatedValue($this->lifeLocation, 'getLabelName');
-    }
-
-    /**
      * Returns only the city of birth, for lists.
      */
     public function getBirthCity(): string
@@ -2403,11 +2407,16 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
-     * Returns only the city where the person lives or lived, for lists.
+     * Returns only the cities where the person lives or lived, for lists.
      */
-    public function getLifeCity(): string
+    public function getLivingCities(): string
     {
-        return $this->readRelatedValue($this->lifeLocation, 'getCity', 'getLabelName');
+        $cities = [];
+        foreach ($this->getLivingPlaces() as $place) {
+            $cities[] = $this->readRelatedValue($place, 'getCity', 'getLabelName');
+        }
+
+        return implode(', ', array_unique(array_filter($cities)));
     }
 
     /**
@@ -2427,11 +2436,37 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
-     * Returns detailed living location label with city, region and country.
+     * Returns the places where the person lives or lived with city, region and country.
+     *
+     * @return list<string>
      */
-    public function getLifeLocationDetails(): string
+    public function getLivingPlaceDetails(): array
     {
-        return $this->buildLocationDetails($this->lifeLocation);
+        return $this->describePlaces($this->getLivingPlaces());
+    }
+
+    /**
+     * The same without the place of the current address, for pages that show the address.
+     *
+     * @return list<string>
+     */
+    public function getResidenceDetails(): array
+    {
+        return $this->describePlaces($this->findResidencePlaces());
+    }
+
+    /**
+     * @param iterable<Location> $places
+     * @return list<string>
+     */
+    private function describePlaces(iterable $places): array
+    {
+        $details = [];
+        foreach ($places as $place) {
+            $details[] = $this->buildLocationDetails($place);
+        }
+
+        return array_values(array_unique(array_filter($details)));
     }
 
     /**

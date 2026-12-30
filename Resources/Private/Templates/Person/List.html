@@ -31,8 +31,8 @@
 											{entry.person.deathCity}
 										</span></li>
 									</f:if>
-									<f:if condition="{entry.person.lifeCity}">
-										<li class="gy-event gy-icon gy-icon--place"><span><span class="gy-hidden"><f:translate key="tx_genealogy.lineage.livingPlace" /></span> {entry.person.lifeCity}</span></li>
+									<f:if condition="{entry.person.livingCities}">
+										<li class="gy-event gy-icon gy-icon--place"><span><span class="gy-hidden"><f:translate key="tx_genealogy.lineage.livingPlace" /></span> {entry.person.livingCities}</span></li>
 									</f:if>
 								</ul>
 							</f:then>

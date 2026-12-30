@@ -37,7 +37,7 @@
   </p>
 
   <f:if condition="{person.professionLabel}"><p><strong><f:translate key="tx_genealogy.lineage.profession" />:</strong> {person.professionLabel}</p></f:if>
-  <f:if condition="{person.lifeLocationDetails}"><p><strong><f:translate key="tx_genealogy.lineage.livingPlace" />:</strong> {person.lifeLocationDetails}</p></f:if>
+  <f:if condition="{person.livingPlaceDetails}"><p><strong><f:translate key="tx_genealogy.lineage.livingPlace" />:</strong> {person.livingPlaceDetails -> f:join(separator: '; ')}</p></f:if>
   <f:if condition="{person.comment}"><p><strong><f:translate key="tx_genealogy_domain_model_person.comment" />:</strong> <f:format.nl2br>{person.comment}</f:format.nl2br></p></f:if>
 
   <p class="gy-family-links">
