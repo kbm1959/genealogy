@@ -8,7 +8,7 @@
 	<f:translate key="tx_genealogy.lineage.sorting" />
 	<select data-gy-sorting="1" autocomplete="off">
 		<f:for each="{sortModes}" as="mode">
-			<option value="{f:uri.action(action: action, controller: 'Person', section: 'gy-lineage', arguments: '{person: person.uid, sorting: mode.argument, returnPageUid: backPageUid, returnDisplayMode: backArguments.displayMode, returnTopicUid: backArguments.topicUid, returnSearch: backArguments.search, returnListPage: backArguments.page}')}"{f:if(condition: mode.isCurrent, then: ' selected')}><f:translate key="LLL:EXT:genealogy/Resources/Private/Language/locallang_flexform.xlf:flexform.settings.{sortSettingName}.{mode.name}" /></option>
+			<option value="{f:uri.action(action: action, controller: 'Person', arguments: '{person: person.uid, sorting: mode.argument, returnPageUid: backPageUid, returnDisplayMode: backArguments.displayMode, returnTopicUid: backArguments.topicUid, returnSearch: backArguments.search, returnListPage: backArguments.page}')}"{f:if(condition: mode.isCurrent, then: ' selected')}><f:translate key="LLL:EXT:genealogy/Resources/Private/Language/locallang_flexform.xlf:flexform.settings.{sortSettingName}.{mode.name}" /></option>
 		</f:for>
 	</select>
 </label>

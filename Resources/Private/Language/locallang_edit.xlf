@@ -333,14 +333,26 @@
 			<trans-unit id="new.question" resname="new.question">
 				<source>How is the new person related to %s?</source>
 			</trans-unit>
-			<trans-unit id="new.relation.child" resname="new.relation.child">
-				<source>Child</source>
+			<trans-unit id="new.relation.son" resname="new.relation.son">
+				<source>Son</source>
+			</trans-unit>
+			<trans-unit id="new.relation.daughter" resname="new.relation.daughter">
+				<source>Daughter</source>
 			</trans-unit>
 			<trans-unit id="new.relation.partner" resname="new.relation.partner">
 				<source>Partner</source>
 			</trans-unit>
-			<trans-unit id="new.relation.parent" resname="new.relation.parent">
-				<source>Father or mother</source>
+			<trans-unit id="new.relation.father" resname="new.relation.father">
+				<source>Father</source>
+			</trans-unit>
+			<trans-unit id="new.relation.mother" resname="new.relation.mother">
+				<source>Mother</source>
+			</trans-unit>
+			<trans-unit id="new.relation.brother" resname="new.relation.brother">
+				<source>Brother</source>
+			</trans-unit>
+			<trans-unit id="new.relation.sister" resname="new.relation.sister">
+				<source>Sister</source>
 			</trans-unit>
 			<trans-unit id="new.relation.other" resname="new.relation.other">
 				<source>Not directly related, or something else</source>

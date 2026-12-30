@@ -197,7 +197,7 @@
 			<f:form.textarea id="gy-message" name="message" value="{message}" rows="3" additionalAttributes="{maxlength: 2000}" />
 		</div>
 		<p><f:translate key="{labels}edit.{f:if(condition: isDirect, then: 'direct', else: 'review')}" /></p>
-		<div class="gy-form__buttons">
+		<div class="gy-form__buttons gy-form__buttons--main">
 			<button type="submit"><f:translate key="{labels}edit.{f:if(condition: isDirect, then: 'save', else: 'submit')}" /></button>
 			<f:if condition="{person}"><f:link.action controller="Person" action="show" arguments="{person: person.uid}"><f:translate key="{labels}edit.cancel" /></f:link.action></f:if>
 			<f:link.action controller="ChangeRequest" action="list" arguments="{formArguments}" rel="nofollow"><f:translate key="{labels}list.title" /></f:link.action>

@@ -79,16 +79,24 @@ final class EditFormBuilder
     }
 
     /**
-     * Returns how a new person can be related to an existing one: "child", "partner" and "parent".
+     * Returns how a new person can be related to an existing one: "father", "mother", "brother", "sister", "partner",
+     * "son" and "daughter".
+     *
+     * Father and mother are only possible if they are missing. Brothers and sisters need a parent they have in common.
      *
      * @return list<string>
      */
     public function findPossibleRelations(Person $relative): array
     {
+        $missingParents = $this->findMissingParents($relative);
+        $canHaveFamily = $this->canHaveFamily($relative);
+
         return [
-            ...in_array($relative->getGender(), ['m', 'f'], true) ? ['child'] : [],
-            'partner',
-            ...$this->findMissingParents($relative) === [] ? [] : ['parent'],
+            ...in_array('m', $missingParents, true) ? ['father'] : [],
+            ...in_array('f', $missingParents, true) ? ['mother'] : [],
+            ...$this->findVisibleParents($relative) === [] ? [] : ['brother', 'sister'],
+            ...$canHaveFamily ? ['partner'] : [],
+            ...$canHaveFamily && in_array($relative->getGender(), ['m', 'f'], true) ? ['son', 'daughter'] : [],
         ];
     }
 
@@ -104,19 +112,53 @@ final class EditFormBuilder
         }
 
         $reference = '#' . $relative->getUid();
-        if ($relation === 'child') {
-            return [RelatedRecords::getParentField((string)$relative->getGender()) => $reference];
-        }
-        if ($relation === 'partner') {
-            return [EditableFields::MARRIAGE . '_new1_' . EditableFields::ROW_PERSON => $reference];
-        }
-        $missingParents = $this->findMissingParents($relative);
+        $parentField = RelatedRecords::getParentField((string)$relative->getGender());
 
-        return [
-            EditableFields::PARENT_OF => $reference,
-            // With one parent missing, the gender of the new one is known.
-            ...count($missingParents) === 1 ? ['gender' => $missingParents[0]] : [],
-        ];
+        return match ($relation) {
+            'father' => [EditableFields::PARENT_OF => $reference, 'gender' => 'm'],
+            'mother' => [EditableFields::PARENT_OF => $reference, 'gender' => 'f'],
+            'brother' => [...$this->findVisibleParents($relative), 'gender' => 'm'],
+            'sister' => [...$this->findVisibleParents($relative), 'gender' => 'f'],
+            'partner' => [EditableFields::MARRIAGE . '_new1_' . EditableFields::ROW_PERSON => $reference],
+            'son' => [$parentField => $reference, 'gender' => 'm'],
+            'daughter' => [$parentField => $reference, 'gender' => 'f'],
+            default => [],
+        };
+    }
+
+    /**
+     * Checks if a person is or became old enough for a partner or a child, with the minimum age of the search for parents.
+     *
+     * Only exact dates are used, because someone who died "after 1950" may have become much older.
+     */
+    private function canHaveFamily(Person $person): bool
+    {
+        $age = $person->getComputedAge();
+        if ($age === null || (int)$person->getBirthPrecision() !== 0 || (int)$person->getDeathPrecision() !== 0) {
+            return true;
+        }
+
+        $settings = BackendUtility::getPagesTSconfig((int)$person->getPid())['tx_genealogy.'] ?? [];
+        $minimumAges = [];
+        foreach (['f' => 'Mother', 'm' => 'Father'] as $gender => $parent) {
+            if (!in_array($person->getGender(), ['f', 'm'], true) || $person->getGender() === $gender) {
+                $minimumAges[] = ($settings['restrict' . $parent . 'Search'] ?? false) ? (int)$settings[$parent . 'MinAge'] : 0;
+            }
+        }
+
+        return $age >= min($minimumAges);
+    }
+
+    /**
+     * Returns the parents the editor may see.
+     *
+     * @return array<string, string> Reference by field
+     */
+    private function findVisibleParents(Person $person): array
+    {
+        $values = $this->getEditableValues((int)$person->getUid()) ?? [];
+
+        return array_filter(array_intersect_key($values, ['mother' => true, 'father' => true]), static fn (string $value): bool => $value !== '');
     }
 
     /**

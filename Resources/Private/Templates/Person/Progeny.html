@@ -5,7 +5,7 @@
 	<f:render partial="Person/MainPerson" arguments="{person: person, furtherNames: furtherNames, view: 'progeny', destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
 
 	<section>
-		<div class="gy-lineage-title" id="gy-lineage">
+		<div class="gy-lineage-title">
 			<h3 class="gy-bar"><f:translate key="tx_genealogy.lineage.progenyOf" arguments="{0: person.displayName}" /> <span class="gy-count">{lineageCount}</span></h3>
 			<f:if condition="{lineageRows -> f:count()} > 1"><f:render partial="Person/Sorting" arguments="{person: person, action: lineageMode, sortSettingName: sortSettingName, sortModes: sortModes, backPageUid: backPageUid, backArguments: backArguments}" /></f:if>
 		</div>

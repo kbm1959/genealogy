@@ -255,7 +255,7 @@ The button "+" next to these fields opens a window in which a new entry can be d
 
 ### New people
 
-The link "Add a person" is next to "Edit". Editors choose how the new person is related to the displayed one and get the same form as for editing. If a person with the same name and a similar year of birth exists, they have to confirm that the new person is someone else. The backend module also shows such people to the supervisor, including those hidden by the privacy settings. The person is created as soon as the supervisor accepts the proposal.
+The link "Add a person" is next to "Edit". Editors choose how the new person is related to the displayed one: father, mother, brother, sister, partner, son or daughter. They get the same form as for editing, with the relationship already filled in, and with the gender except for partners. Only choices that make sense appear: father and mother if they are missing, brother and sister if a parent is known, partner, son and daughter if the person is or became old enough (`MotherMinAge` and `FatherMinAge`, see above). A brother or sister starts with the same parents, which can be changed for half-siblings. If a person with the same name and a similar year of birth exists, they have to confirm that the new person is someone else. The backend module also shows such people to the supervisor, including those hidden by the privacy settings. The person is created as soon as the supervisor accepts the proposal.
 
 ### Photos
 
