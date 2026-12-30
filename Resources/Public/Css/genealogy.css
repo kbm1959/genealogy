@@ -27,6 +27,7 @@
 	--gy-male: #336699;
 	--gy-female: #993366;
 	--gy-birth: #c62f2f;
+	--gy-baptism: #336699;
 	--gy-death: #6b7075;
 	--gy-marriage: #7a4fa3;
 	--gy-contact: #5a5ab8;
@@ -97,7 +98,9 @@
 }
 
 .gy-icon--birth { --gy-icon: url("../Icons/Frontend/birth.svg"); --gy-icon-color: var(--gy-birth); }
+.gy-icon--baptism { --gy-icon: url("../Icons/Frontend/baptism.svg"); --gy-icon-color: var(--gy-baptism); }
 .gy-icon--death { --gy-icon: url("../Icons/Frontend/death.svg"); --gy-icon-color: var(--gy-death); }
+.gy-icon--burial { --gy-icon: url("../Icons/Frontend/burial.svg"); --gy-icon-color: var(--gy-death); }
 .gy-icon--marriage { --gy-icon: url("../Icons/Frontend/marriage.svg"); --gy-icon-color: var(--gy-marriage); }
 .gy-icon--divorce { --gy-icon: url("../Icons/Frontend/divorce.svg"); --gy-icon-color: var(--gy-death); }
 .gy-icon--nickname { --gy-icon: url("../Icons/Frontend/nickname.svg"); --gy-icon-color: var(--gy-contact); }
@@ -171,6 +174,57 @@
 	font-weight: bold;
 	line-height: 1.4;
 	print-color-adjust: exact;
+}
+
+/* Dates that are not exact: icon for the precision and date in one line */
+.gy-date {
+	white-space: nowrap;
+}
+
+.gy-precision {
+	--gy-icon-color: var(--gy-muted);
+	cursor: help;
+}
+
+.gy-precision--before { --gy-icon: url("../Icons/Frontend/date-before.svg"); }
+.gy-precision--after { --gy-icon: url("../Icons/Frontend/date-after.svg"); }
+.gy-precision--between { --gy-icon: url("../Icons/Frontend/date-between.svg"); }
+.gy-precision--about { --gy-icon: url("../Icons/Frontend/date-about.svg"); }
+.gy-precision--calculated { --gy-icon: url("../Icons/Frontend/date-calculated.svg"); }
+.gy-precision--estimated { --gy-icon: url("../Icons/Frontend/date-estimated.svg"); }
+.gy-precision--timespan { --gy-icon: url("../Icons/Frontend/date-timespan.svg"); }
+.gy-precision--since { --gy-icon: url("../Icons/Frontend/date-since.svg"); }
+.gy-precision--until { --gy-icon: url("../Icons/Frontend/date-until.svg"); }
+
+/* Meaning of these icons for devices without a mouse, only for the icons on the page */
+.gy-date-key {
+	display: none;
+	color: var(--gy-muted);
+	font-size: 0.85em;
+
+	& > span {
+		display: none;
+		margin-inline-end: 1em;
+		white-space: nowrap;
+	}
+
+	@media print, (hover: none), (pointer: coarse), (width < 36rem) {
+		.tx-genealogy:has(.gy-date) > & {
+			display: block;
+		}
+
+		.tx-genealogy:has(.gy-date > .gy-precision--before) & > .gy-date-key__before,
+		.tx-genealogy:has(.gy-date > .gy-precision--after) & > .gy-date-key__after,
+		.tx-genealogy:has(.gy-date > .gy-precision--between) & > .gy-date-key__between,
+		.tx-genealogy:has(.gy-date > .gy-precision--about) & > .gy-date-key__about,
+		.tx-genealogy:has(.gy-date > .gy-precision--calculated) & > .gy-date-key__calculated,
+		.tx-genealogy:has(.gy-date > .gy-precision--estimated) & > .gy-date-key__estimated,
+		.tx-genealogy:has(.gy-date > .gy-precision--timespan) & > .gy-date-key__timespan,
+		.tx-genealogy:has(.gy-date > .gy-precision--since) & > .gy-date-key__since,
+		.tx-genealogy:has(.gy-date > .gy-precision--until) & > .gy-date-key__until {
+			display: inline-block;
+		}
+	}
 }
 
 /* Text with a comment, which appears when the mouse is over it. */
@@ -406,29 +460,32 @@
 	grid-template-columns: minmax(0, 1fr);
 	gap: 1rem var(--gy-gap);
 
+	/* The photo is at the top right, the buttons are below it at the bottom, also without a photo. */
 	@container genealogy (inline-size >= 36rem) {
-		grid-template: auto 1fr / minmax(0, 1fr) auto;
+		grid-template: auto auto 1fr / minmax(0, 1fr) auto;
 
-		& > .gy-person__side {
+		& > .gy-photos {
 			grid-area: 1 / 2 / span 2;
 
-			/* Without a photo the buttons are at the bottom. */
-			&:not(:has(.gy-photos)) {
-				align-content: end;
+			/* The same right edge as the buttons */
+			& a:not([hidden]) {
+				margin-inline: auto 0;
 			}
+		}
+
+		& > .gy-person__main {
+			grid-area: 2 / 1 / span 2;
+		}
+
+		& > .gy-person__links {
+			grid-area: 3 / 2;
+			justify-self: end;
 		}
 
 		& > .gy-person__modified {
 			grid-column: 1 / -1;
 		}
 	}
-}
-
-.gy-person__side {
-	display: grid;
-	align-content: start;
-	gap: 0.5rem;
-	min-inline-size: 8.5rem;
 }
 
 .gy-person__main {
@@ -462,23 +519,15 @@
 	font-size: 0.8em;
 }
 
-/* Two buttons side by side or one below the other */
+/* One button below the other, all as wide as the widest */
 .gy-person__links {
-	display: flex;
-	flex-wrap: wrap;
+	display: grid;
+	place-self: end start;
 	gap: 0.5rem;
 
-	/* Below a photo they are as wide as the photo. */
-	.gy-photos + & {
-		inline-size: 0;
-		min-inline-size: 100%;
-	}
-
 	& > * {
-		flex: auto;
 		padding: 0.3em 0.7em;
 		border: 1px solid var(--gy-line);
-		text-align: center;
 
 		&::before {
 			margin-inline-end: 0.4em;
@@ -619,7 +668,8 @@
 }
 
 .gy-media,
-.gy-bar + .gy-empty {
+.gy-bar + .gy-empty,
+.gy-lineage-title + .gy-empty {
 	padding: 0.7em 0.9em;
 }
 
@@ -628,6 +678,28 @@
 }
 
 /* --- Progeny and ancestors ------------------------------------------------------------------ */
+
+/* Title with the dropdown for the sorting */
+.gy-lineage-title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	background: var(--gy-title-background);
+	print-color-adjust: exact;
+}
+
+.gy-sorting {
+	padding: 0.25em 0.9em;
+	font-size: 0.9em;
+
+	& select {
+		margin-inline-start: 0.3em;
+		padding: 0.2em 0.4em;
+		border: 1px solid #8c8f94;
+		font: inherit;
+	}
+}
 
 .gy-lineage {
 	inline-size: 100%;
@@ -1109,6 +1181,7 @@
 @media print {
 	.gy-person__links,
 	.gy-photos__count,
+	.gy-sorting,
 	.gy-pager,
 	.gy-search,
 	.gy-back,

@@ -1,4 +1,4 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:gy="http://typo3.org/ns/KBM/Genealogy/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>
 	Table with the progeny or the ancestors of a person.
 	Arguments: lineageRows, lineageMode ("progeny" or "ancestors"), destinationPage, backPageUid, backArguments
@@ -41,8 +41,8 @@
 								</div>
 							</f:if>
 						</td>
-						<td><f:if condition="{row.person.formattedBirthDate} || {row.person.birthCity}"><span class="gy-event gy-icon gy-icon--birth">{row.person.formattedBirthDate} {row.person.birthCity}</span></f:if></td>
-						<td><f:if condition="{row.person.formattedDeathDate} || {row.person.deathCity} || {row.person.deceased}"><span class="gy-event gy-icon gy-icon--death">{row.person.formattedDeathDate}<f:if condition="{row.person.deceased} && !{row.person.formattedDeathDate}"><span class="gy-unknown"><f:translate key="tx_genealogy_domain_model.unknown" /></span></f:if> {row.person.deathCity}</span></f:if></td>
+						<td><f:if condition="{row.person.displayBirthDate} || {row.person.birthCity}"><span class="gy-event gy-icon gy-icon--birth"><span><gy:date date="{row.person.displayBirthDate}" /> {row.person.birthCity}</span></span></f:if></td>
+						<td><f:if condition="{row.person.displayDeathDate} || {row.person.deathCity} || {row.person.deceased}"><span class="gy-event gy-icon gy-icon--death"><span><gy:date date="{row.person.displayDeathDate}" /><f:if condition="{row.person.deceased} && !{row.person.displayDeathDate}"><span class="gy-unknown"><f:translate key="tx_genealogy_domain_model.unknown" /></span></f:if> {row.person.deathCity}</span></span></f:if></td>
 					</f:then>
 					<f:else>
 						<td class="gy-lineage__person" colspan="3">

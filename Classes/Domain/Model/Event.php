@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace KBM\Genealogy\Domain\Model;
 
 use KBM\Genealogy\Domain\Address;
+use KBM\Genealogy\Domain\DisplayDate;
 use KBM\Genealogy\Service\EventTypeService;
 use TYPO3\CMS\Extbase\Annotation\ORM\Lazy;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
@@ -16,12 +17,6 @@ use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
 class Event extends AbstractEntity
 {
     use DisplayTextTrait;
-
-    private const BETWEEN = 3;
-    private const TIMESPAN = 7;
-
-    /** Labels "tx_genealogy.date.*" by precision */
-    private const DATE_LABELS = ['exactly', 'before', 'after', 'between', 'about', 'calculated', 'estimated', 'timespan'];
 
     protected string $eventType = '';
     protected string $eventName = '';
@@ -141,31 +136,16 @@ class Event extends AbstractEntity
         return $this->formatPartialDate($this->eventDay, $this->eventMonth, $this->eventYear);
     }
 
-    public function getFormattedDateTwo(): string
-    {
-        return in_array($this->eventPrecision, [self::BETWEEN, self::TIMESPAN], true)
-            ? $this->formatPartialDate($this->eventDayTwo, $this->eventMonthTwo, $this->eventYearTwo)
-            : '';
-    }
-
     /**
-     * Returns the end of the label "tx_genealogy.date.*" that fits to the two dates, or an empty text without any date.
+     * Returns the date with its precision, or null without a date.
      */
-    public function getDateLabel(): string
+    public function getDisplayDate(): ?DisplayDate
     {
-        $hasFirst = $this->getFormattedDate() !== '';
-        $hasSecond = $this->getFormattedDateTwo() !== '';
-        if (!$hasFirst) {
-            return $hasSecond ? 'until' : '';
-        }
-        if (!$hasSecond && $this->eventPrecision === self::BETWEEN) {
-            return 'about';
-        }
-        if (!$hasSecond && $this->eventPrecision === self::TIMESPAN) {
-            return 'since';
-        }
-
-        return self::DATE_LABELS[$this->eventPrecision] ?? 'exactly';
+        return DisplayDate::create(
+            $this->eventPrecision,
+            $this->formatPartialDate($this->eventDay, $this->eventMonth, $this->eventYear),
+            $this->formatPartialDate($this->eventDayTwo, $this->eventMonthTwo, $this->eventYearTwo)
+        );
     }
 
     public function getLocationDetails(): string

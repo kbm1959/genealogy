@@ -78,9 +78,6 @@
             <trans-unit id="flexform.settings.ancestorsSortMode.generations" resname="flexform.settings.ancestorsSortMode.generations">
                 <source>Generations</source>
             </trans-unit>
-            <trans-unit id="flexform.settings.ancestorsSortMode.kekule" resname="flexform.settings.ancestorsSortMode.kekule">
-                <source>Kekule</source>
-            </trans-unit>
         </body>
     </file>
 </xliff>

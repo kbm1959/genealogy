@@ -94,6 +94,17 @@ A search finds hidden people only if their names are displayed, and never with d
 
 The pages of a person always use the settings of the folder that contains the person. If a list shows several folders, the strictest privacy settings of these folders apply, and the other settings are taken from the site.
 
+## Precision of dates
+
+A small icon shows if the date of a birth, baptism, death, burial, marriage, divorce or event is not exact: before, after, between, about, calculated, estimated or a timespan. It is in front of the date, or between the two dates of a period. Exact dates have no icon. If only one date of a timespan is known, the icon means "from" or "until". The meaning appears when the mouse is over the icon. On phones and in print, a line at the end of the page explains the icons it contains.
+
+## Sorting of progeny and ancestors
+
+Visitors can change the sorting with the dropdown "Sorting" above the list. The first sorting is the one selected in the plugin.
+
+- **Progeny:** "Families" shows each person followed by their own progeny, "Generations" all children, then all grandchildren and so on.
+- **Ancestors:** "Parents" shows each person followed by their own ancestors. "Generations" all parents, then all grandparents and so on, which is the order of the Kekulé numbers. The former plugin setting "Kekule" had the same order and now works like "Generations".
+
 ## Events
 
 The tab "Events" in the form of a person contains everything with a date or place that has no fields of its own, for example an emigration, a confirmation or the years in a profession. The form of a partnership has the same tab for events of the couple, for example the engagement. The website shows the events on the page of the person, ordered by date. People hidden by the privacy settings show no events.

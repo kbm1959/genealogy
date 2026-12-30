@@ -40,7 +40,7 @@ final class LineageSortingService
      *
      * Sort modes:
      * - parents: each person is followed by their own ancestors
-     * - kekule, generations: by Kekulé number. It increases with each generation, so both modes are the same.
+     * - generations: parents, then all grandparents, ... This is the order of the Kekulé numbers.
      *
      * @param list<array<string, mixed>> $rows
      * @return list<array<string, mixed>>

@@ -1,17 +1,17 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:gy="http://typo3.org/ns/KBM/Genealogy/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>
 	Dates, places, further events and comment of a marriage.
 	Arguments: marriage, marriageName (surname of the spouse since the marriage)
 </f:comment>
 <ul class="gy-events gy-marriage">
-	<f:if condition="{marriage.formattedMarriageDate} || {marriage.marriageLocationDetails} || {marriageName}">
+	<f:if condition="{marriage.displayMarriageDate} || {marriage.marriageLocationDetails} || {marriageName}">
 		<li class="gy-event gy-icon gy-icon--marriage"><span>
-			<f:translate key="tx_genealogy.family.marriage" /> {marriage.formattedMarriageDate} {marriage.marriageLocationDetails}
+			<f:translate key="tx_genealogy.family.marriage" /> <gy:date date="{marriage.displayMarriageDate}" /> {marriage.marriageLocationDetails}
 			<f:if condition="{marriageName}"><br /><f:translate key="tx_genealogy.family.marriageName" /> {marriageName}</f:if>
 		</span></li>
 	</f:if>
-	<f:if condition="{marriage.divorced} || {marriage.formattedDivorceDate} || {marriage.divorceLocationDetails}">
-		<li class="gy-event gy-icon gy-icon--divorce"><span><f:translate key="tx_genealogy.family.divorce" /> {marriage.formattedDivorceDate} {marriage.divorceLocationDetails}</span></li>
+	<f:if condition="{marriage.divorced} || {marriage.displayDivorceDate} || {marriage.divorceLocationDetails}">
+		<li class="gy-event gy-icon gy-icon--divorce"><span><f:translate key="tx_genealogy.family.divorce" /> <gy:date date="{marriage.displayDivorceDate}" /> {marriage.divorceLocationDetails}</span></li>
 	</f:if>
 	<f:for each="{marriage.sortedEvents}" as="event">
 		<li class="gy-event gy-icon gy-icon--event"><div>{event.label} <f:render partial="Person/EventDetails" arguments="{event: event}" /></div></li>

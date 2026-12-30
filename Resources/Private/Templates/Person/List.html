@@ -1,4 +1,4 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:gy="http://typo3.org/ns/KBM/Genealogy/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:layout name="Default" />
 
 <f:section name="content">
@@ -21,13 +21,13 @@
 								<ul class="gy-events">
 									<li class="gy-event gy-icon gy-icon--birth"><span>
 										<span class="gy-hidden"><f:translate key="tx_genealogy.lineage.birth" /></span>
-										<f:if condition="{entry.person.formattedBirthDate}"><f:then>{entry.person.formattedBirthDate}</f:then><f:else><span class="gy-unknown"><f:translate key="tx_genealogy_domain_model.unknown" /></span></f:else></f:if>
+										<f:if condition="{entry.person.displayBirthDate}"><f:then><gy:date date="{entry.person.displayBirthDate}" /></f:then><f:else><span class="gy-unknown"><f:translate key="tx_genealogy_domain_model.unknown" /></span></f:else></f:if>
 										{entry.person.birthCity}
 									</span></li>
 									<f:if condition="!{entry.person.probablyAlive} || {entry.person.deathCity}">
 										<li class="gy-event gy-icon gy-icon--death"><span>
 											<span class="gy-hidden"><f:translate key="tx_genealogy.lineage.death" /></span>
-											<f:if condition="{entry.person.formattedDeathDate}"><f:then>{entry.person.formattedDeathDate}</f:then><f:else><span class="gy-unknown"><f:translate key="tx_genealogy_domain_model.unknown" /></span></f:else></f:if>
+											<f:if condition="{entry.person.displayDeathDate}"><f:then><gy:date date="{entry.person.displayDeathDate}" /></f:then><f:else><span class="gy-unknown"><f:translate key="tx_genealogy_domain_model.unknown" /></span></f:else></f:if>
 											{entry.person.deathCity}
 										</span></li>
 									</f:if>

@@ -36,6 +36,13 @@ use TYPO3\CMS\Core\Cache\CacheTag;
  */
 class PersonController extends AbstractFrontendController
 {
+    private const PROGENY_SORT_MODES = ['families', 'generations'];
+
+    private const ANCESTORS_SORT_MODES = ['parents', 'generations'];
+
+    /** Used if the plugin has no setting, or the former mode "kekule", which had the same order as "generations" */
+    private const DEFAULT_SORT_MODES = ['progenySortMode' => 'families', 'ancestorsSortMode' => 'generations'];
+
     public function __construct(
         PersonRepository $personRepository,
         ListAggregationService $listAggregationService,
@@ -195,7 +202,7 @@ class PersonController extends AbstractFrontendController
             return $this->redirect('list');
         }
 
-        $sortMode = $this->resolveSortMode('progenySortMode', ['families', 'generations']);
+        $sortMode = $this->resolveSortMode('progenySortMode', self::PROGENY_SORT_MODES);
         $lineageRows = $this->lineageSortingService->sortProgeny(
             $this->lineageTraversalService->findProgeny($person),
             $sortMode
@@ -203,6 +210,7 @@ class PersonController extends AbstractFrontendController
 
         $this->assignPersonAndNavigation($person);
         $this->assignLineage($person, 'progeny', $lineageRows);
+        $this->assignSortModes('progenySortMode', self::PROGENY_SORT_MODES, $sortMode);
 
         return $this->htmlResponse();
     }
@@ -216,7 +224,7 @@ class PersonController extends AbstractFrontendController
             return $this->redirect('list');
         }
 
-        $sortMode = $this->resolveSortMode('ancestorsSortMode', ['kekule', 'generations', 'parents']);
+        $sortMode = $this->resolveSortMode('ancestorsSortMode', self::ANCESTORS_SORT_MODES);
         $lineageRows = $this->lineageSortingService->sortAncestors(
             $this->lineageTraversalService->findAncestors($person),
             $sortMode
@@ -224,7 +232,7 @@ class PersonController extends AbstractFrontendController
 
         $this->assignPersonAndNavigation($person);
         $this->assignLineage($person, 'ancestors', $lineageRows);
-        $this->view->assign('ancestorsSortMode', $sortMode);
+        $this->assignSortModes('ancestorsSortMode', self::ANCESTORS_SORT_MODES, $sortMode);
 
         return $this->htmlResponse();
     }
@@ -242,15 +250,51 @@ class PersonController extends AbstractFrontendController
     }
 
     /**
-     * Resolves a configured sort mode. The first supported mode is the default.
+     * Resolves the sort mode the visitor selected. Without a selection it is the mode of the plugin.
      *
-     * @param non-empty-list<string> $supportedModes
+     * @param list<string> $supportedModes
      */
     private function resolveSortMode(string $settingName, array $supportedModes): string
     {
+        $sortMode = $this->resolveStringArgument('sorting');
+
+        return in_array($sortMode, $supportedModes, true) ? $sortMode : $this->resolveConfiguredSortMode($settingName, $supportedModes);
+    }
+
+    /**
+     * Assigns the entries of the dropdown for the sorting.
+     *
+     * The mode of the plugin has no argument, so its URL is the one of the links "Progeny" and "Ancestors".
+     *
+     * @param list<string> $supportedModes
+     */
+    private function assignSortModes(string $settingName, array $supportedModes, string $currentMode): void
+    {
+        $configuredMode = $this->resolveConfiguredSortMode($settingName, $supportedModes);
+
+        $this->view->assignMultiple([
+            'sortSettingName' => $settingName,
+            'sortModes' => array_map(
+                static fn (string $mode): array => [
+                    'name' => $mode,
+                    'argument' => $mode === $configuredMode ? null : $mode,
+                    'isCurrent' => $mode === $currentMode,
+                ],
+                $supportedModes
+            ),
+        ]);
+    }
+
+    /**
+     * Resolves the sort mode of the plugin.
+     *
+     * @param list<string> $supportedModes
+     */
+    private function resolveConfiguredSortMode(string $settingName, array $supportedModes): string
+    {
         $sortMode = trim((string)$this->resolveSettingValue($settingName));
 
-        return in_array($sortMode, $supportedModes, true) ? $sortMode : $supportedModes[0];
+        return in_array($sortMode, $supportedModes, true) ? $sortMode : self::DEFAULT_SORT_MODES[$settingName];
     }
 
     /**

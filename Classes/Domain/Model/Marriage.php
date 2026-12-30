@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KBM\Genealogy\Domain\Model;
 
+use KBM\Genealogy\Domain\DisplayDate;
 use TYPO3\CMS\Extbase\Annotation\ORM\Lazy;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
@@ -858,6 +859,30 @@ class Marriage extends AbstractEntity
     public function getFormattedDivorceDate(): string
     {
         return $this->formatPartialDate((int)$this->divorceDay, (int)$this->divorceMonth, (int)$this->divorceYear);
+    }
+
+    /**
+     * Returns the marriage date with its precision, or null without a date.
+     */
+    public function getDisplayMarriageDate(): ?DisplayDate
+    {
+        return DisplayDate::create(
+            (int)$this->marriagePrecision,
+            $this->formatPartialDate((int)$this->marriageDay, (int)$this->marriageMonth, (int)$this->marriageYear),
+            $this->formatPartialDate((int)$this->marriageDayTwo, (int)$this->marriageMonthTwo, (int)$this->marriageYearTwo)
+        );
+    }
+
+    /**
+     * Returns the divorce date with its precision, or null without a date.
+     */
+    public function getDisplayDivorceDate(): ?DisplayDate
+    {
+        return DisplayDate::create(
+            (int)$this->divorcePrecision,
+            $this->formatPartialDate((int)$this->divorceDay, (int)$this->divorceMonth, (int)$this->divorceYear),
+            $this->formatPartialDate((int)$this->divorceDayTwo, (int)$this->divorceMonthTwo, (int)$this->divorceYearTwo)
+        );
     }
 
     /**

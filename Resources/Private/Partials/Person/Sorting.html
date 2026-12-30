@@ -1,0 +1,15 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+	Dropdown to change the sorting of the progeny or the ancestors. The value of each entry is the address of the page.
+	Arguments: person, action ("progeny" or "ancestors"), sortSettingName, sortModes, backPageUid, backArguments
+</f:comment>
+<f:asset.script identifier="genealogy-sorting" type="module" src="EXT:genealogy/Resources/Public/JavaScript/sorting.js" />
+<label class="gy-sorting">
+	<f:translate key="tx_genealogy.lineage.sorting" />
+	<select data-gy-sorting="1" autocomplete="off">
+		<f:for each="{sortModes}" as="mode">
+			<option value="{f:uri.action(action: action, controller: 'Person', section: 'gy-lineage', arguments: '{person: person.uid, sorting: mode.argument, returnPageUid: backPageUid, returnDisplayMode: backArguments.displayMode, returnTopicUid: backArguments.topicUid, returnSearch: backArguments.search, returnListPage: backArguments.page}')}"{f:if(condition: mode.isCurrent, then: ' selected')}><f:translate key="LLL:EXT:genealogy/Resources/Private/Language/locallang_flexform.xlf:flexform.settings.{sortSettingName}.{mode.name}" /></option>
+		</f:for>
+	</select>
+</label>
+</html>

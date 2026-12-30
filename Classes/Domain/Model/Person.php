@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace KBM\Genealogy\Domain\Model;
 
 use KBM\Genealogy\Domain\Address;
+use KBM\Genealogy\Domain\DisplayDate;
 use TYPO3\CMS\Extbase\Annotation\ORM\Lazy;
 use TYPO3\CMS\Extbase\Domain\Model\FileReference;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
@@ -2268,6 +2269,54 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
+     * Returns the birth date with its precision, or null without a date.
+     */
+    public function getDisplayBirthDate(): ?DisplayDate
+    {
+        return DisplayDate::create(
+            (int)$this->birthPrecision,
+            $this->formatPartialDate((int)$this->birthDay, (int)$this->birthMonth, (int)$this->birthYear),
+            $this->formatPartialDate((int)$this->birthDayTwo, (int)$this->birthMonthTwo, (int)$this->birthYearTwo)
+        );
+    }
+
+    /**
+     * Returns the baptism date with its precision, or null without a date.
+     */
+    public function getDisplayBaptismDate(): ?DisplayDate
+    {
+        return DisplayDate::create(
+            (int)$this->baptismPrecision,
+            $this->formatPartialDate((int)$this->baptismDay, (int)$this->baptismMonth, (int)$this->baptismYear),
+            $this->formatPartialDate((int)$this->baptismDayTwo, (int)$this->baptismMonthTwo, (int)$this->baptismYearTwo)
+        );
+    }
+
+    /**
+     * Returns the death date with its precision, or null without a date.
+     */
+    public function getDisplayDeathDate(): ?DisplayDate
+    {
+        return DisplayDate::create(
+            (int)$this->deathPrecision,
+            $this->formatPartialDate((int)$this->deathDay, (int)$this->deathMonth, (int)$this->deathYear),
+            $this->formatPartialDate((int)$this->deathDayTwo, (int)$this->deathMonthTwo, (int)$this->deathYearTwo)
+        );
+    }
+
+    /**
+     * Returns the burial date with its precision, or null without a date.
+     */
+    public function getDisplayBurialDate(): ?DisplayDate
+    {
+        return DisplayDate::create(
+            (int)$this->burialPrecision,
+            $this->formatPartialDate((int)$this->burialDay, (int)$this->burialMonth, (int)$this->burialYear),
+            $this->formatPartialDate((int)$this->burialDayTwo, (int)$this->burialMonthTwo, (int)$this->burialYearTwo)
+        );
+    }
+
+    /**
      * Returns computed age in years if it can be calculated.
      *
      * Legacy-aligned behavior:
@@ -2427,11 +2476,27 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
+     * Returns only the city of baptism, for its comment.
+     */
+    public function getBaptismCity(): string
+    {
+        return $this->readRelatedValue($this->baptismLocation, 'getCity', 'getLabelName');
+    }
+
+    /**
      * Returns only the city of death, for lists.
      */
     public function getDeathCity(): string
     {
         return $this->readRelatedValue($this->deathLocation, 'getCity', 'getLabelName');
+    }
+
+    /**
+     * Returns only the city of burial, for its comment.
+     */
+    public function getBurialCity(): string
+    {
+        return $this->readRelatedValue($this->burialLocation, 'getCity', 'getLabelName');
     }
 
     /**

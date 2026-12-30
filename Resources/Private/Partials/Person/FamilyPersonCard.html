@@ -1,4 +1,4 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:gy="http://typo3.org/ns/KBM/Genealogy/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>
 	Short information about a relative, used for all parts of the family.
 	Arguments: relative (person, isVisible, isSelf, comment), destinationPage, backPageUid, backArguments,
@@ -23,11 +23,11 @@
 			<div class="gy-card__text">
 				<f:render partial="Person/Name" arguments="{person: relative.person, isSelf: relative.isSelf, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
 				<ul class="gy-events">
-					<f:if condition="{relative.person.formattedBirthDate} || {relative.person.birthLocationDetails}">
-						<li class="gy-event gy-icon gy-icon--birth"><span><span class="gy-hidden"><f:translate key="tx_genealogy.lineage.birth" /></span> {relative.person.formattedBirthDate} {relative.person.birthLocationDetails}</span></li>
+					<f:if condition="{relative.person.displayBirthDate} || {relative.person.birthLocationDetails}">
+						<li class="gy-event gy-icon gy-icon--birth"><span><span class="gy-hidden"><f:translate key="tx_genealogy.lineage.birth" /></span> <gy:date date="{relative.person.displayBirthDate}" /> {relative.person.birthLocationDetails}</span></li>
 					</f:if>
-					<f:if condition="{relative.person.formattedDeathDate} || {relative.person.deathLocationDetails} || {relative.person.deceased}">
-						<li class="gy-event gy-icon gy-icon--death"><span><span class="gy-hidden"><f:translate key="tx_genealogy.lineage.death" /></span> {relative.person.formattedDeathDate}<f:if condition="{relative.person.deceased} && !{relative.person.formattedDeathDate}"><span class="gy-unknown"><f:translate key="tx_genealogy_domain_model.unknown" /></span></f:if> {relative.person.deathLocationDetails}</span></li>
+					<f:if condition="{relative.person.displayDeathDate} || {relative.person.deathLocationDetails} || {relative.person.deceased}">
+						<li class="gy-event gy-icon gy-icon--death"><span><span class="gy-hidden"><f:translate key="tx_genealogy.lineage.death" /></span> <gy:date date="{relative.person.displayDeathDate}" /><f:if condition="{relative.person.deceased} && !{relative.person.displayDeathDate}"><span class="gy-unknown"><f:translate key="tx_genealogy_domain_model.unknown" /></span></f:if> {relative.person.deathLocationDetails}</span></li>
 					</f:if>
 					<f:if condition="{relative.person.livingPlaceDetails}">
 						<li class="gy-event gy-icon gy-icon--place"><span><span class="gy-hidden"><f:translate key="tx_genealogy.lineage.livingPlace" /></span> {relative.person.livingPlaceDetails -> f:join(separator: '; ')}</span></li>

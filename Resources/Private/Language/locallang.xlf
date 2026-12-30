@@ -736,6 +736,9 @@
 			<trans-unit id="tx_genealogy.lineage.person" resname="tx_genealogy.lineage.person">
 				<source>Person</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.sorting" resname="tx_genealogy.lineage.sorting">
+				<source>Sorting</source>
+			</trans-unit>
 			<trans-unit id="tx_genealogy.lineage.birthYear" resname="tx_genealogy.lineage.birthYear">
 				<source>Birth year</source>
 			</trans-unit>
@@ -763,8 +766,14 @@
 			<trans-unit id="tx_genealogy.lineage.birth" resname="tx_genealogy.lineage.birth">
 				<source>Birth</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.baptism" resname="tx_genealogy.lineage.baptism">
+				<source>Baptism</source>
+			</trans-unit>
 			<trans-unit id="tx_genealogy.lineage.death" resname="tx_genealogy.lineage.death">
 				<source>Death</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.burial" resname="tx_genealogy.lineage.burial">
+				<source>Burial</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy.lineage.profession" resname="tx_genealogy.lineage.profession">
 				<source>Profession</source>
@@ -862,35 +871,32 @@
 			<trans-unit id="tx_genealogy.sources.general" resname="tx_genealogy.sources.general">
 				<source>General</source>
 			</trans-unit>
-			<trans-unit id="tx_genealogy.date.exactly" resname="tx_genealogy.date.exactly">
-				<source>%1$s</source>
+			<trans-unit id="tx_genealogy.precision.before" resname="tx_genealogy.precision.before">
+				<source>before</source>
 			</trans-unit>
-			<trans-unit id="tx_genealogy.date.before" resname="tx_genealogy.date.before">
-				<source>before %1$s</source>
+			<trans-unit id="tx_genealogy.precision.after" resname="tx_genealogy.precision.after">
+				<source>after</source>
 			</trans-unit>
-			<trans-unit id="tx_genealogy.date.after" resname="tx_genealogy.date.after">
-				<source>after %1$s</source>
+			<trans-unit id="tx_genealogy.precision.between" resname="tx_genealogy.precision.between">
+				<source>between</source>
 			</trans-unit>
-			<trans-unit id="tx_genealogy.date.between" resname="tx_genealogy.date.between">
-				<source>between %1$s and %2$s</source>
+			<trans-unit id="tx_genealogy.precision.about" resname="tx_genealogy.precision.about">
+				<source>about</source>
 			</trans-unit>
-			<trans-unit id="tx_genealogy.date.about" resname="tx_genealogy.date.about">
-				<source>about %1$s</source>
+			<trans-unit id="tx_genealogy.precision.calculated" resname="tx_genealogy.precision.calculated">
+				<source>calculated</source>
 			</trans-unit>
-			<trans-unit id="tx_genealogy.date.calculated" resname="tx_genealogy.date.calculated">
-				<source>%1$s (calculated)</source>
+			<trans-unit id="tx_genealogy.precision.estimated" resname="tx_genealogy.precision.estimated">
+				<source>estimated</source>
 			</trans-unit>
-			<trans-unit id="tx_genealogy.date.estimated" resname="tx_genealogy.date.estimated">
-				<source>%1$s (estimated)</source>
+			<trans-unit id="tx_genealogy.precision.timespan" resname="tx_genealogy.precision.timespan">
+				<source>timespan</source>
 			</trans-unit>
-			<trans-unit id="tx_genealogy.date.timespan" resname="tx_genealogy.date.timespan">
-				<source>%1$s – %2$s</source>
+			<trans-unit id="tx_genealogy.precision.since" resname="tx_genealogy.precision.since">
+				<source>from</source>
 			</trans-unit>
-			<trans-unit id="tx_genealogy.date.since" resname="tx_genealogy.date.since">
-				<source>from %1$s</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy.date.until" resname="tx_genealogy.date.until">
-				<source>until %2$s</source>
+			<trans-unit id="tx_genealogy.precision.until" resname="tx_genealogy.precision.until">
+				<source>until</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy.family.children" resname="tx_genealogy.family.children">
 				<source>Children</source>

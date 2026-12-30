@@ -142,12 +142,8 @@
                                     <label>LLL:EXT:genealogy/Resources/Private/Language/locallang_flexform.xlf:flexform.settings.ancestorsSortMode.generations</label>
                                     <value>generations</value>
                                 </numIndex>
-                                <numIndex index="2" type="array">
-                                    <label>LLL:EXT:genealogy/Resources/Private/Language/locallang_flexform.xlf:flexform.settings.ancestorsSortMode.kekule</label>
-                                    <value>kekule</value>
-                                </numIndex>
                             </items>
-                            <default>kekule</default>
+                            <default>generations</default>
                         </config>
                     </settings.ancestorsSortMode>
                 </el>
