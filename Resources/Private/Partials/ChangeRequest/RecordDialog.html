@@ -2,7 +2,7 @@
 <f:comment>
 	Window for the description of a new place, source or other record, see form-new-records.js. It is not part of the edit form: its
 	values are copied to the hidden fields of the form.
-	Arguments: table (without prefix), recordForm (fields, countries, regions), isDirect
+	Arguments: table (without prefix), recordForm (fields, countries, regions, defaults), isDirect
 </f:comment>
 <f:variable name="labels" value="LLL:EXT:genealogy/Resources/Private/Language/locallang_edit.xlf:" />
 <f:variable name="labelsRecord" value="LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_{table}." />
@@ -29,12 +29,12 @@
 						<f:case value="flag"></f:case>
 						<f:case value="text"><textarea id="{id}" name="{field.name}" rows="3" maxlength="{field.maxLength}"></textarea></f:case>
 						<f:case value="country">
-							<select id="{id}" name="{field.name}" required>
+							<select id="{id}" name="{field.name}" data-gy-default="{recordForm.defaults.country}" required>
 								<option value=""></option>
 								<f:for each="{recordForm.countries}" as="country" key="uid"><option value="{uid}" data-gy-code="{country.code}" data-gy-number="{country.number}">{country.label}</option></f:for>
 							</select>
 						</f:case>
-						<f:case value="region"><select id="{id}" name="{field.name}" data-gy-regions="{recordForm.regions}"><option value=""></option></select></f:case>
+						<f:case value="region"><select id="{id}" name="{field.name}" data-gy-default="{recordForm.defaults.region}" data-gy-regions="{recordForm.regions}"><option value=""></option></select></f:case>
 						<f:case value="source"><input type="text" id="{id}" name="{field.name}" maxlength="{field.maxLength}" list="gy-list-source" autocomplete="off"></f:case>
 						<f:case value="link"><input type="url" id="{id}" name="{field.name}" maxlength="{field.maxLength}" pattern="[Hh][Tt][Tt][Pp][Ss]?://.+" placeholder="https://" title="{f:translate(key: '{labels}error.link')}"></f:case>
 						<f:case value="zip"><input type="text" id="{id}" name="{field.name}" maxlength="{field.maxLength}" inputmode="numeric" pattern="\s*[0-9]*\s*" title="{f:translate(key: '{labels}error.zipDigits')}"></f:case>

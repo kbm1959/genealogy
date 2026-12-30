@@ -165,7 +165,7 @@ final class EditFormBuilder
             'photos' => $this->buildPhotos($personUid, $values, $errors),
             'addresses' => $this->buildAddresses($personUid, $values),
             'canKeepAddress' => !$context->isNew() && $this->addressInput->canKeepAddress($context->folder),
-            'recordForms' => $this->buildRecordForms(),
+            'recordForms' => $this->buildRecordForms($context->folder),
             'recordErrors' => $this->buildRecordErrors($values, $errors),
             'suggestions' => $this->buildSuggestions($personUid, (int)$values['birth_year'], $context->folder),
         ];
@@ -174,10 +174,10 @@ final class EditFormBuilder
     /**
      * Returns the fields for the description of new places, sources and other records, see form-new-records.js.
      *
-     * @return array<string, array{fields:list<array<string, mixed>>,rows:list<string>,countries:array<int, array<string, mixed>>,regions:string}>
+     * @return array<string, array{fields:list<array<string, mixed>>,rows:list<string>,countries:array<int, array<string, mixed>>,regions:string,defaults:array<string, int>}>
      *         By table (without prefix)
      */
-    private function buildRecordForms(): array
+    private function buildRecordForms(int $folder): array
     {
         $forms = [];
         foreach (EditableFields::RECORDS as $table => $configurations) {
@@ -190,6 +190,7 @@ final class EditFormBuilder
                 'rows' => array_map(static fn (int $number): string => $table . '_new' . $number, range(1, EditableFields::MAX_NEW_RECORDS)),
                 'countries' => [],
                 'regions' => '',
+                'defaults' => [],
             ];
         }
         $regions = [];
@@ -198,8 +199,26 @@ final class EditFormBuilder
         }
         $forms['location']['countries'] = $this->countryService->getCountries();
         $forms['location']['regions'] = json_encode($regions, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
+        $forms['location']['defaults'] = $this->findLocationDefaults($folder);
 
         return $forms;
+    }
+
+    /**
+     * Returns the default country and region of new places. The forms of the backend use the same page TSconfig.
+     *
+     * @return array{country?:int,region?:int}
+     */
+    private function findLocationDefaults(int $folder): array
+    {
+        $settings = BackendUtility::getPagesTSconfig(RelatedRecords::getDataFolder($folder))['TCAdefaults.'][RelatedRecords::TABLE_PREFIX . 'location.'] ?? [];
+        $country = (int)($settings['country'] ?? 0);
+        if (!isset($this->countryService->getCountries()[$country])) {
+            return [];
+        }
+        $region = (int)($settings['region'] ?? 0);
+
+        return $this->countryService->isRegionOf($region, $country) ? ['country' => $country, 'region' => $region] : ['country' => $country];
     }
 
     /**

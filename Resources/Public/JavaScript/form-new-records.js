@@ -173,6 +173,10 @@ class RecordType {
 			if (place) {
 				values.zip = place[1];
 			}
+			// Country and region of a new place
+			for (const field of this.form.querySelectorAll('[data-gy-default]')) {
+				values[field.name] = field.dataset.gyDefault;
+			}
 		}
 		for (const field of this.form.elements) {
 			if (field.name === '') {
