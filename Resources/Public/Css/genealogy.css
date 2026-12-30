@@ -146,6 +146,15 @@
 	text-indent: -1.4em;
 }
 
+/* Only the call name, or the first of several given names, stands out. */
+.gy-person__name {
+	font-weight: 400;
+}
+
+.gy-person__call-name {
+	font-weight: 600;
+}
+
 .gy-name {
 
 	& a:not(:hover, :focus-visible) {

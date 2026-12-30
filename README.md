@@ -162,6 +162,16 @@ If an address changes and its coordinates do not, the old coordinates are remove
 
 After an update of the extension, run "Analyze Database Structure" in the maintenance module, because the table of people has three new columns. Editors without admin rights need the new fields in the "Allowed excludefields" of their user group.
 
+## Call name and nickname
+
+The call name (German: Rufname) is the given name a person is called by, if this is not the first one. The form of a person only offers the given names of the person. The title of a person's page shows the call name in semi-bold type, with the tooltip "Call name". If there are several given names and no call name, the first given name is emphasized without a tooltip.
+
+A name that is not one of the given names, for example "Hannes" for "Johannes", belongs in the field "Nickname".
+
+If a given name is removed from a person, the call name is removed as well. If the record of a given name is renamed, the call name changes with it.
+
+After an update of the extension, clear the caches and run "Analyze Database Structure" in the maintenance module. Editors without admin rights need the new field in the "Allowed excludefields" of their user group.
+
 ## Further names
 
 The tab "Person" in the form of a person has a list for further names, for example an alias, the name after an immigration or the name of a farm. The surname at birth, the married name and the nickname have fields of their own. The website shows the further names below the name of the person, for example "Also known as: Johann Muster". The search for people finds them, too. The list of surnames only contains the surnames at birth.

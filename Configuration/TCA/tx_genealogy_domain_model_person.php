@@ -1048,6 +1048,18 @@ return [
                 ],
             ],
         ],
+        'call_name' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.call_name',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.call_name.description',
+            'config' => [
+                'type' => 'input',
+                'renderType' => 'genealogyCallName',
+                'max' => 100,
+                'eval' => 'trim',
+                'default' => ''
+            ]
+        ],
         'nickname' => [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.nickname',
@@ -1523,7 +1535,7 @@ return [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.person.description',
             'showitem' => 
                 'first_name, birth_name, 
-                --linebreak--, birth_name_source,
+                --linebreak--, call_name, birth_name_source,
                 --linebreak--, nickname, gender,
                 --linebreak--, title, name_suffix,
                 --linebreak--, further_names',

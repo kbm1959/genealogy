@@ -8,7 +8,7 @@
 <article class="gy-person">
 	<h2 class="gy-person__name">
 		<f:if condition="{person.gender}"><span class="gy-gender gy-gender--{person.gender -> f:format.case(mode: 'lower')}" title="{person.uid}">{person.gender -> f:format.case(mode: 'lower')}</span></f:if>
-		<f:for each="{person.nameParts}" as="part"><gy:comment record="{part.record}">{part.text}</gy:comment><gy:reference record="{part.record}" pageUid="{destinationPage}" /> </f:for>
+		<f:for each="{person.nameParts}" as="part"><f:if condition="{part.isEmphasized}"><f:then><span class="gy-person__call-name"<f:if condition="{part.isCallName}"> title="{f:translate(key: 'tx_genealogy_domain_model_person.call_name')}"</f:if>><gy:comment record="{part.record}">{part.text}</gy:comment></span></f:then><f:else><gy:comment record="{part.record}">{part.text}</gy:comment></f:else></f:if><gy:reference record="{part.record}" pageUid="{destinationPage}" /> </f:for>
 		<f:if condition="{person.computedAgeLabel}"><span class="gy-age">{person.computedAgeLabel}</span></f:if>
 	</h2>
 

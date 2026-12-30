@@ -261,6 +261,12 @@
 			<trans-unit id="tx_genealogy_domain_model_person.deceased.description" resname="tx_genealogy_domain_model_person.deceased.description">
 				<source>Only needed if the year of death is unknown. Otherwise the website shows people as alive if they are young enough.</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.call_name" resname="tx_genealogy_domain_model_person.call_name">
+				<source>Call name (Rufname)</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.call_name.description" resname="tx_genealogy_domain_model_person.call_name.description">
+				<source>The given name the person is called by, if it is known. Without it, the website emphasizes the first given name.</source>
+			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.nickname" resname="tx_genealogy_domain_model_person.nickname">
 				<source>Nickname</source>
 			</trans-unit>

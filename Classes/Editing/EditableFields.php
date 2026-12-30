@@ -33,6 +33,8 @@ final class EditableFields
 
     public const GIVEN_NAMES = 'first_name';
     public const SURNAME = 'birth_name';
+    /** The given name a person is called by, always one of the given names */
+    public const CALL_NAME = 'call_name';
 
     public const MARRIAGE = 'marriage';
     public const RELATION = 'relation';
@@ -177,6 +179,7 @@ final class EditableFields
 
     /** Maximum number of characters */
     private const TEXTS = [
+        self::CALL_NAME => 100,
         'nickname' => 100,
         'death_reason' => 2000,
         'education' => 5000,
@@ -507,6 +510,12 @@ final class EditableFields
                 $errors[$row['row'] . '_page'] ??= 'detailEmpty';
             }
         }
+        if (
+            $values[self::CALL_NAME] !== '' && array_intersect([self::CALL_NAME, self::GIVEN_NAMES], $changedFields) !== []
+            && !in_array($values[self::CALL_NAME], self::splitGivenNames($values[self::GIVEN_NAMES]), true)
+        ) {
+            $errors[self::CALL_NAME] ??= 'callName';
+        }
         $coordinates = array_keys(Address::COORDINATES);
         $missingCoordinates = array_filter($coordinates, static fn (string $field): bool => $values[$field] === '');
         if (count($missingCoordinates) === 1 && array_intersect($coordinates, $changedFields) !== []) {
@@ -660,6 +669,9 @@ final class EditableFields
         if ($field === self::GIVEN_NAMES || $field === self::SURNAME) {
             $value = trim((string)preg_replace('/\s+/u', ' ', $value));
             return $field === self::GIVEN_NAMES ? implode(', ', self::splitGivenNames($value)) : $value;
+        }
+        if ($field === self::CALL_NAME) {
+            return trim((string)preg_replace('/\s+/u', ' ', $value));
         }
         if (isset(Address::COORDINATES[$field])) {
             return Address::normalizeCoordinate($value);

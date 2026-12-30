@@ -3,6 +3,7 @@
 
 <f:section name="content">
 	<f:asset.script identifier="genealogy-name-suggestions" type="module" src="EXT:genealogy/Resources/Public/JavaScript/name-suggestions.js" />
+	<f:asset.script identifier="genealogy-form-call-name" type="module" src="EXT:genealogy/Resources/Public/JavaScript/form-call-name.js" />
 	<f:asset.script identifier="genealogy-form-records" type="module" src="EXT:genealogy/Resources/Public/JavaScript/form-records.js" />
 	<f:asset.script identifier="genealogy-form-new-records" type="module" src="EXT:genealogy/Resources/Public/JavaScript/form-new-records.js" />
 	<f:asset.script identifier="genealogy-form-address" type="module" src="EXT:genealogy/Resources/Public/JavaScript/form-address.js" />
@@ -49,7 +50,10 @@
 				<f:render partial="ChangeRequest/Field" arguments="{name: 'first_name', value: values.first_name, errors: errors, list: 'givennames', isNameList: 1, help: '{f:translate(key: \'{labels}edit.givenNames.help\')}'}" />
 				<f:render partial="ChangeRequest/Field" arguments="{name: 'birth_name', value: values.birth_name, errors: errors, list: 'surnames'}" />
 			</div>
-			<f:render partial="ChangeRequest/Field" arguments="{name: 'birth_name_source', value: values.birth_name_source, errors: errors, list: 'source', isMultiple: 1}" />
+			<div class="gy-form__columns">
+				<f:render partial="ChangeRequest/Field" arguments="{name: 'call_name', value: values.call_name, errors: errors, help: '{f:translate(key: \'{labels}edit.callName.help\')}'}" />
+				<f:render partial="ChangeRequest/Field" arguments="{name: 'birth_name_source', value: values.birth_name_source, errors: errors, list: 'source', isMultiple: 1}" />
+			</div>
 			<div class="gy-form__columns">
 				<f:render partial="ChangeRequest/Field" arguments="{name: 'nickname', value: values.nickname, errors: errors}" />
 				<div class="gy-form__field{f:if(condition: errors.gender, then: ' gy-form__field--error')}">

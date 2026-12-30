@@ -287,6 +287,11 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
 
     protected string $nickname = '';
 
+    /**
+     * The given name the person is called by (German: Rufname), always one of the given names
+     */
+    protected string $callName = '';
+
     /** Whether the person is dead although the year of death is unknown */
     protected bool $deceased = false;
 
@@ -1423,6 +1428,16 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
         $this->nickname = $nickname;
     }
 
+    public function getCallName(): string
+    {
+        return $this->callName;
+    }
+
+    public function setCallName(string $callName): void
+    {
+        $this->callName = $callName;
+    }
+
     /**
      * Returns the education
      *
@@ -2177,7 +2192,9 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     /**
      * Returns titles, given names, surname and name additions one by one, together with their records.
      *
-     * @return list<array{text:string, record:object|null}>
+     * The call name is emphasized. If it is unknown, this is the first of several given names.
+     *
+     * @return list<array{text:string, record:object|null, isEmphasized:bool, isCallName:bool}>
      */
     public function getNameParts(): array
     {
@@ -2186,15 +2203,22 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
             foreach ($records ?? [] as $record) {
                 $text = $this->readRelatedValue($record, ...$getters);
                 if ($text !== '') {
-                    $parts[] = ['text' => $text, 'record' => $record];
+                    $parts[] = ['text' => $text, 'record' => $record, 'isEmphasized' => false, 'isCallName' => false];
                 }
             }
         };
         $add($this->title, 'getTitleShort', 'getTitleLong');
         if ($this->getDisplayGivenNames() === '' && $this->getDisplaySurname() === '') {
-            return [...$parts, ['text' => $this->getDisplayName(), 'record' => null]];
+            return [...$parts, ['text' => $this->getDisplayName(), 'record' => null, 'isEmphasized' => false, 'isCallName' => false]];
         }
+        $firstIndex = count($parts);
         $add($this->firstName, 'getGnName');
+        $givenNames = array_column(array_slice($parts, $firstIndex), 'text');
+        $callNameIndex = $this->callName === '' ? false : array_search($this->callName, $givenNames, true);
+        if ($callNameIndex !== false || count($givenNames) > 1) {
+            $index = $firstIndex + (int)$callNameIndex;
+            $parts[$index] = [...$parts[$index], 'isEmphasized' => true, 'isCallName' => $callNameIndex !== false];
+        }
         $surname = $this->resolveSingleRelatedItem($this->birthName);
         $add($surname === null ? [] : [$surname], 'getSnName');
         $add($this->nameSuffix, 'getNameSuffixShort', 'getNameSuffixLong');

@@ -3,8 +3,10 @@
 declare(strict_types=1);
 
 use KBM\Genealogy\Backend\AddressHook;
+use KBM\Genealogy\Backend\CallNameHook;
 use KBM\Genealogy\Backend\Form\DataFolderFormDataProvider;
 use KBM\Genealogy\Backend\Form\Element\AddressElement;
+use KBM\Genealogy\Backend\Form\Element\CallNameElement;
 use KBM\Genealogy\Backend\Form\Element\PartnerElement;
 use KBM\Genealogy\Backend\Form\Element\ReloadIfNeededResolver;
 use KBM\Genealogy\Backend\Form\PhotoTitleFormDataProvider;
@@ -51,6 +53,9 @@ $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['proc
 // Coordinates of addresses, old address as event
 $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass'][] = AddressHook::class;
 
+// Call name that is not one of the given names any more
+$GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass'][] = CallNameHook::class;
+
 // Region that is not part of the country of a place
 $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass'][] = RegionHook::class;
 
@@ -89,6 +94,13 @@ $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['nodeRegistry'][1798588800] = [
     'nodeName' => 'genealogyAddress',
     'priority' => 40,
     'class' => AddressElement::class,
+];
+
+// Select box with the given names of a person
+$GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['nodeRegistry'][1798675200] = [
+    'nodeName' => 'genealogyCallName',
+    'priority' => 40,
+    'class' => CallNameElement::class,
 ];
 
 // Select boxes that only reload the form if other fields are needed

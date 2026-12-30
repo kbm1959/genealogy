@@ -420,6 +420,9 @@
 			<trans-unit id="error.tooLarge" resname="error.tooLarge">
 				<source>The photos were too large, so nothing arrived. Please go back in your browser and send fewer or smaller photos.</source>
 			</trans-unit>
+			<trans-unit id="error.callName" resname="error.callName">
+				<source>The call name has to be one of the given names.</source>
+			</trans-unit>
 			<trans-unit id="error.nameRequired" resname="error.nameRequired">
 				<source>Please enter the birth name or a first name.</source>
 			</trans-unit>
@@ -509,6 +512,9 @@
 			</trans-unit>
 			<trans-unit id="error.eventType" resname="error.eventType">
 				<source>Please choose the type of the event.</source>
+			</trans-unit>
+			<trans-unit id="edit.callName.help" resname="edit.callName.help">
+				<source>The given name the person is called by. A name that is not one of the given names belongs in the field "Nickname".</source>
 			</trans-unit>
 			<trans-unit id="edit.names.help" resname="edit.names.help">
 				<source>For example an alias or the name of a farm. The surname at birth, the married name and the nickname have fields of their own.</source>
