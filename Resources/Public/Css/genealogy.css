@@ -668,6 +668,18 @@
 	}
 }
 
+/* Section that can be closed with a click on its title bar */
+.gy-fold > summary {
+	cursor: pointer;
+
+	/* In one line with the arrow, with the font of the bar */
+	& > h3 {
+		display: inline;
+		color: inherit;
+		font: inherit;
+	}
+}
+
 /* One card below the other, or two columns if the section uses the full width */
 .gy-cards {
 	display: grid;
@@ -1242,6 +1254,13 @@
 
 	.gy-bar {
 		break-after: avoid;
+	}
+
+	/* Print closed sections of the family, too */
+	.gy-fold::details-content {
+		display: block;
+		block-size: auto;
+		content-visibility: visible;
 	}
 
 	.gy-card,
