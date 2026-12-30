@@ -97,6 +97,7 @@ final class ReviewController
                 'newRecords' => $isOpen && $current !== null
                     ? $this->personDataService->findNewRecords($changeRequest['person'], $changeRequest['pid'], $changeRequest['changes'])
                     : [],
+                'existingRecords' => $isOpen ? $this->personDataService->findExistingDescriptions($changeRequest['pid'], $changeRequest['changes']) : [],
                 'version' => $this->buildVersion($current),
             ])
             ->renderResponse('Review/Show');

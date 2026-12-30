@@ -33,6 +33,7 @@ final class AddressInput
         if (
             preg_match('/^(\d{4,5}) (.+)$/u', $text, $matches) === 1
             && trim((string)($input['address_zip'] ?? '')) === ''
+            && !isset($this->relatedRecords->findDescriptions($input)['location'][$text])
             && !$this->isKnownPlace($folder, $text) && $this->isKnownPlace($folder, $matches[2])
         ) {
             $input['address_zip'] = $matches[1];

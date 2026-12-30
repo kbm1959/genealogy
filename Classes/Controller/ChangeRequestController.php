@@ -162,6 +162,7 @@ class ChangeRequestController extends AbstractFrontendController
             ...$errors,
             ...array_diff_key($this->relatedRecords->validatePeople($personUid, $folder, $changes), $errors),
             ...array_diff_key($this->personDataService->validateTypes($folder, $changes), $errors),
+            ...array_diff_key($this->relatedRecords->validateCountries($changes), $errors),
             ...$this->validatePhotoCount($personUid, $values),
             ...$uploadErrors,
             ...$addressError === '' ? [] : [AddressInput::KEEP => $addressError],

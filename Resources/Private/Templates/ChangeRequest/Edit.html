@@ -4,6 +4,7 @@
 <f:section name="content">
 	<f:asset.script identifier="genealogy-name-suggestions" type="module" src="EXT:genealogy/Resources/Public/JavaScript/name-suggestions.js" />
 	<f:asset.script identifier="genealogy-form-records" type="module" src="EXT:genealogy/Resources/Public/JavaScript/form-records.js" />
+	<f:asset.script identifier="genealogy-form-new-records" type="module" src="EXT:genealogy/Resources/Public/JavaScript/form-new-records.js" />
 	<f:asset.script identifier="genealogy-form-address" type="module" src="EXT:genealogy/Resources/Public/JavaScript/form-address.js" />
 	<f:asset.script identifier="genealogy-form-photos" type="module" src="EXT:genealogy/Resources/Public/JavaScript/form-photos.js" />
 	<f:asset.script identifier="genealogy-form-tabs" type="module" src="EXT:genealogy/Resources/Public/JavaScript/form-tabs.js" />
@@ -26,7 +27,20 @@
 				<label><f:form.checkbox name="isDifferentPerson" value="1" /> <f:translate key="{labels}new.different" /></label>
 			</div>
 		</f:if>
+		<f:if condition="{recordErrors}">
+			<div class="gy-notice gy-notice--error">
+				<ul><f:for each="{recordErrors}" as="recordError"><li>{recordError.label}: <f:translate key="{labels}error.{recordError.error}" /></li></f:for></ul>
+			</div>
+		</f:if>
 		<f:form.hidden name="original" value="{original}" />
+		<f:comment>Descriptions of new places, sources and so on. The fields are filled in by the windows at the end of this page.</f:comment>
+		<div hidden data-gy-records>
+			<f:for each="{recordForms}" as="recordForm">
+				<f:for each="{recordForm.rows}" as="row">
+					<f:for each="{recordForm.fields}" as="field"><f:form.hidden name="data[{row}_{field.name}]" value="{values.{row}_{field.name}}" data="{gy-row: row, gy-field: field.name}" /></f:for>
+				</f:for>
+			</f:for>
+		</div>
 
 		<f:comment>Tabs and order of the fields are the same as in the backend form of a person. form-tabs.js creates the tabs.</f:comment>
 		<section class="gy-form__tab" id="gy-tab-person">
@@ -193,6 +207,9 @@
 	<f:comment>Suggestions for the fields, each list is used by several fields.</f:comment>
 	<f:for each="{suggestions}" as="texts" key="list">
 		<datalist id="gy-list-{list}"><f:for each="{texts}" as="text"><option value="{text}"></option></f:for></datalist>
+	</f:for>
+	<f:for each="{recordForms}" as="recordForm" key="table">
+		<f:render partial="ChangeRequest/RecordDialog" arguments="{table: table, recordForm: recordForm, isDirect: isDirect}" />
 	</f:for>
 </f:section>
 </html>

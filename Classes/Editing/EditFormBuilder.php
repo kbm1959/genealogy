@@ -8,6 +8,7 @@ use KBM\Genealogy\Domain\Address;
 use KBM\Genealogy\Domain\Model\Person;
 use KBM\Genealogy\Domain\Repository\PersonRepository;
 use KBM\Genealogy\Service\AddressService;
+use KBM\Genealogy\Service\CountryService;
 use KBM\Genealogy\Service\EventTypeService;
 use KBM\Genealogy\Service\NameTypeService;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
@@ -18,6 +19,9 @@ use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
  */
 final class EditFormBuilder
 {
+    /** Fields of new records whose description says who can read them or what to enter */
+    private const RECORD_FIELDS_WITH_HELP = ['lo_comment', EditableFields::PLACE_SOURCE, 's_comment', 'call_number', 'is_nobility'];
+
     public function __construct(
         private readonly PersonRepository $personRepository,
         private readonly PersonDataService $personDataService,
@@ -27,7 +31,8 @@ final class EditFormBuilder
         private readonly NameTypeService $nameTypeService,
         private readonly ChangePresenter $changePresenter,
         private readonly AddressService $addressService,
-        private readonly AddressInput $addressInput
+        private readonly AddressInput $addressInput,
+        private readonly CountryService $countryService
     ) {
     }
 
@@ -160,8 +165,61 @@ final class EditFormBuilder
             'photos' => $this->buildPhotos($personUid, $values, $errors),
             'addresses' => $this->buildAddresses($personUid, $values),
             'canKeepAddress' => !$context->isNew() && $this->addressInput->canKeepAddress($context->folder),
+            'recordForms' => $this->buildRecordForms(),
+            'recordErrors' => $this->buildRecordErrors($values, $errors),
             'suggestions' => $this->buildSuggestions($personUid, (int)$values['birth_year'], $context->folder),
         ];
+    }
+
+    /**
+     * Returns the fields for the description of new places, sources and other records, see form-new-records.js.
+     *
+     * @return array<string, array{fields:list<array<string, mixed>>,rows:list<string>,countries:array<int, array<string, mixed>>,regions:string}>
+     *         By table (without prefix)
+     */
+    private function buildRecordForms(): array
+    {
+        $forms = [];
+        foreach (EditableFields::RECORDS as $table => $configurations) {
+            $fields = [];
+            foreach ($configurations as $name => [$type, $maxLength, $isRequired]) {
+                $fields[] = ['name' => $name, 'type' => $type, 'maxLength' => $maxLength, 'isRequired' => $isRequired, 'hasHelp' => in_array($name, self::RECORD_FIELDS_WITH_HELP, true)];
+            }
+            $forms[$table] = [
+                'fields' => $fields,
+                'rows' => array_map(static fn (int $number): string => $table . '_new' . $number, range(1, EditableFields::MAX_NEW_RECORDS)),
+                'countries' => [],
+                'regions' => '',
+            ];
+        }
+        $regions = [];
+        foreach ($this->countryService->getRegions() as $uid => $region) {
+            $regions[$region['country']][] = [$uid, $region['label'], $region['code']];
+        }
+        $forms['location']['countries'] = $this->countryService->getCountries();
+        $forms['location']['regions'] = json_encode($regions, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
+
+        return $forms;
+    }
+
+    /**
+     * The fields of new records are only visible in a window, so their errors are listed above the form.
+     *
+     * @param array<string, string> $values
+     * @param array<string, string> $errors
+     * @return list<array{label:string,error:string}>
+     */
+    private function buildRecordErrors(array $values, array $errors): array
+    {
+        $changes = array_map(static fn (string $value): array => ['old' => '', 'new' => $value], $values);
+        $recordErrors = [];
+        foreach ($errors as $field => $error) {
+            if (EditableFields::getRecordFieldType($field) !== '') {
+                $recordErrors[] = ['label' => $this->changePresenter->buildLabel($field, '', $changes, 0, true), 'error' => $error];
+            }
+        }
+
+        return $recordErrors;
     }
 
     /**

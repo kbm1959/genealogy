@@ -19,6 +19,10 @@ use KBM\Genealogy\Service\EventTypeService;
  * Partnerships, further relations, events, further names, source details and photos are records of their own ("rows"). Their fields have a prefix with
  * the kind and the uid of the record, for example "marriage_12_married". New records have "new1", "new2" and so on
  * instead of the uid. Events of a couple are part of the partnership: "marriage_12_event_new1_event_type".
+ *
+ * New places, sources, titles, name additions and denominations can be described with all their fields, for example
+ * "location_new1_city". These rows belong to the text of a new entry in another field, see
+ * {@see RelatedRecords::findDescriptions()}. There are none for existing records, which are not editable on the website.
  */
 final class EditableFields
 {
@@ -69,6 +73,53 @@ final class EditableFields
     /** Only for new people: the child whose father or mother is the new person */
     public const PARENT_OF = 'parent_of';
 
+    /** Source with further explanations about a place */
+    public const PLACE_SOURCE = 'lo_source';
+    /** Number of new records of each table that can be described with one form */
+    public const MAX_NEW_RECORDS = 5;
+    /**
+     * Fields for the description of new records by table (without prefix): type, maximum number of characters and whether the
+     * field is required. The first required field is the name.
+     */
+    public const RECORDS = [
+        'location' => [
+            'zip' => ['zip', 9, false],
+            'city' => ['name', 100, true],
+            'country' => ['country', 10, true],
+            'region' => ['region', 10, false],
+            'latitude' => ['coordinate', 20, false],
+            'longitude' => ['coordinate', 20, false],
+            'location_link' => ['link', 1000, false],
+            'lo_comment' => ['text', 100, false],
+            self::PLACE_SOURCE => ['source', 200, false],
+        ],
+        'source' => [
+            'source' => ['name', 200, true],
+            'author' => ['line', 255, false],
+            'publication' => ['line', 1000, false],
+            'archive' => ['line', 255, false],
+            'call_number' => ['line', 255, false],
+            'source_link' => ['link', 1000, false],
+            's_comment' => ['text', 5000, false],
+        ],
+        'titles' => [
+            'title_long' => ['name', 200, true],
+            'title_short' => ['line', 200, false],
+            'is_nobility' => ['flag', 1, false],
+            'title_comment' => ['text', 5000, false],
+        ],
+        'namesuffixes' => [
+            'name_suffix_long' => ['name', 200, true],
+            'name_suffix_short' => ['line', 200, false],
+            'name_suffix_comment' => ['text', 5000, false],
+        ],
+        'denomination' => [
+            'long_title' => ['name', 200, true],
+            'short_title' => ['line', 200, false],
+            'd_comment' => ['text', 5000, false],
+        ],
+    ];
+
     /** Table (without prefix) and whether several records are possible */
     private const PERSON_REFERENCES = [
         'title' => ['titles', true],
@@ -101,11 +152,12 @@ final class EditableFields
         'name_source' => ['source', true],
         // Source details
         'source' => ['source', false],
+        self::PLACE_SOURCE => ['source', false],
     ];
 
     /** "between" and "timespan" have a second date */
     private const PRECISIONS_WITH_SECOND_DATE = ['3', '7'];
-    private const FLAGS = ['address_in_use', 'deceased', 'married', 'divorced', self::ROW_DELETE];
+    private const FLAGS = ['address_in_use', 'deceased', 'married', 'divorced', 'is_nobility', self::ROW_DELETE];
 
     /** Maximum number of characters */
     private const TEXTS = [
@@ -173,6 +225,10 @@ final class EditableFields
      */
     public static function getRowDefaults(string $kind): array
     {
+        if (isset(self::RECORDS[$kind])) {
+            return array_map(static fn (array $configuration): string => $configuration[0] === 'flag' ? '0' : '', self::RECORDS[$kind]);
+        }
+
         if ($kind === self::RELATION) {
             return ['r_comment' => ''];
         }
@@ -228,7 +284,7 @@ final class EditableFields
     }
 
     /**
-     * Splits the field of a partnership, relation, event, further name, photo or source details.
+     * Splits the field of a partnership, relation, event, further name, photo, source details or the description of a new record.
      *
      * @return array{kind:string,uid:string,name:string,row:string,parent:string}|null Null for the fields of the person.
      *         "parent" is the partnership of an event, for example "marriage_12", otherwise it is empty.
@@ -237,6 +293,10 @@ final class EditableFields
     {
         if (preg_match('/^((marriage_(?:\d+|new\d+))_event_(\d+|new\d+))_(.+)$/', $field, $matches) === 1) {
             return ['kind' => self::COUPLE_EVENT, 'uid' => $matches[3], 'name' => $matches[4], 'row' => $matches[1], 'parent' => $matches[2]];
+        }
+
+        if (preg_match('/^((' . implode('|', array_keys(self::RECORDS)) . ')_(new\d+))_(.+)$/', $field, $matches) === 1) {
+            return ['kind' => $matches[2], 'uid' => $matches[3], 'name' => $matches[4], 'row' => $matches[1], 'parent' => ''];
         }
 
         return preg_match('/^((marriage|relation|photo|event|name|detail)_(\d+|new\d+))_(.+)$/', $field, $matches) === 1
@@ -304,6 +364,9 @@ final class EditableFields
             return ['table' => 'person', 'multiple' => false];
         }
         $row = self::parseRowField($field);
+        if ($row !== null && isset(self::RECORDS[$row['kind']]) && $row['name'] !== self::PLACE_SOURCE) {
+            return null;
+        }
         $reference = $row === null ? self::PERSON_REFERENCES[$field] ?? null : self::ROW_REFERENCES[$row['name']] ?? null;
 
         return $reference === null ? null : ['table' => $reference[0], 'multiple' => $reference[1]];
@@ -394,6 +457,10 @@ final class EditableFields
                 self::isEventKind($row['kind']) => [self::EVENT_TYPE => 'eventType'],
                 $row['kind'] === self::NAME => [self::NAME_TYPE => 'nameType'],
                 $row['kind'] === self::SOURCE_DETAIL => [self::DETAIL_TARGET => 'detailTarget', 'source' => 'detailSource'],
+                isset(self::RECORDS[$row['kind']]) => array_map(
+                    static fn (array $configuration): string => $configuration[0] === 'country' ? 'countryRequired' : 'entryName',
+                    array_filter(self::RECORDS[$row['kind']], static fn (array $configuration): bool => $configuration[2])
+                ),
                 default => [self::ROW_PERSON => 'required'],
             };
             foreach ($requiredFields as $name => $message) {
@@ -401,6 +468,9 @@ final class EditableFields
                     $errors[$row['row'] . '_' . $name] = $message;
                     break;
                 }
+            }
+            if ($row['kind'] === 'location' && ($values[$row['row'] . '_latitude'] === '') !== ($values[$row['row'] . '_longitude'] === '')) {
+                $errors[$row['row'] . ($values[$row['row'] . '_latitude'] === '' ? '_latitude' : '_longitude')] ??= 'coordinatePair';
             }
             if (
                 $row['kind'] === self::NAME && $values[$row['row'] . '_given_names'] === '' && $values[$row['row'] . '_surname'] === ''
@@ -582,7 +652,14 @@ final class EditableFields
             return trim((string)preg_replace('/\s+/u', ' ', $value));
         }
 
-        return $value;
+        return match (self::getRecordFieldType($field)) {
+            // A "#" at the beginning would look like a reference.
+            'name' => trim((string)preg_replace(['/\s+/u', '/^[#\s]+/u'], [' ', ''], $value)),
+            'line' => trim((string)preg_replace('/\s+/u', ' ', $value)),
+            'zip', 'country', 'region' => ctype_digit($value) ? ltrim($value, '0') : $value,
+            'coordinate' => Address::normalizeCoordinate($value),
+            default => $value,
+        };
     }
 
     private static function isNumeric(string $field): bool
@@ -598,6 +675,42 @@ final class EditableFields
         $row = self::parseRowField($field);
 
         return $row !== null && $row['kind'] === self::NAME && in_array($row['name'], ['given_names', 'surname'], true);
+    }
+
+    /**
+     * Returns the type of a field for the description of a new record, see {@see self::RECORDS}, otherwise an empty string.
+     */
+    public static function getRecordFieldType(string $field): string
+    {
+        $row = self::parseRowField($field);
+
+        return $row === null ? '' : self::RECORDS[$row['kind']][$row['name']][0] ?? '';
+    }
+
+    private static function validateRecordField(string $field, string $value): string
+    {
+        $row = self::parseRowField($field);
+        [$type, $maxLength] = self::RECORDS[$row['kind']][$row['name']];
+        if ($value === '') {
+            return '';
+        }
+        if (mb_strlen($value) > $maxLength) {
+            return $type === 'zip' ? 'zip' : 'tooLong';
+        }
+
+        return match ($type) {
+            'name' => preg_match('/[<>|{}\\\\]/', $value) === 1 || preg_match('/[\p{L}\p{N}]/u', $value) !== 1 ? 'name' : '',
+            'zip' => ctype_digit($value) ? '' : 'zipDigits',
+            'country', 'region' => ctype_digit($value) ? '' : 'invalid',
+            'link' => self::isLink($value) ? '' : 'link',
+            'coordinate' => Address::isCoordinate($value, $row['name'] === 'latitude' ? 90 : 180) ? '' : 'coordinate',
+            default => '',
+        };
+    }
+
+    private static function isLink(string $value): bool
+    {
+        return preg_match('#^https?://[^\s"<>]+$#i', $value) === 1;
     }
 
     private static function isPhotoDate(string $field): bool
@@ -630,6 +743,9 @@ final class EditableFields
         if ($reference !== null) {
             return self::validateReferences($reference['table'], $value);
         }
+        if (self::getRecordFieldType($field) !== '') {
+            return self::validateRecordField($field, $value);
+        }
         if (self::isPhotoDate($field)) {
             return PhotoDate::normalize($value) === null ? 'photoDate' : '';
         }
@@ -640,10 +756,7 @@ final class EditableFields
         if (self::isFurtherName($field) && $value !== '' && (preg_match('/[<>|{}\\\\"]/', $value) === 1 || preg_match('/\p{L}/u', $value) !== 1)) {
             return 'name';
         }
-        if (
-            (self::parseRowField($field)['name'] ?? '') === 'source_link' && $value !== ''
-            && preg_match('#^https?://[^\s"<>]+$#i', $value) !== 1
-        ) {
+        if ((self::parseRowField($field)['name'] ?? '') === 'source_link' && $value !== '' && !self::isLink($value)) {
             return 'link';
         }
         if ($field === 'address_zip' && $value !== '' && preg_match('/^[\p{L}\d][\p{L}\d -]*$/u', $value) !== 1) {

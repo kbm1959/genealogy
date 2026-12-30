@@ -945,12 +945,77 @@
 	}
 
 	& :is(input:not([type="checkbox"]), select, textarea) {
+		box-sizing: border-box;
 		inline-size: 100%;
 	}
 }
 
 .gy-form__field--error :is(input, select, textarea) {
 	border-color: var(--gy-birth) !important;
+}
+
+/* The button for a new entry is on the right of the field, created by form-new-records.js. */
+.gy-form__reference {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: start;
+	gap: 0.25rem;
+
+	& > button {
+		background: var(--gy-title-background);
+		font-weight: bold;
+	}
+
+	/* Buttons for changing the descriptions of new entries */
+	& > .gy-form__buttons {
+		grid-column: 1 / -1;
+		font-size: 0.85em;
+
+		&:empty {
+			display: none;
+		}
+	}
+}
+
+/* Field with the full width in a form with columns */
+.gy-form__field--wide {
+	grid-column: 1 / -1;
+}
+
+/* Window for a new place, source or other entry. The class .gy-form belongs to the form inside. */
+.gy-dialog {
+	box-sizing: border-box;
+	inline-size: min(44rem, 100vw - 1rem);
+	max-inline-size: none;
+	max-block-size: calc(100dvh - 1rem);
+	margin: auto;
+	padding: 1rem;
+	overflow: auto;
+	border: 1px solid var(--gy-line);
+	background: var(--bs-body-bg, #fff);
+	color: inherit;
+
+	&::backdrop {
+		background: rgb(0 0 0 / 45%);
+	}
+
+	& h3,
+	& p {
+		margin: 0;
+	}
+}
+
+.gy-dialog__similar {
+	display: grid;
+	gap: 0.5rem;
+
+	&[hidden] {
+		display: none;
+	}
+
+	& .gy-form__buttons {
+		gap: 0.5rem;
+	}
 }
 
 /* Only the type "other" has a name of its own. */

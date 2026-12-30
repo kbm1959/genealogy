@@ -570,6 +570,69 @@
 			<trans-unit id="error.eventLimit" resname="error.eventLimit">
 				<source>No further event can be added with this form. Please save first.</source>
 			</trans-unit>
+			<trans-unit id="error.countryRequired" resname="error.countryRequired">
+				<source>Please choose a country.</source>
+			</trans-unit>
+			<trans-unit id="error.zipDigits" resname="error.zipDigits">
+				<source>Please enter digits only.</source>
+			</trans-unit>
+			<trans-unit id="edit.new.location" resname="edit.new.location">
+				<source>New location</source>
+			</trans-unit>
+			<trans-unit id="edit.new.source" resname="edit.new.source">
+				<source>New source</source>
+			</trans-unit>
+			<trans-unit id="edit.new.titles" resname="edit.new.titles">
+				<source>New title</source>
+			</trans-unit>
+			<trans-unit id="edit.new.namesuffixes" resname="edit.new.namesuffixes">
+				<source>New name addition</source>
+			</trans-unit>
+			<trans-unit id="edit.new.denomination" resname="edit.new.denomination">
+				<source>New denomination</source>
+			</trans-unit>
+			<trans-unit id="row.location" resname="row.location">
+				<source>New location "%s"</source>
+			</trans-unit>
+			<trans-unit id="row.source" resname="row.source">
+				<source>New source "%s"</source>
+			</trans-unit>
+			<trans-unit id="row.titles" resname="row.titles">
+				<source>New title "%s"</source>
+			</trans-unit>
+			<trans-unit id="row.namesuffixes" resname="row.namesuffixes">
+				<source>New name addition "%s"</source>
+			</trans-unit>
+			<trans-unit id="row.denomination" resname="row.denomination">
+				<source>New denomination "%s"</source>
+			</trans-unit>
+			<trans-unit id="record.help.review" resname="record.help.review">
+				<source>The new entry is part of your proposal. It is created as soon as the proposal is accepted.</source>
+			</trans-unit>
+			<trans-unit id="record.help.direct" resname="record.help.direct">
+				<source>The new entry is created when you save the form.</source>
+			</trans-unit>
+			<trans-unit id="record.similar" resname="record.similar">
+				<source>Similar entries exist already. Click an entry to use it instead of a new one:</source>
+			</trans-unit>
+			<trans-unit id="record.exists" resname="record.exists">
+				<source>This entry exists already. Please choose it from the similar entries, or add something that distinguishes the new one.</source>
+			</trans-unit>
+			<trans-unit id="record.limit" resname="record.limit">
+				<source>No further entry of this kind can be described with this form. Please save first.</source>
+			</trans-unit>
+			<trans-unit id="record.apply" resname="record.apply">
+				<source>Use this entry</source>
+			</trans-unit>
+			<trans-unit id="record.edit" resname="record.edit">
+				<source>Edit "%s"</source>
+			</trans-unit>
+			<trans-unit id="review.existingRecord" resname="review.existingRecord">
+				<source>This entry was created after the proposal was submitted. The existing one is used, so its description in this proposal will not be saved.</source>
+			</trans-unit>
+			<trans-unit id="error.entryName" resname="error.entryName">
+				<source>Please enter a name.</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

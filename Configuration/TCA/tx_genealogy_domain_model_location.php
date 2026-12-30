@@ -211,10 +211,14 @@ return [
                 'foreign_table' => 'static_countries',
                 'foreign_table_where' => "ORDER BY static_countries.cn_short_en",
                 'items' => [
-                    ['', 0],
+                    // The browser only treats an empty text as missing, not 0. Without this entry, it would select the first country
+                    // for a place that has none.
+                    ['', ''],
                 ],
                 'default' => 54,
-                'minitems' => 0,
+                'required' => true,
+                // No additional entry "INVALID VALUE" for a place without a country
+                'disableNoMatchingValueElement' => true,
                 'maxitems' => 1,
             ],
 

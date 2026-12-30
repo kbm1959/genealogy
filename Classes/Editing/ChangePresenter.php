@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace KBM\Genealogy\Editing;
 
 use KBM\Genealogy\Domain\Repository\PersonRepository;
+use KBM\Genealogy\Service\CountryService;
 use KBM\Genealogy\Service\EventTypeService;
 use KBM\Genealogy\Service\NameTypeService;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
@@ -24,7 +25,8 @@ final class ChangePresenter
         private readonly PersonRepository $personRepository,
         private readonly PhotoUploads $photoUploads,
         private readonly EventTypeService $eventTypeService,
-        private readonly NameTypeService $nameTypeService
+        private readonly NameTypeService $nameTypeService,
+        private readonly CountryService $countryService
     ) {
     }
 
@@ -55,7 +57,7 @@ final class ChangePresenter
                     $changes[$field][$version . 'Text'] = $this->buildTargetLabel($change[$version], $personUid);
                 }
             }
-            if (EditableFields::getReference($field) !== null) {
+            if (EditableFields::getReference($field) !== null || in_array(EditableFields::getRecordFieldType($field), ['country', 'region'], true)) {
                 $changes[$field]['oldText'] = $this->format($field, [$change['old']]);
                 $changes[$field]['newText'] = $this->format($field, [$change['new']]);
             }
@@ -171,7 +173,7 @@ final class ChangePresenter
      *
      * @param array<string, array{old:string,new:string}> $changes
      */
-    private function buildLabel(string $field, string $event, array $changes, int $personUid, bool $applyPrivacy): string
+    public function buildLabel(string $field, string $event, array $changes, int $personUid, bool $applyPrivacy): string
     {
         $row = EditableFields::parseRowField($field);
         if ($row === null) {
@@ -183,6 +185,9 @@ final class ChangePresenter
         }
 
         $name = $row['name'];
+        if (isset(EditableFields::RECORDS[$row['kind']])) {
+            return $this->buildRecordLabel($row, $changes) . ': ' . $this->translate(self::LABELS_DB . RelatedRecords::TABLE_PREFIX . $row['kind'] . '.' . $name);
+        }
         $label = $this->translate(match (true) {
             $event !== '' => self::LABELS . 'event.' . EditableFields::getEvent($name),
             $name === EditableFields::ROW_DELETE => self::LABELS . 'row.delete',
@@ -218,6 +223,24 @@ final class ChangePresenter
         }
 
         return $this->buildPeopleLabel($row['kind'], $row['uid'], $changes, $personUid, $applyPrivacy) . ': ' . $label;
+    }
+
+    /**
+     * Example: "New location "54411 Hermeskeil (DEU, RP)""
+     *
+     * @param array{kind:string,row:string,...} $row See {@see EditableFields::parseRowField()}
+     * @param array<string, array{old:string,new:string}> $changes
+     */
+    private function buildRecordLabel(array $row, array $changes): string
+    {
+        $values = array_map(static fn (array $change): string => $change['new'], $changes);
+        foreach ($this->relatedRecords->findDescriptions($values)[$row['kind']] ?? [] as $label => $description) {
+            if ($description['row'] === $row['row']) {
+                return sprintf($this->translate(self::LABELS . 'row.' . $row['kind']), $label);
+            }
+        }
+
+        return $this->translate(self::LABELS . 'edit.new.' . $row['kind']);
     }
 
     /**
@@ -292,10 +315,17 @@ final class ChangePresenter
             ));
         }
 
+        $recordFieldType = EditableFields::getRecordFieldType($field);
+        if ($recordFieldType === 'country' || $recordFieldType === 'region') {
+            $records = $recordFieldType === 'country' ? $this->countryService->getCountries() : $this->countryService->getRegions();
+
+            return $records[(int)$values[0]]['label'] ?? $values[0];
+        }
+
         return match (EditableFields::parseRowField($field)['name'] ?? $field) {
             'gender' => $this->getGenderOptions()[$values[0]] ?? $values[0],
             EditableFields::ROW_FILE => $values[0] === '' ? '' : $this->translate(self::LABELS . 'row.photo.uploaded'),
-            'address_in_use', 'deceased', 'married', 'divorced', EditableFields::ROW_DELETE => $this->translate(self::LABELS . ($values[0] === '1' ? 'yes' : 'no')),
+            'address_in_use', 'deceased', 'married', 'divorced', 'is_nobility', EditableFields::ROW_DELETE => $this->translate(self::LABELS . ($values[0] === '1' ? 'yes' : 'no')),
             default => $values[0],
         };
     }

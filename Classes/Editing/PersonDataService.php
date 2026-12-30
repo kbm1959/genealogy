@@ -123,7 +123,26 @@ final class PersonDataService
             ...$this->getPhotoValues($personUid),
         ];
 
-        return [...$values, ...$this->getDetailValues($personUid, $values)];
+        return [...$values, ...$this->getDetailValues($personUid, $values), ...$this->getDescriptionValues()];
+    }
+
+    /**
+     * Returns empty fields for the descriptions of new places, sources and other records.
+     *
+     * @return array<string, string>
+     */
+    private function getDescriptionValues(): array
+    {
+        $values = [];
+        foreach (array_keys(EditableFields::RECORDS) as $table) {
+            for ($number = 1; $number <= EditableFields::MAX_NEW_RECORDS; $number++) {
+                foreach (EditableFields::getRowDefaults($table) as $name => $value) {
+                    $values[$table . '_new' . $number . '_' . $name] = $value;
+                }
+            }
+        }
+
+        return $values;
     }
 
     /**
@@ -146,6 +165,7 @@ final class PersonDataService
             ...$this->getChildValues(EditableFields::NAME, 'person', 0),
             ...$this->getDetailValues(0, []),
             ...$this->getPhotoValues(0),
+            ...$this->getDescriptionValues(),
         ];
     }
 
@@ -380,19 +400,51 @@ final class PersonDataService
         foreach ($this->findNewNames($personUid, $folder, $changes) as $field => $names) {
             $newRecords[$field === EditableFields::SURNAME ? 'surnames' : 'givennames'] = array_map(strval(...), $names);
         }
+        $descriptions = $this->relatedRecords->findDescriptions($this->getNewValues($changes));
         foreach ($changes as $field => $change) {
             $table = EditableFields::getReference($field)['table'] ?? 'person';
             if ($table === 'person') {
                 continue;
             }
             foreach (RelatedRecords::split($change['new']) as $reference) {
-                if (RelatedRecords::getUid($reference) === 0 && RelatedRecords::getUid($this->relatedRecords->parseText($table, $folder, $reference)) === 0) {
+                if (RelatedRecords::getUid($reference) === 0 && RelatedRecords::getUid($this->relatedRecords->parseText($table, $folder, $reference, '', $descriptions)) === 0) {
                     $newRecords[$table][] = $reference;
                 }
             }
         }
 
         return array_map(static fn (array $texts): array => array_values(array_unique($texts)), $newRecords);
+    }
+
+    /**
+     * Returns the described records that exist by now, for example because another proposal with the same place was accepted.
+     * The existing record is used, and the description gets lost.
+     *
+     * @param array<string, array{old:string,new:string}> $changes
+     * @return array<string, list<string>> Labels by table (without prefix)
+     */
+    public function findExistingDescriptions(int $folder, array $changes): array
+    {
+        $labels = [];
+        $descriptions = $this->relatedRecords->findDescriptions($this->getNewValues($changes));
+        foreach ($descriptions as $table => $descriptionsOfTable) {
+            foreach (array_keys($descriptionsOfTable) as $label) {
+                if (RelatedRecords::getUid($this->relatedRecords->parseText($table, $folder, (string)$label, '', $descriptions)) > 0) {
+                    $labels[$table][] = (string)$label;
+                }
+            }
+        }
+
+        return $labels;
+    }
+
+    /**
+     * @param array<string, array{old:string,new:string}> $changes
+     * @return array<string, string>
+     */
+    private function getNewValues(array $changes): array
+    {
+        return array_map(static fn (array $change): string => $change['new'], $changes);
     }
 
     /**
@@ -412,6 +464,7 @@ final class PersonDataService
         $errors = [
             ...$this->relatedRecords->validatePeople($personUid, $folder, $changes),
             ...$this->validateTypes($folder, $changes),
+            ...$this->relatedRecords->validateCountries($changes),
         ];
         if ($errors !== []) {
             return new SaveResult(array_map(
@@ -422,6 +475,7 @@ final class PersonDataService
         }
 
         $personId = $personUid ?: 'NEW' . md5(self::PERSON_TABLE);
+        $descriptions = $this->relatedRecords->findDescriptions($this->getNewValues($changes));
         $newRecords = [];
         $record = $personUid === 0 ? ['pid' => $folder, 'sys_language_uid' => 0] : [];
         $rows = [];
@@ -437,6 +491,10 @@ final class PersonDataService
         foreach ($changes as $field => $change) {
             $row = EditableFields::parseRowField($field);
             $reference = EditableFields::getReference($field);
+            if (isset(EditableFields::RECORDS[$row['kind'] ?? ''])) {
+                // Described records are created as soon as another field refers to them.
+                continue;
+            }
             if ($field === EditableFields::PARENT_OF) {
                 $children[RelatedRecords::getUid($change['new'])] = [RelatedRecords::getParentField($changes['gender']['new'] ?? '') => $personId];
                 continue;
@@ -444,7 +502,7 @@ final class PersonDataService
             if (isset(self::NAME_TABLES[$field])) {
                 $value = $this->saveNames($personUid, $folder, $field, $change['new'], $newRecords);
             } elseif ($reference !== null) {
-                $value = $this->saveReferences($reference['table'], $folder, $change['new'], $newRecords, $errors);
+                $value = $this->saveReferences($reference['table'], $folder, $change['new'], $descriptions, $newRecords, $errors);
             } elseif ($row !== null || in_array($field, $plainFields, true)) {
                 $value = $change['new'];
             } else {
@@ -496,7 +554,7 @@ final class PersonDataService
         $dataHandler->start($data, $commands, $user);
         $dataHandler->process_datamap();
         $dataHandler->process_cmdmap();
-        $this->removeDefaultCountry(array_intersect_key($dataHandler->substNEWwithIDs, $newRecords[self::LOCATION_TABLE] ?? []));
+        $this->saveCountries($newRecords[self::LOCATION_TABLE] ?? [], $dataHandler->substNEWwithIDs);
         $this->relatedRecords->clearCache();
 
         $errors = array_values($dataHandler->errorLog);
@@ -596,15 +654,17 @@ final class PersonDataService
     }
 
     /**
-     * DataHandler replaces an empty country and region with the default values, but the editor only entered a name.
+     * DataHandler replaces an empty country and region with the default values, but the editor may only have entered a name, or a
+     * country without regions.
      *
-     * @param array<string, int> $locationUids New places
+     * @param array<string, array<string, int|string>> $locations New places by temporary id
+     * @param array<string, int> $uids Uids by temporary id
      */
-    private function removeDefaultCountry(array $locationUids): void
+    private function saveCountries(array $locations, array $uids): void
     {
-        foreach ($locationUids as $uid) {
+        foreach (array_intersect_key($locations, $uids) as $id => $location) {
             $this->connectionPool->getConnectionForTable(self::LOCATION_TABLE)
-                ->update(self::LOCATION_TABLE, ['country' => 0, 'region' => 0], ['uid' => $uid]);
+                ->update(self::LOCATION_TABLE, ['country' => $location['country'] ?? 0, 'region' => $location['region'] ?? 0], ['uid' => $uids[$id]]);
         }
     }
 
@@ -647,7 +707,7 @@ final class PersonDataService
         $table = $field === EditableFields::SURNAME ? 'surnames' : 'givennames';
         $uids = [];
         foreach ($this->resolveNames($personUid, $folder, $field, $value) as $name => $uid) {
-            $uids[] = $uid ?: $this->addNewRecord($table, $folder, (string)$name, $newRecords);
+            $uids[] = $uid ?: $this->addNewRecord($table, $folder, (string)$name, [], $newRecords);
         }
 
         return implode(',', $uids);
@@ -656,10 +716,11 @@ final class PersonDataService
     /**
      * Creates missing records and returns the value for the field with the references.
      *
+     * @param array<string, array<string, array{row:string,values:array<string, string>}>> $descriptions See {@see RelatedRecords::findDescriptions()}
      * @param array<string, array<string, array<string, int|string>>> $newRecords
      * @param array<string, string> $errors
      */
-    private function saveReferences(string $table, int $folder, string $value, array &$newRecords, array &$errors): string
+    private function saveReferences(string $table, int $folder, string $value, array $descriptions, array &$newRecords, array &$errors): string
     {
         $uids = [];
         foreach (RelatedRecords::split($value) as $reference) {
@@ -668,26 +729,45 @@ final class PersonDataService
                 $errors[$table . $uid] = sprintf('The record %s:%d does not exist any more.', $table, $uid);
             }
             $uids[] = $uid
-                ?: RelatedRecords::getUid($this->relatedRecords->parseText($table, $folder, $reference))
-                ?: $this->addNewRecord($table, $folder, $reference, $newRecords);
+                ?: RelatedRecords::getUid($this->relatedRecords->parseText($table, $folder, $reference, '', $descriptions))
+                ?: $this->addNewRecord($table, $folder, $reference, $this->buildDescription($table, $folder, $reference, $descriptions, $newRecords, $errors), $newRecords);
         }
 
         return implode(',', array_unique($uids));
     }
 
     /**
+     * Returns the description of a new record with the uid of its source, or an empty array.
+     *
+     * @param array<string, array<string, array{row:string,values:array<string, string>}>> $descriptions
+     * @param array<string, array<string, array<string, int|string>>> $newRecords
+     * @param array<string, string> $errors
+     * @return array<string, string>
+     */
+    private function buildDescription(string $table, int $folder, string $text, array $descriptions, array &$newRecords, array &$errors): array
+    {
+        $values = $descriptions[$table][$text]['values'] ?? [];
+        if (($values[EditableFields::PLACE_SOURCE] ?? '') !== '') {
+            $values[EditableFields::PLACE_SOURCE] = $this->saveReferences('source', $folder, $values[EditableFields::PLACE_SOURCE], $descriptions, $newRecords, $errors);
+        }
+
+        return $values;
+    }
+
+    /**
      * The same new text in several fields results in one record.
      *
+     * @param array<string, string> $description Empty if there is only the text
      * @param array<string, array<string, array<string, int|string>>> $newRecords
      */
-    private function addNewRecord(string $table, int $folder, string $text, array &$newRecords): string
+    private function addNewRecord(string $table, int $folder, string $text, array $description, array &$newRecords): string
     {
         $id = 'NEW' . md5($table . $text);
         $newRecords[RelatedRecords::TABLE_PREFIX . $table][$id] = [
             'pid' => RelatedRecords::getDataFolder($folder),
             // TYPO3 checks the permission for the language of a new record.
             'sys_language_uid' => 0,
-            ...$this->relatedRecords->buildNewRecord($table, $text),
+            ...$this->relatedRecords->buildNewRecord($table, $text, $description),
         ];
 
         return $id;

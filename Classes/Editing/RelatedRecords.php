@@ -6,6 +6,7 @@ namespace KBM\Genealogy\Editing;
 
 use KBM\Genealogy\Domain\Repository\PersonRepository;
 use KBM\Genealogy\EventListener\DataFolderTsConfigListener;
+use KBM\Genealogy\Service\CountryService;
 use KBM\Genealogy\UserFuncs\LocationLabelsUserFunc;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
 use TYPO3\CMS\Core\Database\Connection;
@@ -20,6 +21,9 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  * A reference is "#" and the uid of the record, or the text for a new record. Several references are separated by line
  * breaks, for example "#12\n#15\nWagner". A "#" at the beginning of a text is removed, so editors can not refer to
  * records that are not suggested to them.
+ *
+ * A new place, source, title, name addition or denomination can be described with further fields. The description belongs to the
+ * text with the same label, for example "54411 Hermeskeil (DEU, RP)", see {@see self::findDescriptions()}.
  *
  * Tables are used without the prefix "tx_genealogy_domain_model_".
  */
@@ -48,7 +52,8 @@ final class RelatedRecords
     public function __construct(
         private readonly ConnectionPool $connectionPool,
         private readonly PersonRepository $personRepository,
-        private readonly LocationLabelsUserFunc $locationLabels
+        private readonly LocationLabelsUserFunc $locationLabels,
+        private readonly CountryService $countryService
     ) {
     }
 
@@ -86,7 +91,7 @@ final class RelatedRecords
     }
 
     /**
-     * Converts the texts of a submitted form to references.
+     * Converts the texts of a submitted form to references. Descriptions of new records that no field refers to are emptied.
      *
      * @param array<mixed> $input
      * @param array<string, string> $current Values of all editable fields
@@ -95,6 +100,7 @@ final class RelatedRecords
      */
     public function parseInput(array $input, array $current, int $folder, array $people): array
     {
+        $descriptions = $this->findDescriptions($input);
         foreach ($current as $field => $currentValue) {
             $reference = EditableFields::getReference($field);
             if ($reference === null || !isset($input[$field])) {
@@ -106,12 +112,124 @@ final class RelatedRecords
                 $text = self::normalizeSpaces((string)$text);
                 $references[] = $reference['table'] === 'person'
                     ? $this->parsePerson($text, $currentValue, $people)
-                    : $this->parseText($reference['table'], $folder, $text, $currentValue);
+                    : $this->parseText($reference['table'], $folder, $text, $currentValue, $descriptions);
             }
             $input[$field] = implode("\n", array_unique(array_filter($references, static fn (string $item): bool => $item !== '')));
         }
 
-        return $this->parseDetailTargets($input, $current);
+        return $this->parseDetailTargets($this->removeUnusedDescriptions($input, $descriptions), $current);
+    }
+
+    /**
+     * Returns the descriptions of new records by table and label. The label looks like the one the record will have.
+     *
+     * @param array<mixed> $values Values of the form or of a change by field
+     * @return array<string, array<string, array{row:string,values:array<string, string>}>> "row" is the name of the row, for
+     *         example "location_new1"
+     */
+    public function findDescriptions(array $values): array
+    {
+        $descriptions = [];
+        foreach (array_keys(EditableFields::RECORDS) as $table) {
+            for ($number = 1; $number <= EditableFields::MAX_NEW_RECORDS; $number++) {
+                $row = $table . '_new' . $number;
+                $record = EditableFields::getRowDefaults($table);
+                foreach ($record as $name => $default) {
+                    $value = $values[$row . '_' . $name] ?? $default;
+                    $record[$name] = is_scalar($value) ? EditableFields::cleanText((string)$value) : $default;
+                }
+                $label = $this->buildDescriptionLabel($table, $record);
+                if ($label !== '') {
+                    $descriptions[$table][$label] ??= ['row' => $row, 'values' => $record];
+                }
+            }
+        }
+
+        return $descriptions;
+    }
+
+    /**
+     * form-new-records.js builds the same label.
+     *
+     * @param array<string, string> $record
+     */
+    private function buildDescriptionLabel(string $table, array $record): string
+    {
+        $column = self::COLUMNS[$table][0];
+        $record[$column] = ltrim(self::normalizeSpaces($record[$column]), '# ');
+
+        return $record[$column] === '' ? '' : $this->buildLabel($table, $record);
+    }
+
+    /**
+     * The editor may have removed the text of a new record after describing it. The source of a place only matters if the place
+     * is used.
+     *
+     * @param array<mixed> $input
+     * @param array<string, array<string, array{row:string,values:array<string, string>}>> $descriptions
+     * @return array<mixed>
+     */
+    private function removeUnusedDescriptions(array $input, array $descriptions): array
+    {
+        $texts = $placeSources = [];
+        foreach ($input as $field => $value) {
+            $reference = EditableFields::getReference((string)$field);
+            if ($reference === null || !is_string($value)) {
+                continue;
+            }
+            $row = EditableFields::parseRowField((string)$field);
+            if ($row !== null && $row['name'] === EditableFields::PLACE_SOURCE) {
+                $placeSources[$row['row']] = self::split($value);
+            } else {
+                $texts[$reference['table']] = [...$texts[$reference['table']] ?? [], ...self::split($value)];
+            }
+        }
+
+        $usedRows = [];
+        foreach (EditableFields::RECORDS as $table => $fields) {
+            // Places come before sources.
+            foreach ($descriptions[$table] ?? [] as $label => ['row' => $row]) {
+                if (in_array((string)$label, $texts[$table] ?? [], true)) {
+                    $usedRows[] = $row;
+                    $texts['source'] = [...$texts['source'] ?? [], ...$placeSources[$row] ?? []];
+                }
+            }
+            for ($number = 1; $number <= EditableFields::MAX_NEW_RECORDS; $number++) {
+                if (!in_array($table . '_new' . $number, $usedRows, true)) {
+                    foreach (EditableFields::getRowDefaults($table) as $name => $default) {
+                        $input[$table . '_new' . $number . '_' . $name] = $default;
+                    }
+                }
+            }
+        }
+
+        return $input;
+    }
+
+    /**
+     * Checks the countries and regions of new places.
+     *
+     * @param array<string, array{old:string,new:string}> $changes
+     * @return array<string, string> Message key by field
+     */
+    public function validateCountries(array $changes): array
+    {
+        $errors = [];
+        foreach ($changes as $field => $change) {
+            $type = EditableFields::getRecordFieldType($field);
+            if ($change['new'] === '' || ($type !== 'country' && $type !== 'region')) {
+                continue;
+            }
+            $country = (int)($type === 'country' ? $change['new'] : $changes[EditableFields::parseRowField($field)['row'] . '_country']['new'] ?? 0);
+            $isValid = $type === 'country'
+                ? isset($this->countryService->getCountries()[$country])
+                : $this->countryService->isRegionOf((int)$change['new'], $country);
+            if (!$isValid) {
+                $errors[$field] = 'invalid';
+            }
+        }
+
+        return $errors;
     }
 
     /**
@@ -149,8 +267,11 @@ final class RelatedRecords
 
     /**
      * Finds the record for a text. Records the field already contains are preferred, because some texts exist twice.
+     *
+     * @param array<string, array<string, mixed>> $descriptions See {@see self::findDescriptions()}. Their labels are only compared with
+     *        complete labels, not with abbreviations.
      */
-    public function parseText(string $table, int $folder, string $text, string $currentValue = ''): string
+    public function parseText(string $table, int $folder, string $text, string $currentValue = '', array $descriptions = []): string
     {
         foreach (self::split($currentValue) as $reference) {
             if ($this->getText($table, $reference) === $text) {
@@ -164,7 +285,7 @@ final class RelatedRecords
         }
         ['labels' => $labels, 'shortLabels' => $shortLabels] = $this->getRecords($table, $folder);
         $uid = array_search($text, $labels, true);
-        if ($uid === false) {
+        if ($uid === false && !isset($descriptions[$table][$text])) {
             $uids = array_keys($shortLabels, $text, true);
             $uid = count($uids) === 1 ? $uids[0] : false;
         }
@@ -215,10 +336,23 @@ final class RelatedRecords
     /**
      * Returns the fields for a new record.
      *
+     * @param array<string, string> $description Values of the description, empty if there is only the text
      * @return array<string, int|string>
      */
-    public function buildNewRecord(string $table, string $text): array
+    public function buildNewRecord(string $table, string $text, array $description = []): array
     {
+        if ($description !== []) {
+            if ($table === 'location') {
+                return [...$description, 'zip' => (int)$description['zip'], 'country' => (int)$description['country'], 'region' => (int)$description['region']];
+            }
+            [$column, $shortColumn] = self::COLUMNS[$table];
+            if (in_array($table, ['titles', 'namesuffixes'], true) && $description[$shortColumn] === '') {
+                $description[$shortColumn] = $description[$column];
+            }
+
+            return $description;
+        }
+
         if ($table === 'location') {
             $hasZip = preg_match('/^(\d{4,5}) (.+)$/u', $text, $matches) === 1;
 

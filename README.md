@@ -220,6 +220,18 @@ Supervisors accept or reject the changes in the backend module "Genealogy review
 
 Editors choose parents and partners from the existing people. For all other fields, existing entries are suggested, and new entries are created as soon as the change is accepted. The backend module shows these new entries.
 
+### New places, sources, titles, name additions and denominations
+
+The button "+" next to these fields opens a window in which a new entry can be described with all its fields, like in the backend. A place can also get a source with further explanations: the button "+" of this field opens a second window on top of the first one. The windows list similar entries that already exist, so an editor can use one of them instead.
+
+- Nothing is created before the change is saved or accepted. The backend module and the log contain all fields of the new entries.
+- A new place needs a country, also in the backend form. A place that is only typed into a field, without the window, still has none.
+- Two entries can not have the same label, for example `54411 Hermeskeil (DEU, RP)`. A place with the same name needs another ZIP code, country or region.
+- If the same entry was created after a change was proposed, the existing one is used and the module shows a warning.
+- With one form, up to five new entries of each kind can be described.
+- Existing entries can only be changed in the backend.
+- The windows need JavaScript.
+
 ### New people
 
 The link "Add a person" is next to "Edit". Editors choose how the new person is related to the displayed one and get the same form as for editing. If a person with the same name and a similar year of birth exists, they have to confirm that the new person is someone else. The backend module also shows such people to the supervisor, including those hidden by the privacy settings. The person is created as soon as the supervisor accepts the proposal.

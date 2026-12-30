@@ -22,6 +22,13 @@
 			<ul><f:for each="{similarPeople}" as="label" key="uid"><li><be:link.editRecord table="tx_genealogy_domain_model_person" uid="{uid}" returnUrl="{f:be.uri(route: 'genealogy_review.show', parameters: '{uid: changeRequest.uid}')}">{label} #{uid}</be:link.editRecord></li></f:for></ul>
 		</div>
 	</f:if>
+	<f:for each="{existingRecords}" as="texts" key="table">
+		<div class="alert alert-warning">
+			<f:translate key="{labels}review.existingRecord" />
+			<f:translate key="LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_{table}" />:
+			<strong><f:for each="{texts}" as="text" iteration="iterator">{text}<f:if condition="{iterator.isLast}"><f:else>, </f:else></f:if></f:for></strong>
+		</div>
+	</f:for>
 	<f:for each="{newRecords}" as="texts" key="table">
 		<div class="alert alert-info">
 			<f:translate key="{labels}review.newRecord" />

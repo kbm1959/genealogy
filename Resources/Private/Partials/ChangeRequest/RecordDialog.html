@@ -1,0 +1,64 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+	Window for the description of a new place, source or other record, see form-new-records.js. It is not part of the edit form: its
+	values are copied to the hidden fields of the form.
+	Arguments: table (without prefix), recordForm (fields, countries, regions), isDirect
+</f:comment>
+<f:variable name="labels" value="LLL:EXT:genealogy/Resources/Private/Language/locallang_edit.xlf:" />
+<f:variable name="labelsRecord" value="LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_{table}." />
+<dialog class="gy-dialog" id="gy-new-{table}" aria-labelledby="gy-new-{table}-title"
+	data-gy-table="{table}"
+	data-gy-edit="{f:translate(key: '{labels}record.edit')}"
+	data-gy-exists="{f:translate(key: '{labels}record.exists')}"
+	data-gy-limit="{f:translate(key: '{labels}record.limit')}"
+	data-gy-pair="{f:translate(key: '{labels}error.coordinatePair')}"
+	data-gy-name="{f:translate(key: '{labels}error.name')}">
+	<form method="dialog" class="gy-form">
+		<h3 class="gy-bar" id="gy-new-{table}-title"><f:translate key="{labels}edit.new.{table}" /></h3>
+		<p><f:translate key="{labels}record.help.{f:if(condition: isDirect, then: 'direct', else: 'review')}" /></p>
+		<div class="gy-form__columns">
+			<f:for each="{recordForm.fields}" as="field">
+				<f:variable name="id" value="gy-new-{table}-{field.name}" />
+				<f:variable name="required" value="{f:if(condition: field.isRequired, then: 'required')}" />
+				<div class="gy-form__field{f:if(condition: '{field.type} == \'text\'', then: ' gy-form__field--wide')}" data-gy-list="{f:if(condition: '{field.type} == \'source\'', then: 'source')}">
+					<f:if condition="{field.type} == 'flag'">
+						<f:then><label><input type="checkbox" id="{id}" name="{field.name}" value="1"> <f:translate key="{labelsRecord}{field.name}" /></label></f:then>
+						<f:else><label for="{id}"><f:translate key="{labelsRecord}{field.name}" /><f:if condition="{field.isRequired}"> *</f:if></label></f:else>
+					</f:if>
+					<f:switch expression="{field.type}">
+						<f:case value="flag"></f:case>
+						<f:case value="text"><textarea id="{id}" name="{field.name}" rows="3" maxlength="{field.maxLength}"></textarea></f:case>
+						<f:case value="country">
+							<select id="{id}" name="{field.name}" required>
+								<option value=""></option>
+								<f:for each="{recordForm.countries}" as="country" key="uid"><option value="{uid}" data-gy-code="{country.code}" data-gy-number="{country.number}">{country.label}</option></f:for>
+							</select>
+						</f:case>
+						<f:case value="region"><select id="{id}" name="{field.name}" data-gy-regions="{recordForm.regions}"><option value=""></option></select></f:case>
+						<f:case value="source"><input type="text" id="{id}" name="{field.name}" maxlength="{field.maxLength}" list="gy-list-source" autocomplete="off"></f:case>
+						<f:case value="link"><input type="url" id="{id}" name="{field.name}" maxlength="{field.maxLength}" pattern="[Hh][Tt][Tt][Pp][Ss]?://.+" placeholder="https://" title="{f:translate(key: '{labels}error.link')}"></f:case>
+						<f:case value="zip"><input type="text" id="{id}" name="{field.name}" maxlength="{field.maxLength}" inputmode="numeric" pattern="\s*[0-9]*\s*" title="{f:translate(key: '{labels}error.zipDigits')}"></f:case>
+						<f:case value="coordinate"><input type="text" id="{id}" name="{field.name}" maxlength="{field.maxLength}" inputmode="decimal" pattern="\s*[+\-]?[0-9]+([.,][0-9]+)?\s*" title="{f:translate(key: '{labels}error.coordinate')}"></f:case>
+						<f:case value="name"><input type="text" id="{id}" name="{field.name}" maxlength="{field.maxLength}" autocomplete="off" required autofocus data-gy-label></f:case>
+						<f:defaultCase><input type="text" id="{id}" name="{field.name}" maxlength="{field.maxLength}" autocomplete="off"></f:defaultCase>
+					</f:switch>
+					<f:if condition="{field.hasHelp}">
+						<p><f:translate key="{labelsRecord}{field.name}.description" /></p>
+					</f:if>
+				</div>
+				<f:if condition="{field.type} == 'name'">
+					<f:comment>Filled in by form-new-records.js</f:comment>
+					<div class="gy-notice gy-dialog__similar gy-form__field--wide" data-gy-similar hidden>
+						<p><f:translate key="{labels}record.similar" /></p>
+						<div class="gy-form__buttons"></div>
+					</div>
+				</f:if>
+			</f:for>
+		</div>
+		<div class="gy-form__buttons">
+			<button type="submit"><f:translate key="{labels}record.apply" /></button>
+			<button type="button" data-gy-cancel><f:translate key="{labels}edit.cancel" /></button>
+		</div>
+	</form>
+</dialog>
+</html>
