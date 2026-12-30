@@ -22,7 +22,7 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  * breaks, for example "#12\n#15\nWagner". A "#" at the beginning of a text is removed, so editors can not refer to
  * records that are not suggested to them.
  *
- * A new place, source, title, name addition or denomination can be described with further fields. The description belongs to the
+ * A new name, profession, place, source, title, name addition or denomination can be described with further fields. The description belongs to the
  * text with the same label, for example "54411 Hermeskeil (DEU, RP)", see {@see self::findDescriptions()}.
  *
  * Tables are used without the prefix "tx_genealogy_domain_model_".
@@ -117,7 +117,7 @@ final class RelatedRecords
             $input[$field] = implode("\n", array_unique(array_filter($references, static fn (string $item): bool => $item !== '')));
         }
 
-        return $this->parseDetailTargets($this->removeUnusedDescriptions($input, $descriptions), $current);
+        return $this->parseDetailTargets($this->removeUnusedDescriptions($input, $folder, $descriptions), $current);
     }
 
     /**
@@ -162,24 +162,37 @@ final class RelatedRecords
     }
 
     /**
-     * The editor may have removed the text of a new record after describing it. The source of a place only matters if the place
-     * is used.
+     * The editor may have removed the text of a new record after describing it. The source of a place or name only matters if the place
+     * or name is used.
      *
      * @param array<mixed> $input
      * @param array<string, array<string, array{row:string,values:array<string, string>}>> $descriptions
      * @return array<mixed>
      */
-    private function removeUnusedDescriptions(array $input, array $descriptions): array
+    private function removeUnusedDescriptions(array $input, int $folder, array $descriptions): array
     {
-        $texts = $placeSources = [];
+        $texts = $sources = [];
+        // These fields contain names instead of references, also for existing records.
+        $names = [
+            'surnames' => [is_string($input[EditableFields::SURNAME] ?? null) ? self::normalizeSpaces($input[EditableFields::SURNAME]) : ''],
+            'givennames' => EditableFields::splitGivenNames(
+                is_string($input[EditableFields::GIVEN_NAMES] ?? null) ? self::normalizeSpaces($input[EditableFields::GIVEN_NAMES]) : ''
+            ),
+        ];
+        foreach ($names as $table => $namesOfTable) {
+            $texts[$table] = array_values(array_filter(
+                $namesOfTable,
+                fn (string $name): bool => self::getUid($this->parseText($table, $folder, $name, '', $descriptions)) === 0
+            ));
+        }
         foreach ($input as $field => $value) {
             $reference = EditableFields::getReference((string)$field);
             if ($reference === null || !is_string($value)) {
                 continue;
             }
             $row = EditableFields::parseRowField((string)$field);
-            if ($row !== null && $row['name'] === EditableFields::PLACE_SOURCE) {
-                $placeSources[$row['row']] = self::split($value);
+            if ($row !== null && isset(EditableFields::RECORDS[$row['kind']])) {
+                $sources[$row['row']] = self::split($value);
             } else {
                 $texts[$reference['table']] = [...$texts[$reference['table']] ?? [], ...self::split($value)];
             }
@@ -187,11 +200,10 @@ final class RelatedRecords
 
         $usedRows = [];
         foreach (EditableFields::RECORDS as $table => $fields) {
-            // Places come before sources.
             foreach ($descriptions[$table] ?? [] as $label => ['row' => $row]) {
                 if (in_array((string)$label, $texts[$table] ?? [], true)) {
                     $usedRows[] = $row;
-                    $texts['source'] = [...$texts['source'] ?? [], ...$placeSources[$row] ?? []];
+                    $texts['source'] = [...$texts['source'] ?? [], ...$sources[$row] ?? []];
                 }
             }
             for ($number = 1; $number <= EditableFields::MAX_NEW_RECORDS; $number++) {

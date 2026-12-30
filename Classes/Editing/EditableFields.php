@@ -20,7 +20,7 @@ use KBM\Genealogy\Service\EventTypeService;
  * the kind and the uid of the record, for example "marriage_12_married". New records have "new1", "new2" and so on
  * instead of the uid. Events of a couple are part of the partnership: "marriage_12_event_new1_event_type".
  *
- * New places, sources, titles, name additions and denominations can be described with all their fields, for example
+ * New names, professions, places, sources, titles, name additions and denominations can be described with all their fields, for example
  * "location_new1_city". These rows belong to the text of a new entry in another field, see
  * {@see RelatedRecords::findDescriptions()}. There are none for existing records, which are not editable on the website.
  */
@@ -73,15 +73,28 @@ final class EditableFields
     /** Only for new people: the child whose father or mother is the new person */
     public const PARENT_OF = 'parent_of';
 
-    /** Source with further explanations about a place */
-    public const PLACE_SOURCE = 'lo_source';
     /** Number of new records of each table that can be described with one form */
     public const MAX_NEW_RECORDS = 5;
     /**
      * Fields for the description of new records by table (without prefix): type, maximum number of characters and whether the
-     * field is required. The first required field is the name.
+     * field is required. The first required field is the name. Tables with a field of the type "source" have to come before the
+     * sources.
      */
     public const RECORDS = [
+        'surnames' => [
+            'sn_name' => ['personName', self::MAX_NAME_LENGTH, true],
+            'sn_comment' => ['text', 100, false],
+            'sn_source' => ['source', 200, false],
+        ],
+        'givennames' => [
+            'gn_name' => ['personName', self::MAX_NAME_LENGTH, true],
+            'gn_comment' => ['text', 100, false],
+            'gn_source' => ['source', 200, false],
+        ],
+        'profession' => [
+            'profession' => ['name', 200, true],
+            'p_comment' => ['text', 5000, false],
+        ],
         'location' => [
             'zip' => ['zip', 9, false],
             'city' => ['name', 100, true],
@@ -91,7 +104,7 @@ final class EditableFields
             'longitude' => ['coordinate', 20, false],
             'location_link' => ['link', 1000, false],
             'lo_comment' => ['text', 100, false],
-            self::PLACE_SOURCE => ['source', 200, false],
+            'lo_source' => ['source', 200, false],
         ],
         'source' => [
             'source' => ['name', 200, true],
@@ -152,7 +165,10 @@ final class EditableFields
         'name_source' => ['source', true],
         // Source details
         'source' => ['source', false],
-        self::PLACE_SOURCE => ['source', false],
+        // Sources with further explanations about new places and names
+        'lo_source' => ['source', false],
+        'sn_source' => ['source', false],
+        'gn_source' => ['source', false],
     ];
 
     /** "between" and "timespan" have a second date */
@@ -364,7 +380,7 @@ final class EditableFields
             return ['table' => 'person', 'multiple' => false];
         }
         $row = self::parseRowField($field);
-        if ($row !== null && isset(self::RECORDS[$row['kind']]) && $row['name'] !== self::PLACE_SOURCE) {
+        if ($row !== null && isset(self::RECORDS[$row['kind']]) && (self::RECORDS[$row['kind']][$row['name']][0] ?? '') !== 'source') {
             return null;
         }
         $reference = $row === null ? self::PERSON_REFERENCES[$field] ?? null : self::ROW_REFERENCES[$row['name']] ?? null;
@@ -654,7 +670,7 @@ final class EditableFields
 
         return match (self::getRecordFieldType($field)) {
             // A "#" at the beginning would look like a reference.
-            'name' => trim((string)preg_replace(['/\s+/u', '/^[#\s]+/u'], [' ', ''], $value)),
+            'name', 'personName' => trim((string)preg_replace(['/\s+/u', '/^[#\s]+/u'], [' ', ''], $value)),
             'line' => trim((string)preg_replace('/\s+/u', ' ', $value)),
             'zip', 'country', 'region' => ctype_digit($value) ? ltrim($value, '0') : $value,
             'coordinate' => Address::normalizeCoordinate($value),
@@ -700,6 +716,8 @@ final class EditableFields
 
         return match ($type) {
             'name' => preg_match('/[<>|{}\\\\]/', $value) === 1 || preg_match('/[\p{L}\p{N}]/u', $value) !== 1 ? 'name' : '',
+            // Several given names are separated by commas.
+            'personName' => preg_match($row['kind'] === 'givennames' ? '/[<>|{}\\\\",]/' : '/[<>|{}\\\\"]/', $value) === 1 || preg_match('/\p{L}/u', $value) !== 1 ? 'name' : '',
             'zip' => ctype_digit($value) ? '' : 'zipDigits',
             'country', 'region' => ctype_digit($value) ? '' : 'invalid',
             'link' => self::isLink($value) ? '' : 'link',

@@ -220,9 +220,9 @@ Supervisors accept or reject the changes in the backend module "Genealogy review
 
 Editors choose parents and partners from the existing people. For all other fields, existing entries are suggested, and new entries are created as soon as the change is accepted. The backend module shows these new entries.
 
-### New places, sources, titles, name additions and denominations
+### New names, professions, places, sources, titles, name additions and denominations
 
-The button "+" next to these fields opens a window in which a new entry can be described with all its fields, like in the backend. A place can also get a source with further explanations: the button "+" of this field opens a second window on top of the first one. The windows list similar entries that already exist, so an editor can use one of them instead.
+The button "+" next to these fields opens a window in which a new entry can be described with all its fields, like in the backend. A place, surname or given name can also get a source with further explanations: the button "+" of this field opens a second window on top of the first one. The windows list similar entries that already exist, so an editor can use one of them instead.
 
 - Nothing is created before the change is saved or accepted. The backend module and the log contain all fields of the new entries.
 - A new place needs a country, also in the backend form. A place that is only typed into a field, without the window, still has none.

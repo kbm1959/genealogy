@@ -39,7 +39,7 @@
 						<f:case value="link"><input type="url" id="{id}" name="{field.name}" maxlength="{field.maxLength}" pattern="[Hh][Tt][Tt][Pp][Ss]?://.+" placeholder="https://" title="{f:translate(key: '{labels}error.link')}"></f:case>
 						<f:case value="zip"><input type="text" id="{id}" name="{field.name}" maxlength="{field.maxLength}" inputmode="numeric" pattern="\s*[0-9]*\s*" title="{f:translate(key: '{labels}error.zipDigits')}"></f:case>
 						<f:case value="coordinate"><input type="text" id="{id}" name="{field.name}" maxlength="{field.maxLength}" inputmode="decimal" pattern="\s*[+\-]?[0-9]+([.,][0-9]+)?\s*" title="{f:translate(key: '{labels}error.coordinate')}"></f:case>
-						<f:case value="name"><input type="text" id="{id}" name="{field.name}" maxlength="{field.maxLength}" autocomplete="off" required autofocus data-gy-label></f:case>
+						<f:case value="name"><input type="text" id="{id}" name="{field.name}" maxlength="{field.maxLength}" autocomplete="off" required autofocus data-gy-label="{f:if(condition: field.isPersonName, then: 'person')}"></f:case>
 						<f:defaultCase><input type="text" id="{id}" name="{field.name}" maxlength="{field.maxLength}" autocomplete="off"></f:defaultCase>
 					</f:switch>
 					<f:if condition="{field.hasHelp}">

@@ -633,6 +633,24 @@
 			<trans-unit id="error.entryName" resname="error.entryName">
 				<source>Please enter a name.</source>
 			</trans-unit>
+			<trans-unit id="edit.new.surnames" resname="edit.new.surnames">
+				<source>New surname</source>
+			</trans-unit>
+			<trans-unit id="edit.new.givennames" resname="edit.new.givennames">
+				<source>New given name</source>
+			</trans-unit>
+			<trans-unit id="edit.new.profession" resname="edit.new.profession">
+				<source>New profession</source>
+			</trans-unit>
+			<trans-unit id="row.surnames" resname="row.surnames">
+				<source>New surname "%s"</source>
+			</trans-unit>
+			<trans-unit id="row.givennames" resname="row.givennames">
+				<source>New given name "%s"</source>
+			</trans-unit>
+			<trans-unit id="row.profession" resname="row.profession">
+				<source>New profession "%s"</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

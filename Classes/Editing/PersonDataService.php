@@ -500,7 +500,7 @@ final class PersonDataService
                 continue;
             }
             if (isset(self::NAME_TABLES[$field])) {
-                $value = $this->saveNames($personUid, $folder, $field, $change['new'], $newRecords);
+                $value = $this->saveNames($personUid, $folder, $field, $change['new'], $descriptions, $newRecords, $errors);
             } elseif ($reference !== null) {
                 $value = $this->saveReferences($reference['table'], $folder, $change['new'], $descriptions, $newRecords, $errors);
             } elseif ($row !== null || in_array($field, $plainFields, true)) {
@@ -700,14 +700,17 @@ final class PersonDataService
     /**
      * Creates missing names and returns the value for the person record.
      *
+     * @param array<string, array<string, array{row:string,values:array<string, string>}>> $descriptions See {@see RelatedRecords::findDescriptions()}
      * @param array<string, array<string, array<string, int|string>>> $newRecords
+     * @param array<string, string> $errors
      */
-    private function saveNames(int $personUid, int $folder, string $field, string $value, array &$newRecords): string
+    private function saveNames(int $personUid, int $folder, string $field, string $value, array $descriptions, array &$newRecords, array &$errors): string
     {
         $table = $field === EditableFields::SURNAME ? 'surnames' : 'givennames';
         $uids = [];
         foreach ($this->resolveNames($personUid, $folder, $field, $value) as $name => $uid) {
-            $uids[] = $uid ?: $this->addNewRecord($table, $folder, (string)$name, [], $newRecords);
+            $uids[] = $uid
+                ?: $this->addNewRecord($table, $folder, (string)$name, $this->buildDescription($table, $folder, (string)$name, $descriptions, $newRecords, $errors), $newRecords);
         }
 
         return implode(',', $uids);
@@ -747,8 +750,10 @@ final class PersonDataService
     private function buildDescription(string $table, int $folder, string $text, array $descriptions, array &$newRecords, array &$errors): array
     {
         $values = $descriptions[$table][$text]['values'] ?? [];
-        if (($values[EditableFields::PLACE_SOURCE] ?? '') !== '') {
-            $values[EditableFields::PLACE_SOURCE] = $this->saveReferences('source', $folder, $values[EditableFields::PLACE_SOURCE], $descriptions, $newRecords, $errors);
+        foreach ($values as $name => $value) {
+            if ($value !== '' && EditableFields::RECORDS[$table][$name][0] === 'source') {
+                $values[$name] = $this->saveReferences('source', $folder, $value, $descriptions, $newRecords, $errors);
+            }
         }
 
         return $values;

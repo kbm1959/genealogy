@@ -467,7 +467,7 @@
 				<source>Surname Table</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_surnames.sn_name" resname="tx_genealogy_domain_model_surnames.sn_name">
-				<source>Surame</source>
+				<source>Surname</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_surnames.sn_name.description" resname="tx_genealogy_domain_model_surnames.sn_name.description">
 				<source>Enter surname</source>
@@ -635,7 +635,7 @@
 				<source>Enter profession</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_profession.p_comment" resname="tx_genealogy_domain_model_profession.p_comment">
-				<source>P Comment</source>
+				<source>Profession Comment</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_profession.p_comment.description" resname="tx_genealogy_domain_model_profession.p_comment.description">
 				<source>Additional comments about the profession</source>

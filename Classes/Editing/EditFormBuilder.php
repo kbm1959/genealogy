@@ -20,7 +20,7 @@ use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 final class EditFormBuilder
 {
     /** Fields of new records whose description says who can read them or what to enter */
-    private const RECORD_FIELDS_WITH_HELP = ['lo_comment', EditableFields::PLACE_SOURCE, 's_comment', 'call_number', 'is_nobility'];
+    private const RECORD_FIELDS_WITH_HELP = ['sn_comment', 'sn_source', 'gn_comment', 'gn_source', 'lo_comment', 'lo_source', 's_comment', 'call_number', 'is_nobility'];
 
     public function __construct(
         private readonly PersonRepository $personRepository,
@@ -183,7 +183,7 @@ final class EditFormBuilder
         foreach (EditableFields::RECORDS as $table => $configurations) {
             $fields = [];
             foreach ($configurations as $name => [$type, $maxLength, $isRequired]) {
-                $fields[] = ['name' => $name, 'type' => $type, 'maxLength' => $maxLength, 'isRequired' => $isRequired, 'hasHelp' => in_array($name, self::RECORD_FIELDS_WITH_HELP, true)];
+                $fields[] = ['name' => $name, 'type' => $type === 'personName' ? 'name' : $type, 'isPersonName' => $type === 'personName', 'maxLength' => $maxLength, 'isRequired' => $isRequired, 'hasHelp' => in_array($name, self::RECORD_FIELDS_WITH_HELP, true)];
             }
             $forms[$table] = [
                 'fields' => $fields,
