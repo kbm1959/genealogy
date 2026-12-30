@@ -1,5 +1,6 @@
 <?php
 
+use KBM\Genealogy\Backend\Form\Element\ReloadIfNeededElement;
 use KBM\Genealogy\UserFuncs\PersonSuggestReceiver;
 
 return [
@@ -212,6 +213,8 @@ return [
             'config' => [
                 'type' => 'select',
                 'renderType' => 'selectSingle',
+                // Reload only if other fields are needed
+                ReloadIfNeededElement::OPTION => [3, 7],
                 'items' => [
                     ['LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.precision.I.0', 0],
                     ['LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.precision.I.1', 1],
@@ -389,6 +392,8 @@ return [
             'config' => [
                 'type' => 'select',
                 'renderType' => 'selectSingle',
+                // Reload only if other fields are needed
+                ReloadIfNeededElement::OPTION => [3, 7],
                 'items' => [
                     ['LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.precision.I.0', 0],
                     ['LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.precision.I.1', 1],
@@ -588,6 +593,8 @@ return [
             'config' => [
                 'type' => 'select',
                 'renderType' => 'selectSingle',
+                // Reload only if other fields are needed
+                ReloadIfNeededElement::OPTION => [3, 7],
                 'items' => [
                     ['LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.precision.I.0', 0],
                     ['LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.precision.I.1', 1],
@@ -765,6 +772,8 @@ return [
             'config' => [
                 'type' => 'select',
                 'renderType' => 'selectSingle',
+                // Reload only if other fields are needed
+                ReloadIfNeededElement::OPTION => [3, 7],
                 'items' => [
                     ['LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.precision.I.0', 0],
                     ['LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.precision.I.1', 1],

@@ -6,6 +6,7 @@ use KBM\Genealogy\Backend\AddressHook;
 use KBM\Genealogy\Backend\Form\DataFolderFormDataProvider;
 use KBM\Genealogy\Backend\Form\Element\AddressElement;
 use KBM\Genealogy\Backend\Form\Element\PartnerElement;
+use KBM\Genealogy\Backend\Form\Element\ReloadIfNeededResolver;
 use KBM\Genealogy\Backend\Form\PhotoTitleFormDataProvider;
 use KBM\Genealogy\Backend\Form\SourceDetailFormDataProvider;
 use KBM\Genealogy\Backend\PhotoTextsHook;
@@ -84,6 +85,13 @@ $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['nodeRegistry'][1798588800] = [
     'nodeName' => 'genealogyAddress',
     'priority' => 40,
     'class' => AddressElement::class,
+];
+
+// Select boxes that only reload the form if other fields are needed
+$GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['nodeResolver'][1798650000] = [
+    'nodeName' => 'selectSingle',
+    'priority' => 40,
+    'class' => ReloadIfNeededResolver::class,
 ];
 
 (static function (): void {

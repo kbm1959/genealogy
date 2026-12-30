@@ -1,4 +1,7 @@
 <?php
+
+use KBM\Genealogy\Backend\Form\Element\ReloadIfNeededElement;
+
 return [
     'ctrl' => [
         'title' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_location',
@@ -208,6 +211,8 @@ return [
             'config' => [
                 'type' => 'select',
                 'renderType' => 'selectSingle',
+                // Reload only if other fields are needed
+                ReloadIfNeededElement::OPTION => ReloadIfNeededElement::REGIONS,
                 'foreign_table' => 'static_countries',
                 'foreign_table_where' => "ORDER BY static_countries.cn_short_en",
                 'items' => [

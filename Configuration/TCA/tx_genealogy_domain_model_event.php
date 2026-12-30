@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use KBM\Genealogy\Backend\Form\Element\ReloadIfNeededElement;
 use KBM\Genealogy\UserFuncs\EventTypeUserFunc;
 
 $labels = 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:';
@@ -97,6 +98,8 @@ return [
             'config' => [
                 'type' => 'select',
                 'renderType' => 'selectSingle',
+                // Reload only if other fields are needed
+                ReloadIfNeededElement::OPTION => ['other'],
                 'items' => [
                     ['label' => '', 'value' => ''],
                 ],
@@ -142,6 +145,8 @@ return [
             'config' => [
                 'type' => 'select',
                 'renderType' => 'selectSingle',
+                // Reload only if other fields are needed
+                ReloadIfNeededElement::OPTION => [3, 7],
                 'items' => array_map(
                     static fn (int $precision): array => ['label' => $labels . 'person.precision.I.' . $precision, 'value' => $precision],
                     range(0, 7)
