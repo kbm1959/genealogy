@@ -205,10 +205,10 @@
 				<source>Take over the address of %s</source>
 			</trans-unit>
 			<trans-unit id="address.keep" resname="address.keep">
-				<source>Keep the old address as a residence</source>
+				<source>Keep the old address as a residence event</source>
 			</trans-unit>
 			<trans-unit id="address.keep.help" resname="address.keep.help">
-				<source>If you change the address or switch off "Address in use", saving adds an event "Residence" with the old address.</source>
+				<source>If you change the address or if "Address in use" is switched off, saving adds an event "Residence" with the old address. Without a new address, street, ZIP code, city and coordinates are emptied.</source>
 			</trans-unit>
 			<trans-unit id="address.saveFirst" resname="address.saveFirst">
 				<source>After saving, addresses of partners and parents can be taken over here.</source>

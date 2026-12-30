@@ -58,12 +58,15 @@ final class AddressHook
         if (!$isKept || !Address::isLeft($old, $new)) {
             return;
         }
-        $this->events[(int)$id] = [
-            'pid' => RelatedRecords::getDataFolder((int)$row['pid']),
-            'event_type' => Address::RESIDENCE,
-            'event_text' => Address::buildEventText($old['address'], $old['address_zip']),
-            'event_location' => $old['city'],
-        ];
+        $text = Address::buildEventText($old['address'], $old['address_zip']);
+        if (!$this->hasResidence((int)$id, $text, (int)$old['city'])) {
+            $this->events[(int)$id] = [
+                'pid' => RelatedRecords::getDataFolder((int)$row['pid']),
+                'event_type' => Address::RESIDENCE,
+                'event_text' => $text,
+                'event_location' => $old['city'],
+            ];
+        }
         if (!Address::isDifferent($old, $new)) {
             // The new address is not known, and the old one is an event now.
             $values = [...$values, ...array_fill_keys(Address::FIELDS, '')];
@@ -79,7 +82,7 @@ final class AddressHook
             $nested = GeneralUtility::makeInstance(DataHandler::class);
             $nested->start([
                 self::EVENT_TABLE => [$id => $event],
-                self::PERSON_TABLE => [$personUid => ['events' => implode(',', [...$this->findEvents($personUid), $id])]],
+                self::PERSON_TABLE => [$personUid => ['events' => implode(',', [...array_column($this->findEvents($personUid), 'uid'), $id])]],
             ], [], $dataHandler->BE_USER);
             $nested->process_datamap();
         }
@@ -102,14 +105,25 @@ final class AddressHook
         return $values;
     }
 
+    private function hasResidence(int $personUid, string $text, int $place): bool
+    {
+        foreach ($this->findEvents($personUid) as $event) {
+            if ($event['event_type'] === Address::RESIDENCE && trim((string)$event['event_text']) === $text && (int)$event['event_location'] === $place) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     /**
-     * @return list<int>
+     * @return list<array<string, mixed>>
      */
     private function findEvents(int $personUid): array
     {
-        return array_map(intval(...), GeneralUtility::makeInstance(ConnectionPool::class)
+        return GeneralUtility::makeInstance(ConnectionPool::class)
             ->getConnectionForTable(self::EVENT_TABLE)
-            ->select(['uid'], self::EVENT_TABLE, ['person' => $personUid, 'deleted' => 0, 't3ver_wsid' => 0], [], ['sorting' => 'ASC', 'uid' => 'ASC'])
-            ->fetchFirstColumn());
+            ->select(['uid', 'event_type', 'event_text', 'event_location'], self::EVENT_TABLE, ['person' => $personUid, 'deleted' => 0, 't3ver_wsid' => 0], [], ['sorting' => 'ASC', 'uid' => 'ASC'])
+            ->fetchAllAssociative();
     }
 }

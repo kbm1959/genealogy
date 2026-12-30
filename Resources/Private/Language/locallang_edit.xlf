@@ -274,7 +274,7 @@
 				<source>Coordinates of the house, for example 49.234 and 6.996. Without them, the map shows the place. If you change the address, the old coordinates are removed.</source>
 			</trans-unit>
 			<trans-unit id="edit.keepAddress.help" resname="edit.keepAddress.help">
-				<source>If you change the address or switch off "Address in use", the old address is added to the events.</source>
+				<source>If you change the address or if "Address in use" is switched off, the old address is added to the events. Without a new address, street, ZIP code, city and coordinates are emptied.</source>
 			</trans-unit>
 			<trans-unit id="edit.relations" resname="edit.relations">
 				<source>Further relations, for example foster parents</source>

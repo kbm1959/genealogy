@@ -113,7 +113,7 @@ The website shows the complete address only if "Address in use" is active, with 
 Both forms, in the backend and on the website, make moving easier:
 
 - A button takes over the address of a partner or parent, if it is in use. On the website, only people the editor may see are offered.
-- "Keep the old address as a residence" adds the old address to the events, with the type "Residence". Without a new address, the fields are emptied. Add the years to the event later, if you know them.
+- "Keep the old address as a residence event" adds the old address to the events, with the type "Residence", if the address changes or "Address in use" is switched off. Without a new address, the fields are emptied. If the person already has this residence, no second event is added. Add the years to the event later, if you know them.
 
 ### Living places
 

@@ -84,11 +84,13 @@ final class AddressInput
                 $freeRow = $row;
             }
         }
-        if ($freeRow === null) {
-            return ['input' => $input, 'error' => 'eventLimit'];
-        }
-        foreach ($event as $name => $value) {
-            $input[$freeRow . $name] = $value;
+        if (!$this->hasEvent([...$current, ...$input], $event)) {
+            if ($freeRow === null) {
+                return ['input' => $input, 'error' => 'eventLimit'];
+            }
+            foreach ($event as $name => $value) {
+                $input[$freeRow . $name] = $value;
+            }
         }
         if (!Address::isDifferent($old, $new)) {
             // The new address is not known, and the old one is an event now.
@@ -103,6 +105,30 @@ final class AddressInput
         $type = $this->eventTypeService->getTypes($folder, EventTypeService::PERSON)[Address::RESIDENCE] ?? null;
 
         return $type !== null && !$type['isDisabled'];
+    }
+
+    /**
+     * Returns whether the person already has this event and it is not about to be deleted.
+     *
+     * @param array<mixed> $values
+     * @param array<string, string> $event
+     */
+    private function hasEvent(array $values, array $event): bool
+    {
+        foreach (array_keys($values) as $field) {
+            if (preg_match('/^(' . EditableFields::EVENT . '_\d+_)' . EditableFields::EVENT_TYPE . '$/', (string)$field, $matches) !== 1) {
+                continue;
+            }
+            $isSame = ($values[$matches[1] . EditableFields::ROW_DELETE] ?? '') !== '1';
+            foreach ($event as $name => $value) {
+                $isSame = $isSame && trim((string)($values[$matches[1] . $name] ?? '')) === $value;
+            }
+            if ($isSame) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private function isKnownPlace(int $folder, string $text): bool

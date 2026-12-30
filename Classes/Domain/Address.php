@@ -39,7 +39,8 @@ final class Address
     }
 
     /**
-     * Returns whether the person has left the old address: the address is a different one or not in use any more.
+     * Returns whether the person has left the old address: the address is a different one or not in use. It may also have been out
+     * of use before.
      *
      * A place without a street is an address, too. Coordinates do not matter, they only make an address more precise.
      *
@@ -52,7 +53,7 @@ final class Address
             return false;
         }
 
-        return self::isDifferent($old, $new) || ($old['address_in_use'] === '1' && $new['address_in_use'] !== '1');
+        return self::isDifferent($old, $new) || $new['address_in_use'] !== '1';
     }
 
     /**
