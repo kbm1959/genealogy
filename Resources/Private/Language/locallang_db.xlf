@@ -180,6 +180,39 @@
 			<trans-unit id="tx_genealogy_domain_model_person.address.description" resname="tx_genealogy_domain_model_person.address.description">
 				<source>Enter street and house number</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.address_zip" resname="tx_genealogy_domain_model_person.address_zip">
+				<source>ZIP code of the address</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.address_zip.description" resname="tx_genealogy_domain_model_person.address_zip.description">
+				<source>Only if the place has no ZIP code or more than one. Otherwise the ZIP code of the place is used.</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.address_latitude" resname="tx_genealogy_domain_model_person.address_latitude">
+				<source>Latitude of the address</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.address_latitude.description" resname="tx_genealogy_domain_model_person.address_latitude.description">
+				<source>For example 49.234. Without coordinates, the map shows the place. If you change the address, the old coordinates are removed.</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.address_longitude" resname="tx_genealogy_domain_model_person.address_longitude">
+				<source>Longitude of the address</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.address_longitude.description" resname="tx_genealogy_domain_model_person.address_longitude.description">
+				<source>For example 6.996</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.address_options" resname="tx_genealogy_domain_model_person.address_options">
+				<source>Take over or keep an address</source>
+			</trans-unit>
+			<trans-unit id="address.takeOver" resname="address.takeOver">
+				<source>Take over the address of %s</source>
+			</trans-unit>
+			<trans-unit id="address.keep" resname="address.keep">
+				<source>Keep the old address as a residence</source>
+			</trans-unit>
+			<trans-unit id="address.keep.help" resname="address.keep.help">
+				<source>If you change the address or switch off "Address in use", saving adds an event "Residence" with the old address.</source>
+			</trans-unit>
+			<trans-unit id="address.saveFirst" resname="address.saveFirst">
+				<source>After saving, addresses of partners and parents can be taken over here.</source>
+			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.phone" resname="tx_genealogy_domain_model_person.phone">
 				<source>Phone</source>
 			</trans-unit>

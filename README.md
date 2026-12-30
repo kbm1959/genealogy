@@ -101,6 +101,24 @@ The type "Other" always exists. Its events can have a name of their own.
 
 The form on the website has the tab "Events", too. Events of a couple are part of the partnership in the tab "Partners". One form can add up to 5 events of the person and 2 events to each partnership. Afterwards, more events can be added.
 
+## Addresses
+
+The address of a person consists of the street, a place and these optional details:
+
+- **ZIP code of the address:** only needed if the place has no zip code, or if a city has more than one. It takes precedence over the zip code of the place. So one place is enough for a big city: leave its zip code empty and enter the zip code at the addresses. Any text is possible, for example "01067" or "SW1A 1AA".
+- **Latitude and longitude:** the position of the house. Without them, the map shows the place.
+
+The website shows the complete address only if "Address in use" is active, with a link to OpenStreetMap if the address or the place has coordinates. Zip codes only appear in addresses, not at births, marriages and other events.
+
+Both forms, in the backend and on the website, make moving easier:
+
+- A button takes over the address of a partner or parent, if it is in use. On the website, only people the editor may see are offered.
+- "Keep the old address as a residence" adds the old address to the events, with the type "Residence". Without a new address, the fields are emptied. Add the years to the event later, if you know them.
+
+If an address changes and its coordinates do not, the old coordinates are removed.
+
+After an update of the extension, run "Analyze Database Structure" in the maintenance module, because the table of people has three new columns. Editors without admin rights need the new fields in the "Allowed excludefields" of their user group.
+
 ## Further names
 
 The tab "Person" in the form of a person has a list for further names, for example an alias, the name after an immigration or the name of a farm. The surname at birth, the married name and the nickname have fields of their own. The website shows the further names below the name of the person, for example "Also known as: Johann Muster". The search for people finds them, too. The list of surnames only contains the surnames at birth.

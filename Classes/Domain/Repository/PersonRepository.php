@@ -60,13 +60,13 @@ class PersonRepository extends Repository
         ],
         'birthplaces' => [
             'uid' => 'topic.uid',
-            'label' => 'topic.label_name',
+            'label' => 'topic.city',
             'table' => 'tx_genealogy_domain_model_location',
             'personColumn' => 'birth_location',
         ],
         'livingplaces' => [
             'uid' => 'topic.uid',
-            'label' => 'topic.label_name',
+            'label' => 'topic.city',
             'table' => 'tx_genealogy_domain_model_location',
             'personColumn' => 'life_location',
         ],
@@ -312,8 +312,16 @@ class PersonRepository extends Repository
         }
 
         ['uid' => $uidColumn, 'label' => $labelColumn] = self::TOPICS[$displayMode];
-        $rows = $this->createListModeQueryBuilder($displayMode, $topicUid, $storagePageIds)
-            ->select($uidColumn . ' AS topic_uid', $labelColumn . ' AS topic_label')
+        $isPlace = $labelColumn === 'topic.city';
+        $queryBuilder = $this->createListModeQueryBuilder($displayMode, $topicUid, $storagePageIds);
+        if ($isPlace) {
+            // Some places have only a country. The code of the country distinguishes places with the same name.
+            $queryBuilder
+                ->leftJoin('topic', 'static_countries', 'country', 'country.uid = topic.country')
+                ->addSelectLiteral('MIN(country.cn_iso_2) AS country_code', 'MIN(country.cn_short_local) AS country_name');
+        }
+        $rows = $queryBuilder
+            ->addSelect($uidColumn . ' AS topic_uid', $labelColumn . ' AS topic_label')
             ->addSelectLiteral('COUNT(DISTINCT p.uid) AS person_count', 'MIN(p.uid) AS first_person_uid')
             // Only used for topics with one person, so these are the years of this person.
             ->addSelectLiteral('MIN(p.birth_year) AS birth_year', 'MIN(p.death_year) AS death_year')
@@ -326,6 +334,9 @@ class PersonRepository extends Repository
         $topics = [];
         foreach ($rows as $row) {
             $label = trim((string)$row['topic_label']);
+            if ($isPlace) {
+                $label = $label === '' ? trim((string)$row['country_name']) : trim($label . ' ' . ($row['country_code'] ? '(' . $row['country_code'] . ')' : ''));
+            }
             if ((int)$row['topic_uid'] <= 0 || $label === '') {
                 continue;
             }

@@ -6,6 +6,7 @@ namespace KBM\Genealogy\Controller;
 
 use KBM\Genealogy\Domain\Model\Person;
 use KBM\Genealogy\Domain\Repository\PersonRepository;
+use KBM\Genealogy\Editing\AddressInput;
 use KBM\Genealogy\Editing\ChangePresenter;
 use KBM\Genealogy\Editing\ChangeRequestRepository;
 use KBM\Genealogy\Editing\ChangeRequestStatus;
@@ -52,6 +53,7 @@ class ChangeRequestController extends AbstractFrontendController
         private readonly ChangeRequestRepository $changeRequestRepository,
         private readonly ChangePresenter $changePresenter,
         private readonly PhotoUploads $photoUploads,
+        private readonly AddressInput $addressInput,
         private readonly ConnectionPool $connectionPool,
         private readonly Context $context,
         private readonly LoggerInterface $logger
@@ -148,9 +150,11 @@ class ChangeRequestController extends AbstractFrontendController
         $current = $this->getCurrentValues($context);
         $input = $this->request->hasArgument('data') ? $this->request->getArgument('data') : [];
         ['input' => $input, 'errors' => $uploadErrors] = $this->processPhotos(is_array($input) ? $input : [], $userUid, $isTokenValid);
+        $input = $this->relatedRecords->parseInput($this->addressInput->separateZip($input, $folder), $current, $folder, $this->formBuilder->findPeople($folder));
+        ['input' => $input, 'error' => $addressError] = $context->isNew() ? ['input' => $input, 'error' => ''] : $this->addressInput->replaceOldAddress($input, $current, $folder);
         $original = json_decode($this->resolveStringArgument('original'), true, 2);
         ['values' => $values, 'changes' => $changes, 'errors' => $errors] = EditableFields::process(
-            $this->relatedRecords->parseInput($input, $current, $folder, $this->formBuilder->findPeople($folder)),
+            $input,
             $current,
             is_array($original) ? $original : []
         );
@@ -160,6 +164,7 @@ class ChangeRequestController extends AbstractFrontendController
             ...array_diff_key($this->personDataService->validateTypes($folder, $changes), $errors),
             ...$this->validatePhotoCount($personUid, $values),
             ...$uploadErrors,
+            ...$addressError === '' ? [] : [AddressInput::KEEP => $addressError],
             ...$context->isNew() ? $this->validateNewPerson($values) : [],
         ];
         $message = mb_substr(mb_scrub($this->resolveStringArgument('message'), 'UTF-8'), 0, self::MAX_MESSAGE_LENGTH);

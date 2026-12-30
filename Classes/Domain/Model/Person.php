@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KBM\Genealogy\Domain\Model;
 
+use KBM\Genealogy\Domain\Address;
 use TYPO3\CMS\Extbase\Annotation\ORM\Lazy;
 use TYPO3\CMS\Extbase\Domain\Model\FileReference;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
@@ -232,6 +233,21 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      * @var string
      */
     protected $address = '';
+
+    /**
+     * Zip code of the address, empty if it is the one of the place
+     */
+    protected string $addressZip = '';
+
+    /**
+     * Latitude of the house, empty if only the place is known
+     */
+    protected string $addressLatitude = '';
+
+    /**
+     * Longitude of the house, empty if only the place is known
+     */
+    protected string $addressLongitude = '';
 
     /**
      * phone
@@ -2018,6 +2034,54 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
+     * Returns the zip code of the address
+     */
+    public function getAddressZip(): string
+    {
+        return $this->addressZip;
+    }
+
+    /**
+     * Sets the zip code of the address
+     */
+    public function setAddressZip(string $addressZip): void
+    {
+        $this->addressZip = $addressZip;
+    }
+
+    /**
+     * Returns the latitude of the address
+     */
+    public function getAddressLatitude(): string
+    {
+        return $this->addressLatitude;
+    }
+
+    /**
+     * Sets the latitude of the address
+     */
+    public function setAddressLatitude(string $addressLatitude): void
+    {
+        $this->addressLatitude = $addressLatitude;
+    }
+
+    /**
+     * Returns the longitude of the address
+     */
+    public function getAddressLongitude(): string
+    {
+        return $this->addressLongitude;
+    }
+
+    /**
+     * Sets the longitude of the address
+     */
+    public function setAddressLongitude(string $addressLongitude): void
+    {
+        $this->addressLongitude = $addressLongitude;
+    }
+
+    /**
      * Returns the city
      *
      * @return \KBM\Genealogy\Domain\Model\Location
@@ -2371,7 +2435,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
-     * Returns detailed baptism location label with city, zip, region and country.
+     * Returns detailed baptism location label with city, region and country.
      */
     public function getBaptismLocationDetails(): string
     {
@@ -2379,7 +2443,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
-     * Returns detailed burial location label with city, zip, region and country.
+     * Returns detailed burial location label with city, region and country.
      */
     public function getBurialLocationDetails(): string
     {
@@ -2387,30 +2451,57 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
-     * Returns address enhanced with complete living location details.
+     * Returns the complete address: street, zip code and city, region and country. It is empty if the address is not in use.
+     *
+     * @return list<string>
      */
-    public function getAddressWithLifeLocation(): string
+    public function getAddressLines(): array
     {
-        $address = trim((string)$this->address);
-        $lifeLocation = $this->getLifeLocationDetails();
-        $phone = trim((string)$this->phone);
-        $mobile = trim((string)$this->mobile);
-
-        $parts = [];
-        if ($address !== '') {
-            $parts[] = $address;
-        }
-        if ($lifeLocation !== '') {
-            $parts[] = $lifeLocation;
-        }
-        if ($phone !== '') {
-            $parts[] = 'Phone: ' . $phone;
-        }
-        if ($mobile !== '') {
-            $parts[] = 'Mobile: ' . $mobile;
+        if (!$this->isAddressInUse()) {
+            return [];
         }
 
-        return implode(', ', $parts);
+        $location = $this->resolveSingleRelatedItem($this->city);
+        $zip = trim($this->addressZip);
+        $area = [];
+        if ($location instanceof Location) {
+            $zip = $zip === '' && $location->getZip() > 0 ? (string)$location->getZip() : $zip;
+            $area = [
+                $this->readRelatedValue($location->getRegion(), 'getLocalName', 'getIsoCode'),
+                $this->readRelatedValue($location->getCountry(), 'getShortNameLocal', 'getOfficialNameLocal', 'getIsoCodeA3'),
+            ];
+        }
+        $lines = [
+            ...array_map(trim(...), explode("\n", (string)$this->address)),
+            trim($zip . ' ' . $this->readRelatedValue($location, 'getCity')),
+            implode(', ', array_filter($area, static fn (string $part): bool => $part !== '')),
+        ];
+
+        return array_values(array_filter($lines, static fn (string $line): bool => $line !== ''));
+    }
+
+    /**
+     * Returns a link to a map with the house or, if its coordinates are not known, with the place.
+     */
+    public function getAddressMapUrl(): string
+    {
+        if ($this->getAddressLines() === []) {
+            return '';
+        }
+        $location = $this->resolveSingleRelatedItem($this->city);
+        $candidates = [[17, $this->addressLatitude, $this->addressLongitude]];
+        if ($location instanceof Location) {
+            $candidates[] = [13, $location->getLatitude(), $location->getLongitude()];
+        }
+        foreach ($candidates as [$zoom, $latitude, $longitude]) {
+            $latitude = Address::normalizeCoordinate($latitude);
+            $longitude = Address::normalizeCoordinate($longitude);
+            if (Address::isCoordinate($latitude, 90) && Address::isCoordinate($longitude, 180)) {
+                return sprintf('https://www.openstreetmap.org/?mlat=%1$s&mlon=%2$s#map=%3$d/%1$s/%2$s', (float)$latitude, (float)$longitude, $zoom);
+            }
+        }
+
+        return '';
     }
 
     /**

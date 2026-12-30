@@ -49,7 +49,9 @@ trait DisplayTextTrait
     }
 
     /**
-     * Builds location details from relation object. Unknown parts are left out, an unknown zip code is stored as 0.
+     * Builds location details from relation object: city, region and country. Unknown parts are left out.
+     *
+     * The zip code is only part of addresses.
      */
     private function buildLocationDetails(mixed $relation): string
     {
@@ -60,7 +62,6 @@ trait DisplayTextTrait
 
         $parts = [
             $this->readRelatedValue($location, 'getCity'),
-            $location->getZip() > 0 ? (string)$location->getZip() : '',
             $this->readRelatedValue($location->getRegion(), 'getLocalName', 'getIsoCode'),
             $this->readRelatedValue($location->getCountry(), 'getShortNameLocal', 'getOfficialNameLocal', 'getIsoCodeA3'),
         ];

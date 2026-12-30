@@ -267,6 +267,15 @@
 			<trans-unit id="edit.references.help" resname="edit.references.help">
 				<source>Existing entries are suggested while you type. A further field appears for the next entry.</source>
 			</trans-unit>
+			<trans-unit id="edit.addressZip.help" resname="edit.addressZip.help">
+				<source>Only if the place has no ZIP code or more than one.</source>
+			</trans-unit>
+			<trans-unit id="edit.coordinates.help" resname="edit.coordinates.help">
+				<source>Coordinates of the house, for example 49.234 and 6.996. Without them, the map shows the place. If you change the address, the old coordinates are removed.</source>
+			</trans-unit>
+			<trans-unit id="edit.keepAddress.help" resname="edit.keepAddress.help">
+				<source>If you change the address or switch off "Address in use", the old address is added to the events.</source>
+			</trans-unit>
 			<trans-unit id="edit.relations" resname="edit.relations">
 				<source>Further relations, for example foster parents</source>
 			</trans-unit>
@@ -548,6 +557,18 @@
 			</trans-unit>
 			<trans-unit id="error.link" resname="error.link">
 				<source>Please enter an address that starts with https:// or http://.</source>
+			</trans-unit>
+			<trans-unit id="error.zip" resname="error.zip">
+				<source>This is not a valid ZIP code.</source>
+			</trans-unit>
+			<trans-unit id="error.coordinate" resname="error.coordinate">
+				<source>Please enter a number like 49.234.</source>
+			</trans-unit>
+			<trans-unit id="error.coordinatePair" resname="error.coordinatePair">
+				<source>Please enter both coordinates.</source>
+			</trans-unit>
+			<trans-unit id="error.eventLimit" resname="error.eventLimit">
+				<source>No further event can be added with this form. Please save first.</source>
 			</trans-unit>
 		</body>
 	</file>

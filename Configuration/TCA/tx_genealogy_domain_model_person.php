@@ -899,6 +899,50 @@ return [
                 'default' => ''
             ]
         ],
+        'address_zip' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.address_zip',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.address_zip.description',
+            'config' => [
+                'type' => 'input',
+                'size' => 10,
+                'max' => 20,
+                'eval' => 'trim',
+                'default' => '',
+            ],
+        ],
+        'address_latitude' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.address_latitude',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.address_latitude.description',
+            'config' => [
+                'type' => 'input',
+                'size' => 12,
+                'max' => 20,
+                'eval' => 'trim',
+                'default' => '',
+            ],
+        ],
+        'address_longitude' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.address_longitude',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.address_longitude.description',
+            'config' => [
+                'type' => 'input',
+                'size' => 12,
+                'max' => 20,
+                'eval' => 'trim',
+                'default' => '',
+            ],
+        ],
+        // No column of the table, see AddressElement and AddressHook
+        'address_options' => [
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.address_options',
+            'config' => [
+                'type' => 'user',
+                'renderType' => 'genealogyAddress',
+            ],
+        ],
         'city' => [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.city',
@@ -1577,7 +1621,11 @@ return [
             'showitem' => '
             address_in_use,
             --linebreak--, 
-            address, city, 
+            address, address_zip, city,
+            --linebreak--,
+            address_latitude, address_longitude,
+            --linebreak--,
+            address_options,
             --linebreak--,
             phone, mobile, 
             --linebreak--, 

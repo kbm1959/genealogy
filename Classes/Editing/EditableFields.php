@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KBM\Genealogy\Editing;
 
+use KBM\Genealogy\Domain\Address;
 use KBM\Genealogy\Domain\SourceDetails;
 use KBM\Genealogy\Service\EventTypeService;
 
@@ -115,6 +116,9 @@ final class EditableFields
         'source_general' => 5000,
         'comment' => 10000,
         'address' => 1000,
+        'address_zip' => 20,
+        'address_latitude' => 20,
+        'address_longitude' => 20,
         'phone' => 100,
         'mobile' => 100,
         'email' => 255,
@@ -418,6 +422,11 @@ final class EditableFields
                 $errors[$row['row'] . '_page'] ??= 'detailEmpty';
             }
         }
+        $coordinates = array_keys(Address::COORDINATES);
+        $missingCoordinates = array_filter($coordinates, static fn (string $field): bool => $values[$field] === '');
+        if (count($missingCoordinates) === 1 && array_intersect($coordinates, $changedFields) !== []) {
+            $errors[current($missingCoordinates)] = 'coordinatePair';
+        }
         foreach ($changedEvents as $event) {
             $error = self::validateDate($values, $event, '') ?: self::validateDate($values, $event, '_two');
             if ($error !== '') {
@@ -567,6 +576,9 @@ final class EditableFields
             $value = trim((string)preg_replace('/\s+/u', ' ', $value));
             return $field === self::GIVEN_NAMES ? implode(', ', self::splitGivenNames($value)) : $value;
         }
+        if (isset(Address::COORDINATES[$field])) {
+            return Address::normalizeCoordinate($value);
+        }
         if (self::isFurtherName($field)) {
             return trim((string)preg_replace('/\s+/u', ' ', $value));
         }
@@ -634,6 +646,12 @@ final class EditableFields
             && preg_match('#^https?://[^\s"<>]+$#i', $value) !== 1
         ) {
             return 'link';
+        }
+        if ($field === 'address_zip' && $value !== '' && preg_match('/^[\p{L}\d][\p{L}\d -]*$/u', $value) !== 1) {
+            return 'zip';
+        }
+        if (isset(Address::COORDINATES[$field]) && $value !== '' && !Address::isCoordinate($value, Address::COORDINATES[$field])) {
+            return 'coordinate';
         }
         if ($field === 'email' && $value !== '' && filter_var($value, FILTER_VALIDATE_EMAIL) === false) {
             return 'email';

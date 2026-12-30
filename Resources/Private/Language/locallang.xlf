@@ -778,6 +778,9 @@
 			<trans-unit id="tx_genealogy.lineage.livingPlace" resname="tx_genealogy.lineage.livingPlace">
 				<source>Living place</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy.person.map" resname="tx_genealogy.person.map">
+				<source>Show on map</source>
+			</trans-unit>
 			<trans-unit id="tx_genealogy.lineage.progeny" resname="tx_genealogy.lineage.progeny">
 				<source>Progeny</source>
 			</trans-unit>

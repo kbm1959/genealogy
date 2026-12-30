@@ -88,9 +88,12 @@
 				<dd>{person.lifeLocationDetails}</dd>
 			</f:if>
 			<f:if condition="{view} == 'show'">
-				<f:if condition="{person.address}">
+				<f:if condition="{person.addressLines}">
 					<dt class="gy-icon gy-icon--home"><f:translate key="tx_genealogy_domain_model_person.address" /></dt>
-					<dd><f:format.nl2br>{person.address}</f:format.nl2br></dd>
+					<dd>
+						<f:for each="{person.addressLines}" as="line" iteration="iterator"><f:if condition="{iterator.index}"><br /></f:if>{line}</f:for>
+						<f:if condition="{person.addressMapUrl}"><br /><a href="{person.addressMapUrl}" target="_blank" rel="noopener noreferrer"><f:translate key="tx_genealogy.person.map" /></a></f:if>
+					</dd>
 				</f:if>
 				<f:if condition="{person.phone}">
 					<dt class="gy-icon gy-icon--phone"><f:translate key="tx_genealogy_domain_model_person.phone" /></dt>

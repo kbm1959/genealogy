@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace KBM\Genealogy\Editing;
 
+use KBM\Genealogy\Domain\Address;
 use KBM\Genealogy\Domain\Model\Person;
 use KBM\Genealogy\Domain\Repository\PersonRepository;
+use KBM\Genealogy\Service\AddressService;
 use KBM\Genealogy\Service\EventTypeService;
 use KBM\Genealogy\Service\NameTypeService;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
+use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 
 /**
  * Prepares the values and suggestions for the edit form of the website
@@ -22,7 +25,9 @@ final class EditFormBuilder
         private readonly PhotoUploads $photoUploads,
         private readonly EventTypeService $eventTypeService,
         private readonly NameTypeService $nameTypeService,
-        private readonly ChangePresenter $changePresenter
+        private readonly ChangePresenter $changePresenter,
+        private readonly AddressService $addressService,
+        private readonly AddressInput $addressInput
     ) {
     }
 
@@ -153,6 +158,8 @@ final class EditFormBuilder
             'sourceDetails' => $this->buildDetailRows($personUid, $values, $errors),
             'relations' => $this->buildRows($personUid, EditableFields::RELATION, $values, $errors),
             'photos' => $this->buildPhotos($personUid, $values, $errors),
+            'addresses' => $this->buildAddresses($personUid, $values),
+            'canKeepAddress' => !$context->isNew() && $this->addressInput->canKeepAddress($context->folder),
             'suggestions' => $this->buildSuggestions($personUid, (int)$values['birth_year'], $context->folder),
         ];
     }
@@ -373,6 +380,39 @@ final class EditFormBuilder
         }
 
         return $rows;
+    }
+
+    /**
+     * Returns the addresses of partners and parents, without people hidden by the privacy policy.
+     *
+     * @param array<string, string> $values
+     * @return string JSON for form-address.js, empty if there are none
+     */
+    private function buildAddresses(int $personUid, array $values): string
+    {
+        $relatives = array_values($this->personDataService->findOtherPeople($personUid, EditableFields::MARRIAGE));
+        for ($number = 1; $number <= EditableFields::MAX_NEW_ROWS; $number++) {
+            $relatives[] = RelatedRecords::getUid($values[EditableFields::MARRIAGE . '_new' . $number . '_' . EditableFields::ROW_PERSON] ?? '');
+        }
+        foreach (['mother', 'father'] as $field) {
+            $relatives[] = RelatedRecords::getUid($values[$field] ?? '');
+        }
+
+        $addresses = [];
+        foreach ($this->addressService->findAddresses(array_values(array_unique(array_filter($relatives)))) as $uid => $address) {
+            if ($uid === $personUid || !$this->personRepository->isUidVisibleByCurrentPolicy($uid)) {
+                continue;
+            }
+            $addresses[] = [
+                'label' => sprintf((string)LocalizationUtility::translate('LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:address.takeOver'), $address['name']),
+                'values' => [
+                    ...array_intersect_key($address, array_flip(Address::FIELDS)),
+                    'city' => $address['city'] > 0 ? $this->relatedRecords->getText('location', '#' . $address['city']) : '',
+                ],
+            ];
+        }
+
+        return $addresses === [] ? '' : json_encode($addresses, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
     }
 
     /**

@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
+use KBM\Genealogy\Backend\AddressHook;
 use KBM\Genealogy\Backend\Form\DataFolderFormDataProvider;
+use KBM\Genealogy\Backend\Form\Element\AddressElement;
 use KBM\Genealogy\Backend\Form\Element\PartnerElement;
 use KBM\Genealogy\Backend\Form\PhotoTitleFormDataProvider;
 use KBM\Genealogy\Backend\Form\SourceDetailFormDataProvider;
@@ -43,6 +45,9 @@ $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['proc
 // Alternative text of photos, texts entered in the form of a person
 $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass'][] = PhotoTextsHook::class;
 
+// Coordinates of addresses, old address as event
+$GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass'][] = AddressHook::class;
+
 // Lists of sources and source details
 $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass'][] = SourceDetailsHook::class;
 $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processCmdmapClass'][] = SourceDetailsHook::class;
@@ -71,6 +76,13 @@ $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['nodeRegistry'][1798329600] = [
     'nodeName' => 'genealogyPartner',
     'priority' => 40,
     'class' => PartnerElement::class,
+];
+
+// Buttons and check box for the address of a person
+$GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['nodeRegistry'][1798588800] = [
+    'nodeName' => 'genealogyAddress',
+    'priority' => 40,
+    'class' => AddressElement::class,
 ];
 
 (static function (): void {

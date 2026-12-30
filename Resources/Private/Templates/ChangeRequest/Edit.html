@@ -4,6 +4,7 @@
 <f:section name="content">
 	<f:asset.script identifier="genealogy-name-suggestions" type="module" src="EXT:genealogy/Resources/Public/JavaScript/name-suggestions.js" />
 	<f:asset.script identifier="genealogy-form-records" type="module" src="EXT:genealogy/Resources/Public/JavaScript/form-records.js" />
+	<f:asset.script identifier="genealogy-form-address" type="module" src="EXT:genealogy/Resources/Public/JavaScript/form-address.js" />
 	<f:asset.script identifier="genealogy-form-photos" type="module" src="EXT:genealogy/Resources/Public/JavaScript/form-photos.js" />
 	<f:asset.script identifier="genealogy-form-tabs" type="module" src="EXT:genealogy/Resources/Public/JavaScript/form-tabs.js" />
 	<f:variable name="labels" value="LLL:EXT:genealogy/Resources/Private/Language/locallang_edit.xlf:" />
@@ -79,8 +80,26 @@
 			</div>
 			<div class="gy-form__columns">
 				<f:render partial="ChangeRequest/Field" arguments="{name: 'address', value: values.address, errors: errors, rows: 3}" />
-				<f:render partial="ChangeRequest/Field" arguments="{name: 'city', value: values.city, errors: errors, list: 'location'}" />
+				<div>
+					<f:render partial="ChangeRequest/Field" arguments="{name: 'address_zip', value: values.address_zip, errors: errors, help: '{f:translate(key: \'{labels}edit.addressZip.help\')}'}" />
+					<f:render partial="ChangeRequest/Field" arguments="{name: 'city', value: values.city, errors: errors, list: 'location'}" />
+				</div>
 			</div>
+			<div class="gy-form__columns">
+				<f:render partial="ChangeRequest/Field" arguments="{name: 'address_latitude', value: values.address_latitude, errors: errors, help: '{f:translate(key: \'{labels}edit.coordinates.help\')}'}" />
+				<f:render partial="ChangeRequest/Field" arguments="{name: 'address_longitude', value: values.address_longitude, errors: errors}" />
+			</div>
+			<f:if condition="{addresses}">
+				<f:comment>form-address.js adds a button for each address.</f:comment>
+				<div class="gy-form__buttons" data-gy-addresses="{addresses}"></div>
+			</f:if>
+			<f:if condition="{canKeepAddress}">
+				<div class="gy-form__field{f:if(condition: errors.keep_address, then: ' gy-form__field--error')}">
+					<label><f:form.checkbox name="data[keep_address]" value="1" /> <f:translate key="{labelsDb}address.keep" /></label>
+					<p><f:translate key="{labels}edit.keepAddress.help" /></p>
+					<f:if condition="{errors.keep_address}"><p class="gy-form__error"><f:translate key="{labels}error.{errors.keep_address}" /></p></f:if>
+				</div>
+			</f:if>
 			<div class="gy-form__columns">
 				<f:render partial="ChangeRequest/Field" arguments="{name: 'phone', value: values.phone, errors: errors, type: 'tel'}" />
 				<f:render partial="ChangeRequest/Field" arguments="{name: 'mobile', value: values.mobile, errors: errors, type: 'tel'}" />
