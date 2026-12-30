@@ -22,7 +22,9 @@ return [
             'endtime' => 'endtime',
         ],
         'searchFields' => 'm_comment',
-        'iconfile' => 'EXT:genealogy/Resources/Public/Icons/tx_genealogy_domain_model_marriage.gif'
+        'typeicon_classes' => [
+            'default' => 'gy-marriage-icon',
+        ],
     ],
     'columns' => [
         'sys_language_uid' => [

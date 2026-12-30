@@ -18,7 +18,9 @@ return [
             'endtime' => 'endtime',
         ],
         'searchFields' => 'profession,p_comment',
-        'iconfile' => 'EXT:genealogy/Resources/Public/Icons/tx_genealogy_domain_model_profession.gif'
+        'typeicon_classes' => [
+            'default' => 'gy-profession-icon',
+        ],
     ],
     'types' => [
         '1' => ['showitem' => '

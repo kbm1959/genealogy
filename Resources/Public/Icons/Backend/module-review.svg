@@ -1,0 +1,11 @@
+<svg id="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+	<g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+		<g stroke="currentColor">
+			<circle cx="27" cy="21" r="7"/>
+			<path d="M34 48H14v-4c0-5 4-9 9-9h8"/>
+		</g>
+		<g stroke="var(--icon-color-accent, #ff8700)">
+			<path d="M37 42l5.5 6L52 36"/>
+		</g>
+	</g>
+</svg>

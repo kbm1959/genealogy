@@ -28,7 +28,7 @@ return [
         ],
         'searchFields' => 'page, quote, comment',
         'typeicon_classes' => [
-            'default' => 'gy-source-icon',
+            'default' => 'gy-sourcedetail-icon',
         ],
     ],
     'columns' => [

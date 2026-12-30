@@ -2,77 +2,43 @@
 
 declare(strict_types=1);
 
-use TYPO3\CMS\Core\Imaging\IconProvider\BitmapIconProvider;
 use TYPO3\CMS\Core\Imaging\IconProvider\SvgIconProvider;
+use TYPO3\CMS\Core\Imaging\IconProvider\SvgSpriteIconProvider;
+use TYPO3\CMS\Core\Information\Typo3Version;
+
+/*
+ * The files are used like the sprites of TYPO3. So the icons have the text color and the accent color of the backend,
+ * in light and dark mode.
+ */
+$buildIcon = static fn (string $name): array => [
+    'provider' => SvgSpriteIconProvider::class,
+    'sprite' => 'EXT:genealogy/Resources/Public/Icons/Backend/' . $name . '.svg#icon',
+];
 
 return [
-    'gy-person-icon' => [
-        'provider' => BitmapIconProvider::class,
-        // The source bitmap file
-        'source' => 'EXT:genealogy/Resources/Public/Icons/tx_genealogy_domain_model_person.gif',
-    ],
-    'gy-location-icon' => [
-        'provider' => BitmapIconProvider::class,
-        // The source bitmap file
-        'source' => 'EXT:genealogy/Resources/Public/Icons/tx_genealogy_domain_model_location.gif',
-    ],
-    'gy-givenname-icon' => [
-        'provider' => BitmapIconProvider::class,
-        // The source bitmap file
-        'source' => 'EXT:genealogy/Resources/Public/Icons/tx_genealogy_domain_model_givennames.gif',
-    ],
-    'gy-source-icon' => [
-        'provider' => BitmapIconProvider::class,
-        // The source bitmap file
-        'source' => 'EXT:genealogy/Resources/Public/Icons/tx_genealogy_domain_model_source.gif',
-    ],
-    'gy-namesuffix-icon' => [
-        'provider' => BitmapIconProvider::class,
-        // The source bitmap file
-        'source' => 'EXT:genealogy/Resources/Public/Icons/tx_genealogy_domain_model_namesuffixes.gif',
-    ],
-    'gy-surname-icon' => [
-        'provider' => BitmapIconProvider::class,
-        // The source bitmap file
-        'source' => 'EXT:genealogy/Resources/Public/Icons/tx_genealogy_domain_model_surnames.gif',
-    ],
-    'gy-givenname-icon' => [
-        'provider' => BitmapIconProvider::class,
-        // The source bitmap file
-        'source' => 'EXT:genealogy/Resources/Public/Icons/tx_genealogy_domain_model_givennames.gif',
-    ],
-    'gy-title-icon' => [
-        'provider' => BitmapIconProvider::class,
-        // The source bitmap file
-        'source' => 'EXT:genealogy/Resources/Public/Icons/tx_genealogy_domain_model_titles.gif',
-    ],
-    'gy-denomination-icon' => [
-        'provider' => BitmapIconProvider::class,
-        // The source bitmap file
-        'source' => 'EXT:genealogy/Resources/Public/Icons/tx_genealogy_domain_model_denomination.gif',
-    ],
-    'gy-profession-icon' => [
-        'provider' => BitmapIconProvider::class,
-        // The source bitmap file
-        'source' => 'EXT:genealogy/Resources/Public/Icons/tx_genealogy_domain_model_profession.gif',
-    ],
-    'gy-furtherrelation-icon' => [
-        'provider' => BitmapIconProvider::class,
-        // The source bitmap file
-        'source' => 'EXT:genealogy/Resources/Public/Icons/tx_genealogy_domain_model_furtherrelation.gif',
-    ],
-    'gy-plugin-icon' => [
-        'provider' => BitmapIconProvider::class,
-        'source' => 'EXT:genealogy/Resources/Public/Icons/plugin_icon.png'
-    ],
-    'genealogy-female-icon' => [
-        'provider' => BitmapIconProvider::class,
-        // The source bitmap file
-        'source' => 'EXT:genealogy/Resources/Public/Icons/female.gif',
-    ],
-    'genealogy-male-icon' => [
-        'provider' => BitmapIconProvider::class,
-        // The source bitmap file
-        'source' => 'EXT:genealogy/Resources/Public/Icons/male.gif',
-    ],
+    // Records
+    'gy-person-icon' => $buildIcon('person'),
+    'gy-person-male-icon' => $buildIcon('person-male'),
+    'gy-person-female-icon' => $buildIcon('person-female'),
+    'gy-marriage-icon' => $buildIcon('marriage'),
+    'gy-furtherrelation-icon' => $buildIcon('further-relation'),
+    'gy-event-icon' => $buildIcon('event'),
+    'gy-givenname-icon' => $buildIcon('given-name'),
+    'gy-surname-icon' => $buildIcon('surname'),
+    'gy-title-icon' => $buildIcon('title'),
+    'gy-namesuffix-icon' => $buildIcon('name-suffix'),
+    'gy-furthername-icon' => $buildIcon('further-name'),
+    'gy-location-icon' => $buildIcon('location'),
+    'gy-profession-icon' => $buildIcon('profession'),
+    'gy-denomination-icon' => $buildIcon('denomination'),
+    'gy-source-icon' => $buildIcon('source'),
+    'gy-sourcedetail-icon' => $buildIcon('source-detail'),
+
+    'gy-plugin-icon' => $buildIcon('plugin'),
+
+    // The modules of TYPO3 13 have colored tiles, those of TYPO3 14 have lines.
+    'gy-review-module' => (new Typo3Version())->getMajorVersion() < 14 ? [
+        'provider' => SvgIconProvider::class,
+        'source' => 'EXT:genealogy/Resources/Public/Icons/Backend/module-review-tile.svg',
+    ] : $buildIcon('module-review'),
 ];

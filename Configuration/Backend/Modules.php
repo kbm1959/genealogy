@@ -12,7 +12,7 @@ return [
         'parent' => 'web',
         'access' => 'user',
         'path' => '/module/web/genealogy-review',
-        'iconIdentifier' => 'gy-person-icon',
+        'iconIdentifier' => 'gy-review-module',
         'labels' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_mod_review.xlf',
         'inheritNavigationComponentFromMainModule' => false,
         'routes' => [

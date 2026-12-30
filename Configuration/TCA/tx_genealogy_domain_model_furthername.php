@@ -28,7 +28,7 @@ return [
         ],
         'searchFields' => 'given_names, surname, comment',
         'typeicon_classes' => [
-            'default' => 'actions-tag',
+            'default' => 'gy-furthername-icon',
         ],
     ],
     'columns' => [

@@ -75,7 +75,7 @@ return [
         ],
         'searchFields' => 'event_name, event_text, comment',
         'typeicon_classes' => [
-            'default' => 'actions-calendar',
+            'default' => 'gy-event-icon',
         ],
     ],
     'columns' => [

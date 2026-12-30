@@ -25,8 +25,11 @@ return [
         ],
         'searchFields' => 
             'label_name',
+        'typeicon_column' => 'gender',
         'typeicon_classes' => [
             'default' => 'gy-person-icon',
+            'm' => 'gy-person-male-icon',
+            'f' => 'gy-person-female-icon',
         ],
     ],
     'columns' => [
