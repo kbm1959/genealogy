@@ -20,9 +20,9 @@ final class TreeSettingsService
     private const PRIVACY_SETTINGS = ['privacyEnabled', 'privacyDeathAgo', 'privacyBirthAgo'];
 
     /**
-     * If several trees are shown together, names and sources are only shown if all of them allow it
+     * If several trees are shown together, names, sources, comments and explanations are only shown if all of them allow it
      */
-    private const SHOW_SETTINGS = ['showNameOfHiddenPerson', 'showSources'];
+    private const SHOW_SETTINGS = ['showNameOfHiddenPerson', 'showSources', 'showCommentsAsTitleTag', 'showReferenceLink'];
 
     /**
      * If several trees are shown together, the value of the site is used

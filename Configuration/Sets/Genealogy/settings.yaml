@@ -11,5 +11,7 @@ Genealogy:
   privacyBirthAgo: 110
   showNameOfHiddenPerson: 1
   showSources: 0
+  showCommentsAsTitleTag: 0
+  showReferenceLink: 0
   aliveMaxAge: 100
   lastModifiedDateFormat: 'd.m.Y'

@@ -50,7 +50,7 @@ final class ListAggregationService
      *
      * @param string $displayMode Display mode from TypoScript/FlexForm settings.
      * @param array<int, int>|null $storagePageIds Optional storage pid restriction.
-     * @return list<array{topicUid:int,topicLabel:string,personCount:int,singlePersonUid:int}>
+     * @return list<array{topicUid:int,topicLabel:string,name:string,comment:string,personCount:int,singlePersonUid:int}>
      */
     public function getTopicAggregates(string $displayMode, ?array $storagePageIds = null): array
     {
@@ -63,7 +63,7 @@ final class ListAggregationService
      * @param string $displayMode Display mode from TypoScript/FlexForm settings.
      * @param int $topicUid Topic uid in the selected display mode.
      * @param array<int, int>|null $storagePageIds Optional storage pid restriction.
-     * @return array{topicUid:int,topicLabel:string,personCount:int,singlePersonUid:int}|null
+     * @return array{topicUid:int,topicLabel:string,name:string,comment:string,personCount:int,singlePersonUid:int}|null
      */
     public function getTopicAggregate(string $displayMode, int $topicUid, ?array $storagePageIds = null): ?array
     {

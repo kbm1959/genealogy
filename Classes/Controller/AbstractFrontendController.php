@@ -9,6 +9,7 @@ use KBM\Genealogy\Domain\Repository\PersonRepository;
 use KBM\Genealogy\Service\ListAggregationService;
 use KBM\Genealogy\Service\TreeSettingsService;
 use Psr\Http\Message\ResponseInterface;
+use TYPO3\CMS\Core\Cache\CacheTag;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 
 /**
@@ -25,6 +26,12 @@ use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
  */
 abstract class AbstractFrontendController extends ActionController
 {
+    /** Records whose comments are only shown as title, see {@see \KBM\Genealogy\ViewHelpers\CommentViewHelper} */
+    private const COMMENT_TABLES = ['location', 'surnames', 'givennames', 'titles', 'namesuffixes', 'profession'];
+
+    /** Records with the link [ref], see {@see \KBM\Genealogy\ViewHelpers\ReferenceViewHelper}, and their sources */
+    private const REFERENCE_TABLES = ['location', 'surnames', 'givennames', 'source'];
+
     public function __construct(
         protected readonly PersonRepository $personRepository,
         protected readonly ListAggregationService $listAggregationService,
@@ -45,6 +52,16 @@ abstract class AbstractFrontendController extends ActionController
             birthAgo: $this->resolveIntSetting('privacyBirthAgo', 110),
             showNames: (bool)$this->resolveSettingValue('showNameOfHiddenPerson', false)
         ));
+        // Changed comments and sources have to appear on all cached pages.
+        $tables = [
+            ...($this->resolveIntSetting('showCommentsAsTitleTag', 0) === 1 ? self::COMMENT_TABLES : []),
+            ...($this->resolveIntSetting('showReferenceLink', 0) === 1 ? self::REFERENCE_TABLES : []),
+        ];
+        if ($tables !== []) {
+            $this->request->getAttribute('frontend.cache.collector')?->addCacheTags(
+                ...array_map(static fn (string $table): CacheTag => new CacheTag('tx_genealogy_domain_model_' . $table), array_values(array_unique($tables)))
+            );
+        }
     }
 
     /**

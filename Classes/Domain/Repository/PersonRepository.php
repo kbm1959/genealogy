@@ -37,6 +37,7 @@ class PersonRepository extends Repository
 {
     private const PERSON_TABLE = 'tx_genealogy_domain_model_person';
     private const EVENT_TABLE = 'tx_genealogy_domain_model_event';
+    private const SOURCE_TABLE = 'tx_genealogy_domain_model_source';
     private const FURTHER_NAME_TABLE = 'tx_genealogy_domain_model_furthername';
 
     /**
@@ -52,30 +53,39 @@ class PersonRepository extends Repository
         'surnames' => [
             'uid' => 'topic.uid',
             'label' => 'topic.sn_name',
+            'comment' => 'topic.sn_comment',
+            'source' => 'sn_source',
             'table' => 'tx_genealogy_domain_model_surnames',
             'personColumn' => 'birth_name',
         ],
         'givennames' => [
             'uid' => 'topic.uid',
             'label' => 'topic.gn_name',
+            'comment' => 'topic.gn_comment',
+            'source' => 'gn_source',
             'table' => 'tx_genealogy_domain_model_givennames',
             'mmTable' => 'tx_genealogy_person_givennames_mm',
         ],
         'birthplaces' => [
             'uid' => 'topic.uid',
             'label' => 'topic.city',
+            'comment' => 'topic.lo_comment',
+            'source' => 'lo_source',
             'table' => 'tx_genealogy_domain_model_location',
             'personColumn' => 'birth_location',
         ],
         'livingplaces' => [
             'uid' => 'topic.uid',
             'label' => 'topic.city',
+            'comment' => 'topic.lo_comment',
+            'source' => 'lo_source',
             'table' => 'tx_genealogy_domain_model_location',
             'isResidence' => true,
         ],
         'professions' => [
             'uid' => 'topic.uid',
             'label' => 'topic.profession',
+            'comment' => 'topic.p_comment',
             'table' => 'tx_genealogy_domain_model_profession',
             'personColumn' => 'profession',
         ],
@@ -306,7 +316,7 @@ class PersonRepository extends Repository
      *
      * @param array<int, int>|null $storagePageIds
      * @param int $topicUid Restricts the result to this topic if greater than 0
-     * @return list<array{topicUid:int,topicLabel:string,personCount:int,singlePersonUid:int}>
+     * @return list<array{topicUid:int,topicLabel:string,name:string,comment:string,personCount:int,singlePersonUid:int}>
      */
     public function findTopicAggregates(string $displayMode, ?array $storagePageIds = null, int $topicUid = 0): array
     {
@@ -316,12 +326,16 @@ class PersonRepository extends Repository
 
         ['uid' => $uidColumn, 'label' => $labelColumn] = self::TOPICS[$displayMode];
         $isPlace = $labelColumn === 'topic.city';
+        $commentColumn = self::TOPICS[$displayMode]['comment'] ?? '';
         $queryBuilder = $this->createListModeQueryBuilder($displayMode, $topicUid, $storagePageIds);
         if ($isPlace) {
             // Some places have only a country. The code of the country distinguishes places with the same name.
             $queryBuilder
                 ->leftJoin('topic', 'static_countries', 'country', 'country.uid = topic.country')
                 ->addSelectLiteral('MIN(country.cn_iso_2) AS country_code', 'MIN(country.cn_short_local) AS country_name');
+        }
+        if ($commentColumn !== '') {
+            $queryBuilder->addSelectLiteral('MIN(' . $commentColumn . ') AS topic_comment');
         }
         $rows = $queryBuilder
             ->addSelect($uidColumn . ' AS topic_uid', $labelColumn . ' AS topic_label')
@@ -336,7 +350,7 @@ class PersonRepository extends Repository
 
         $topics = [];
         foreach ($rows as $row) {
-            $label = trim((string)$row['topic_label']);
+            $name = $label = trim((string)$row['topic_label']);
             if ($isPlace) {
                 $label = $label === '' ? trim((string)$row['country_name']) : trim($label . ' ' . ($row['country_code'] ? '(' . $row['country_code'] . ')' : ''));
             }
@@ -350,12 +364,46 @@ class PersonRepository extends Repository
             $topics[] = [
                 'topicUid' => (int)$row['topic_uid'],
                 'topicLabel' => $label,
+                'name' => $name,
+                'comment' => (string)($row['topic_comment'] ?? ''),
                 'personCount' => $personCount,
                 'singlePersonUid' => $isSinglePersonVisible ? (int)$row['first_person_uid'] : 0,
             ];
         }
 
         return $topics;
+    }
+
+    /**
+     * Returns the topics that have a source which is not hidden or deleted.
+     *
+     * @return array<int, true> By uid of the topic
+     */
+    public function findTopicsWithSource(string $displayMode): array
+    {
+        ['table' => $table, 'source' => $column] = self::TOPICS[$displayMode];
+        $connectionPool = GeneralUtility::makeInstance(ConnectionPool::class);
+        $queryBuilder = $connectionPool->getQueryBuilderForTable($table);
+        $sources = $queryBuilder
+            ->select('uid', $column)
+            ->from($table)
+            ->where($queryBuilder->expr()->isNotNull($column), $queryBuilder->expr()->neq($column, $queryBuilder->createNamedParameter('')))
+            ->executeQuery()
+            ->fetchAllKeyValue();
+        $sources = array_filter(array_map(intval(...), $sources));
+        if ($sources === []) {
+            return [];
+        }
+
+        $queryBuilder = $connectionPool->getQueryBuilderForTable(self::SOURCE_TABLE);
+        $visible = $queryBuilder
+            ->select('uid')
+            ->from(self::SOURCE_TABLE)
+            ->where($queryBuilder->expr()->in('uid', $queryBuilder->createNamedParameter(array_values(array_unique($sources)), ArrayParameterType::INTEGER)))
+            ->executeQuery()
+            ->fetchFirstColumn();
+
+        return array_map(static fn (): bool => true, array_intersect($sources, array_map(intval(...), $visible)));
     }
 
     /**

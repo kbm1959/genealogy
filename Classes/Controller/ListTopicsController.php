@@ -20,6 +20,14 @@ use Psr\Http\Message\ResponseInterface;
  */
 class ListTopicsController extends AbstractFrontendController
 {
+    /** Types for the links [ref], see {@see ReferenceController::TYPES} */
+    private const REFERENCE_TYPES = [
+        'surnames' => 'surname',
+        'givennames' => 'givenname',
+        'birthplaces' => 'location',
+        'livingplaces' => 'location',
+    ];
+
     /**
      * action list
      */
@@ -45,6 +53,8 @@ class ListTopicsController extends AbstractFrontendController
         $this->view->assignMultiple([
             'displayMode' => $displayMode,
             'topics' => $pagedTopics,
+            'referenceType' => self::REFERENCE_TYPES[$displayMode] ?? '',
+            'references' => $this->findReferences($displayMode),
             'topicTitle' => $this->resolveTopicTitle($displayMode),
             'destinationPage' => $this->resolveDestinationPage(),
             'search' => $search,
@@ -56,6 +66,18 @@ class ListTopicsController extends AbstractFrontendController
         ]);
 
         return $this->htmlResponse();
+    }
+
+    /**
+     * Returns the topics with a further explanation.
+     *
+     * @return array<int, true> By uid of the topic
+     */
+    private function findReferences(string $displayMode): array
+    {
+        return isset(self::REFERENCE_TYPES[$displayMode]) && $this->resolveIntSetting('showReferenceLink', 0) === 1
+            ? $this->personRepository->findTopicsWithSource($displayMode)
+            : [];
     }
 
     /**

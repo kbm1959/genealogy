@@ -2174,6 +2174,34 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
+     * Returns titles, given names, surname and name additions one by one, together with their records.
+     *
+     * @return list<array{text:string, record:object|null}>
+     */
+    public function getNameParts(): array
+    {
+        $parts = [];
+        $add = function (?iterable $records, string ...$getters) use (&$parts): void {
+            foreach ($records ?? [] as $record) {
+                $text = $this->readRelatedValue($record, ...$getters);
+                if ($text !== '') {
+                    $parts[] = ['text' => $text, 'record' => $record];
+                }
+            }
+        };
+        $add($this->title, 'getTitleShort', 'getTitleLong');
+        if ($this->getDisplayGivenNames() === '' && $this->getDisplaySurname() === '') {
+            return [...$parts, ['text' => $this->getDisplayName(), 'record' => null]];
+        }
+        $add($this->firstName, 'getGnName');
+        $surname = $this->resolveSingleRelatedItem($this->birthName);
+        $add($surname === null ? [] : [$surname], 'getSnName');
+        $add($this->nameSuffix, 'getNameSuffixShort', 'getNameSuffixLong');
+
+        return $parts;
+    }
+
+    /**
      * Returns the titles in front of the name, e.g. "Prof. Dr."
      */
     public function getTitleLabel(): string
@@ -2442,31 +2470,46 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      */
     public function getLivingPlaceDetails(): array
     {
+        return array_column($this->getLivingPlaceEntries(), 'text');
+    }
+
+    /**
+     * The same with the records of the places.
+     *
+     * @return list<array{text:string, place:Location}>
+     */
+    public function getLivingPlaceEntries(): array
+    {
         return $this->describePlaces($this->getLivingPlaces());
     }
 
     /**
      * The same without the place of the current address, for pages that show the address.
      *
-     * @return list<string>
+     * @return list<array{text:string, place:Location}>
      */
-    public function getResidenceDetails(): array
+    public function getResidenceEntries(): array
     {
         return $this->describePlaces($this->findResidencePlaces());
     }
 
     /**
+     * Every text is returned only once.
+     *
      * @param iterable<Location> $places
-     * @return list<string>
+     * @return list<array{text:string, place:Location}>
      */
     private function describePlaces(iterable $places): array
     {
-        $details = [];
+        $entries = [];
         foreach ($places as $place) {
-            $details[] = $this->buildLocationDetails($place);
+            $text = $this->buildLocationDetails($place);
+            if ($text !== '') {
+                $entries[$text] ??= ['text' => $text, 'place' => $place];
+            }
         }
 
-        return array_values(array_unique(array_filter($details)));
+        return array_values($entries);
     }
 
     /**
@@ -2497,10 +2540,8 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
         }
 
         $location = $this->resolveSingleRelatedItem($this->city);
-        $zip = trim($this->addressZip);
         $area = [];
         if ($location instanceof Location) {
-            $zip = $zip === '' && $location->getZip() > 0 ? (string)$location->getZip() : $zip;
             $area = [
                 $this->readRelatedValue($location->getRegion(), 'getLocalName', 'getIsoCode'),
                 $this->readRelatedValue($location->getCountry(), 'getShortNameLocal', 'getOfficialNameLocal', 'getIsoCodeA3'),
@@ -2508,11 +2549,33 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
         }
         $lines = [
             ...array_map(trim(...), explode("\n", (string)$this->address)),
-            trim($zip . ' ' . $this->readRelatedValue($location, 'getCity')),
+            $this->getAddressCityLine(),
             implode(', ', array_filter($area, static fn (string $part): bool => $part !== '')),
         ];
 
         return array_values(array_filter($lines, static fn (string $line): bool => $line !== ''));
+    }
+
+    /**
+     * Returns the zip code and the city, which are one line of the address.
+     */
+    public function getAddressCityLine(): string
+    {
+        $location = $this->resolveSingleRelatedItem($this->city);
+        $zip = trim($this->addressZip);
+        if ($zip === '' && $location instanceof Location && $location->getZip() > 0) {
+            $zip = (string)$location->getZip();
+        }
+
+        return trim($zip . ' ' . $this->getAddressCity());
+    }
+
+    /**
+     * Returns only the city of the address.
+     */
+    public function getAddressCity(): string
+    {
+        return $this->readRelatedValue($this->city, 'getCity');
     }
 
     /**

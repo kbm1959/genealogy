@@ -23,7 +23,7 @@ return [
         ],
     ],
     'types' => [
-        '1' => ['showitem' => 'sn_name, sn_comment, --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:language, sys_language_uid, l10n_parent, l10n_diffsource, --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access, hidden, starttime, endtime'],
+        '1' => ['showitem' => 'sn_name, sn_comment, sn_source, --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:language, sys_language_uid, l10n_parent, l10n_diffsource, --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access, hidden, starttime, endtime'],
     ],
     'columns' => [
         'sys_language_uid' => [
@@ -116,8 +116,40 @@ return [
                 'type' => 'text',
                 'cols' => 30,
                 'rows' => 5,
+                // Only the browser checks this, so longer texts of older records and imports are kept.
+                'max' => 100,
                 'eval' => 'trim',
                 'default' => ''
+            ],
+        ],
+        'sn_source' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_surnames.sn_source',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_surnames.sn_source.description',
+            'config' => [
+                'type' => 'group',
+                'allowed' => 'tx_genealogy_domain_model_source',
+                'size' => 1,
+                'maxitems' => 1,
+                'fieldWizard' => [
+                    'tableList' => [
+                        'disabled' => true,
+                    ],
+                    'recordsOverview' => [
+                        'disabled' => true,
+                    ],
+                ],
+                'fieldControl' => [
+                    'editPopup' => [
+                        'disabled' => false,
+                    ],
+                    'addRecord' => [
+                        'disabled' => false,
+                    ],
+                    'listModule' => [
+                        'disabled' => true,
+                    ],
+                ],
             ],
         ],
     

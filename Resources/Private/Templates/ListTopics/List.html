@@ -1,4 +1,4 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:gy="http://typo3.org/ns/KBM/Genealogy/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:layout name="Default" />
 
 <f:section name="content">
@@ -10,9 +10,10 @@
 				<f:for each="{topics}" as="topic">
 					<li>
 						<f:if condition="{topic.singlePersonUid}">
-							<f:then><f:link.action pageUid="{destinationPage}" extensionName="Genealogy" pluginName="TopicIndex" controller="Person" action="show" arguments="{person: topic.singlePersonUid}">{topic.topicLabel}</f:link.action></f:then>
-							<f:else><f:link.action pageUid="{destinationPage}" extensionName="Genealogy" pluginName="TopicIndex" controller="Person" action="list" arguments="{displayMode: displayMode, topicUid: topic.topicUid, search: search}">{topic.topicLabel}</f:link.action></f:else>
+							<f:then><f:link.action pageUid="{destinationPage}" extensionName="Genealogy" pluginName="TopicIndex" controller="Person" action="show" arguments="{person: topic.singlePersonUid}"><gy:comment comment="{topic.comment}" part="{topic.name}">{topic.topicLabel}</gy:comment></f:link.action></f:then>
+							<f:else><f:link.action pageUid="{destinationPage}" extensionName="Genealogy" pluginName="TopicIndex" controller="Person" action="list" arguments="{displayMode: displayMode, topicUid: topic.topicUid, search: search}"><gy:comment comment="{topic.comment}" part="{topic.name}">{topic.topicLabel}</gy:comment></f:link.action></f:else>
 						</f:if>
+						<f:if condition="{references.{topic.topicUid}}"><gy:reference type="{referenceType}" item="{topic.topicUid}" name="{topic.name}" pageUid="{destinationPage}" /></f:if>
 						<span class="gy-count">{topic.personCount}</span>
 					</li>
 				</f:for>

@@ -910,6 +910,33 @@
 			<trans-unit id="tx_genealogy.sources.entry" resname="tx_genealogy.sources.entry">
 				<source>Entry</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy.reference.surname" resname="tx_genealogy.reference.surname">
+				<source>Further explanation of surname %s</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.reference.givenname" resname="tx_genealogy.reference.givenname">
+				<source>Further explanation of given name %s</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.reference.location" resname="tx_genealogy.reference.location">
+				<source>Further explanation of location %s</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.reference.source" resname="tx_genealogy.reference.source">
+				<source>Source</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.reference.author" resname="tx_genealogy.reference.author">
+				<source>Author</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.reference.publication" resname="tx_genealogy.reference.publication">
+				<source>Publication</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.reference.archive" resname="tx_genealogy.reference.archive">
+				<source>Archive</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.reference.link" resname="tx_genealogy.reference.link">
+				<source>Further information</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.reference.none" resname="tx_genealogy.reference.none">
+				<source>There is no further explanation.</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

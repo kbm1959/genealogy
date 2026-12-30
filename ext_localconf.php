@@ -12,6 +12,7 @@ use KBM\Genealogy\Backend\PhotoTextsHook;
 use KBM\Genealogy\Backend\SourceDetailsHook;
 use KBM\Genealogy\Controller\ChangeRequestController;
 use KBM\Genealogy\Controller\PersonController;
+use KBM\Genealogy\Controller\ReferenceController;
 use KBM\Genealogy\Controller\ListTopicsController;
 use KBM\Genealogy\Resource\PhotoDateExtractor;
 use KBM\Genealogy\UserFuncs\PostProcessLabel;
@@ -113,6 +114,7 @@ $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['nodeRegistry'][1798588800] = [
         [
             ListTopicsController::class => 'list',
             PersonController::class => 'list,show,progeny,ancestors',
+            ReferenceController::class => 'show',
             ChangeRequestController::class => 'list,edit,submit,new,create,withdraw',
         ],
         [

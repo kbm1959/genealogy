@@ -476,7 +476,13 @@
 				<source>Surname Comment</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_surnames.sn_comment.description" resname="tx_genealogy_domain_model_surnames.sn_comment.description">
-				<source>Enter surname comment</source>
+				<source>Short note, at most 100 characters. The website can show it when the mouse is over the surname. Longer texts belong in the comment of the source below.</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_surnames.sn_source" resname="tx_genealogy_domain_model_surnames.sn_source">
+				<source>Source with further explanation</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_surnames.sn_source.description" resname="tx_genealogy_domain_model_surnames.sn_source.description">
+				<source>The website can show the link [ref], which opens a page with all fields of this source, including its comment</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_givennames" resname="tx_genealogy_domain_model_givennames">
 				<source>Givennames</source>
@@ -494,7 +500,13 @@
 				<source>Given Name Comment</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_givennames.gn_comment.description" resname="tx_genealogy_domain_model_givennames.gn_comment.description">
-				<source>Enter given name comment</source>
+				<source>Short note, at most 100 characters. The website can show it when the mouse is over the given name. Longer texts belong in the comment of the source below.</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_givennames.gn_source" resname="tx_genealogy_domain_model_givennames.gn_source">
+				<source>Source with further explanation</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_givennames.gn_source.description" resname="tx_genealogy_domain_model_givennames.gn_source.description">
+				<source>The website can show the link [ref], which opens a page with all fields of this source, including its comment</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_location" resname="tx_genealogy_domain_model_location">
 				<source>Location</source>
@@ -524,7 +536,13 @@
 				<source>Location Comment</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_location.lo_comment.description" resname="tx_genealogy_domain_model_location.lo_comment.description">
-				<source>Enter location comment</source>
+				<source>Short note, at most 100 characters. The website can show it when the mouse is over the location. Longer texts belong in the comment of the source below.</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.lo_source" resname="tx_genealogy_domain_model_location.lo_source">
+				<source>Source with further explanation</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.lo_source.description" resname="tx_genealogy_domain_model_location.lo_source.description">
+				<source>The website can show the link [ref], which opens a page with all fields of this source, including its comment</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_location.longitude" resname="tx_genealogy_domain_model_location.longitude">
 				<source>Longitude</source>
@@ -596,7 +614,7 @@
 				<source>Additional source comments</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_source.s_comment.description" resname="tx_genealogy_domain_model_source.s_comment.description">
-				<source>Additional comments about the source</source>
+				<source>Additional comments about the source. Everybody can read them if the source explains a surname, given name or location</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_source.source_link" resname="tx_genealogy_domain_model_source.source_link">
 				<source>Source Link</source>

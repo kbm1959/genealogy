@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 namespace KBM\Genealogy\Domain\Model;
+use TYPO3\CMS\Extbase\Annotation\ORM\Lazy;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 use SJBR\StaticInfoTables\Domain\Model\Country; // for countries
 use SJBR\StaticInfoTables\Domain\Model\CountryZone; // for zones/regions
@@ -19,8 +20,17 @@ use SJBR\StaticInfoTables\Domain\Model\CountryZone; // for zones/regions
 /**
  * Location
  */
-class Location extends AbstractEntity
+class Location extends AbstractEntity implements ReferencedRecord
 {
+    use ResolvesSource;
+
+    /**
+     * Source with a further explanation
+     *
+     * @var ?\KBM\Genealogy\Domain\Model\Source
+     */
+    #[Lazy]
+    protected $loSource = null;
 
     /**
      * city
@@ -274,5 +284,26 @@ class Location extends AbstractEntity
     public function setRegion(?CountryZone $region) : void
     {
         $this->region = $region;
+    }
+
+    public function getCommentText(): string
+    {
+        return (string)$this->getLoComment();
+    }
+
+    public function getReferenceType(): string
+    {
+        return 'location';
+    }
+
+    public function getReferenceName(): string
+    {
+        // Some places have only a country.
+        return trim($this->city) ?: trim((string)$this->country?->getShortNameLocal()) ?: trim($this->labelName);
+    }
+
+    public function getReferenceSource(): ?Source
+    {
+        return $this->resolveSource($this->loSource);
     }
 }

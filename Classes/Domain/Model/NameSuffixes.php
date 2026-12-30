@@ -17,7 +17,7 @@ use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 /**
  * NameSuffixes
  */
-class NameSuffixes extends AbstractEntity
+class NameSuffixes extends AbstractEntity implements CommentedRecord
 {
 
     /**
@@ -102,5 +102,10 @@ class NameSuffixes extends AbstractEntity
     public function setNameSuffixComment(string $nameSuffixComment)
     {
         $this->nameSuffixComment = $nameSuffixComment;
+    }
+
+    public function getCommentText(): string
+    {
+        return (string)$this->getNameSuffixComment();
     }
 }

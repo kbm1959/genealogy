@@ -136,8 +136,40 @@ return [
                 'type' => 'text',
                 'cols' => 30,
                 'rows' => 5,
+                // Only the browser checks this, so longer texts of older records and imports are kept.
+                'max' => 100,
                 'eval' => 'trim',
                 'default' => ''
+            ],
+        ],
+        'lo_source' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_location.lo_source',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_location.lo_source.description',
+            'config' => [
+                'type' => 'group',
+                'allowed' => 'tx_genealogy_domain_model_source',
+                'size' => 1,
+                'maxitems' => 1,
+                'fieldWizard' => [
+                    'tableList' => [
+                        'disabled' => true,
+                    ],
+                    'recordsOverview' => [
+                        'disabled' => true,
+                    ],
+                ],
+                'fieldControl' => [
+                    'editPopup' => [
+                        'disabled' => false,
+                    ],
+                    'addRecord' => [
+                        'disabled' => false,
+                    ],
+                    'listModule' => [
+                        'disabled' => true,
+                    ],
+                ],
             ],
         ],
         'longitude' => [
@@ -217,7 +249,7 @@ return [
         ],
         'addressRow3' => [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:location.palette.addressRow3',
-            'showitem' => 'lo_comment',
+            'showitem' => 'lo_comment, --linebreak--, lo_source',
         ],
         'coordinates' => [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:location.palette.coordinates',

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace KBM\Genealogy\Domain\Model;
 
+use TYPO3\CMS\Extbase\Annotation\ORM\Lazy;
+
 
 /**
  * This file is part of the "Genealogical Table" Extension for TYPO3 CMS.
@@ -17,8 +19,17 @@ namespace KBM\Genealogy\Domain\Model;
 /**
  * Givennames
  */
-class Givennames extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
+class Givennames extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity implements ReferencedRecord
 {
+    use ResolvesSource;
+
+    /**
+     * Source with a further explanation
+     *
+     * @var ?\KBM\Genealogy\Domain\Model\Source
+     */
+    #[Lazy]
+    protected $gnSource = null;
 
     /**
      * gnName
@@ -74,5 +85,25 @@ class Givennames extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     public function setGnComment(string $gnComment)
     {
         $this->gnComment = $gnComment;
+    }
+
+    public function getCommentText(): string
+    {
+        return (string)$this->getGnComment();
+    }
+
+    public function getReferenceType(): string
+    {
+        return 'givenname';
+    }
+
+    public function getReferenceName(): string
+    {
+        return trim((string)$this->gnName);
+    }
+
+    public function getReferenceSource(): ?Source
+    {
+        return $this->resolveSource($this->gnSource);
     }
 }

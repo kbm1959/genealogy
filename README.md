@@ -48,6 +48,10 @@ tx_genealogy {
     showNameOfHiddenPerson = 1
     # 1: show the sources at the end of the page of a person, 0: do not show them (default)
     showSources = 1
+    # 1: show the comments of places, names and professions when the mouse is over them, 0: do not show them (default)
+    showCommentsAsTitleTag = 1
+    # 1: show the link [ref] to the further explanation of surnames, given names and places, 0: do not show it (default)
+    showReferenceLink = 1
 
     # People without a year of death are considered to be alive up to this age, unless "Deceased, year unknown" is checked
     aliveMaxAge = 100
@@ -59,6 +63,28 @@ tx_genealogy {
 ```
 
 A setting that is missing in the folder keeps the value of the site.
+
+With `showCommentsAsTitleTag = 1`, some texts with a comment are underlined with dots, and the comment appears when the mouse is over them:
+
+- in the overview lists: surnames, given names, places and professions
+- in the data at the top of a person's page: titles, given names, surname, name additions, places and the profession
+
+At places, only the city is underlined. Comments with more than 1000 characters are shortened. The comments of people, partnerships, events, further names and further relations are always part of the page as normal text. Please check the comments before you switch this on, because everybody can read them. Devices without a mouse, like smartphones, do not show them.
+
+### Further explanation of surnames, given names and places
+
+The comment of a surname, given name or place is a short note. The form in the backend accepts at most 100 characters. Longer comments of older records and of GEDCOM files are kept until somebody edits them.
+
+A longer text belongs in a source:
+
+1. Create a source with the title, author and publication. Enter the text as its comment, and a link if there is one.
+2. Select it in the field "Source with further explanation" of the surname, given name or place.
+
+With `showReferenceLink = 1`, the link [ref] appears behind the name or place, in the same overview lists and data as the comments above. It opens a new browser tab with the title, author, publication, archive, call number, comment and link of the source. The setting does not depend on `showCommentsAsTitleTag`.
+
+Everybody can read these pages, **including the comment of the source**. So do not enter notes for editors there, and only publish texts you are allowed to publish. Without the setting, or without a visible source, the pages show nothing.
+
+After an update of the extension, clear the caches and run "Analyze Database Structure" in the maintenance module, because the tables of surnames, given names and places have one new column each. Editors without admin rights need these fields in the "Allowed excludefields" of their user group.
 
 With `privacyEnabled = 1`, hidden people are still part of all lists, counts and family views, in the same order as without privacy. Instead of their data, the note that the data may not be viewed is displayed. `showNameOfHiddenPerson` decides whether their name is displayed above it (`1`) or only the note (`0`). There is never a link to the person.
 
@@ -163,7 +189,7 @@ If a source is removed from its field, or if an event or further name is deleted
 
 ### Sources on the website
 
-With the setting `showSources = 1` (site settings or page TSconfig of a family tree), the page of a person ends with a closed box "Sources". It lists the sources of the names, dates, events and marriages, and the general sources of the person. The box is switched off by default, because sources can name private people. People hidden by the privacy policy have no page and therefore no box. The sources of a marriage are missing if the partner is hidden. The box also shows the page or number, the quote and the link of the source details. The comments of a source and of source details are never shown.
+With the setting `showSources = 1` (site settings or page TSconfig of a family tree), the page of a person ends with a closed box "Sources". It lists the sources of the names, dates, events and marriages, and the general sources of the person. The box is switched off by default, because sources can name private people. People hidden by the privacy policy have no page and therefore no box. The sources of a marriage are missing if the partner is hidden. The box also shows the page or number, the quote and the link of the source details. The comments of a source and of source details are not shown there. The only exception is a source that explains a surname, given name or place, see "Further explanation of surnames, given names and places".
 
 ## Editing on the website
 

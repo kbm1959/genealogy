@@ -17,7 +17,7 @@ namespace KBM\Genealogy\Domain\Model;
 /**
  * Titles
  */
-class Titles extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
+class Titles extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity implements CommentedRecord
 {
 
     /**
@@ -102,5 +102,10 @@ class Titles extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     public function setTitleComment(string $titleComment)
     {
         $this->titleComment = $titleComment;
+    }
+
+    public function getCommentText(): string
+    {
+        return (string)$this->getTitleComment();
     }
 }

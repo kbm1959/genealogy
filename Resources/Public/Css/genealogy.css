@@ -173,6 +173,26 @@
 	print-color-adjust: exact;
 }
 
+/* Text with a comment, which appears when the mouse is over it. */
+.gy-has-comment {
+	text-decoration: underline dotted;
+	text-decoration-color: var(--gy-muted);
+	text-underline-offset: 0.2em;
+	cursor: help;
+
+	a & {
+		cursor: inherit;
+	}
+}
+
+/* Link to the further explanation of a name or place */
+.gy-ref {
+	font-size: 0.75em;
+	font-weight: normal;
+	white-space: nowrap;
+	vertical-align: 0.15em;
+}
+
 /* Number of entries behind a title or topic */
 .gy-count {
 	color: var(--gy-muted);
@@ -227,6 +247,7 @@
 
 	& li {
 		position: relative;
+		isolation: isolate;
 		margin-block-end: -1px;
 		padding: 0.6em 0.75em;
 		border-block-end: 1px solid var(--gy-line);
@@ -237,10 +258,16 @@
 	}
 
 	/* The link covers the whole field. */
-	& a::after {
+	& a:not(.gy-ref)::after {
 		content: "";
 		position: absolute;
 		inset: 0;
+	}
+
+	/* Above the area of the link, otherwise the mouse does not reach them. */
+	& :is(.gy-has-comment, .gy-ref) {
+		position: relative;
+		z-index: 1;
 	}
 }
 
@@ -530,6 +557,15 @@
 .gy-sources__details {
 	color: var(--gy-muted);
 	font-size: 0.9em;
+}
+
+/* --- Further explanation of a name or place ------------------------------------------------- */
+
+.gy-reference {
+	display: grid;
+	gap: 1rem;
+	max-inline-size: 45rem;
+	overflow-wrap: anywhere;
 }
 
 /* --- Family --------------------------------------------------------------------------------- */

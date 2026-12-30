@@ -17,6 +17,8 @@ plugin.tx_genealogy {
         privacyBirthAgo = {$Genealogy.privacyBirthAgo}
         showNameOfHiddenPerson = {$Genealogy.showNameOfHiddenPerson}
         showSources = {$Genealogy.showSources}
+        showCommentsAsTitleTag = {$Genealogy.showCommentsAsTitleTag}
+        showReferenceLink = {$Genealogy.showReferenceLink}
         aliveMaxAge = {$Genealogy.aliveMaxAge}
         lastModifiedDateFormat = {$Genealogy.lastModifiedDateFormat}
         storagePid =

@@ -1,0 +1,38 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+
+<f:section name="content">
+	<f:if condition="{source}">
+		<f:then>
+			<article class="gy-reference">
+				<h2><f:translate key="tx_genealogy.reference.{type}" arguments="{0: record.referenceName}" /></h2>
+				<dl class="gy-facts">
+					<f:if condition="{source.source}">
+						<dt><f:translate key="tx_genealogy.reference.source" /></dt>
+						<dd>{source.source}</dd>
+					</f:if>
+					<f:if condition="{source.author}">
+						<dt><f:translate key="tx_genealogy.reference.author" /></dt>
+						<dd>{source.author}</dd>
+					</f:if>
+					<f:if condition="{source.publication}">
+						<dt><f:translate key="tx_genealogy.reference.publication" /></dt>
+						<dd><f:format.nl2br>{source.publication}</f:format.nl2br></dd>
+					</f:if>
+					<f:if condition="{source.archive} || {source.callNumber}">
+						<dt><f:translate key="tx_genealogy.reference.archive" /></dt>
+						<dd>{source.archive}<f:if condition="{source.archive} && {source.callNumber}">, </f:if>{source.callNumber}</dd>
+					</f:if>
+				</dl>
+				<f:if condition="{source.sComment}">
+					<p><f:format.nl2br>{source.sComment}</f:format.nl2br></p>
+				</f:if>
+				<f:if condition="{source.sourceLink}">
+					<p><f:link.typolink parameter="{source.sourceLink}"><f:translate key="tx_genealogy.reference.link" /></f:link.typolink></p>
+				</f:if>
+			</article>
+		</f:then>
+		<f:else><p class="gy-empty"><f:translate key="tx_genealogy.reference.none" /></p></f:else>
+	</f:if>
+</f:section>
+</html>

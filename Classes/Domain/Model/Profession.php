@@ -17,7 +17,7 @@ namespace KBM\Genealogy\Domain\Model;
 /**
  * Profession
  */
-class Profession extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
+class Profession extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity implements CommentedRecord
 {
 
     /**
@@ -74,5 +74,10 @@ class Profession extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     public function setPComment(string $pComment)
     {
         $this->pComment = $pComment;
+    }
+
+    public function getCommentText(): string
+    {
+        return (string)$this->getPComment();
     }
 }

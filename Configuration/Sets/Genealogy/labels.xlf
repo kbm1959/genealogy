@@ -52,6 +52,12 @@
             <trans-unit id="setting.showSources" resname="setting.showSources">
                 <source>Show the sources on the page of a person (1: yes, 0: no)</source>
             </trans-unit>
+            <trans-unit id="setting.showCommentsAsTitleTag" resname="setting.showCommentsAsTitleTag">
+                <source>Show the comments of places, names and professions when the mouse is over them (1: yes, 0: no)</source>
+            </trans-unit>
+            <trans-unit id="setting.showReferenceLink" resname="setting.showReferenceLink">
+                <source>Show the link [ref] to the further explanation of surnames, given names and places (1: yes, 0: no)</source>
+            </trans-unit>
             <trans-unit id="setting.aliveMaxAge" resname="setting.aliveMaxAge">
                 <source>Maximum age threshold to consider person alive</source>
             </trans-unit>
