@@ -1344,8 +1344,8 @@
 				<target>Art</target>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_event.event_type.description" resname="tx_genealogy_domain_model_event.event_type.description">
-				<source>The list can be changed in the page TSconfig, see README.md of the extension.</source>
-				<target>Die Liste kann im Seiten-TSconfig geändert werden, siehe README.md der Extension.</target>
+				<source>The list can be changed in the page TSconfig, see "Types of events and names" in the documentation of the extension.</source>
+				<target>Die Liste kann im Seiten-TSconfig geändert werden, siehe „Types of events and names“ in der Dokumentation der Extension.</target>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_event.event_name" resname="tx_genealogy_domain_model_event.event_name">
 				<source>Name of the event</source>
@@ -1532,8 +1532,8 @@
 				<target>Art</target>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_furthername.name_type.description" resname="tx_genealogy_domain_model_furthername.name_type.description">
-				<source>The list can be changed in the page TSconfig, see README.md of the extension.</source>
-				<target>Die Liste kann im Seiten-TSconfig geändert werden, siehe README.md der Extension.</target>
+				<source>The list can be changed in the page TSconfig, see "Types of events and names" in the documentation of the extension.</source>
+				<target>Die Liste kann im Seiten-TSconfig geändert werden, siehe „Types of events and names“ in der Dokumentation der Extension.</target>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_furthername.given_names" resname="tx_genealogy_domain_model_furthername.given_names">
 				<source>Given names</source>

@@ -29,6 +29,12 @@ The content element :guilabel:`Genealogical Table` has these options in the tab
    * - Progeny sorting, Ancestors sorting
      - The first sorting of these lists, see :ref:`sorting`.
 
+.. figure:: ../Images/Plugin.png
+   :alt: Tab Plugin of the content element
+   :class: with-shadow
+
+   The options of the content element
+
 .. _sorting:
 
 Sorting of progeny and ancestors
@@ -43,3 +49,9 @@ sorting is the one selected in the plugin.
   "Generations" all parents, then all grandparents and so on, which is the order of the
   Kekulé numbers. The former plugin setting "Kekule" had the same order and now works
   like "Generations".
+
+.. figure:: ../Images/Ancestors.png
+   :alt: Ancestors of John Fitzgerald Kennedy with generation and Kekule number
+   :class: with-shadow
+
+   The ancestors, sorted by generations

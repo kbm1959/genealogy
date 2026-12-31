@@ -8,6 +8,12 @@ Editors open a person and choose "Edit". The form has the same tabs as the form 
 the backend. The link "My changes" shows what became of the own changes, grouped by
 day. A proposal can be withdrawn there as long as nobody has checked it.
 
+.. figure:: ../Images/EditForm.png
+   :alt: Form of a person on the website
+   :class: with-shadow
+
+   The form on the website
+
 Editors choose parents and partners from the existing people. For all other fields,
 existing entries are suggested, and new entries are created as soon as the change is
 accepted. The backend module shows these new entries.
@@ -25,6 +31,12 @@ with all its fields, like in the backend. A place, surname or given name can als
 source with further explanations: the button "+" of this field opens a second window on
 top of the first one. The windows list similar entries that already exist, so an editor
 can use one of them instead.
+
+.. figure:: ../Images/NewEntry.png
+   :alt: Window with the fields of a new given name
+   :class: with-shadow
+
+   The window for a new given name
 
 * Nothing is created before the change is saved or accepted. The backend module and the
   log contain all fields of the new entries.

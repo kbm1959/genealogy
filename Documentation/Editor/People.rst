@@ -36,6 +36,12 @@ of the type :guilabel:`Person`. The form has these tabs:
    * - Media
      - Photos and other files, see :ref:`media`
 
+.. figure:: ../Images/PersonForm.png
+   :alt: Form of a person in the backend
+   :class: with-shadow
+
+   The tab "Person" of the form
+
 .. _enter-relatives:
 
 Enter relatives

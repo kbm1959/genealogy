@@ -44,6 +44,12 @@ one more common fact (date of birth or death, parents, partner, place of birth o
 and no contradiction. Dates may differ by two years, unless both are complete. People
 can not be merged automatically.
 
+.. figure:: ../Images/Duplicates.png
+   :alt: Groups of similar given names
+   :class: with-shadow
+
+   Possible duplicates of given names
+
 The button "These are different" hides a group from the report. Hidden groups can be
 displayed again.
 

@@ -4,7 +4,7 @@ mod.web_list.deniedNewTables := addToList(tx_genealogy_domain_model_event)
 # Search for the mother, the father and the partners in the form of a person.
 # To change these values for a family tree, copy them to the page TSconfig of its main folder.
 #
-# The main folder can also override these site settings for its family tree on the website, see README.md:
+# The main folder can also override these site settings for its family tree on the website, see Documentation/Configuration/FamilyTree.rst:
 # privacyEnabled, privacyDeathAgo, privacyBirthAgo, showNameOfHiddenPerson, showSources,
 # showCommentsAsTitleTag, showReferenceLink, aliveMaxAge, listTopicsPerPage, searchBoxMinItemsToDisplay
 # There are no default values here, otherwise the site settings would never apply.
@@ -32,7 +32,7 @@ tx_genealogy {
     # Folder for photos and media files uploaded in the backend form of a person or on the website: uid of the file storage and path
     mediaFolder = 1:/genealogy/images/
 
-    # Types of the events of people and couples. A family tree can change labels, add types and hide types, see README.md:
+    # Types of the events of people and couples. A family tree can change labels, add types and hide types, see Documentation/Configuration/Types.rst:
     # label: text or reference to a language file
     # gedcom: tag in GEDCOM files. Without a tag, the event is written as general event (EVEN) with the label as type
     # disabled = 1: the type can not be selected for new events any more

@@ -11,7 +11,7 @@ use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
  * Reads a list of types from "tx_genealogy" in the page TSconfig
  *
  * The types of the extension are in Configuration/page.tsconfig. The main folder of a family tree can add types, change
- * their label or GEDCOM value, and disable types. See README.md.
+ * their label or GEDCOM value, and disable types. See Documentation/Configuration/Types.rst.
  *
  * @phpstan-type RecordType array{label:string,labels:array<string, string>,gedcom:string,isDisabled:bool}
  */

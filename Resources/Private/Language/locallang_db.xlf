@@ -1010,7 +1010,7 @@
 				<source>Type</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_event.event_type.description" resname="tx_genealogy_domain_model_event.event_type.description">
-				<source>The list can be changed in the page TSconfig, see README.md of the extension.</source>
+				<source>The list can be changed in the page TSconfig, see "Types of events and names" in the documentation of the extension.</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_event.event_name" resname="tx_genealogy_domain_model_event.event_name">
 				<source>Name of the event</source>
@@ -1151,7 +1151,7 @@
 				<source>Type</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_furthername.name_type.description" resname="tx_genealogy_domain_model_furthername.name_type.description">
-				<source>The list can be changed in the page TSconfig, see README.md of the extension.</source>
+				<source>The list can be changed in the page TSconfig, see "Types of events and names" in the documentation of the extension.</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_furthername.given_names" resname="tx_genealogy_domain_model_furthername.given_names">
 				<source>Given names</source>

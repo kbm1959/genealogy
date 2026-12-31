@@ -9,6 +9,12 @@ group :guilabel:`Content`). The function
 :guilabel:`Changes from the website` lists the open proposals. A proposal shows the
 old and new values, and the entries that would be created. Accept or reject it.
 
+.. figure:: ../Images/Review.png
+   :alt: Old and new values of a proposal with buttons to accept and reject it
+   :class: with-shadow
+
+   A proposal in the backend module
+
 The list "All changes" is grouped by day and can be filtered by editor, reviewer
 ("Checked by"), time range and number of entries. Entries are never deleted
 automatically.

@@ -33,6 +33,18 @@ own.
 
 The labels are available in English and German.
 
+.. figure:: ../Images/Person.png
+   :alt: Page of John Fitzgerald Kennedy with photo, dates and relatives
+   :class: with-shadow
+
+   The page of a person. The data of living people is hidden.
+
+.. figure:: ../Images/Overview.png
+   :alt: List of surnames with the number of people
+   :class: with-shadow
+
+   The overview list of a family tree by surname
+
 .. _gedcom:
 
 Exchange with other genealogy programs
