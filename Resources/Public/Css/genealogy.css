@@ -675,12 +675,17 @@
 	}
 }
 
+/* Keep the space of the scrollbar free, so the page does not move sideways if an opened section makes it appear. */
+html:has(.gy-fold) {
+	scrollbar-gutter: stable;
+}
+
 /* Section that can be closed with a click on its title bar */
 .gy-fold > summary {
 	cursor: pointer;
 
 	/* In one line with the arrow, with the font of the bar */
-	& > h3 {
+	& > :is(h3, h4, h5) {
 		display: inline;
 		color: inherit;
 		font: inherit;
@@ -1257,6 +1262,61 @@
 .gy-change {
 	display: grid;
 	gap: 0.5rem;
+}
+
+/* Time, name and status; the column of the status has the same width everywhere, so all of them begin at the same place. */
+.gy-change__title,
+.gy-fold > summary > .gy-change__title {
+	display: grid;
+	/* On narrow screens the time of the latest change is below its date. */
+	grid-template-columns: min-content minmax(0, 1fr) 7em;
+	column-gap: 0.6em;
+
+	/* Wide enough for the longest status in one line */
+	@container genealogy (inline-size >= 36rem) {
+		grid-template-columns: auto minmax(0, 1fr) 16em;
+	}
+}
+
+/* Beside the arrow */
+.gy-fold > summary > .gy-change__title {
+	display: inline-grid;
+	inline-size: calc(100% - 1.5em);
+	margin: 0;
+	vertical-align: top;
+}
+
+/* The bar without an arrow: the same distance on the right as the bars with one */
+article > .gy-change__title {
+	padding-inline-end: 1.35em;
+}
+
+.gy-change__time,
+.gy-change__status {
+	font-weight: normal;
+}
+
+/* The gap of the grid does not apply inside a closed block. */
+details.gy-change {
+	display: block;
+
+	& > :not(summary) {
+		margin-block-start: 0.5rem;
+	}
+}
+
+.gy-changes__previous {
+	font-size: 1.1rem;
+}
+
+.gy-changes__day {
+	& > summary {
+		font-weight: bold;
+	}
+
+	& > .gy-change {
+		margin-block-start: 0.5rem;
+	}
 }
 
 .gy-change__rows {

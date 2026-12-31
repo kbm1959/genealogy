@@ -10,7 +10,7 @@
 		<f:if condition="{changeRequest.reviewer_name}">({changeRequest.reviewer_name}, <f:format.date format="d.m.Y H:i">@{changeRequest.reviewed_at}</f:format.date>)</f:if>
 	</p>
 	<p>
-		<f:be.link route="genealogy_review" class="btn btn-default"><f:translate key="{labels}review.back" /></f:be.link>
+		<f:be.link route="genealogy_review" parameters="{listParameters}" class="btn btn-default"><f:translate key="{labels}review.back" /></f:be.link>
 		<f:if condition="{canAccept} && {changeRequest.person}"><be:link.editRecord table="tx_genealogy_domain_model_person" uid="{changeRequest.person}" returnUrl="{f:be.uri(route: 'genealogy_review.show', parameters: '{uid: changeRequest.uid}')}" class="btn btn-default"><f:translate key="{labels}review.openRecord" /></be:link.editRecord></f:if>
 	</p>
 

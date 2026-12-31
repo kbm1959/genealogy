@@ -130,11 +130,46 @@ final class ChangeRequestRepository
     }
 
     /**
+     * @param list<int> $folders
+     * @param int $limit The limit of the filter is not applied, so the caller can find out whether there are more entries.
      * @return list<ChangeRequest> Newest first
      */
-    public function findForReview(bool $onlyOpen): array
+    public function findForReview(bool $onlyOpen, array $folders, ReviewFilter $filter, int $limit): array
     {
-        return $this->find($onlyOpen ? ['status' => ChangeRequestStatus::Open->value] : []);
+        $conditions = array_filter(['fe_user' => $filter->editor, 'reviewer' => $filter->reviewer]);
+        if ($onlyOpen) {
+            $conditions['status'] = ChangeRequestStatus::Open->value;
+        }
+
+        return $this->find($conditions, $folders, $limit, $filter->getStart(), $filter->getEnd());
+    }
+
+    /**
+     * @return list<int> All folders with changes
+     */
+    public function findFolders(): array
+    {
+        $queryBuilder = $this->connectionPool->getQueryBuilderForTable(self::TABLE);
+
+        return array_map(intval(...), $queryBuilder->select('pid')->distinct()->from(self::TABLE)->executeQuery()->fetchFirstColumn());
+    }
+
+    /**
+     * @param list<int> $folders
+     * @return array<int, string> Names of all frontend users with changes by uid
+     */
+    public function findEditors(array $folders): array
+    {
+        return $this->findUsers('fe_user', 'fe_username', $folders);
+    }
+
+    /**
+     * @param list<int> $folders
+     * @return array<int, string> Names of all backend users who decided about changes by uid
+     */
+    public function findReviewers(array $folders): array
+    {
+        return $this->findUsers('reviewer', 'reviewer_name', $folders);
     }
 
     public function countOpenByUser(int $userUid): int
@@ -143,16 +178,51 @@ final class ChangeRequestRepository
     }
 
     /**
+     * The names come from the log, so users that do not exist any more are included. The latest name of a user counts.
+     *
+     * @param list<int> $folders
+     * @return array<int, string>
+     */
+    private function findUsers(string $uidField, string $nameField, array $folders): array
+    {
+        $queryBuilder = $this->connectionPool->getQueryBuilderForTable(self::TABLE);
+        $rows = $queryBuilder
+            ->select($uidField, $nameField)
+            ->addSelectLiteral($queryBuilder->expr()->max('uid', 'latest'))
+            ->from(self::TABLE)
+            ->where(
+                $queryBuilder->expr()->gt($uidField, $queryBuilder->createNamedParameter(0, Connection::PARAM_INT)),
+                $queryBuilder->expr()->in('pid', $queryBuilder->createNamedParameter($folders ?: [0], ArrayParameterType::INTEGER))
+            )
+            ->groupBy($uidField, $nameField)
+            ->orderBy('latest')
+            ->executeQuery()
+            ->fetchAllAssociative();
+        $names = array_column($rows, $nameField, $uidField);
+        natcasesort($names);
+
+        return $names;
+    }
+
+    /**
      * @param array<string, int> $conditions
      * @param list<int>|null $folders
+     * @param int|null $start First second of the time range
+     * @param int|null $end First second after the time range
      * @return list<ChangeRequest>
      */
-    private function find(array $conditions, ?array $folders = null, int $limit = 200): array
+    private function find(array $conditions, ?array $folders = null, int $limit = 200, ?int $start = null, ?int $end = null): array
     {
         $queryBuilder = $this->connectionPool->getQueryBuilderForTable(self::TABLE);
         $queryBuilder->select('*')->from(self::TABLE)->orderBy('uid', 'DESC')->setMaxResults($limit);
         foreach ($conditions as $field => $value) {
             $queryBuilder->andWhere($queryBuilder->expr()->eq($field, $queryBuilder->createNamedParameter($value, Connection::PARAM_INT)));
+        }
+        if ($start !== null) {
+            $queryBuilder->andWhere($queryBuilder->expr()->gte('crdate', $queryBuilder->createNamedParameter($start, Connection::PARAM_INT)));
+        }
+        if ($end !== null) {
+            $queryBuilder->andWhere($queryBuilder->expr()->lt('crdate', $queryBuilder->createNamedParameter($end, Connection::PARAM_INT)));
         }
         if ($folders !== null) {
             $queryBuilder->andWhere(

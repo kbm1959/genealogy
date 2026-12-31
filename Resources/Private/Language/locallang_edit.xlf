@@ -108,6 +108,9 @@
 			<trans-unit id="list.empty" resname="list.empty">
 				<source>You have not proposed any changes yet.</source>
 			</trans-unit>
+			<trans-unit id="list.previous" resname="list.previous">
+				<source>Previous changes</source>
+			</trans-unit>
 			<trans-unit id="list.withdraw" resname="list.withdraw">
 				<source>Withdraw</source>
 			</trans-unit>
@@ -165,8 +168,29 @@
 			<trans-unit id="review.empty" resname="review.empty">
 				<source>There are no proposals.</source>
 			</trans-unit>
-			<trans-unit id="review.date" resname="review.date">
-				<source>Date</source>
+			<trans-unit id="review.emptyFilter" resname="review.emptyFilter">
+				<source>No changes match the filter.</source>
+			</trans-unit>
+			<trans-unit id="review.filter.all" resname="review.filter.all">
+				<source>All</source>
+			</trans-unit>
+			<trans-unit id="review.filter.from" resname="review.filter.from">
+				<source>From</source>
+			</trans-unit>
+			<trans-unit id="review.filter.to" resname="review.filter.to">
+				<source>To</source>
+			</trans-unit>
+			<trans-unit id="review.filter.limit" resname="review.filter.limit">
+				<source>Number of entries</source>
+			</trans-unit>
+			<trans-unit id="review.filter.set" resname="review.filter.set">
+				<source>Filter</source>
+			</trans-unit>
+			<trans-unit id="review.filter.reset" resname="review.filter.reset">
+				<source>Reset</source>
+			</trans-unit>
+			<trans-unit id="review.time" resname="review.time">
+				<source>Time</source>
 			</trans-unit>
 			<trans-unit id="review.person" resname="review.person">
 				<source>Person</source>
@@ -247,7 +271,7 @@
 				<source>You are not allowed to check this proposal.</source>
 			</trans-unit>
 			<trans-unit id="review.limit" resname="review.limit">
-				<source>Only the latest 200 entries are displayed.</source>
+				<source>Only the latest %d entries are displayed. Older entries still exist.</source>
 			</trans-unit>
 			<trans-unit id="edit.add.marriage" resname="edit.add.marriage">
 				<source>Add a partnership</source>

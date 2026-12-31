@@ -11,6 +11,7 @@ use KBM\Genealogy\Editing\ChangeRequestStatus;
 use KBM\Genealogy\Editing\EditableFields;
 use KBM\Genealogy\Editing\PersonDataService;
 use KBM\Genealogy\Editing\PhotoUploads;
+use KBM\Genealogy\Editing\ReviewFilter;
 use KBM\Genealogy\EventListener\DataFolderTsConfigListener;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -55,20 +56,42 @@ final class ReviewController
 
     public function listAction(ServerRequestInterface $request): ResponseInterface
     {
-        $showAll = ($request->getQueryParams()['show'] ?? '') === 'all';
-        $changeRequests = array_filter(
-            $this->changeRequestRepository->findForReview(onlyOpen: !$showAll),
-            fn (array $changeRequest): bool => $this->mayReview($changeRequest['pid'])
-        );
-        foreach ($changeRequests as &$changeRequest) {
+        $listParameters = $this->resolveListParameters($request);
+        $data = $request->getParsedBody();
+        if (is_array($data) && isset($data['filter'])) {
+            // The filter becomes part of the address, so reloading the list and going back to it keep the filter.
+            $filter = ReviewFilter::fromParameters($data['filter']);
+            $url = $this->uriBuilder->buildUriFromRoute('genealogy_review', ['show' => 'all', 'filter' => $filter->toParameters()]);
+
+            return new RedirectResponse((string)$url, 303);
+        }
+
+        $showAll = isset($listParameters['show']);
+        $filter = ReviewFilter::fromParameters($listParameters['filter'] ?? []);
+        $folders = array_values(array_filter($this->changeRequestRepository->findFolders(), $this->mayReview(...)));
+        // One more than displayed, to know whether there are more.
+        $changeRequests = $this->changeRequestRepository->findForReview(!$showAll, $folders, $filter, $filter->limit + 1);
+        $hasMore = count($changeRequests) > $filter->limit;
+
+        $days = [];
+        foreach (array_slice($changeRequests, 0, $filter->limit) as $changeRequest) {
             $changeRequest['personLabel'] = $this->getPersonLabel($changeRequest);
             $changeRequest['fields'] = implode(', ', array_column($this->changePresenter->buildRows($changeRequest['changes'], $changeRequest['person']), 'label'));
-            $changeRequest = $this->addStatus($changeRequest);
+            $days[date('d.m.Y', $changeRequest['crdate'])][] = $this->addStatus($changeRequest);
         }
-        unset($changeRequest);
 
         return $this->createModuleTemplate($request)
-            ->assignMultiple(['changeRequests' => $changeRequests, 'showAll' => $showAll])
+            ->assignMultiple([
+                'days' => $days,
+                'showAll' => $showAll,
+                'hasMore' => $hasMore,
+                'filter' => $filter,
+                'isFiltered' => $filter->toParameters() !== [],
+                'listParameters' => $listParameters,
+                'limits' => ReviewFilter::LIMITS,
+                'editors' => $showAll ? $this->changeRequestRepository->findEditors($folders) : [],
+                'reviewers' => $showAll ? $this->changeRequestRepository->findReviewers($folders) : [],
+            ])
             ->renderResponse('Review/List');
     }
 
@@ -99,6 +122,7 @@ final class ReviewController
                     : [],
                 'existingRecords' => $isOpen ? $this->personDataService->findExistingDescriptions($changeRequest['pid'], $changeRequest['changes']) : [],
                 'version' => $this->buildVersion($current),
+                'listParameters' => $this->resolveListParameters($request),
             ])
             ->renderResponse('Review/Show');
     }
@@ -135,6 +159,20 @@ final class ReviewController
         }
 
         return $this->accept($changeRequest, $comment);
+    }
+
+    /**
+     * Returns the parameters of the list: none for the open proposals, otherwise "show" and the filter.
+     *
+     * @return array{show?: 'all', filter?: array<string, int|string>}
+     */
+    private function resolveListParameters(ServerRequestInterface $request): array
+    {
+        $parameters = $request->getQueryParams();
+
+        return ($parameters['show'] ?? '') === 'all'
+            ? ['show' => 'all', 'filter' => ReviewFilter::fromParameters($parameters['filter'] ?? [])->toParameters()]
+            : [];
     }
 
     /**

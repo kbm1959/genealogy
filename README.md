@@ -255,6 +255,8 @@ Do not use conditions with the uid or name of a single user: TYPO3 caches the pa
 
 Supervisors accept or reject the changes in the backend module "Genealogy review". They need access to the module, a mount point for the family tree, the permission to edit content there and the permission to modify all tables of the extension, because accepted changes may create new places, sources, names and so on. They also need all fields of these tables in the "Allowed excludefields" of their backend user group. If a permission is missing, the change is not saved and the module names the missing fields.
 
+The list "All changes" is grouped by day and can be filtered by editor, reviewer ("Checked by"), time range and number of entries. Entries are never deleted automatically.
+
 Editors choose parents and partners from the existing people. For all other fields, existing entries are suggested, and new entries are created as soon as the change is accepted. The backend module shows these new entries.
 
 ### New names, professions, places, sources, titles, name additions and denominations

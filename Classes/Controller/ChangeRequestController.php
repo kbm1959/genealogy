@@ -89,9 +89,17 @@ class ChangeRequestController extends AbstractFrontendController
         }
         unset($changeRequest);
 
+        // The latest change is shown completely, the previous ones are grouped by day.
+        $latestChangeRequest = array_shift($changeRequests);
+        $previousDays = [];
+        foreach ($changeRequests as $previousChangeRequest) {
+            $previousDays[date('d.m.Y', $previousChangeRequest['crdate'])][] = $previousChangeRequest;
+        }
+
         $notice = $this->resolveStringArgument('notice');
         $this->view->assignMultiple([
-            'changeRequests' => $changeRequests,
+            'latestChangeRequest' => $latestChangeRequest,
+            'previousDays' => $previousDays,
             'notice' => in_array($notice, self::NOTICES, true) ? $notice : '',
             'requestToken' => RequestToken::create(self::TOKEN_SCOPE),
         ]);

@@ -5,47 +5,68 @@
 	<f:variable name="labels" value="LLL:EXT:genealogy/Resources/Private/Language/locallang_edit.xlf:" />
 	<h2><f:translate key="{labels}list.title" /></h2>
 	<f:if condition="{notice}"><p class="gy-notice" role="status"><f:translate key="{labels}notice.{notice}" /></p></f:if>
-	<f:if condition="{changeRequests -> f:count()} == 0"><p><f:translate key="{labels}list.empty" /></p></f:if>
+	<f:if condition="!{latestChangeRequest}"><p><f:translate key="{labels}list.empty" /></p></f:if>
 
-	<f:for each="{changeRequests}" as="changeRequest">
+	<f:if condition="{latestChangeRequest}">
 		<article class="gy-change">
-			<f:if condition="{changeRequest.newName}">
-				<f:then><h3 class="gy-bar"><f:translate key="{labels}list.newPerson" arguments="{0: changeRequest.newName}" /></h3></f:then>
-				<f:else if="{changeRequest.isVisible}">
-					<h3 class="gy-bar"><f:link.action controller="Person" action="show" arguments="{person: changeRequest.person}">{changeRequest.personRecord.displayName}</f:link.action></h3>
-				</f:else>
-				<f:else><f:render partial="Person/HiddenPerson" arguments="{person: changeRequest.personRecord}" /></f:else>
-			</f:if>
-			<p>
-				<f:format.date format="d.m.Y H:i">@{changeRequest.crdate}</f:format.date>:
-				<strong><f:translate key="{labels}status.{changeRequest.statusKey}" /></strong>
-			</p>
-			<f:if condition="{changeRequest.rows}">
-				<dl class="gy-change__rows">
-					<f:for each="{changeRequest.rows}" as="row">
-						<dt>{row.label}</dt>
-						<dd><del><f:format.nl2br>{row.old}</f:format.nl2br></del> <f:if condition="{row.preview}"><img src="{row.preview}" alt="" class="gy-form__preview"></f:if> <ins><f:format.nl2br>{row.new}</f:format.nl2br></ins></dd>
-					</f:for>
-				</dl>
-			</f:if>
-			<f:if condition="{changeRequest.isVisible} && {changeRequest.message}">
-				<p><f:translate key="{labels}list.message" />: <f:format.nl2br>{changeRequest.message}</f:format.nl2br></p>
-			</f:if>
-			<f:if condition="{changeRequest.isVisible} && {changeRequest.review_comment}">
-				<p class="gy-comment"><f:translate key="{labels}list.comment" />: <f:format.nl2br>{changeRequest.review_comment}</f:format.nl2br></p>
-			</f:if>
-			<f:if condition="{changeRequest.isOpen}">
-				<f:form action="withdraw" controller="ChangeRequest" arguments="{changeRequest: changeRequest.uid}" method="post" class="gy-form" requestToken="{requestToken}">
-					<div class="gy-form__buttons">
-						<button type="submit"><f:translate key="{labels}list.withdraw" /></button>
-						<f:if condition="{changeRequest.newName}">
-							<f:then><f:link.action controller="ChangeRequest" action="new" arguments="{changeRequest: changeRequest.uid}" rel="nofollow"><f:translate key="{labels}edit" /></f:link.action></f:then>
-							<f:else if="{changeRequest.isVisible}"><f:link.action controller="ChangeRequest" action="edit" arguments="{person: changeRequest.person}" rel="nofollow"><f:translate key="{labels}edit" /></f:link.action></f:else>
-						</f:if>
-					</div>
-				</f:form>
-			</f:if>
+			<h3 class="gy-bar gy-change__title"><f:render section="title" arguments="{changeRequest: latestChangeRequest, labels: labels, timeFormat: 'd.m.Y H:i'}" /></h3>
+			<f:render section="details" arguments="{changeRequest: latestChangeRequest, labels: labels, requestToken: requestToken}" />
 		</article>
-	</f:for>
+	</f:if>
+	<f:if condition="{previousDays}">
+		<h3 class="gy-changes__previous"><f:translate key="{labels}list.previous" /></h3>
+		<f:for each="{previousDays}" as="previousChangeRequests" key="day" iteration="dayIterator">
+			<details class="gy-fold gy-changes__day"{f:if(condition: dayIterator.isFirst, then: ' open')}>
+				<summary><h4>{day}</h4></summary>
+				<f:for each="{previousChangeRequests}" as="changeRequest">
+					<details class="gy-fold gy-change">
+						<summary class="gy-bar"><h5 class="gy-change__title"><f:render section="title" arguments="{changeRequest: changeRequest, labels: labels, timeFormat: 'H:i'}" /></h5></summary>
+						<f:render section="details" arguments="{changeRequest: changeRequest, labels: labels, requestToken: requestToken}" />
+					</details>
+				</f:for>
+			</details>
+		</f:for>
+	</f:if>
+</f:section>
+
+<f:comment>Time, person and status</f:comment>
+<f:section name="title">
+	<span class="gy-change__time"><f:format.date format="{timeFormat}">@{changeRequest.crdate}</f:format.date></span>
+	<span>
+		<f:if condition="{changeRequest.newName}">
+			<f:then><f:translate key="{labels}list.newPerson" arguments="{0: changeRequest.newName}" /></f:then>
+			<f:else if="{changeRequest.isVisible}"><f:link.action controller="Person" action="show" arguments="{person: changeRequest.person}">{changeRequest.personRecord.displayName}</f:link.action></f:else>
+			<f:else><f:if condition="{settings.showNameOfHiddenPerson} && {changeRequest.personRecord}">{changeRequest.personRecord.displayName} </f:if><span class="gy-privacy-clause"><f:translate key="tx_genealogy.privacy.notAuthorized" /></span></f:else>
+		</f:if>
+	</span>
+	<span class="gy-change__status">→&nbsp;<f:translate key="{labels}status.{changeRequest.statusKey}" /></span>
+</f:section>
+
+<f:section name="details">
+	<f:if condition="{changeRequest.rows}">
+		<dl class="gy-change__rows">
+			<f:for each="{changeRequest.rows}" as="row">
+				<dt>{row.label}</dt>
+				<dd><del><f:format.nl2br>{row.old}</f:format.nl2br></del> <f:if condition="{row.preview}"><img src="{row.preview}" alt="" class="gy-form__preview"></f:if> <ins><f:format.nl2br>{row.new}</f:format.nl2br></ins></dd>
+			</f:for>
+		</dl>
+	</f:if>
+	<f:if condition="{changeRequest.isVisible} && {changeRequest.message}">
+		<p><f:translate key="{labels}list.message" />: <f:format.nl2br>{changeRequest.message}</f:format.nl2br></p>
+	</f:if>
+	<f:if condition="{changeRequest.isVisible} && {changeRequest.review_comment}">
+		<p class="gy-comment"><f:translate key="{labels}list.comment" />: <f:format.nl2br>{changeRequest.review_comment}</f:format.nl2br></p>
+	</f:if>
+	<f:if condition="{changeRequest.isOpen}">
+		<f:form action="withdraw" controller="ChangeRequest" arguments="{changeRequest: changeRequest.uid}" method="post" class="gy-form" requestToken="{requestToken}">
+			<div class="gy-form__buttons">
+				<button type="submit"><f:translate key="{labels}list.withdraw" /></button>
+				<f:if condition="{changeRequest.newName}">
+					<f:then><f:link.action controller="ChangeRequest" action="new" arguments="{changeRequest: changeRequest.uid}" rel="nofollow"><f:translate key="{labels}edit" /></f:link.action></f:then>
+					<f:else if="{changeRequest.isVisible}"><f:link.action controller="ChangeRequest" action="edit" arguments="{person: changeRequest.person}" rel="nofollow"><f:translate key="{labels}edit" /></f:link.action></f:else>
+				</f:if>
+			</div>
+		</f:form>
+	</f:if>
 </f:section>
 </html>
