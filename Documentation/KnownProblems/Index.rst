@@ -1,9 +1,19 @@
-.. include:: ../Includes.txt
-
 .. _known-problems:
 
 ==============
-Known Problems
+Known problems
 ==============
 
-Use this section for informing about any type of of problem.
+*  Records can not be translated. Names, places and comments appear in every
+   language as they were entered, see :ref:`languages`.
+*  People can not be merged automatically, see :ref:`duplicates`.
+*  A backup can not be restored in the module, see :ref:`backup`.
+*  The backups work with MySQL and MariaDB only.
+*  Comments that appear when the mouse is over a text are not visible on devices
+   without a mouse, see :ref:`comments`.
+*  The windows for new entries in the form on the website need JavaScript, see
+   :ref:`new-entries`.
+
+Please report other problems on `GitHub
+<https://github.com/kbm1959/genealogy/issues>`__. Do not include data of living
+people in a report, because everybody can read it.

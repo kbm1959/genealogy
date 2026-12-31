@@ -6,4 +6,4 @@
 Sitemap
 =======
 
-.. template 'sitemap.html' will insert the toctree as a sitemap here below normal contents
+.. The template sitemap.html inserts the table of contents here.

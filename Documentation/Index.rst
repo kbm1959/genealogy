@@ -1,16 +1,14 @@
-.. every .rst file should include Includes.txt
-.. use correct path!
-
-.. include:: Includes.txt
-
-.. Every manual should have a start label for cross-referencing to
-.. start page. Do not remove this!
-
 .. _start:
 
-=============================================================
+==================
 Genealogical Table
-=============================================================
+==================
+
+:Extension key:
+   genealogy
+
+:Package name:
+   kbm/genealogy
 
 :Version:
    |release|
@@ -18,50 +16,46 @@ Genealogical Table
 :Language:
    en
 
-:Authors:
+:Author:
    Karl Molter
 
-:Email:
-   kontakt@karl-molter.de
-
 :License:
-   This extension documentation is published under the
-   `CC BY-NC-SA 4.0 <https://creativecommons.org/licenses/by-nc-sa/4.0/>`__ (Creative Commons)
-   license
+   This document is published under the
+   `CC BY-NC-SA 4.0 <https://creativecommons.org/licenses/by-nc-sa/4.0/>`__
+   license.
 
-A typo3 frontend extension to display a pedigree table
+:Rendered:
+   |today|
 
-**TYPO3**
+----
 
-The content of this document is related to TYPO3 CMS,
-a GNU/GPL CMS/Framework available from `typo3.org <https://typo3.org/>`_ .
+This extension manages family trees in TYPO3 and shows them on a website:
+people with their events, photos and sources, their relatives, progeny and
+ancestors.
 
-**Community Documentation**
+If you find an error or something is missing, please
+`report it on GitHub <https://github.com/kbm1959/genealogy/issues>`__.
 
-This documentation is community documentation for the TYPO3 extension Genealogical Table
+----
 
-It is maintained as part of this third party extension.
-
-If you find an error or something is missing, please:
-`Report a Problem <https://github.com/TYPO3-Documentation/TYPO3CMS-Example-ExtensionManual/issues/new>`__
-
-**Extension Manual**
-
-This documentation is for the TYPO3 extension genealogy.
-
-**For Contributors**
-
-You are welcome to help improve this guide.
-Just click on "Edit me on GitHub" on the top right to submit your change request.
+**Table of contents:**
 
 .. toctree::
-   :maxdepth: 3
+   :maxdepth: 2
+   :titlesonly:
 
    Introduction/Index
-   Editor/Index
    Installation/Index
    Configuration/Index
+   Editor/Index
+   WebsiteEditing/Index
+   Maintenance/Index
    Developer/Index
+   Updates/Index
    KnownProblems/Index
    ChangeLog/Index
+
+.. toctree::
+   :hidden:
+
    Sitemap

@@ -1,38 +1,85 @@
-.. include:: ../Includes.txt
-
 .. _developer:
 
+=========
+Developer
+=========
+
+.. _templates:
+
+Own templates
+=============
+
+The pages are Fluid templates in :file:`Resources/Private/Templates`,
+:file:`Partials` and :file:`Layouts` of the extension. Copy only the files you want
+to change into your site package, and add their folders with a higher number. Files
+that are missing there are taken from the extension:
+
+.. code-block:: typoscript
+
+   plugin.tx_genealogy_topicindex.view {
+       templateRootPaths.10 = EXT:my_sitepackage/Resources/Private/Extensions/Genealogy/Templates/
+       partialRootPaths.10 = EXT:my_sitepackage/Resources/Private/Extensions/Genealogy/Partials/
+       layoutRootPaths.10 = EXT:my_sitepackage/Resources/Private/Extensions/Genealogy/Layouts/
+   }
+
+After an update of the extension, compare your copies with the new files.
+
+.. _structure:
+
+Structure
+=========
+
+.. list-table::
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Folder in :file:`Classes`
+     - Content
+   * - ``Backend``
+     - Fields of the forms and hooks that run when a record is saved
+   * - ``Command``
+     - The command ``genealogy:notify``
+   * - ``Controller``
+     - Plugin of the website, and the backend module in ``Controller/Backend``
+   * - ``Domain``
+     - Models, repositories, privacy policy, dates and addresses
+   * - ``Editing``
+     - Form on the website, proposals and saving them
+   * - ``EventListener``
+     - Data folder and upload folder in the backend
+   * - ``Maintenance``
+     - Orphaned records, duplicates, deleted records and backups
+   * - ``Notification``
+     - Emails about birthdays and wedding days
+   * - ``Resource``
+     - Media folder and date of photos
+   * - ``Service``
+     - Lists, relatives, progeny, ancestors, events, sources and settings
+   * - ``Updates``
+     - Upgrade wizards
+   * - ``UserFuncs``, ``ViewHelpers``
+     - Labels of the records, and helpers for the templates
+
+.. _new-type:
+
+Types and labels
 ================
-Developer Corner
-================
 
-Use this section to provide examples of code or detail any information that would be deemed relevant to a developer.
+*  Event types and types of further names are configured in the page TSconfig, see
+   :ref:`types`. They need no program code.
+*  A new label belongs in the English file of
+   :file:`Resources/Private/Language` and in the German file with the prefix
+   ``de.``. The script in :ref:`translate-labels` finds missing texts.
 
-For example explain how a certain feature was implemented.
+.. _render-documentation:
 
+Render this documentation
+=========================
 
-.. _developer-api:
+Run this command in the folder of the extension. The result is in the folder
+:file:`Documentation-GENERATED-temp`:
 
-API
-===
+.. code-block:: bash
 
-How to use the API...
-
-.. code-block:: php
-
-   $stuff = \TYPO3\CMS\Core\Utility\GeneralUtility::makeInstance(
-      '\\Foo\\Bar\\Utility\\Stuff'
-   );
-   $stuff->do();
-
-or some other language:
-
-.. code-block:: javascript
-   :linenos:
-   :emphasize-lines: 2-4
-
-   $(document).ready(
-      function () {
-         doStuff();
-      }
-   );
+   docker run --rm --pull always -v $(pwd):/project -it \
+       ghcr.io/typo3-documentation/render-guides:latest --config=Documentation
