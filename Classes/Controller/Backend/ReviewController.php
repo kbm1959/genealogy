@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KBM\Genealogy\Controller\Backend;
 
+use KBM\Genealogy\Backend\ModuleMenu;
 use KBM\Genealogy\Domain\Repository\PersonRepository;
 use KBM\Genealogy\Editing\ChangePresenter;
 use KBM\Genealogy\Editing\ChangeRequestRepository;
@@ -50,7 +51,8 @@ final class ReviewController
         private readonly PersonDataService $personDataService,
         private readonly ChangePresenter $changePresenter,
         private readonly PersonRepository $personRepository,
-        private readonly PhotoUploads $photoUploads
+        private readonly PhotoUploads $photoUploads,
+        private readonly ModuleMenu $moduleMenu
     ) {
     }
 
@@ -309,6 +311,7 @@ final class ReviewController
     {
         $moduleTemplate = $this->moduleTemplateFactory->create($request);
         $moduleTemplate->setTitle($this->translate('review.title'));
+        $this->moduleMenu->addFunctions($moduleTemplate, ModuleMenu::REVIEW);
 
         return $moduleTemplate;
     }

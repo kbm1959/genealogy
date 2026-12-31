@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" datatype="plaintext" original="messages" date="2026-12-31T12:00:00Z" product-name="genealogy">
+		<header/>
+		<body>
+			<trans-unit id="function" resname="function">
+				<source>Function</source>
+			</trans-unit>
+			<trans-unit id="tree" resname="tree">
+				<source>Family tree</source>
+			</trans-unit>
+			<trans-unit id="section" resname="section">
+				<source>Records</source>
+			</trans-unit>
+			<trans-unit id="tree.deleted" resname="tree.deleted">
+				<source>deleted folder</source>
+			</trans-unit>
+			<trans-unit id="function.genealogy_review" resname="function.genealogy_review">
+				<source>Changes from the website</source>
+			</trans-unit>
+			<trans-unit id="function.genealogy_review.orphans" resname="function.genealogy_review.orphans">
+				<source>Orphaned records</source>
+			</trans-unit>
+			<trans-unit id="function.genealogy_review.duplicates" resname="function.genealogy_review.duplicates">
+				<source>Possible duplicates</source>
+			</trans-unit>
+			<trans-unit id="function.genealogy_review.deleted" resname="function.genealogy_review.deleted">
+				<source>Remove deleted records</source>
+			</trans-unit>
+			<trans-unit id="noTree" resname="noTree">
+				<source>There is no family tree for this function.</source>
+			</trans-unit>
+			<trans-unit id="title" resname="title">
+				<source>Title</source>
+			</trans-unit>
+			<trans-unit id="info" resname="info">
+				<source>Details</source>
+			</trans-unit>
+			<trans-unit id="uses" resname="uses">
+				<source>Uses</source>
+			</trans-unit>
+			<trans-unit id="edit" resname="edit">
+				<source>Edit</source>
+			</trans-unit>
+			<trans-unit id="selectAll" resname="selectAll">
+				<source>Select all</source>
+			</trans-unit>
+			<trans-unit id="more" resname="more">
+				<source>%d more entries are not displayed. They appear as soon as the first ones are deleted.</source>
+			</trans-unit>
+			<trans-unit id="error.access" resname="error.access">
+				<source>Only administrators can use this function, and only in the live workspace.</source>
+			</trans-unit>
+			<trans-unit id="error.selection" resname="error.selection">
+				<source>Nothing was changed: the selection is empty or the records have changed in the meantime.</source>
+			</trans-unit>
+			<trans-unit id="error.save" resname="error.save">
+				<source>Nothing or not everything was changed: %s</source>
+			</trans-unit>
+			<trans-unit id="orphans.intro" resname="orphans.intro">
+				<source>Records that nobody uses or that have lost their connection. Nothing is selected in advance: a name, place or source without use is not wrong. Deleted records can be restored until they are removed from the database.</source>
+			</trans-unit>
+			<trans-unit id="orphans.clean" resname="orphans.clean">
+				<source>No orphaned records were found.</source>
+			</trans-unit>
+			<trans-unit id="orphans.empty" resname="orphans.empty">
+				<source>People without name, relatives and other information</source>
+			</trans-unit>
+			<trans-unit id="orphans.ownerless" resname="orphans.ownerless">
+				<source>Records that belong to nobody</source>
+			</trans-unit>
+			<trans-unit id="orphans.unused" resname="orphans.unused">
+				<source>Unused: %s</source>
+			</trans-unit>
+			<trans-unit id="orphans.broken" resname="orphans.broken">
+				<source>Broken or incomplete connections</source>
+			</trans-unit>
+			<trans-unit id="orphans.broken.info" resname="orphans.broken.info">
+				<source>These records refer to a record that is deleted or missing, or one of the two people is not entered. Please correct them in the form.</source>
+			</trans-unit>
+			<trans-unit id="orphans.incomplete" resname="orphans.incomplete">
+				<source>Only one person is entered</source>
+			</trans-unit>
+			<trans-unit id="orphans.groups" resname="orphans.groups">
+				<source>People without connection to the rest of the family tree</source>
+			</trans-unit>
+			<trans-unit id="orphans.groups.info" resname="orphans.groups.info">
+				<source>Nobody in these groups is related to the biggest group by parents, partnerships or further relations.</source>
+			</trans-unit>
+			<trans-unit id="orphans.groups.people" resname="orphans.groups.people">
+				<source>%d more people</source>
+			</trans-unit>
+			<trans-unit id="orphans.groups.more" resname="orphans.groups.more">
+				<source>%d more groups are not displayed.</source>
+			</trans-unit>
+			<trans-unit id="orphans.delete" resname="orphans.delete">
+				<source>Delete the selected records</source>
+			</trans-unit>
+			<trans-unit id="orphans.done" resname="orphans.done">
+				<source>%d records were deleted.</source>
+			</trans-unit>
+			<trans-unit id="orphans.skipped" resname="orphans.skipped">
+				<source>%d records were not deleted, because they are used in the meantime.</source>
+			</trans-unit>
+			<trans-unit id="duplicates.intro" resname="duplicates.intro">
+				<source>Entries with the same or a similar spelling, and people with the same name and at least one more common fact. Please check them: they can be right, for example for two people with the same name.</source>
+			</trans-unit>
+			<trans-unit id="duplicates.clean" resname="duplicates.clean">
+				<source>No possible duplicates were found.</source>
+			</trans-unit>
+			<trans-unit id="duplicates.people" resname="duplicates.people">
+				<source>People</source>
+			</trans-unit>
+			<trans-unit id="duplicates.people.info" resname="duplicates.people.info">
+				<source>People can not be merged automatically. Compare them, move the information to one of them in the form and delete the other one.</source>
+			</trans-unit>
+			<trans-unit id="duplicates.facts" resname="duplicates.facts">
+				<source>In common: %s</source>
+			</trans-unit>
+			<trans-unit id="duplicates.keep" resname="duplicates.keep">
+				<source>Keep</source>
+			</trans-unit>
+			<trans-unit id="duplicates.include" resname="duplicates.include">
+				<source>Merge</source>
+			</trans-unit>
+			<trans-unit id="duplicates.merge" resname="duplicates.merge">
+				<source>Merge</source>
+			</trans-unit>
+			<trans-unit id="duplicates.merge.confirm" resname="duplicates.merge.confirm">
+				<source>All references move to the entry you keep. It also gets the comments and the values it does not have yet. The other entries are deleted. This can not be undone with one click. Continue?</source>
+			</trans-unit>
+			<trans-unit id="cancel" resname="cancel">
+				<source>Cancel</source>
+			</trans-unit>
+			<trans-unit id="duplicates.mark" resname="duplicates.mark">
+				<source>These are different</source>
+			</trans-unit>
+			<trans-unit id="duplicates.unmark" resname="duplicates.unmark">
+				<source>May be duplicates again</source>
+			</trans-unit>
+			<trans-unit id="duplicates.showHidden" resname="duplicates.showHidden">
+				<source>Also show the %d groups marked as different</source>
+			</trans-unit>
+			<trans-unit id="duplicates.hideHidden" resname="duplicates.hideHidden">
+				<source>Hide the groups marked as different</source>
+			</trans-unit>
+			<trans-unit id="duplicates.marked" resname="duplicates.marked">
+				<source>The records are marked as different and do not appear in the list any more.</source>
+			</trans-unit>
+			<trans-unit id="duplicates.unmarked" resname="duplicates.unmarked">
+				<source>The mark was removed.</source>
+			</trans-unit>
+			<trans-unit id="duplicates.done" resname="duplicates.done">
+				<source>The entries were merged into "%s". %d records were changed.</source>
+			</trans-unit>
+			<trans-unit id="duplicates.fact.birth" resname="duplicates.fact.birth">
+				<source>date of birth</source>
+			</trans-unit>
+			<trans-unit id="duplicates.fact.death" resname="duplicates.fact.death">
+				<source>date of death</source>
+			</trans-unit>
+			<trans-unit id="duplicates.fact.father" resname="duplicates.fact.father">
+				<source>father</source>
+			</trans-unit>
+			<trans-unit id="duplicates.fact.mother" resname="duplicates.fact.mother">
+				<source>mother</source>
+			</trans-unit>
+			<trans-unit id="duplicates.fact.partner" resname="duplicates.fact.partner">
+				<source>partner</source>
+			</trans-unit>
+			<trans-unit id="duplicates.fact.birth_location" resname="duplicates.fact.birth_location">
+				<source>place of birth</source>
+			</trans-unit>
+			<trans-unit id="duplicates.fact.death_location" resname="duplicates.fact.death_location">
+				<source>place of death</source>
+			</trans-unit>
+			<trans-unit id="deleted.intro" resname="deleted.intro">
+				<source>Deleted records are still in the database, where they can be restored. Here you remove them for good, together with their links to photos and media files. The files stay.</source>
+			</trans-unit>
+			<trans-unit id="deleted.clean" resname="deleted.clean">
+				<source>There are no deleted records.</source>
+			</trans-unit>
+			<trans-unit id="deleted.age" resname="deleted.age">
+				<source>Deleted</source>
+			</trans-unit>
+			<trans-unit id="deleted.age.0" resname="deleted.age.0">
+				<source>at any time</source>
+			</trans-unit>
+			<trans-unit id="deleted.age.30" resname="deleted.age.30">
+				<source>more than 30 days ago</source>
+			</trans-unit>
+			<trans-unit id="deleted.age.90" resname="deleted.age.90">
+				<source>more than 90 days ago</source>
+			</trans-unit>
+			<trans-unit id="deleted.age.365" resname="deleted.age.365">
+				<source>more than a year ago</source>
+			</trans-unit>
+			<trans-unit id="deleted.stillUsed" resname="deleted.stillUsed">
+				<source>%d more deleted records stay, because a record that is not removed, or an open proposal from the website, still refers to them.</source>
+			</trans-unit>
+			<trans-unit id="deleted.time" resname="deleted.time">
+				<source>Deleted on</source>
+			</trans-unit>
+			<trans-unit id="deleted.confirm" resname="deleted.confirm">
+				<source>I have a backup of the database. I know that this can not be undone.</source>
+			</trans-unit>
+			<trans-unit id="deleted.remove" resname="deleted.remove">
+				<source>Remove %d records for good</source>
+			</trans-unit>
+			<trans-unit id="deleted.done" resname="deleted.done">
+				<source>%d records of the family tree "%s" were removed from the database.</source>
+			</trans-unit>
+			<trans-unit id="deleted.error.confirm" resname="deleted.error.confirm">
+				<source>Nothing was removed. Please confirm that you have a backup.</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

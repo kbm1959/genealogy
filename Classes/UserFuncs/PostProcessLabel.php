@@ -54,7 +54,10 @@ class PostProcessLabel
         $this->savedUids = [];
     }
 
-    private function updateLabel(int $uid): void
+    /**
+     * Also for changes without DataHandler
+     */
+    public function updateLabel(int $uid): void
     {
         $person = GeneralUtility::makeInstance(PersonRepository::class)->findByUid($uid);
         if (!$person instanceof Person) {

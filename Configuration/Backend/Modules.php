@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
+use KBM\Genealogy\Controller\Backend\MaintenanceController;
 use KBM\Genealogy\Controller\Backend\ReviewController;
 
 /**
- * Backend module to check the changes proposed on the website
+ * Backend module to check the changes proposed on the website, for administrators also to tidy up the family trees
  */
 return [
     'genealogy_review' => [
@@ -27,6 +28,38 @@ return [
                 'path' => '/decide',
                 'methods' => ['POST'],
                 'target' => ReviewController::class . '::decideAction',
+            ],
+            'orphans' => [
+                'path' => '/orphans',
+                'target' => MaintenanceController::class . '::orphansAction',
+            ],
+            'orphans-delete' => [
+                'path' => '/orphans/delete',
+                'methods' => ['POST'],
+                'target' => MaintenanceController::class . '::deleteOrphansAction',
+            ],
+            'duplicates' => [
+                'path' => '/duplicates',
+                'target' => MaintenanceController::class . '::duplicatesAction',
+            ],
+            'duplicates-merge' => [
+                'path' => '/duplicates/merge',
+                'methods' => ['POST'],
+                'target' => MaintenanceController::class . '::mergeAction',
+            ],
+            'duplicates-mark' => [
+                'path' => '/duplicates/mark',
+                'methods' => ['POST'],
+                'target' => MaintenanceController::class . '::markAction',
+            ],
+            'deleted' => [
+                'path' => '/deleted',
+                'target' => MaintenanceController::class . '::deletedAction',
+            ],
+            'deleted-remove' => [
+                'path' => '/deleted/remove',
+                'methods' => ['POST'],
+                'target' => MaintenanceController::class . '::removeDeletedAction',
             ],
         ],
     ],

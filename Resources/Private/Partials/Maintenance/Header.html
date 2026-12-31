@@ -1,0 +1,24 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:be.pageRenderer includeJavaScriptModules="{0: '@typo3/backend/modal.js', 1: '@kbm/genealogy/maintenance.js'}" />
+<h1><f:translate key="{labels}function.{route}" /></h1>
+<f:if condition="{trees}">
+	<div class="form-group" style="max-width: 30rem">
+		<label for="gy-tree" class="form-label"><f:translate key="{labels}tree" /></label>
+		<select id="gy-tree" class="form-select" data-genealogy-navigate autocomplete="off">
+			<f:for each="{trees}" as="option">
+				<option value="{f:be.uri(route: route, parameters: '{tree: option.uid, section: section}')}"{f:if(condition: '{option.uid} == {tree.uid}', then: ' selected')}>{option.title} [{option.uid}]<f:if condition="{option.isDeleted}"> – <f:translate key="{labels}tree.deleted" /></f:if></option>
+			</f:for>
+		</select>
+	</div>
+</f:if>
+<f:if condition="{sections}">
+	<div class="form-group" style="max-width: 30rem">
+		<label for="gy-section" class="form-label"><f:translate key="{labels}section" /></label>
+		<select id="gy-section" class="form-select" data-genealogy-navigate autocomplete="off">
+			<f:for each="{sections}" as="label" key="key">
+				<option value="{f:be.uri(route: route, parameters: '{tree: tree.uid, section: key, hidden: \'{f:if(condition: withHidden, then: 1)}\'}')}"{f:if(condition: '{key} == {section}', then: ' selected')}>{label}</option>
+			</f:for>
+		</select>
+	</div>
+</f:if>
+</html>
