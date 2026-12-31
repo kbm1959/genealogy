@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2026-12-31T12:00:00Z" product-name="genealogy">
+		<header/>
+		<body>
+			<trans-unit id="label" resname="label">
+				<source>Genealogical Table</source>
+				<target>Genealogie: Stammbaum</target>
+			</trans-unit>
+			<trans-unit id="category.genealogy" resname="category.genealogy">
+				<source>Genealogy</source>
+				<target>Genealogie</target>
+			</trans-unit>
+			<trans-unit id="category.templates" resname="category.templates">
+				<source>Templates</source>
+				<target>Templates</target>
+			</trans-unit>
+			<trans-unit id="category.persistence" resname="category.persistence">
+				<source>Persistence</source>
+				<target>Speicherort</target>
+			</trans-unit>
+			<trans-unit id="category.frontendSettings" resname="category.frontendSettings">
+				<source>Frontend settings</source>
+				<target>Einstellungen für die Website</target>
+			</trans-unit>
+			<trans-unit id="setting.templateRootPath" resname="setting.templateRootPath">
+				<source>Template root path</source>
+				<target>Pfad der Templates</target>
+			</trans-unit>
+			<trans-unit id="setting.partialRootPath" resname="setting.partialRootPath">
+				<source>Partial root path</source>
+				<target>Pfad der Partials</target>
+			</trans-unit>
+			<trans-unit id="setting.layoutRootPath" resname="setting.layoutRootPath">
+				<source>Layout root path</source>
+				<target>Pfad der Layouts</target>
+			</trans-unit>
+			<trans-unit id="setting.storagePid" resname="setting.storagePid">
+				<source>Default storage PID</source>
+				<target>Standardordner der Datensätze (Seiten-ID)</target>
+			</trans-unit>
+			<trans-unit id="setting.searchBoxMinItemsToDisplay" resname="setting.searchBoxMinItemsToDisplay">
+				<source>Minimum list size to show search box</source>
+				<target>Suchfeld anzeigen ab dieser Anzahl von Einträgen</target>
+			</trans-unit>
+			<trans-unit id="setting.listTopicsPerPage" resname="setting.listTopicsPerPage">
+				<source>Topics per page</source>
+				<target>Einträge pro Seite</target>
+			</trans-unit>
+			<trans-unit id="setting.pagerMaxPageLinks" resname="setting.pagerMaxPageLinks">
+				<source>Maximum page links in pager</source>
+				<target>Höchstzahl der Seitenlinks in der Blätterfunktion</target>
+			</trans-unit>
+			<trans-unit id="setting.privacyEnabled" resname="setting.privacyEnabled">
+				<source>Enable privacy policy filtering</source>
+				<target>Personen nach den Datenschutzregeln ausblenden</target>
+			</trans-unit>
+			<trans-unit id="setting.privacyDeathAgo" resname="setting.privacyDeathAgo">
+				<source>Minimum years since death to show records</source>
+				<target>Jahre seit dem Tod, ab denen eine Person angezeigt wird</target>
+			</trans-unit>
+			<trans-unit id="setting.privacyBirthAgo" resname="setting.privacyBirthAgo">
+				<source>Minimum years since birth when death year is unknown</source>
+				<target>Jahre seit der Geburt, ab denen eine Person ohne bekanntes Todesjahr angezeigt wird</target>
+			</trans-unit>
+			<trans-unit id="setting.showNameOfHiddenPerson" resname="setting.showNameOfHiddenPerson">
+				<source>Show the names of people hidden by the privacy policy</source>
+				<target>Namen der aus Datenschutzgründen ausgeblendeten Personen anzeigen</target>
+			</trans-unit>
+			<trans-unit id="setting.showSources" resname="setting.showSources">
+				<source>Show the sources on the page of a person (1: yes, 0: no)</source>
+				<target>Quellen auf der Seite einer Person anzeigen (1: ja, 0: nein)</target>
+			</trans-unit>
+			<trans-unit id="setting.showCommentsAsTitleTag" resname="setting.showCommentsAsTitleTag">
+				<source>Show the comments of places, names and professions when the mouse is over them (1: yes, 0: no)</source>
+				<target>Kommentare zu Orten, Namen und Berufen anzeigen, wenn die Maus darauf steht (1: ja, 0: nein)</target>
+			</trans-unit>
+			<trans-unit id="setting.showReferenceLink" resname="setting.showReferenceLink">
+				<source>Show the link [ref] to the further explanation of surnames, given names and places (1: yes, 0: no)</source>
+				<target>Link [ref] zur weiteren Erläuterung von Nachnamen, Vornamen und Orten anzeigen (1: ja, 0: nein)</target>
+			</trans-unit>
+			<trans-unit id="setting.linkColor" resname="setting.linkColor">
+				<source>Color of the links</source>
+				<target>Farbe der Links</target>
+			</trans-unit>
+			<trans-unit id="setting.barBackgroundColor" resname="setting.barBackgroundColor">
+				<source>Background color of the title bars</source>
+				<target>Hintergrundfarbe der Titelleisten</target>
+			</trans-unit>
+			<trans-unit id="setting.barTextColor" resname="setting.barTextColor">
+				<source>Text color of the title bars</source>
+				<target>Textfarbe der Titelleisten</target>
+			</trans-unit>
+			<trans-unit id="setting.aliveMaxAge" resname="setting.aliveMaxAge">
+				<source>Maximum age threshold to consider person alive</source>
+				<target>Höchstalter, bis zu dem eine Person als lebend gilt</target>
+			</trans-unit>
+			<trans-unit id="setting.lastModifiedDateFormat" resname="setting.lastModifiedDateFormat">
+				<source>Date format for last modified value</source>
+				<target>Datumsformat der letzten Änderung</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

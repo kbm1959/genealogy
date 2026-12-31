@@ -693,6 +693,27 @@
 			<trans-unit id="row.profession" resname="row.profession">
 				<source>New profession "%s"</source>
 			</trans-unit>
+			<trans-unit id="save.permissions" resname="save.permissions">
+				<source>You are not allowed to edit these fields: %s</source>
+			</trans-unit>
+			<trans-unit id="save.notCreated" resname="save.notCreated">
+				<source>The person could not be created.</source>
+			</trans-unit>
+			<trans-unit id="save.record" resname="save.record">
+				<source>The record %s does not exist any more.</source>
+			</trans-unit>
+			<trans-unit id="save.detail" resname="save.detail">
+				<source>The source details %s do not exist any more.</source>
+			</trans-unit>
+			<trans-unit id="save.detailTarget" resname="save.detailTarget">
+				<source>The record %s for the source details does not exist any more.</source>
+			</trans-unit>
+			<trans-unit id="save.photo" resname="save.photo">
+				<source>The photo %s does not exist any more.</source>
+			</trans-unit>
+			<trans-unit id="save.metadata" resname="save.metadata">
+				<source>The file of the photo %s has no metadata. Please open and save it in the file list.</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

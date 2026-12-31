@@ -1691,6 +1691,26 @@
 				<source>Sources</source>
 				<target>Quellen</target>
 			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_day_two.description" resname="tx_genealogy_domain_model_person.burial_day_two.description">
+				<source>Burial Day (2.nd between or timespan)</source>
+				<target>Tag der Bestattung (zweites Datum bei „zwischen“ oder „Zeitraum“)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_month_two.description" resname="tx_genealogy_domain_model_person.burial_month_two.description">
+				<source>Burial Month (2.nd between or timespan)</source>
+				<target>Monat der Bestattung (zweites Datum bei „zwischen“ oder „Zeitraum“)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_year_two.description" resname="tx_genealogy_domain_model_person.burial_year_two.description">
+				<source>Burial Year (2.nd between or timespan)</source>
+				<target>Jahr der Bestattung (zweites Datum bei „zwischen“ oder „Zeitraum“)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.self" resname="tx_genealogy_domain_model_marriage.self">
+				<source>Person</source>
+				<target>Person</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.self.description" resname="tx_genealogy_domain_model_marriage.self.description">
+				<source>The person itself</source>
+				<target>Die Person selbst</target>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

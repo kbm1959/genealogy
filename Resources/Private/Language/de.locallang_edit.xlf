@@ -923,6 +923,34 @@
 				<source>New profession "%s"</source>
 				<target>Neuer Beruf „%s“</target>
 			</trans-unit>
+			<trans-unit id="save.permissions" resname="save.permissions">
+				<source>You are not allowed to edit these fields: %s</source>
+				<target>Sie dürfen diese Felder nicht bearbeiten: %s</target>
+			</trans-unit>
+			<trans-unit id="save.notCreated" resname="save.notCreated">
+				<source>The person could not be created.</source>
+				<target>Die Person konnte nicht angelegt werden.</target>
+			</trans-unit>
+			<trans-unit id="save.record" resname="save.record">
+				<source>The record %s does not exist any more.</source>
+				<target>Der Datensatz %s existiert nicht mehr.</target>
+			</trans-unit>
+			<trans-unit id="save.detail" resname="save.detail">
+				<source>The source details %s do not exist any more.</source>
+				<target>Die Quellenangaben %s existieren nicht mehr.</target>
+			</trans-unit>
+			<trans-unit id="save.detailTarget" resname="save.detailTarget">
+				<source>The record %s for the source details does not exist any more.</source>
+				<target>Der Datensatz %s zu den Quellenangaben existiert nicht mehr.</target>
+			</trans-unit>
+			<trans-unit id="save.photo" resname="save.photo">
+				<source>The photo %s does not exist any more.</source>
+				<target>Das Foto %s existiert nicht mehr.</target>
+			</trans-unit>
+			<trans-unit id="save.metadata" resname="save.metadata">
+				<source>The file of the photo %s has no metadata. Please open and save it in the file list.</source>
+				<target>Die Datei des Fotos %s hat keine Metadaten. Bitte öffnen und speichern Sie sie in der Dateiliste.</target>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

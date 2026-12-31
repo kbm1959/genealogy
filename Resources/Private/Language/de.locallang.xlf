@@ -3,10 +3,6 @@
 	<file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2026-12-31T12:00:00Z" product-name="genealogy">
 		<header/>
 		<body>
-			<trans-unit id="tx_genealogy_domain_model_person.comment" resname="tx_genealogy_domain_model_person.comment">
-				<source>Comment</source>
-				<target>Kommentar</target>
-			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.address" resname="tx_genealogy_domain_model_person.address">
 				<source>Address</source>
 				<target>Adresse</target>

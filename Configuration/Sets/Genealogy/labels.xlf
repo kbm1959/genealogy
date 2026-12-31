@@ -3,6 +3,9 @@
     <file source-language="en" datatype="plaintext" original="EXT:genealogy/Configuration/Sets/Genealogy/labels.xlf" product-name="genealogy">
         <header/>
         <body>
+            <trans-unit id="label" resname="label">
+                <source>Genealogical Table</source>
+            </trans-unit>
             <trans-unit id="category.genealogy" resname="category.genealogy">
                 <source>Genealogy</source>
             </trans-unit>

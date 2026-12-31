@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2026-12-31T12:00:00Z" product-name="genealogy">
+		<header/>
+		<body>
+			<trans-unit id="function" resname="function">
+				<source>Function</source>
+				<target>Funktion</target>
+			</trans-unit>
+			<trans-unit id="tree" resname="tree">
+				<source>Family tree</source>
+				<target>Stammbaum</target>
+			</trans-unit>
+			<trans-unit id="section" resname="section">
+				<source>Records</source>
+				<target>Datensätze</target>
+			</trans-unit>
+			<trans-unit id="tree.deleted" resname="tree.deleted">
+				<source>deleted folder</source>
+				<target>gelöschter Ordner</target>
+			</trans-unit>
+			<trans-unit id="function.genealogy_review" resname="function.genealogy_review">
+				<source>Changes from the website</source>
+				<target>Änderungen von der Website</target>
+			</trans-unit>
+			<trans-unit id="function.genealogy_review.orphans" resname="function.genealogy_review.orphans">
+				<source>Orphaned records</source>
+				<target>Verwaiste Datensätze</target>
+			</trans-unit>
+			<trans-unit id="function.genealogy_review.duplicates" resname="function.genealogy_review.duplicates">
+				<source>Possible duplicates</source>
+				<target>Mögliche Dubletten</target>
+			</trans-unit>
+			<trans-unit id="function.genealogy_review.deleted" resname="function.genealogy_review.deleted">
+				<source>Remove deleted records</source>
+				<target>Gelöschte Datensätze entfernen</target>
+			</trans-unit>
+			<trans-unit id="noTree" resname="noTree">
+				<source>There is no family tree for this function.</source>
+				<target>Für diese Funktion gibt es keinen Stammbaum.</target>
+			</trans-unit>
+			<trans-unit id="title" resname="title">
+				<source>Title</source>
+				<target>Titel</target>
+			</trans-unit>
+			<trans-unit id="info" resname="info">
+				<source>Details</source>
+				<target>Details</target>
+			</trans-unit>
+			<trans-unit id="uses" resname="uses">
+				<source>Uses</source>
+				<target>Verwendungen</target>
+			</trans-unit>
+			<trans-unit id="edit" resname="edit">
+				<source>Edit</source>
+				<target>Bearbeiten</target>
+			</trans-unit>
+			<trans-unit id="selectAll" resname="selectAll">
+				<source>Select all</source>
+				<target>Alle auswählen</target>
+			</trans-unit>
+			<trans-unit id="more" resname="more">
+				<source>%d more entries are not displayed. They appear as soon as the first ones are deleted.</source>
+				<target>%d weitere Einträge werden nicht angezeigt. Sie erscheinen, sobald die ersten gelöscht sind.</target>
+			</trans-unit>
+			<trans-unit id="error.access" resname="error.access">
+				<source>Only administrators can use this function, and only in the live workspace.</source>
+				<target>Diese Funktion steht nur Administratoren zur Verfügung, und nur im Live-Arbeitsbereich.</target>
+			</trans-unit>
+			<trans-unit id="error.selection" resname="error.selection">
+				<source>Nothing was changed: the selection is empty or the records have changed in the meantime.</source>
+				<target>Es wurde nichts geändert: Die Auswahl ist leer, oder die Datensätze wurden inzwischen geändert.</target>
+			</trans-unit>
+			<trans-unit id="error.save" resname="error.save">
+				<source>Nothing or not everything was changed: %s</source>
+				<target>Es wurde nichts oder nicht alles geändert: %s</target>
+			</trans-unit>
+			<trans-unit id="orphans.intro" resname="orphans.intro">
+				<source>Records that nobody uses or that have lost their connection. Nothing is selected in advance: a name, place or source without use is not wrong. Deleted records can be restored until they are removed from the database.</source>
+				<target>Datensätze, die niemand verwendet oder die ihre Verbindung verloren haben. Es ist nichts vorausgewählt: Ein Name, ein Ort oder eine Quelle ohne Verwendung ist nicht falsch. Gelöschte Datensätze lassen sich wiederherstellen, bis sie aus der Datenbank entfernt werden.</target>
+			</trans-unit>
+			<trans-unit id="orphans.clean" resname="orphans.clean">
+				<source>No orphaned records were found.</source>
+				<target>Es wurden keine verwaisten Datensätze gefunden.</target>
+			</trans-unit>
+			<trans-unit id="orphans.empty" resname="orphans.empty">
+				<source>People without name, relatives and other information</source>
+				<target>Personen ohne Namen, Verwandte und weitere Angaben</target>
+			</trans-unit>
+			<trans-unit id="orphans.ownerless" resname="orphans.ownerless">
+				<source>Records that belong to nobody</source>
+				<target>Datensätze, die zu niemandem gehören</target>
+			</trans-unit>
+			<trans-unit id="orphans.unused" resname="orphans.unused">
+				<source>Unused: %s</source>
+				<target>Nicht verwendet: %s</target>
+			</trans-unit>
+			<trans-unit id="orphans.broken" resname="orphans.broken">
+				<source>Broken or incomplete connections</source>
+				<target>Fehlerhafte oder unvollständige Verbindungen</target>
+			</trans-unit>
+			<trans-unit id="orphans.broken.info" resname="orphans.broken.info">
+				<source>These records refer to a record that is deleted or missing, or one of the two people is not entered. Please correct them in the form.</source>
+				<target>Diese Datensätze verweisen auf einen gelöschten oder fehlenden Datensatz, oder eine der beiden Personen ist nicht eingetragen. Bitte korrigieren Sie sie im Formular.</target>
+			</trans-unit>
+			<trans-unit id="orphans.incomplete" resname="orphans.incomplete">
+				<source>Only one person is entered</source>
+				<target>Es ist nur eine Person eingetragen</target>
+			</trans-unit>
+			<trans-unit id="orphans.groups" resname="orphans.groups">
+				<source>People without connection to the rest of the family tree</source>
+				<target>Personen ohne Verbindung zum übrigen Stammbaum</target>
+			</trans-unit>
+			<trans-unit id="orphans.groups.info" resname="orphans.groups.info">
+				<source>Nobody in these groups is related to the biggest group by parents, partnerships or further relations.</source>
+				<target>Niemand in diesen Gruppen ist mit der größten Gruppe durch Eltern, Partnerschaften oder weitere Beziehungen verbunden.</target>
+			</trans-unit>
+			<trans-unit id="orphans.groups.people" resname="orphans.groups.people">
+				<source>%d more people</source>
+				<target>%d weitere Personen</target>
+			</trans-unit>
+			<trans-unit id="orphans.groups.more" resname="orphans.groups.more">
+				<source>%d more groups are not displayed.</source>
+				<target>%d weitere Gruppen werden nicht angezeigt.</target>
+			</trans-unit>
+			<trans-unit id="orphans.delete" resname="orphans.delete">
+				<source>Delete the selected records</source>
+				<target>Ausgewählte Datensätze löschen</target>
+			</trans-unit>
+			<trans-unit id="orphans.done" resname="orphans.done">
+				<source>%d records were deleted.</source>
+				<target>%d Datensätze wurden gelöscht.</target>
+			</trans-unit>
+			<trans-unit id="orphans.skipped" resname="orphans.skipped">
+				<source>%d records were not deleted, because they are used in the meantime.</source>
+				<target>%d Datensätze wurden nicht gelöscht, weil sie inzwischen verwendet werden.</target>
+			</trans-unit>
+			<trans-unit id="duplicates.intro" resname="duplicates.intro">
+				<source>Entries with the same or a similar spelling, and people with the same name and at least one more common fact. Please check them: they can be right, for example for two people with the same name.</source>
+				<target>Einträge mit gleicher oder ähnlicher Schreibweise sowie Personen mit gleichem Namen und mindestens einer weiteren gemeinsamen Angabe. Bitte prüfen Sie sie: Sie können richtig sein, zum Beispiel bei zwei Personen mit demselben Namen.</target>
+			</trans-unit>
+			<trans-unit id="duplicates.clean" resname="duplicates.clean">
+				<source>No possible duplicates were found.</source>
+				<target>Es wurden keine möglichen Dubletten gefunden.</target>
+			</trans-unit>
+			<trans-unit id="duplicates.people" resname="duplicates.people">
+				<source>People</source>
+				<target>Personen</target>
+			</trans-unit>
+			<trans-unit id="duplicates.people.info" resname="duplicates.people.info">
+				<source>People can not be merged automatically. Compare them, move the information to one of them in the form and delete the other one.</source>
+				<target>Personen können nicht automatisch zusammengeführt werden. Vergleichen Sie sie, übertragen Sie die Angaben im Formular auf eine von ihnen und löschen Sie die andere.</target>
+			</trans-unit>
+			<trans-unit id="duplicates.facts" resname="duplicates.facts">
+				<source>In common: %s</source>
+				<target>Gemeinsam: %s</target>
+			</trans-unit>
+			<trans-unit id="duplicates.keep" resname="duplicates.keep">
+				<source>Keep</source>
+				<target>Behalten</target>
+			</trans-unit>
+			<trans-unit id="duplicates.include" resname="duplicates.include">
+				<source>Merge</source>
+				<target>Zusammenführen</target>
+			</trans-unit>
+			<trans-unit id="duplicates.merge" resname="duplicates.merge">
+				<source>Merge</source>
+				<target>Zusammenführen</target>
+			</trans-unit>
+			<trans-unit id="duplicates.merge.confirm" resname="duplicates.merge.confirm">
+				<source>All references move to the entry you keep. It also gets the comments and the values it does not have yet. The other entries are deleted. This can not be undone with one click. Continue?</source>
+				<target>Alle Verweise gehen auf den Eintrag über, den Sie behalten. Er bekommt auch die Kommentare und die Werte, die ihm noch fehlen. Die anderen Einträge werden gelöscht. Das lässt sich nicht mit einem Klick rückgängig machen. Fortfahren?</target>
+			</trans-unit>
+			<trans-unit id="cancel" resname="cancel">
+				<source>Cancel</source>
+				<target>Abbrechen</target>
+			</trans-unit>
+			<trans-unit id="duplicates.mark" resname="duplicates.mark">
+				<source>These are different</source>
+				<target>Das sind verschiedene</target>
+			</trans-unit>
+			<trans-unit id="duplicates.unmark" resname="duplicates.unmark">
+				<source>May be duplicates again</source>
+				<target>Wieder als mögliche Dubletten behandeln</target>
+			</trans-unit>
+			<trans-unit id="duplicates.showHidden" resname="duplicates.showHidden">
+				<source>Also show the %d groups marked as different</source>
+				<target>Auch die %d als verschieden markierten Gruppen anzeigen</target>
+			</trans-unit>
+			<trans-unit id="duplicates.hideHidden" resname="duplicates.hideHidden">
+				<source>Hide the groups marked as different</source>
+				<target>Als verschieden markierte Gruppen ausblenden</target>
+			</trans-unit>
+			<trans-unit id="duplicates.marked" resname="duplicates.marked">
+				<source>The records are marked as different and do not appear in the list any more.</source>
+				<target>Die Datensätze sind als verschieden markiert und erscheinen nicht mehr in der Liste.</target>
+			</trans-unit>
+			<trans-unit id="duplicates.unmarked" resname="duplicates.unmarked">
+				<source>The mark was removed.</source>
+				<target>Die Markierung wurde entfernt.</target>
+			</trans-unit>
+			<trans-unit id="duplicates.done" resname="duplicates.done">
+				<source>The entries were merged into "%s". %d records were changed.</source>
+				<target>Die Einträge wurden mit „%s“ zusammengeführt. %d Datensätze wurden geändert.</target>
+			</trans-unit>
+			<trans-unit id="duplicates.fact.birth" resname="duplicates.fact.birth">
+				<source>date of birth</source>
+				<target>Geburtsdatum</target>
+			</trans-unit>
+			<trans-unit id="duplicates.fact.death" resname="duplicates.fact.death">
+				<source>date of death</source>
+				<target>Sterbedatum</target>
+			</trans-unit>
+			<trans-unit id="duplicates.fact.father" resname="duplicates.fact.father">
+				<source>father</source>
+				<target>Vater</target>
+			</trans-unit>
+			<trans-unit id="duplicates.fact.mother" resname="duplicates.fact.mother">
+				<source>mother</source>
+				<target>Mutter</target>
+			</trans-unit>
+			<trans-unit id="duplicates.fact.partner" resname="duplicates.fact.partner">
+				<source>partner</source>
+				<target>Partner</target>
+			</trans-unit>
+			<trans-unit id="duplicates.fact.birth_location" resname="duplicates.fact.birth_location">
+				<source>place of birth</source>
+				<target>Geburtsort</target>
+			</trans-unit>
+			<trans-unit id="duplicates.fact.death_location" resname="duplicates.fact.death_location">
+				<source>place of death</source>
+				<target>Sterbeort</target>
+			</trans-unit>
+			<trans-unit id="deleted.intro" resname="deleted.intro">
+				<source>Deleted records are still in the database, where they can be restored. Here you remove them for good, together with their links to photos and media files. The files stay.</source>
+				<target>Gelöschte Datensätze sind noch in der Datenbank und lassen sich dort wiederherstellen. Hier entfernen Sie sie endgültig, zusammen mit ihren Verknüpfungen zu Fotos und Mediendateien. Die Dateien bleiben erhalten.</target>
+			</trans-unit>
+			<trans-unit id="deleted.clean" resname="deleted.clean">
+				<source>There are no deleted records.</source>
+				<target>Es gibt keine gelöschten Datensätze.</target>
+			</trans-unit>
+			<trans-unit id="deleted.age" resname="deleted.age">
+				<source>Deleted</source>
+				<target>Gelöscht</target>
+			</trans-unit>
+			<trans-unit id="deleted.age.0" resname="deleted.age.0">
+				<source>at any time</source>
+				<target>zu beliebiger Zeit</target>
+			</trans-unit>
+			<trans-unit id="deleted.age.30" resname="deleted.age.30">
+				<source>more than 30 days ago</source>
+				<target>vor mehr als 30 Tagen</target>
+			</trans-unit>
+			<trans-unit id="deleted.age.90" resname="deleted.age.90">
+				<source>more than 90 days ago</source>
+				<target>vor mehr als 90 Tagen</target>
+			</trans-unit>
+			<trans-unit id="deleted.age.365" resname="deleted.age.365">
+				<source>more than a year ago</source>
+				<target>vor mehr als einem Jahr</target>
+			</trans-unit>
+			<trans-unit id="deleted.stillUsed" resname="deleted.stillUsed">
+				<source>%d more deleted records stay, because a record that is not removed, or an open proposal from the website, still refers to them.</source>
+				<target>%d weitere gelöschte Datensätze bleiben, weil ein Datensatz, der nicht entfernt wird, oder ein offener Vorschlag von der Website noch auf sie verweist.</target>
+			</trans-unit>
+			<trans-unit id="deleted.time" resname="deleted.time">
+				<source>Deleted on</source>
+				<target>Gelöscht am</target>
+			</trans-unit>
+			<trans-unit id="deleted.confirm" resname="deleted.confirm">
+				<source>I have a backup of the database. I know that this can not be undone.</source>
+				<target>Ich habe eine Sicherung der Datenbank. Mir ist bekannt, dass sich dies nicht rückgängig machen lässt.</target>
+			</trans-unit>
+			<trans-unit id="deleted.remove" resname="deleted.remove">
+				<source>Remove %d records for good</source>
+				<target>%d Datensätze endgültig entfernen</target>
+			</trans-unit>
+			<trans-unit id="deleted.done" resname="deleted.done">
+				<source>%d records of the family tree "%s" were removed from the database.</source>
+				<target>%d Datensätze des Stammbaums „%s“ wurden aus der Datenbank entfernt.</target>
+			</trans-unit>
+			<trans-unit id="deleted.error.confirm" resname="deleted.error.confirm">
+				<source>Nothing was removed. Please confirm that you have a backup.</source>
+				<target>Es wurde nichts entfernt. Bitte bestätigen Sie, dass Sie eine Sicherung haben.</target>
+			</trans-unit>
+			<trans-unit id="function.genealogy_review.backup" resname="function.genealogy_review.backup">
+				<source>Backup</source>
+				<target>Sicherung</target>
+			</trans-unit>
+			<trans-unit id="backup.intro" resname="backup.intro">
+				<source>A backup is a compressed SQL file in the folder "var/%s" of the TYPO3 installation. The website can not deliver it. Photos and media files are not included.</source>
+				<target>Eine Sicherung ist eine komprimierte SQL-Datei im Ordner „var/%s“ der TYPO3-Installation. Sie ist über die Website nicht abrufbar. Fotos und Mediendateien sind nicht enthalten.</target>
+			</trans-unit>
+			<trans-unit id="backup.scope" resname="backup.scope">
+				<source>Contents</source>
+				<target>Inhalt</target>
+			</trans-unit>
+			<trans-unit id="backup.scope.database" resname="backup.scope.database">
+				<source>Complete database</source>
+				<target>Gesamte Datenbank</target>
+			</trans-unit>
+			<trans-unit id="backup.scope.tree" resname="backup.scope.tree">
+				<source>Family tree: %s</source>
+				<target>Stammbaum: %s</target>
+			</trans-unit>
+			<trans-unit id="backup.create" resname="backup.create">
+				<source>Create a backup</source>
+				<target>Sicherung erstellen</target>
+			</trans-unit>
+			<trans-unit id="backup.list" resname="backup.list">
+				<source>Existing backups</source>
+				<target>Vorhandene Sicherungen</target>
+			</trans-unit>
+			<trans-unit id="backup.empty" resname="backup.empty">
+				<source>There are no backups.</source>
+				<target>Es gibt keine Sicherungen.</target>
+			</trans-unit>
+			<trans-unit id="backup.time" resname="backup.time">
+				<source>Date</source>
+				<target>Datum</target>
+			</trans-unit>
+			<trans-unit id="backup.size" resname="backup.size">
+				<source>Size</source>
+				<target>Größe</target>
+			</trans-unit>
+			<trans-unit id="backup.download" resname="backup.download">
+				<source>Download</source>
+				<target>Herunterladen</target>
+			</trans-unit>
+			<trans-unit id="backup.delete" resname="backup.delete">
+				<source>Delete</source>
+				<target>Löschen</target>
+			</trans-unit>
+			<trans-unit id="backup.delete.confirm" resname="backup.delete.confirm">
+				<source>Do you really want to delete this backup?</source>
+				<target>Möchten Sie diese Sicherung wirklich löschen?</target>
+			</trans-unit>
+			<trans-unit id="backup.warning" resname="backup.warning">
+				<source>Backups contain data of living people, and those of the complete database also the encrypted passwords. Download them to a safe place and delete those you do not need any more.</source>
+				<target>Sicherungen enthalten Daten lebender Personen, die der gesamten Datenbank auch die verschlüsselten Passwörter. Laden Sie sie an einen sicheren Ort herunter und löschen Sie die nicht mehr benötigten.</target>
+			</trans-unit>
+			<trans-unit id="backup.done" resname="backup.done">
+				<source>The backup "%s" was created.</source>
+				<target>Die Sicherung „%s“ wurde erstellt.</target>
+			</trans-unit>
+			<trans-unit id="backup.deleted" resname="backup.deleted">
+				<source>The backup "%s" was deleted.</source>
+				<target>Die Sicherung „%s“ wurde gelöscht.</target>
+			</trans-unit>
+			<trans-unit id="backup.missing" resname="backup.missing">
+				<source>This backup does not exist any more.</source>
+				<target>Diese Sicherung existiert nicht mehr.</target>
+			</trans-unit>
+			<trans-unit id="backup.error" resname="backup.error">
+				<source>The backup was not created: %s</source>
+				<target>Die Sicherung wurde nicht erstellt: %s</target>
+			</trans-unit>
+			<trans-unit id="deleted.latestBackup" resname="deleted.latestBackup">
+				<source>Latest backup with this family tree: %s</source>
+				<target>Neueste Sicherung mit diesem Stammbaum: %s</target>
+			</trans-unit>
+			<trans-unit id="deleted.noBackup" resname="deleted.noBackup">
+				<source>There is no backup with this family tree in this module yet.</source>
+				<target>In diesem Modul gibt es noch keine Sicherung mit diesem Stammbaum.</target>
+			</trans-unit>
+			<trans-unit id="function.genealogy_review.notifications" resname="function.genealogy_review.notifications">
+				<source>Notifications</source>
+				<target>Benachrichtigungen</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

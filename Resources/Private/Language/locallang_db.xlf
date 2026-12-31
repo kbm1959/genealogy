@@ -18,29 +18,8 @@
 			<trans-unit id="plugin.topicIndex.description" resname="plugin.topicIndex.description">
 				<source>Dedicated FE entry point for surname/topic index views.</source>
 			</trans-unit>
-			<trans-unit id="plugin.personList.title" resname="plugin.personList.title">
-				<source>Genealogy Person List</source>
-			</trans-unit>
-			<trans-unit id="plugin.personList.description" resname="plugin.personList.description">
-				<source>Dedicated FE entry point for filtered person list views.</source>
-			</trans-unit>
-			<trans-unit id="plugin.familyDetail.title" resname="plugin.familyDetail.title">
-				<source>Genealogy Family Detail</source>
-			</trans-unit>
-			<trans-unit id="plugin.familyDetail.description" resname="plugin.familyDetail.description">
-				<source>Dedicated FE entry point for person family detail rendering.</source>
-			</trans-unit>
-			<trans-unit id="plugin.lineage.title" resname="plugin.lineage.title">
-				<source>Genealogy Lineage Views</source>
-			</trans-unit>
-			<trans-unit id="plugin.lineage.description" resname="plugin.lineage.description">
-				<source>Dedicated FE entry point for lineage/progeny/ancestor rendering.</source>
-			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person" resname="tx_genealogy_domain_model_person">
 				<source>Person</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_person.description" resname="tx_genealogy_domain_model_person.description">
-				<source>Person Record</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.birth" resname="tx_genealogy_domain_model_person.birth">
 				<source>Birth</source>
@@ -460,9 +439,6 @@
 			<trans-unit id="tx_genealogy_domain_model_surnames" resname="tx_genealogy_domain_model_surnames">
 				<source>Surnames</source>
 			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_surnames.description" resname="tx_genealogy_domain_model_surnames.description">
-				<source>Surname Table</source>
-			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_surnames.sn_name" resname="tx_genealogy_domain_model_surnames.sn_name">
 				<source>Surname</source>
 			</trans-unit>
@@ -484,9 +460,6 @@
 			<trans-unit id="tx_genealogy_domain_model_givennames" resname="tx_genealogy_domain_model_givennames">
 				<source>Givennames</source>
 			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_givennames.description" resname="tx_genealogy_domain_model_givennames.description">
-				<source>Givennames</source>
-			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_givennames.gn_name" resname="tx_genealogy_domain_model_givennames.gn_name">
 				<source>Given Name</source>
 			</trans-unit>
@@ -506,9 +479,6 @@
 				<source>The website can show the link [ref], which opens a page with all fields of this source, including its comment</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_location" resname="tx_genealogy_domain_model_location">
-				<source>Location</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_location.description" resname="tx_genealogy_domain_model_location.description">
 				<source>Location</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_location.city" resname="tx_genealogy_domain_model_location.city">
@@ -574,9 +544,6 @@
 			<trans-unit id="tx_genealogy_domain_model_source" resname="tx_genealogy_domain_model_source">
 				<source>Source</source>
 			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_source.description" resname="tx_genealogy_domain_model_source.description">
-				<source>Source</source>
-			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_source.source" resname="tx_genealogy_domain_model_source.source">
 				<source>Source Name</source>
 			</trans-unit>
@@ -622,9 +589,6 @@
 			<trans-unit id="tx_genealogy_domain_model_profession" resname="tx_genealogy_domain_model_profession">
 				<source>Profession</source>
 			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_profession.description" resname="tx_genealogy_domain_model_profession.description">
-				<source>Enter Profession</source>
-			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_profession.profession" resname="tx_genealogy_domain_model_profession.profession">
 				<source>Profession</source>
 			</trans-unit>
@@ -637,22 +601,7 @@
 			<trans-unit id="tx_genealogy_domain_model_profession.p_comment.description" resname="tx_genealogy_domain_model_profession.p_comment.description">
 				<source>Additional comments about the profession</source>
 			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_statictables" resname="tx_genealogy_domain_model_statictables">
-				<source>Statictables</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_statictables.description" resname="tx_genealogy_domain_model_statictables.description">
-				<source>Statictables</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_statictables.some_property" resname="tx_genealogy_domain_model_statictables.some_property">
-				<source>Some Property</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_statictables.some_property.description" resname="tx_genealogy_domain_model_statictables.some_property.description">
-				<source>Some Property</source>
-			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_denomination" resname="tx_genealogy_domain_model_denomination">
-				<source>Denomination</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_denomination.description" resname="tx_genealogy_domain_model_denomination.description">
 				<source>Denomination</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_denomination.short_title" resname="tx_genealogy_domain_model_denomination.short_title">
@@ -674,9 +623,6 @@
 				<source>Enter denomination comment</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_titles" resname="tx_genealogy_domain_model_titles">
-				<source>Titles</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_titles.description" resname="tx_genealogy_domain_model_titles.description">
 				<source>Titles</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_titles.title_long" resname="tx_genealogy_domain_model_titles.title_long">
@@ -706,9 +652,6 @@
 			<trans-unit id="tx_genealogy_domain_model_namesuffixes" resname="tx_genealogy_domain_model_namesuffixes">
 				<source>Name Additions</source>
 			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_namesuffixes.description" resname="tx_genealogy_domain_model_namesuffixes.description">
-				<source>Name Additions</source>
-			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_namesuffixes.name_suffix_short" resname="tx_genealogy_domain_model_namesuffixes.name_suffix_short">
 				<source>Name Addition Short</source>
 			</trans-unit>
@@ -730,19 +673,10 @@
 			<trans-unit id="tx_genealogy_domain_model_furtherrelation" resname="tx_genealogy_domain_model_furtherrelation">
 				<source>Further Relation</source>
 			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_furtherrelation.description" resname="tx_genealogy_domain_model_furtherrelation.description">
-				<source>Further Relation</source>
-			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_furtherrelation.sorting_rself" resname="tx_genealogy_domain_model_furtherrelation.sorting_rself">
 				<source>Sorting Person</source>
 			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_furtherrelation.sorting_rself.description" resname="tx_genealogy_domain_model_furtherrelation.sorting_rself.description">
-				<source>Sorting Person</source>
-			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_furtherrelation.sorting_relation" resname="tx_genealogy_domain_model_furtherrelation.sorting_relation">
-				<source>Sorting Relation</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_furtherrelation.sorting_relation.description" resname="tx_genealogy_domain_model_furtherrelation.sorting_relation.description">
 				<source>Sorting Relation</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_furtherrelation.relation" resname="tx_genealogy_domain_model_furtherrelation.relation">
@@ -764,9 +698,6 @@
 				<source>Enter further relation comment</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage" resname="tx_genealogy_domain_model_marriage">
-				<source>Marriage</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_marriage.description" resname="tx_genealogy_domain_model_marriage.description">
 				<source>Marriage</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.married" resname="tx_genealogy_domain_model_marriage.married">
@@ -909,12 +840,6 @@
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_source.description" resname="tx_genealogy_domain_model_marriage.divorce_source.description">
 				<source>Select divorce source(s)</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_person.name" resname="tx_genealogy_person.name">
-				<source>Genealogical Table</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_person.description" resname="tx_genealogy_person.description">
-				<source>A person within the genealogical table</source>
 			</trans-unit>
 			<trans-unit id="location.tabs.address" resname="location.tabs.address">
 				<source>Address</source>
@@ -1344,6 +1269,21 @@
 			</trans-unit>
 			<trans-unit id="person.tabs.sources" resname="person.tabs.sources">
 				<source>Sources</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_day_two.description" resname="tx_genealogy_domain_model_person.burial_day_two.description">
+				<source>Burial Day (2.nd between or timespan)</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_month_two.description" resname="tx_genealogy_domain_model_person.burial_month_two.description">
+				<source>Burial Month (2.nd between or timespan)</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_year_two.description" resname="tx_genealogy_domain_model_person.burial_year_two.description">
+				<source>Burial Year (2.nd between or timespan)</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.self" resname="tx_genealogy_domain_model_marriage.self">
+				<source>Person</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.self.description" resname="tx_genealogy_domain_model_marriage.self.description">
+				<source>The person itself</source>
 			</trans-unit>
 		</body>
 	</file>

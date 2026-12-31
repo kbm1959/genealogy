@@ -547,7 +547,7 @@ final class PersonDataService
         $data[self::PERSON_TABLE] = [$personId => $record] + array_filter($children, static fn (int $uid): bool => $uid > 0, ARRAY_FILTER_USE_KEY);
         $missingPermissions = $this->findMissingPermissions($data, $user);
         if ($missingPermissions !== []) {
-            return new SaveResult([sprintf('You are not allowed to edit these fields: %s', implode(', ', $missingPermissions))]);
+            return new SaveResult([$this->translate('permissions', implode(', ', $missingPermissions))]);
         }
 
         $dataHandler = GeneralUtility::makeInstance(DataHandler::class);
@@ -560,7 +560,7 @@ final class PersonDataService
         $errors = array_values($dataHandler->errorLog);
         $savedUid = $personUid ?: (int)($dataHandler->substNEWwithIDs[$personId] ?? 0);
 
-        return new SaveResult($savedUid === 0 && $errors === [] ? ['The person could not be created.'] : $errors, $savedUid);
+        return new SaveResult($savedUid === 0 && $errors === [] ? [$this->translate('notCreated')] : $errors, $savedUid);
     }
 
     /**
@@ -729,7 +729,7 @@ final class PersonDataService
         foreach (RelatedRecords::split($value) as $reference) {
             $uid = RelatedRecords::getUid($reference);
             if ($uid > 0 && !$this->relatedRecords->exists($table, $uid)) {
-                $errors[$table . $uid] = sprintf('The record %s:%d does not exist any more.', $table, $uid);
+                $errors[$table . $uid] = $this->translate('record', $table . ':' . $uid);
             }
             $uids[] = $uid
                 ?: RelatedRecords::getUid($this->relatedRecords->parseText($table, $folder, $reference, '', $descriptions))
@@ -793,7 +793,7 @@ final class PersonDataService
         foreach ($rows as $uid => $values) {
             $isNew = !ctype_digit((string)$uid);
             if (!$isNew && !in_array((int)$uid, $existingUids, true)) {
-                $errors[$table . $uid] = sprintf('The record %s:%d does not exist any more.', $kind, $uid);
+                $errors[$table . $uid] = $this->translate('record', $kind . ':' . $uid);
                 continue;
             }
             if (($values[EditableFields::ROW_DELETE] ?? '0') === '1') {
@@ -839,7 +839,7 @@ final class PersonDataService
             $marriage !== ''
             && (is_int($marriageId) ? !isset($this->findRowRecords($personUid, EditableFields::MARRIAGE)[$marriageId]) : !isset($data[$marriageTable][$marriageId]))
         ) {
-            $errors[$marriage] = sprintf('The record %s:%s does not exist any more.', EditableFields::MARRIAGE, $marriageUid);
+            $errors[$marriage] = $this->translate('record', EditableFields::MARRIAGE . ':' . $marriageUid);
             return;
         }
 
@@ -850,7 +850,7 @@ final class PersonDataService
         foreach ($rows as $uid => $values) {
             $isNew = !ctype_digit((string)$uid);
             if (!$isNew && !in_array((int)$uid, $existingUids, true)) {
-                $errors[$kind . $uid] = sprintf('The record %s:%d does not exist any more.', $kind, $uid);
+                $errors[$kind . $uid] = $this->translate('record', $kind . ':' . $uid);
                 continue;
             }
             if (($values[EditableFields::ROW_DELETE] ?? '0') === '1') {
@@ -907,7 +907,7 @@ final class PersonDataService
             unset($rowValues[EditableFields::DETAIL_TARGET]);
             if (ctype_digit((string)$uid)) {
                 if (!isset($existingRecords[$uid])) {
-                    $errors['detail' . $uid] = sprintf('The source details %d do not exist any more.', $uid);
+                    $errors['detail' . $uid] = $this->translate('detail', (string)$uid);
                 } elseif (($rowValues[EditableFields::ROW_DELETE] ?? '0') === '1') {
                     $commands[SourceDetails::TABLE][(int)$uid]['delete'] = 1;
                     foreach (SourceDetails::OWNERS as $owner) {
@@ -925,7 +925,7 @@ final class PersonDataService
             }
 
             if (!in_array($target, $targets, true)) {
-                $errors['detail' . $uid] = sprintf('The record %s for the source details does not exist any more.', $target);
+                $errors['detail' . $uid] = $this->translate('detailTarget', $target);
                 continue;
             }
             [$owner, $ownerUid, $fact] = $this->parseDetailTarget($target, $personUid);
@@ -1008,19 +1008,19 @@ final class PersonDataService
             if (!ctype_digit((string)$uid)) {
                 $newPhotos[$uid] = $values;
             } elseif (!in_array((int)$uid, $existingUids, true)) {
-                $errors['photo' . $uid] = sprintf('The photo %d does not exist any more.', $uid);
+                $errors['photo' . $uid] = $this->translate('photo', (string)$uid);
             } elseif (($values[EditableFields::ROW_DELETE] ?? '0') === '1') {
                 // This only removes the photo from the person. The file is kept, because others may use it.
                 $commands['sys_file_reference'][(int)$uid]['delete'] = 1;
                 $references = array_diff($references, [(int)$uid]);
             } elseif ((int)$photos[$uid]['metadata'] === 0) {
-                $errors['photo' . $uid] = sprintf('The file of the photo %d has no metadata. Please open and save it in the file list.', $uid);
+                $errors['photo' . $uid] = $this->translate('metadata', (string)$uid);
             } else {
                 $changedPhotos[(int)$uid] = $this->convertPhotoTexts($values);
             }
         }
         if (count($references) + count($newPhotos) > self::MAX_PHOTOS) {
-            $errors['photos'] = sprintf('A person can not have more than %d photos.', self::MAX_PHOTOS);
+            $errors['photos'] = $GLOBALS['LANG']->sL('LLL:EXT:genealogy/Resources/Private/Language/locallang_edit.xlf:error.photoLimit');
         }
         if ($errors !== []) {
             return;
@@ -1325,5 +1325,13 @@ final class PersonDataService
         $queryBuilder->getRestrictions()->removeAll()->add(GeneralUtility::makeInstance(DeletedRestriction::class));
 
         return $queryBuilder;
+    }
+
+    /**
+     * Returns a message about something that could not be saved, in the language of the backend user.
+     */
+    private function translate(string $key, string $argument = ''): string
+    {
+        return sprintf($GLOBALS['LANG']->sL('LLL:EXT:genealogy/Resources/Private/Language/locallang_edit.xlf:save.' . $key), $argument);
     }
 }
