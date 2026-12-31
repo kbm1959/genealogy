@@ -216,23 +216,18 @@ return [
     ],
     'palettes' => [
         'addressRow1' => [
-            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:location.palette.addressRow1',
             'showitem' => 'zip, city',
         ],
         'addressRow2' => [
-            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:location.palette.addressRow2',
             'showitem' => 'country, region',
         ],
         'addressRow3' => [
-            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:location.palette.addressRow3',
             'showitem' => 'lo_comment, --linebreak--, lo_source',
         ],
         'coordinates' => [
-            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:location.palette.coordinates',
             'showitem' => 'latitude, longitude',
         ],
         'link' => [
-            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:location.palette.link',
             'showitem' => 'location_link',
         ],
 ],
