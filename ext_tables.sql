@@ -16,6 +16,7 @@ CREATE TABLE tx_genealogy_domain_model_location (
 CREATE TABLE tx_genealogy_domain_model_event (
 	person int(11) unsigned NOT NULL DEFAULT 0,
 	marriage int(11) unsigned NOT NULL DEFAULT 0,
+	sorting int(11) NOT NULL DEFAULT 0,
 
 	KEY person (person),
 	KEY marriage (marriage)

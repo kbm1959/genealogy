@@ -78,6 +78,56 @@ final class EventTypeUserFunc
     }
 
     /**
+     * Title in the list module, which shows the events of all people.
+     *
+     * Example: "Muster, Anna (01.02.1803) – Profession: Teacher, 1920 – 1935, Trier"
+     *
+     * @param array<string, mixed> $params
+     */
+    public function buildListTitle(array &$params): void
+    {
+        $this->buildRecordTitle($params);
+        $uid = (int)($params['row']['uid'] ?? 0);
+        $owner = $uid > 0 ? $this->findOwner(BackendUtility::getRecord($params['table'], $uid, 'person,marriage') ?? []) : '';
+        $params['title'] = implode(' – ', array_filter([$owner, $params['title']], static fn (string $part): bool => $part !== ''));
+    }
+
+    /**
+     * Title in the form of a person or marriage. The form expects HTML.
+     *
+     * @param array<string, mixed> $params
+     */
+    public function buildInlineTitle(array &$params): void
+    {
+        $this->buildRecordTitle($params);
+        $params['title'] = htmlspecialchars($params['title']);
+    }
+
+    /**
+     * Returns the names of the person or couple an event belongs to.
+     *
+     * @param array<string, mixed> $row
+     */
+    private function findOwner(array $row): string
+    {
+        $people = [(int)($row['person'] ?? 0)];
+        if ((int)($row['marriage'] ?? 0) > 0) {
+            $marriage = BackendUtility::getRecord(self::MARRIAGE_TABLE, (int)$row['marriage'], 'self,spouse') ?? [];
+            $people = [(int)($marriage['self'] ?? 0), (int)($marriage['spouse'] ?? 0)];
+        }
+        $names = array_map(
+            static fn (int $uid): string => $uid > 0 ? (string)(BackendUtility::getRecord(self::PERSON_TABLE, $uid, 'label_name')['label_name'] ?? '') : '',
+            $people
+        );
+        if (count($names) > 1) {
+            // Without the birth dates, which are at the end, the title of a couple is short enough for the list.
+            $names = preg_replace('/\s*(\([^()]*\)|- [\dx.]+)$/', '', $names);
+        }
+
+        return implode(' / ', array_filter($names, static fn (string $name): bool => $name !== ''));
+    }
+
+    /**
      * Returns the folder of the person whose form is open, or the folder of the event if there is no such form.
      *
      * @param array<string, mixed> $params

@@ -58,9 +58,12 @@ return [
     'ctrl' => [
         'title' => $labels . 'tx_genealogy_domain_model_event',
         'label' => 'event_type',
-        'label_userFunc' => EventTypeUserFunc::class . '->buildRecordTitle',
-        'hideTable' => true,
-        'sortby' => 'sorting',
+        // The title in lists contains the person or couple, the form of a person does not need it.
+        'label_userFunc' => EventTypeUserFunc::class . '->buildListTitle',
+        'formattedLabel_userFunc' => EventTypeUserFunc::class . '->buildInlineTitle',
+        // The order within a person or marriage is part of their fields, see "foreign_sortby" there. With "sortby" here,
+        // the list module would mix the events of all people and offer to move them.
+        'default_sortby' => 'person, marriage, sorting',
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
         'versioningWS' => true,

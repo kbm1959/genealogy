@@ -1,3 +1,6 @@
+# Events are created in the form of a person or partnership. A new event of the list module would belong to nobody.
+mod.web_list.deniedNewTables := addToList(tx_genealogy_domain_model_event)
+
 # Search for the mother, the father and the partners in the form of a person.
 # To change these values for a family tree, copy them to the page TSconfig of its main folder.
 #
