@@ -13,5 +13,8 @@ Genealogy:
   showSources: 0
   showCommentsAsTitleTag: 0
   showReferenceLink: 0
+  linkColor: '#995c06'
+  barBackgroundColor: '#e9ecef'
+  barTextColor: '#995c06'
   aliveMaxAge: 100
   lastModifiedDateFormat: 'd.m.Y'

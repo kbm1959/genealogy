@@ -1,5 +1,15 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:gy="http://typo3.org/ns/KBM/Genealogy/ViewHelpers" data-namespace-typo3-fluid="true">
 	<f:asset.css identifier="genealogy" href="EXT:genealogy/Resources/Public/Css/genealogy.css" />
+	<f:comment>
+		The colors of the settings. If the text of the bars has its own color, it is also used for the less important
+		text in them, because grey would not be readable on every background.
+	</f:comment>
+	<f:asset.css identifier="genealogy-colors" useNonce="1">:root {
+		<f:if condition="{settings.linkColor}">--gy-setting-link-color: {settings.linkColor};</f:if>
+		<f:if condition="{settings.barBackgroundColor}">--gy-setting-bar-background: {settings.barBackgroundColor};</f:if>
+		<f:if condition="{settings.barTextColor}">--gy-setting-bar-color: {settings.barTextColor};</f:if>
+		<f:if condition="{settings.barTextColor} && {settings.barTextColor} != '#995c06'">--gy-setting-bar-muted: {settings.barTextColor};</f:if>
+	}</f:asset.css>
 
 	<div class="tx-genealogy">
 		<f:flashMessages />

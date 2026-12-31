@@ -14,11 +14,17 @@
  * Change these values in the stylesheet of the website, for example:
  * .tx-genealogy { --gy-title-color: #00508c; }
  *
+ * The --gy-setting-* values come from the settings of the extension, see Layouts/Default.html.
  * The --bs-* values come from the Bootstrap theme, the value behind them is used without Bootstrap.
  */
 :where(.tx-genealogy) {
 	--gy-title-color: #995c06;
 	--gy-title-background: var(--bs-secondary-bg, #e9ecef);
+	--gy-link-color: var(--gy-setting-link-color, #995c06);
+	--gy-bar-background: var(--gy-setting-bar-background, var(--gy-title-background));
+	--gy-bar-color: var(--gy-setting-bar-color, var(--gy-title-color));
+	/* Less important text in a bar */
+	--gy-bar-muted: var(--gy-setting-bar-muted, var(--gy-muted));
 	--gy-stripe: var(--bs-tertiary-bg, #f8f9fa);
 	--gy-line: var(--bs-border-color, #dee2e6);
 	--gy-muted: #63666a;
@@ -66,6 +72,16 @@
 		display: block;
 		max-inline-size: 100%;
 		block-size: auto;
+	}
+
+	/* Links are only underlined below the mouse or if they are selected with the keyboard. */
+	& a {
+		color: var(--gy-link-color);
+		text-decoration: none;
+	}
+
+	& a:where(:hover, :focus-visible) {
+		text-decoration: underline;
 	}
 }
 
@@ -155,13 +171,6 @@
 	font-weight: 600;
 }
 
-.gy-name {
-
-	& a:not(:hover, :focus-visible) {
-		text-decoration: none;
-	}
-}
-
 .gy-age,
 .gy-unknown,
 .gy-empty,
@@ -177,8 +186,8 @@
 /* Title bar above a section */
 .gy-bar {
 	padding: 0.4em 0.9em;
-	background: var(--gy-title-background);
-	color: var(--gy-title-color);
+	background: var(--gy-bar-background);
+	color: var(--gy-bar-color);
 	font-size: 1rem;
 	font-weight: bold;
 	line-height: 1.4;
@@ -188,6 +197,15 @@
 	max-inline-size: none;
 	font-family: inherit;
 	letter-spacing: inherit;
+
+	/* Readable on every background */
+	& a {
+		color: inherit;
+	}
+
+	& :is(.gy-count, .gy-privacy-clause) {
+		color: var(--gy-bar-muted);
+	}
 }
 
 /* Dates that are not exact: icon for the precision and date in one line */
@@ -378,10 +396,6 @@
 .gy-topics--livingplaces,
 .gy-topics--professions { --gy-columns: 2; --gy-column-width: 16rem; }
 .gy-topics--birthyears { --gy-columns: 6; --gy-column-width: 6rem; }
-
-.gy-topics a:not(:hover, :focus-visible) {
-	text-decoration: none;
-}
 
 /* --- People list ---------------------------------------------------------------------------- */
 
@@ -792,12 +806,13 @@ html:has(.gy-fold) {
 	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
-	background: var(--gy-title-background);
+	background: var(--gy-bar-background);
 	print-color-adjust: exact;
 }
 
 .gy-sorting {
 	padding: 0.25em 0.9em;
+	color: var(--gy-setting-bar-muted, inherit);
 	font-size: 0.9em;
 
 	& select {

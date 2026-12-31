@@ -19,6 +19,9 @@ plugin.tx_genealogy {
         showSources = {$Genealogy.showSources}
         showCommentsAsTitleTag = {$Genealogy.showCommentsAsTitleTag}
         showReferenceLink = {$Genealogy.showReferenceLink}
+        linkColor = {$Genealogy.linkColor}
+        barBackgroundColor = {$Genealogy.barBackgroundColor}
+        barTextColor = {$Genealogy.barTextColor}
         aliveMaxAge = {$Genealogy.aliveMaxAge}
         lastModifiedDateFormat = {$Genealogy.lastModifiedDateFormat}
         storagePid =

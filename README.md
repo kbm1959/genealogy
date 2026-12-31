@@ -94,6 +94,22 @@ A search finds hidden people only if their names are displayed, and never with d
 
 The pages of a person always use the settings of the folder that contains the person. If a list shows several folders, the strictest privacy settings of these folders apply, and the other settings are taken from the site.
 
+## Colors
+
+Three colors can be changed in the site settings ("Site Management > Settings"), or with TypoScript:
+
+```
+plugin.tx_genealogy_topicindex.settings {
+    # Links
+    linkColor = #995c06
+    # Title bars, for example "Children" on the page of a person: background and text
+    barBackgroundColor = #e9ecef
+    barTextColor = #995c06
+}
+```
+
+These are the default values. They apply to all family trees of the site. Links in a title bar have the color of its text. Links that look like buttons keep their own colors. Links are underlined only while the mouse is over them or if they are selected with the keyboard.
+
 ## Precision of dates
 
 A small icon shows if the date of a birth, baptism, death, burial, marriage, divorce or event is not exact: before, after, between, about, calculated, estimated or a timespan. It is in front of the date, or between the two dates of a period. Exact dates have no icon. If only one date of a timespan is known, the icon means "from" or "until". The meaning appears when the mouse is over the icon. On phones and in print, a line at the end of the page explains the icons it contains.

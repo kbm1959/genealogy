@@ -96,6 +96,24 @@ settings:
     type: int
     default: 0
 
+  Genealogy.linkColor:
+    label: 'LLL:EXT:genealogy/Configuration/Sets/Genealogy/labels.xlf:setting.linkColor'
+    category: Genealogy.frontendSettings
+    type: color
+    default: '#995c06'
+
+  Genealogy.barBackgroundColor:
+    label: 'LLL:EXT:genealogy/Configuration/Sets/Genealogy/labels.xlf:setting.barBackgroundColor'
+    category: Genealogy.frontendSettings
+    type: color
+    default: '#e9ecef'
+
+  Genealogy.barTextColor:
+    label: 'LLL:EXT:genealogy/Configuration/Sets/Genealogy/labels.xlf:setting.barTextColor'
+    category: Genealogy.frontendSettings
+    type: color
+    default: '#995c06'
+
   Genealogy.aliveMaxAge:
     label: 'LLL:EXT:genealogy/Configuration/Sets/Genealogy/labels.xlf:setting.aliveMaxAge'
     category: Genealogy.frontendSettings

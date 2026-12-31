@@ -58,6 +58,15 @@
             <trans-unit id="setting.showReferenceLink" resname="setting.showReferenceLink">
                 <source>Show the link [ref] to the further explanation of surnames, given names and places (1: yes, 0: no)</source>
             </trans-unit>
+            <trans-unit id="setting.linkColor" resname="setting.linkColor">
+                <source>Color of the links</source>
+            </trans-unit>
+            <trans-unit id="setting.barBackgroundColor" resname="setting.barBackgroundColor">
+                <source>Background color of the title bars</source>
+            </trans-unit>
+            <trans-unit id="setting.barTextColor" resname="setting.barTextColor">
+                <source>Text color of the title bars</source>
+            </trans-unit>
             <trans-unit id="setting.aliveMaxAge" resname="setting.aliveMaxAge">
                 <source>Maximum age threshold to consider person alive</source>
             </trans-unit>
