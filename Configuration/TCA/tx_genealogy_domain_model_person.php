@@ -1,7 +1,24 @@
 <?php
 
 use KBM\Genealogy\Backend\Form\Element\ReloadIfNeededElement;
+use KBM\Genealogy\Service\MediaListService;
 use KBM\Genealogy\UserFuncs\PersonSuggestReceiver;
+use TYPO3\CMS\Core\Resource\FileType;
+
+// Media files have the same fields as everywhere in TYPO3 and a poster of their own.
+$mediaTypes = array_map(
+    static fn (string $palette): array => [
+        'showitem' => '--palette--;;' . $palette . ', ' . MediaListService::POSTER_FIELD . ', --palette--;;filePalette',
+    ],
+    [
+        FileType::UNKNOWN->value => 'basicoverlayPalette',
+        FileType::TEXT->value => 'basicoverlayPalette',
+        FileType::IMAGE->value => 'imageoverlayPalette',
+        FileType::AUDIO->value => 'audioOverlayPalette',
+        FileType::VIDEO->value => 'videoOverlayPalette',
+        FileType::APPLICATION->value => 'basicoverlayPalette',
+    ]
+);
 
 return [
     'ctrl' => [
@@ -1106,24 +1123,13 @@ return [
             'config' => [
                     'type' => 'file',
                     'appearance' => [
-                        'createNewRelationLinkTitle' => 'LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:images.addFileReference'
+                        'createNewRelationLinkTitle' => 'LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:asset_references.addFileReference'
                     ],
-                    'maxitems' => 1,
-                    'allowed' => 'common-media-types'
-                ],
-            
-        ],
-        'media_poster' => [
-            'exclude' => true,
-            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.media_poster',
-            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_person.media_poster.description',
-            'config' => [
-                    'type' => 'file',
-                    'appearance' => [
-                        'createNewRelationLinkTitle' => 'LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:images.addFileReference'
+                    'maxitems' => 10,
+                    'allowed' => 'common-media-types',
+                    'overrideChildTca' => [
+                        'types' => $mediaTypes,
                     ],
-                    'maxitems' => 1,
-                    'allowed' => 'common-image-types'
                 ],
             
         ],
@@ -1638,10 +1644,7 @@ return [
         ],
         'media' => [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.media.description',
-            'showitem' => '
-            media,
-            --linebreak--, 
-            media_poster',
+            'showitem' => 'media',
         ],
         'partners' => [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.partners.description',

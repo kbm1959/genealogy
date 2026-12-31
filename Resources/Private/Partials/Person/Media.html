@@ -1,12 +1,29 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:gy="http://typo3.org/ns/KBM/Genealogy/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>
-	Player for a video or audio file, link to any other file.
-	Arguments: file
+	Closed box with the additional media files of a person. The poster and the title open the file. Videos and audio
+	files without a poster have a player.
+	Arguments: media (see MediaListService)
 </f:comment>
-<div class="gy-media">
-	<f:if condition="{file.type} == 3 || {file.type} == 4">
-		<f:then><f:media file="{file}" /></f:then>
-		<f:else><a class="gy-icon gy-icon--document" href="{file.publicUrl}">{f:if(condition: file.title, then: file.title, else: file.name)}</a> <span class="gy-unknown">({file.size -> f:format.bytes(decimals: 0)})</span></f:else>
-	</f:if>
-</div>
+<details class="gy-fold">
+	<summary class="gy-bar"><h3><f:translate key="tx_genealogy_domain_model_person.media" /> <span class="gy-count">{media -> f:count()}</span></h3></summary>
+	<ul class="gy-media">
+		<f:for each="{media}" as="item">
+			<li>
+				<f:if condition="{item.poster}">
+					<f:variable name="image" value="{gy:scaledImage(image: item.poster, maxWidth: 320, maxHeight: 128)}" />
+					<f:comment>The title is the same link, so keyboards and screen readers skip this one.</f:comment>
+					<a class="gy-media__poster" href="{item.url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="{image.uri}" width="{image.width}" height="{image.height}" alt="" loading="lazy"></a>
+				</f:if>
+				<div class="gy-media__text">
+					<a class="gy-icon gy-icon--document" href="{item.url}" target="_blank" rel="noopener">{item.title}</a>
+					<f:if condition="{item.description}"><p>{item.description -> f:format.nl2br()}</p></f:if>
+					<f:if condition="{item.size} || {item.date}">
+						<p class="gy-media__details"><f:if condition="{item.size}">{item.size -> f:format.bytes(decimals: 0)}</f:if><f:if condition="{item.size} && {item.date}"> · </f:if>{item.date}</p>
+					</f:if>
+					<f:if condition="{item.isPlayer}"><f:media file="{item.file}" additionalConfig="{controls: 1}" /></f:if>
+				</div>
+			</li>
+		</f:for>
+	</ul>
+</details>
 </html>

@@ -18,3 +18,8 @@ services:
     tags:
       - name: install.upgradewizard
         identifier: genealogy_livingPlaces
+
+  KBM\Genealogy\Updates\MediaPosterWizard:
+    tags:
+      - name: install.upgradewizard
+        identifier: genealogy_mediaPosters

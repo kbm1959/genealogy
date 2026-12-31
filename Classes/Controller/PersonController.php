@@ -17,6 +17,7 @@ use KBM\Genealogy\Service\LineageTraversalService;
 use KBM\Genealogy\Service\NameTypeService;
 use KBM\Genealogy\Service\ListAggregationService;
 use KBM\Genealogy\Service\PersonRelationLoader;
+use KBM\Genealogy\Service\MediaListService;
 use KBM\Genealogy\Service\SourceListService;
 use KBM\Genealogy\Service\TreeSettingsService;
 use Psr\Http\Message\ResponseInterface;
@@ -54,7 +55,8 @@ class PersonController extends AbstractFrontendController
         protected readonly EditPermissionService $editPermissionService,
         protected readonly EventTypeService $eventTypeService,
         protected readonly NameTypeService $nameTypeService,
-        protected readonly SourceListService $sourceListService
+        protected readonly SourceListService $sourceListService,
+        protected readonly MediaListService $mediaListService
     ) {
         parent::__construct($personRepository, $listAggregationService, $treeSettingsService);
     }
@@ -178,6 +180,7 @@ class PersonController extends AbstractFrontendController
         $this->view->assignMultiple([
             // The others are part of the line "Living places".
             'events' => array_values(array_filter($events, static fn (Event $event): bool => !$event->isOnlyLivingPlace())),
+            'media' => $this->mediaListService->build($person),
             'sourceGroups' => $this->resolveIntSetting('showSources', 0) === 1
                 ? $this->sourceListService->build($person, $furtherNames, $events, $family['spouseChildrenGroups'])
                 : [],

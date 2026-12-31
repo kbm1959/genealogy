@@ -171,18 +171,6 @@
 			<trans-unit id="tx_genealogy_domain_model_person.media.description" resname="tx_genealogy_domain_model_person.media.description">
 				<source>Media</source>
 			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_person.media_title" resname="tx_genealogy_domain_model_person.media_title">
-				<source>Media Title</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_person.media_title.description" resname="tx_genealogy_domain_model_person.media_title.description">
-				<source>Media Title</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_person.media_poster" resname="tx_genealogy_domain_model_person.media_poster">
-				<source>Media Poster</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_person.media_poster.description" resname="tx_genealogy_domain_model_person.media_poster.description">
-				<source>Media Poster</source>
-			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.image" resname="tx_genealogy_domain_model_person.image">
 				<source>Image</source>
 			</trans-unit>

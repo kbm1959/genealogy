@@ -289,19 +289,7 @@
 				<source>Media</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.media.description" resname="tx_genealogy_domain_model_person.media.description">
-				<source>Media</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_person.media_title" resname="tx_genealogy_domain_model_person.media_title">
-				<source>Media Title</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_person.media_title.description" resname="tx_genealogy_domain_model_person.media_title.description">
-				<source>Media Title</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_person.media_poster" resname="tx_genealogy_domain_model_person.media_poster">
-				<source>Media Poster</source>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_person.media_poster.description" resname="tx_genealogy_domain_model_person.media_poster.description">
-				<source>Media Poster</source>
+				<source>Up to 10 files, for example PDF documents, videos or audio recordings. Each file can have a poster of its own.</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.image" resname="tx_genealogy_domain_model_person.image">
 				<source>Image</source>
@@ -1044,6 +1032,12 @@
 			</trans-unit>
 			<trans-unit id="person.photo.alternative.description" resname="person.photo.alternative.description">
 				<source>Description for people with disabilities. If you leave it empty, the description is used, or the title if there is no description.</source>
+			</trans-unit>
+			<trans-unit id="person.media.poster" resname="person.media.poster">
+				<source>Poster</source>
+			</trans-unit>
+			<trans-unit id="person.media.poster.description" resname="person.media.poster.description">
+				<source>Small image that is shown on the website and opens this media file.</source>
 			</trans-unit>
 			<trans-unit id="person.photo.date" resname="person.photo.date">
 				<source>Date of the photo</source>

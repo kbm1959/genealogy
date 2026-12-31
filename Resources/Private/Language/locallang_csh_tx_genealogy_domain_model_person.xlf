@@ -81,12 +81,6 @@
 			<trans-unit id="media.description" resname="media.description">
 				<source>media</source>
 			</trans-unit>
-			<trans-unit id="media_title.description" resname="media_title.description">
-				<source>mediaTitle</source>
-			</trans-unit>
-			<trans-unit id="media_poster.description" resname="media_poster.description">
-				<source>mediaPoster</source>
-			</trans-unit>
 			<trans-unit id="image.description" resname="image.description">
 				<source>image</source>
 			</trans-unit>

@@ -319,14 +319,6 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
 
 
     /**
-     * mediaPoster
-     *
-     * @var ObjectStorage<FileReference>
-     */
-    #[Lazy]
-    protected ?ObjectStorage $mediaPoster = null;
-
-    /**
      * image
      * 
      * @var ObjectStorage<FileReference>
@@ -372,7 +364,6 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     {
         $this->image = new ObjectStorage();
         $this->media = new ObjectStorage();
-        $this->mediaPoster = new ObjectStorage();
     }
 
     /**
@@ -1499,27 +1490,6 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     public function setMedia(ObjectStorage $media)
     {
         $this->media = $media;
-    }
-
-    /**
-     * Returns the mediaPoster
-     *
-     * @return ObjectStorage<FileReference>
-     */
-    public function getMediaPoster() : ObjectStorage
-    {
-        return $this->mediaPoster;
-    }
-
-    /**
-     * Sets the mediaPoster
-     *
-     * @param ObjectStorage<FileReference> $mediaPoster
-     * @return void
-     */
-    public function setMediaPoster(ObjectStorage $mediaPoster)
-    {
-        $this->mediaPoster = $mediaPoster;
     }
 
     /**

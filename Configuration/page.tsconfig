@@ -26,8 +26,8 @@ tx_genealogy {
     editGroups =
     # Changes of these groups are saved directly
     editWithoutReviewGroups =
-    # Folder for photos uploaded on the website, after they were accepted: uid of the file storage and path
-    photoFolder = 1:/genealogy/images/
+    # Folder for photos and media files uploaded in the backend form of a person or on the website: uid of the file storage and path
+    mediaFolder = 1:/genealogy/images/
 
     # Types of the events of people and couples. A family tree can change labels, add types and hide types, see README.md:
     # label: text or reference to a language file

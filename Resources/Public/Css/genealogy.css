@@ -716,14 +716,55 @@
 	background: var(--gy-highlight);
 }
 
-.gy-media,
 .gy-bar + .gy-empty,
 .gy-lineage-title + .gy-empty {
 	padding: 0.7em 0.9em;
 }
 
-.gy-media .gy-icon::before {
-	margin-inline-end: 0.4em;
+/* Media files: the posters are on the left, all texts begin at the same place. */
+.gy-media {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+
+	&:has(.gy-media__poster) {
+		grid-template-columns: fit-content(40%) minmax(0, 1fr);
+		column-gap: 0.9em;
+	}
+
+	& > li {
+		display: grid;
+		grid-column: 1 / -1;
+		grid-template-columns: subgrid;
+		align-items: start;
+		padding: 0.7em 0.9em;
+		border-block-end: 1px solid var(--gy-line);
+	}
+
+	& .gy-icon::before {
+		margin-inline-end: 0.4em;
+	}
+}
+
+.gy-media__poster img {
+	inline-size: auto;
+	max-inline-size: 10rem;
+	block-size: 64px;
+	object-fit: contain;
+}
+
+.gy-media__text {
+	grid-column: -2;
+	overflow-wrap: anywhere;
+
+	& :is(video, audio, iframe) {
+		max-inline-size: 100%;
+		margin-block-start: 0.5rem;
+	}
+}
+
+.gy-media__details {
+	color: var(--gy-muted);
+	font-size: 0.9em;
 }
 
 /* --- Progeny and ancestors ------------------------------------------------------------------ */
@@ -1256,7 +1297,7 @@
 		break-after: avoid;
 	}
 
-	/* Print closed sections of the family, too */
+	/* Print closed sections, too */
 	.gy-fold::details-content {
 		display: block;
 		block-size: auto;

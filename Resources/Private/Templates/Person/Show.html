@@ -5,25 +5,20 @@
 	<f:render partial="Person/MainPerson" arguments="{person: person, furtherNames: furtherNames, view: 'show', canEdit: canEdit, destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
 
 	<f:if condition="{events}">
-		<section>
-			<h3 class="gy-bar"><f:translate key="tx_genealogy.events" /> <span class="gy-count">{events -> f:count()}</span></h3>
+		<details class="gy-fold">
+			<summary class="gy-bar"><h3><f:translate key="tx_genealogy.events" /> <span class="gy-count">{events -> f:count()}</span></h3></summary>
 			<dl class="gy-facts gy-facts--events">
 				<f:for each="{events}" as="event">
 					<dt class="gy-icon gy-icon--event">{event.label}</dt>
 					<dd><f:render partial="Person/EventDetails" arguments="{event: event}" /></dd>
 				</f:for>
 			</dl>
-		</section>
+		</details>
 	</f:if>
 
-	<f:if condition="{person.media}">
-		<section>
-			<h3 class="gy-bar"><f:translate key="tx_genealogy_domain_model_person.media" /></h3>
-			<f:for each="{person.media}" as="mediaItem">
-				<f:render partial="Person/Media" arguments="{file: mediaItem.originalResource}" />
-			</f:for>
-		</section>
-	</f:if>
+	<f:if condition="{media}"><f:render partial="Person/Media" arguments="{media: media}" /></f:if>
+
+	<f:if condition="{sourceGroups}"><f:render partial="Person/Sources" arguments="{sourceGroups: sourceGroups}" /></f:if>
 
 	<f:for each="{spouseChildrenGroups}" as="group" iteration="iterator">
 		<div{f:if(condition: group.spouse, then: ' class="gy-family-row"') -> f:format.raw()}>
@@ -81,8 +76,6 @@
 			</ul>
 		</details>
 	</f:if>
-
-	<f:if condition="{sourceGroups}"><f:render partial="Person/Sources" arguments="{sourceGroups: sourceGroups}" /></f:if>
 
 	<f:render partial="BackLinks" arguments="{destinationPage: destinationPage, backPageUid: backPageUid, backArguments: backArguments}" />
 </f:section>

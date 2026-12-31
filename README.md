@@ -210,7 +210,15 @@ If a source is removed from its field, or if an event or further name is deleted
 
 ### Sources on the website
 
-With the setting `showSources = 1` (site settings or page TSconfig of a family tree), the page of a person ends with a closed box "Sources". It lists the sources of the names, dates, events and marriages, and the general sources of the person. The box is switched off by default, because sources can name private people. People hidden by the privacy policy have no page and therefore no box. The sources of a marriage are missing if the partner is hidden. The box also shows the page or number, the quote and the link of the source details. The comments of a source and of source details are not shown there. The only exception is a source that explains a surname, given name or place, see "Further explanation of surnames, given names and places".
+With the setting `showSources = 1` (site settings or page TSconfig of a family tree), the page of a person has a closed box "Sources" below the events and media files. It lists the sources of the names, dates, events and marriages, and the general sources of the person. The box is switched off by default, because sources can name private people. People hidden by the privacy policy have no page and therefore no box. The sources of a marriage are missing if the partner is hidden. The box also shows the page or number, the quote and the link of the source details. The comments of a source and of source details are not shown there. The only exception is a source that explains a surname, given name or place, see "Further explanation of surnames, given names and places".
+
+## Media files
+
+A person can have up to 10 additional media files, for example PDF documents, videos or audio recordings (tab "Media" of the backend form). Each file can have a poster, a small image. The page of the person shows the files in a closed box "Media" with poster, title, description, size and date. The poster and the title open the file. Videos and audio files without a poster have a player.
+
+Title, description and date belong to the file: open them with the pencil icon next to the file. The title and description can also be entered at the person.
+
+Files uploaded in the backend form of a person are saved in `tx_genealogy.mediaFolder` (page TSconfig), if the user may write there. The folder is created if it does not exist. Backend users who are no administrators need the field "Poster" of the table "File Reference" in their "Allowed excludefields" to add posters.
 
 ## Editing on the website
 
@@ -222,8 +230,8 @@ tx_genealogy {
     editGroups = 3
     # Changes of these user groups are saved directly
     editWithoutReviewGroups = 4
-    # Folder for uploaded photos (optional), for example an own one for each family tree
-    photoFolder = 1:/genealogy/images/molter_eiden/
+    # Folder for uploaded photos and media files (optional), for example an own one for each family tree
+    mediaFolder = 1:/genealogy/images/molter_eiden/
 }
 ```
 
@@ -273,13 +281,18 @@ Editors can upload JPEG, PNG and WebP photos, edit the descriptions, change the 
 
 Each photo has a title (required), a description, an alternative text for people with disabilities and a date. They are stored in the metadata of the file, so they are the same for all people with this photo. An empty alternative text becomes a copy of the description, or of the title if there is no description, also in the backend. If a photo without title is added in the backend form of a person, the texts entered there are saved in the file, too. If no date is entered for a new photo, the date saved by the camera (EXIF) is used, also for uploads in the backend. Dates can be incomplete: `24.12.1985`, `12.1985`, `1985` or `ca. 1985`.
 
-Until a proposal is accepted, its photos are in `var/genealogy/photos/`, which is not accessible from the web. If the website is moved to another server, copy this folder, too. Photos without an open proposal are deleted there after a day. Accepted photos are copied to `photoFolder`. Removing a photo from a person does not delete the file.
+Until a proposal is accepted, its photos are in `var/genealogy/photos/`, which is not accessible from the web. If the website is moved to another server, copy this folder, too. Photos without an open proposal are deleted there after a day. Accepted photos are copied to `mediaFolder`. Removing a photo from a person does not delete the file.
 
-Supervisors who are no administrators additionally need the permission to modify "File Reference" (`sys_file_reference`) and "File Metadata" (`sys_file_metadata`), all allowed excludefields of the title, description, alternative text and date in both tables, the file permissions to read and write files, and a file mount that contains `photoFolder`.
+Supervisors who are no administrators additionally need the permission to modify "File Reference" (`sys_file_reference`) and "File Metadata" (`sys_file_metadata`), all allowed excludefields of the title, description, alternative text and date in both tables, the file permissions to read and write files, and a file mount that contains `mediaFolder`.
 
 ### Log
 
 All changes, including rejected ones and those saved directly, are stored in the table `tx_genealogy_changerequest` with the old and new values, the editor and the supervisor. The table can not be edited in the backend. After an update of the extension, create it with "Analyze Database Structure" in the maintenance module.
+
+## Update: media posters and media folder
+
+- The setting `tx_genealogy.photoFolder` is now called `tx_genealogy.mediaFolder`. Rename it in the page TSconfig of your folders. The old name has no effect any more.
+- The poster belongs to a media file now, no longer to the person. Update the database first ("Analyze Database Structure", only add fields). Then run the upgrade wizard "Genealogy: connect the media posters with their media files". Afterwards the column `media_poster` of the people can be removed.
 
 ## Update: titles behind the name
 

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace KBM\Genealogy\Editing;
 
+use KBM\Genealogy\Resource\MediaFolder;
 use Psr\Http\Message\UploadedFileInterface;
-use TYPO3\CMS\Backend\Utility\BackendUtility;
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Resource\Enum\DuplicationBehavior;
 use TYPO3\CMS\Core\Resource\File;
@@ -127,10 +127,10 @@ final class PhotoUploads
             throw new \RuntimeException('The uploaded photo does not exist any more.', 1798390001);
         }
 
-        $identifier = (string)(BackendUtility::getPagesTSconfig($folder)['tx_genealogy.']['photoFolder'] ?? '1:/genealogy/images/');
+        $identifier = MediaFolder::getIdentifier($folder);
         [$storageUid, $path] = GeneralUtility::trimExplode(':', $identifier, false, 2) + [1 => '/'];
         $storage = $this->storageRepository->findByUid((int)$storageUid)
-            ?? throw new \RuntimeException('The storage of tx_genealogy.photoFolder does not exist.', 1798390002);
+            ?? throw new \RuntimeException('The storage of tx_genealogy.mediaFolder does not exist.', 1798390002);
 
         // The supervisor decided about the change. The folder is part of the configuration, so no file mount is needed.
         $evaluatePermissions = $storage->getEvaluatePermissions();
