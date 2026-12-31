@@ -44,8 +44,8 @@ final class AddressInput
     }
 
     /**
-     * Removes the coordinates of the old address, and fills in a new event if the editor wants to keep it. So the event is part of the
-     * proposal like any other event.
+     * Removes the coordinates of the old address, and fills in new events for an address that is not in use and for the old address
+     * if the person has moved. So the events are part of the proposal like any other event.
      *
      * @param array<mixed> $input References already converted with {@see RelatedRecords::parseInput()}
      * @param array<string, string> $current
@@ -64,43 +64,67 @@ final class AddressInput
         if (Address::hasOldCoordinates($old, $new)) {
             $input = [...$input, ...array_fill_keys(array_keys(Address::COORDINATES), '')];
         }
-        if (($input[self::KEEP] ?? '') !== '1' || !$this->canKeepAddress($folder) || !Address::isLeft($old, $new)) {
+        if (!$this->canKeepAddress($folder)) {
             return ['input' => $input, 'error' => ''];
         }
 
+        $changed = $input;
+        foreach (Address::findFormer($old, $new, ($input[self::KEEP] ?? '') === '1') as $address) {
+            $changed = $this->addResidence($changed, $current, $address);
+            if ($changed === null) {
+                return ['input' => $input, 'error' => 'eventLimit'];
+            }
+        }
+        if (Address::isOutOfUse($new)) {
+            $changed = [...$changed, ...array_fill_keys(Address::FIELDS, '')];
+        }
+
+        return ['input' => $changed, 'error' => ''];
+    }
+
+    /**
+     * Fills in the fields of a new event, unless the person already has it.
+     *
+     * @param array<mixed> $input
+     * @param array<string, string> $current
+     * @param array<string, string> $address
+     * @return array<mixed>|null Null if all fields for new events are in use
+     */
+    private function addResidence(array $input, array $current, array $address): ?array
+    {
         $event = [
             EditableFields::EVENT_TYPE => Address::RESIDENCE,
-            'event_text' => Address::buildEventText($old['address'], $old['address_zip']),
-            'event_location' => $old['city'],
+            'event_text' => Address::buildEventText($address['address'], $address['address_zip']),
+            'event_location' => $address['city'],
         ];
         $freeRow = null;
         for ($number = EditableFields::MAX_NEW_ROWS; $number >= 1; $number--) {
             $row = EditableFields::EVENT . '_new' . $number . '_';
             $values = array_map(static fn (string $name): string => trim((string)($input[$row . $name] ?? '')), array_combine(array_keys($event), array_keys($event)));
             if ($values === $event) {
-                // The form was sent before.
-                return ['input' => $input, 'error' => ''];
+                // The form was sent before, or the editor has entered the residence, too.
+                return $input;
             }
             if ($values[EditableFields::EVENT_TYPE] === '') {
                 $freeRow = $row;
             }
         }
-        if (!$this->hasEvent([...$current, ...$input], $event)) {
-            if ($freeRow === null) {
-                return ['input' => $input, 'error' => 'eventLimit'];
-            }
-            foreach ($event as $name => $value) {
-                $input[$freeRow . $name] = $value;
-            }
+        if ($this->hasEvent([...$current, ...$input], $event)) {
+            return $input;
         }
-        if (!Address::isDifferent($old, $new)) {
-            // The new address is not known, and the old one is an event now.
-            $input = [...$input, ...array_fill_keys(Address::FIELDS, '')];
+        if ($freeRow === null) {
+            return null;
+        }
+        foreach ($event as $name => $value) {
+            $input[$freeRow . $name] = $value;
         }
 
-        return ['input' => $input, 'error' => ''];
+        return $input;
     }
 
+    /**
+     * Returns whether the family tree has the type for former addresses.
+     */
     public function canKeepAddress(int $folder): bool
     {
         $type = $this->eventTypeService->getTypes($folder, EventTypeService::PERSON)[Address::RESIDENCE] ?? null;

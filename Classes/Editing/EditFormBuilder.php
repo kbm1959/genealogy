@@ -206,7 +206,7 @@ final class EditFormBuilder
             'relations' => $this->buildRows($personUid, EditableFields::RELATION, $values, $errors),
             'photos' => $this->buildPhotos($personUid, $values, $errors),
             'addresses' => $this->buildAddresses($personUid, $values),
-            'canKeepAddress' => !$context->isNew() && $this->addressInput->canKeepAddress($context->folder),
+            'canKeepAddress' => $this->addressInput->canKeepAddress($context->folder),
             'recordForms' => $this->buildRecordForms($context->folder),
             'recordErrors' => $this->buildRecordErrors($values, $errors),
             'suggestions' => $this->buildSuggestions($personUid, (int)$values['birth_year'], $context->folder),

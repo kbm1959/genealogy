@@ -201,14 +201,17 @@
 			<trans-unit id="tx_genealogy_domain_model_person.address_options" resname="tx_genealogy_domain_model_person.address_options">
 				<source>Take over or keep an address</source>
 			</trans-unit>
+			<trans-unit id="event.residence.note" resname="event.residence.note">
+				<source>For a residence, please enter the time, too: select the precision, for example "timespan" with the first and the last year.</source>
+			</trans-unit>
 			<trans-unit id="address.takeOver" resname="address.takeOver">
 				<source>Take over the address of %s</source>
 			</trans-unit>
 			<trans-unit id="address.keep" resname="address.keep">
-				<source>Keep the old address as a residence event</source>
+				<source>The person has moved: keep the old address as a residence event</source>
 			</trans-unit>
 			<trans-unit id="address.keep.help" resname="address.keep.help">
-				<source>If you change the address or if "Address in use" is switched off, saving adds an event "Residence" with the old address. Without a new address, street, ZIP code, city and coordinates are emptied.</source>
+				<source>Only needed if you enter a new address. Without this mark, the change is a correction of the old address.</source>
 			</trans-unit>
 			<trans-unit id="address.saveFirst" resname="address.saveFirst">
 				<source>After saving, addresses of partners and parents can be taken over here.</source>
@@ -229,7 +232,7 @@
 				<source>Address In Use</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.address_in_use.description" resname="tx_genealogy_domain_model_person.address_in_use.description">
-				<source>Activate if address is still in use</source>
+				<source>Active if the person lives here now. If it is switched off, saving turns the address into an event of the type "Residence" and empties its fields.</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_person.gender" resname="tx_genealogy_domain_model_person.gender">
 				<source>Gender</source>
@@ -982,6 +985,9 @@
 			<trans-unit id="person.tabs.address" resname="person.tabs.address">
 				<source>Address</source>	
 			</trans-unit>
+			<trans-unit id="person.tabs.address.note" resname="person.tabs.address.note">
+				<source>The address is the place where the person lives now. Please enter former places of residence in the tab "Events", as events of the type "Residence".</source>
+			</trans-unit>
 			<trans-unit id="person.tabs.address.description" resname="person.tabs.address.description">
 				<source>Please register here contact data of the person</source>
 			</trans-unit>
@@ -1091,7 +1097,7 @@
 				<source>Text</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_event.event_text.description" resname="tx_genealogy_domain_model_event.event_text.description">
-				<source>For example the profession, the school or the military unit</source>
+				<source>For example the profession, the school, the military unit or the street of a residence</source>
 			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_event.event_day" resname="tx_genealogy_domain_model_event.event_day">
 				<source>Day</source>

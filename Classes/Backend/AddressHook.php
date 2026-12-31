@@ -6,6 +6,7 @@ namespace KBM\Genealogy\Backend;
 
 use KBM\Genealogy\Domain\Address;
 use KBM\Genealogy\Editing\RelatedRecords;
+use KBM\Genealogy\Service\EventTypeService;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
@@ -25,9 +26,9 @@ final class AddressHook
     private const EVENT_TABLE = RelatedRecords::TABLE_PREFIX . 'event';
 
     /**
-     * @var array<int, array<string, int|string>> New events by uid of the person
+     * @var array<int|string, list<array<string, string>>> Former addresses by uid of the person, or the placeholder of a new one
      */
-    private array $events = [];
+    private array $addresses = [];
 
     /**
      * @param array<string, mixed> $values
@@ -45,9 +46,10 @@ final class AddressHook
             }
         }
 
-        $isAddressSaved = $isKept || array_intersect(Address::FIELDS, array_keys($values)) !== [];
-        $row = $isAddressSaved && is_numeric($id) ? BackendUtility::getRecord($table, (int)$id) : null;
-        if ($row === null) {
+        $isAddressSaved = $isKept || array_intersect([...Address::FIELDS, 'address_in_use'], array_keys($values)) !== [];
+        // New records do not have a uid yet.
+        $row = is_numeric($id) ? BackendUtility::getRecord($table, (int)$id) : ['pid' => $values['pid'] ?? 0];
+        if (!$isAddressSaved || $row === null) {
             return;
         }
         $old = $this->normalize($row);
@@ -55,37 +57,63 @@ final class AddressHook
         if (Address::hasOldCoordinates($old, $new)) {
             $values = [...$values, ...array_fill_keys(array_keys(Address::COORDINATES), '')];
         }
-        if (!$isKept || !Address::isLeft($old, $new)) {
+        $addresses = Address::findFormer($old, $new, $isKept);
+        if ($addresses === [] || !$this->hasResidenceType((int)$row['pid'])) {
             return;
         }
-        $text = Address::buildEventText($old['address'], $old['address_zip']);
-        if (!$this->hasResidence((int)$id, $text, (int)$old['city'])) {
-            $this->events[(int)$id] = [
-                'pid' => RelatedRecords::getDataFolder((int)$row['pid']),
-                'event_type' => Address::RESIDENCE,
-                'event_text' => $text,
-                'event_location' => $old['city'],
-            ];
-        }
-        if (!Address::isDifferent($old, $new)) {
-            // The new address is not known, and the old one is an event now.
+        $this->addresses[$id] = $addresses;
+        if (Address::isOutOfUse($new)) {
             $values = [...$values, ...array_fill_keys(Address::FIELDS, '')];
         }
     }
 
+    /**
+     * Adds the events after everything else is saved, so the form may contain the same residence.
+     */
     public function processDatamap_afterAllOperations(DataHandler $dataHandler): void
     {
-        $events = $this->events;
-        $this->events = [];
-        foreach ($events as $personUid => $event) {
-            $id = 'NEW' . md5(self::EVENT_TABLE . $personUid);
+        $people = $this->addresses;
+        $this->addresses = [];
+        foreach ($people as $id => $addresses) {
+            $personUid = (int)($dataHandler->substNEWwithIDs[$id] ?? $id);
+            $person = $personUid > 0 ? BackendUtility::getRecord(self::PERSON_TABLE, $personUid) : null;
+            if ($person === null) {
+                continue;
+            }
+            $known = $this->findEvents($personUid);
+            $events = [];
+            foreach ($addresses as $number => $address) {
+                $text = Address::buildEventText($address['address'], $address['address_zip']);
+                if (!$this->hasResidence($known, $text, (int)$address['city'])) {
+                    $events['NEW' . md5(self::EVENT_TABLE . $personUid . '-' . $number)] = [
+                        'pid' => RelatedRecords::getDataFolder((int)$person['pid']),
+                        'event_type' => Address::RESIDENCE,
+                        'event_text' => $text,
+                        'event_location' => $address['city'],
+                    ];
+                }
+            }
+            if ($events === []) {
+                continue;
+            }
             $nested = GeneralUtility::makeInstance(DataHandler::class);
             $nested->start([
-                self::EVENT_TABLE => [$id => $event],
-                self::PERSON_TABLE => [$personUid => ['events' => implode(',', [...array_column($this->findEvents($personUid), 'uid'), $id])]],
+                self::EVENT_TABLE => $events,
+                self::PERSON_TABLE => [$personUid => ['events' => implode(',', [...array_column($known, 'uid'), ...array_keys($events)])]],
             ], [], $dataHandler->BE_USER);
             $nested->process_datamap();
         }
+    }
+
+    /**
+     * @param int $pid Folder, or a negative uid: the new person follows this one
+     */
+    private function hasResidenceType(int $pid): bool
+    {
+        $folder = $pid < 0 ? (int)(BackendUtility::getRecord(self::PERSON_TABLE, -$pid)['pid'] ?? 0) : $pid;
+        $type = GeneralUtility::makeInstance(EventTypeService::class)->getTypes($folder, EventTypeService::PERSON)[Address::RESIDENCE] ?? null;
+
+        return $type !== null && !$type['isDisabled'];
     }
 
     /**
@@ -105,9 +133,12 @@ final class AddressHook
         return $values;
     }
 
-    private function hasResidence(int $personUid, string $text, int $place): bool
+    /**
+     * @param list<array<string, mixed>> $events
+     */
+    private function hasResidence(array $events, string $text, int $place): bool
     {
-        foreach ($this->findEvents($personUid) as $event) {
+        foreach ($events as $event) {
             if ($event['event_type'] === Address::RESIDENCE && trim((string)$event['event_text']) === $text && (int)$event['event_location'] === $place) {
                 return true;
             }

@@ -70,12 +70,11 @@ class Event extends AbstractEntity
     }
 
     /**
-     * Returns whether this is a residence without any details except for its place. The line "Living places" shows it.
+     * Returns whether this is a former place of residence. The person page shows them in the line "Places of stay".
      */
-    public function isOnlyLivingPlace(): bool
+    public function isResidence(): bool
     {
-        return $this->eventType === Address::RESIDENCE && trim($this->eventText) === '' && trim($this->comment) === ''
-            && $this->getFormattedDate() === '' && $this->eventYearTwo === 0 && count($this->eventLocation ?? []) > 0;
+        return $this->eventType === Address::RESIDENCE;
     }
 
     public function getEventText(): string

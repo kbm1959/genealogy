@@ -92,8 +92,10 @@
 
 		<section class="gy-form__tab" id="gy-tab-address">
 			<h3 class="gy-bar"><f:translate key="{labelsDb}person.tabs.address" /></h3>
+			<f:if condition="{canKeepAddress}"><p><f:translate key="{labelsDb}person.tabs.address.note" /></p></f:if>
 			<div class="gy-form__field">
 				<label><f:form.checkbox name="data[address_in_use]" value="1" checked="{values.address_in_use} == 1" /> <f:translate key="{labelsDb}tx_genealogy_domain_model_person.address_in_use" /></label>
+				<f:if condition="{canKeepAddress}"><p><f:translate key="{labelsDb}tx_genealogy_domain_model_person.address_in_use.description" /></p></f:if>
 			</div>
 			<div class="gy-form__columns">
 				<f:render partial="ChangeRequest/Field" arguments="{name: 'address', value: values.address, errors: errors, rows: 3}" />
@@ -112,8 +114,10 @@
 			</f:if>
 			<f:if condition="{canKeepAddress}">
 				<div class="gy-form__field{f:if(condition: errors.keep_address, then: ' gy-form__field--error')}">
-					<label><f:form.checkbox name="data[keep_address]" value="1" /> <f:translate key="{labelsDb}address.keep" /></label>
-					<p><f:translate key="{labels}edit.keepAddress.help" /></p>
+					<f:if condition="!{isNew}">
+						<label><f:form.checkbox name="data[keep_address]" value="1" /> <f:translate key="{labelsDb}address.keep" /></label>
+						<p><f:translate key="{labelsDb}address.keep.help" /></p>
+					</f:if>
 					<f:if condition="{errors.keep_address}"><p class="gy-form__error"><f:translate key="{labels}error.{errors.keep_address}" /></p></f:if>
 				</div>
 			</f:if>

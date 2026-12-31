@@ -641,6 +641,11 @@
 	padding: 0.7em 0.9em;
 }
 
+/* Places of stay below each other */
+.gy-residence + .gy-residence {
+	margin-block-start: 0.2em;
+}
+
 .gy-event__comment {
 	color: var(--gy-muted);
 	font-size: 0.9em;
@@ -1218,6 +1223,11 @@ html:has(.gy-fold) {
 
 /* Only the type "other" has a name of its own. */
 .gy-form__type:not(:has(option[value="other"]:checked)) > .gy-form__field:last-child {
+	display: none;
+}
+
+/* A residence should have a time. */
+.gy-form__type:not(:has(option[value="residence"]:checked)) ~ .gy-form__residence {
 	display: none;
 }
 

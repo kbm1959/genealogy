@@ -182,6 +182,7 @@ return [
                 event_text',
         ],
         'date' => [
+            'description' => $labels . 'event.residence.note',
             'showitem' => '
                 event_day, event_month, event_year,
                 --linebreak--,

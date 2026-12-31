@@ -39,21 +39,40 @@ final class Address
     }
 
     /**
-     * Returns whether the person has left the old address: the address is a different one or not in use. It may also have been out
-     * of use before.
-     *
-     * A place without a street is an address, too. Coordinates do not matter, they only make an address more precise.
+     * Returns the addresses that become events of the type "Residence", because the address of a person is always the current one:
+     * an address that is not in use, and the old address if the person has moved to another one.
      *
      * @param array<string, string> $old Values by column, the place as uid or text
      * @param array<string, string> $new
+     * @param bool $hasMoved Whether a different address is a new one. Otherwise it is a correction of the old one.
+     * @return list<array<string, string>>
      */
-    public static function isLeft(array $old, array $new): bool
+    public static function findFormer(array $old, array $new, bool $hasMoved): array
     {
-        if ($old['address'] === '' && $old['city'] === '') {
-            return false;
+        $former = $hasMoved && self::exists($old) && self::isDifferent($old, $new) ? [$old] : [];
+        if (self::isOutOfUse($new)) {
+            $former[] = $new;
         }
 
-        return self::isDifferent($old, $new) || $new['address_in_use'] !== '1';
+        return $former;
+    }
+
+    /**
+     * @param array<string, string> $address
+     */
+    public static function isOutOfUse(array $address): bool
+    {
+        return self::exists($address) && $address['address_in_use'] !== '1';
+    }
+
+    /**
+     * A place without a street is an address, too. Coordinates do not matter, they only make an address more precise.
+     *
+     * @param array<string, string> $address
+     */
+    private static function exists(array $address): bool
+    {
+        return $address['address'] !== '' || $address['city'] !== '';
     }
 
     /**

@@ -174,11 +174,17 @@ On the page of a person, the cities in the details and events of this person are
 Both forms, in the backend and on the website, make moving easier:
 
 - A button takes over the address of a partner or parent, if it is in use. On the website, only people the editor may see are offered.
-- "Keep the old address as a residence event" adds the old address to the events, with the type "Residence", if the address changes or "Address in use" is switched off. Without a new address, the fields are emptied. If the person already has this residence, no second event is added. Add the years to the event later, if you know them.
+- "The person has moved: keep the old address as a residence event" adds the old address to the events, with the type "Residence", if you enter a new one. Without this mark, the change is a correction of the old address.
 
-### Living places
+### Former addresses
 
-There is no field for living places. They are events of the type "Residence", with or without years. The text of the event can contain the street. The page of a person shows all of them in the line "Living places", together with the city of the current address. Residences that only have a place are not repeated in the box "Events". The overview list "Living places" uses the same data.
+The address is always the place where the person lives now. If "Address in use" is switched off, saving turns the address into an event of the type "Residence" and empties its fields. This also happens if a new address is entered without this mark. If the person already has the same residence, no second event is added. Nothing happens if the type "Residence" is disabled in the page TSconfig.
+
+### Places of stay
+
+Former places of residence are events of the type "Residence". They should have a time with its precision, for example a timespan from 1950 to 1963. The text of the event can contain the street. The page of a person shows them in the line "Places of stay", ordered by time, with the date, the street, the place and the comment. Residences without a year follow at the end. The box "Events" does not repeat them.
+
+The overview list "Living places", the cards of relatives and the pages with progeny and ancestors show the city of the current address and the places of all residences, without dates and streets.
 
 ### Notes
 

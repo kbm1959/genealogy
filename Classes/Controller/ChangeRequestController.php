@@ -159,7 +159,7 @@ class ChangeRequestController extends AbstractFrontendController
         $input = $this->request->hasArgument('data') ? $this->request->getArgument('data') : [];
         ['input' => $input, 'errors' => $uploadErrors] = $this->processPhotos(is_array($input) ? $input : [], $userUid, $isTokenValid);
         $input = $this->relatedRecords->parseInput($this->addressInput->separateZip($input, $folder), $current, $folder, $this->formBuilder->findPeople($folder));
-        ['input' => $input, 'error' => $addressError] = $context->isNew() ? ['input' => $input, 'error' => ''] : $this->addressInput->replaceOldAddress($input, $current, $folder);
+        ['input' => $input, 'error' => $addressError] = $this->addressInput->replaceOldAddress($input, $current, $folder);
         $original = json_decode($this->resolveStringArgument('original'), true, 2);
         ['values' => $values, 'changes' => $changes, 'errors' => $errors] = EditableFields::process(
             $input,

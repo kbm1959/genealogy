@@ -3,6 +3,7 @@
 	The person a detail view is about: name, photo, links to the other views and facts.
 	Arguments: person, furtherNames, destinationPage, backPageUid, backArguments,
 	view ("show", "progeny" or "ancestors"; baptism, burial and the contact data are only part of "show"),
+	residences (only for "show", the other views have a line with places instead),
 	canEdit (optional, shows the links to edit the person and to add a relative)
 </f:comment>
 <article class="gy-person">
@@ -54,11 +55,18 @@
 				<dt class="gy-icon gy-icon--education"><f:translate key="tx_genealogy_domain_model_person.education" /></dt>
 				<dd>{person.education}</dd>
 			</f:if>
-			<f:variable name="livingPlaces" value="{person.livingPlaceEntries}" />
-			<f:if condition="{view} == 'show'"><f:variable name="livingPlaces" value="{person.residenceEntries}" /></f:if>
+			<f:if condition="{residences}">
+				<dt class="gy-icon gy-icon--place"><f:translate key="tx_genealogy.person.residences" /></dt>
+				<dd>
+					<f:for each="{residences}" as="residence"><div class="gy-residence"><gy:date date="{residence.displayDate}" /> {residence.eventText}<f:if condition="{residence.eventText} && {residence.locationDetails}">, </f:if><gy:comment record="{residence.eventLocation}" part="{residence.city}" isMapLinked="1">{residence.locationDetails}</gy:comment><gy:reference record="{residence.eventLocation}" pageUid="{destinationPage}" />
+						<f:if condition="{residence.comment}"><div class="gy-event__comment"><f:format.nl2br>{residence.comment}</f:format.nl2br></div></f:if>
+					</div></f:for>
+				</dd>
+			</f:if>
+			<f:variable name="livingPlaces" value="{f:if(condition: '{view} != \'show\'', then: person.livingPlaceEntries)}" />
 			<f:if condition="{livingPlaces}">
 				<dt class="gy-icon gy-icon--place"><f:translate key="tx_genealogy.lineage.livingPlace" /></dt>
-				<dd><f:for each="{livingPlaces}" as="place" iteration="iterator"><f:if condition="{iterator.index}"><br /></f:if><gy:comment record="{place.place}" part="{place.place.city}" isMapLinked="{view} == 'show'">{place.text}</gy:comment><gy:reference record="{place.place}" pageUid="{destinationPage}" /></f:for></dd>
+				<dd><f:for each="{livingPlaces}" as="place" iteration="iterator"><f:if condition="{iterator.index}"><br /></f:if><gy:comment record="{place.place}" part="{place.place.city}" >{place.text}</gy:comment><gy:reference record="{place.place}" pageUid="{destinationPage}" /></f:for></dd>
 			</f:if>
 			<f:if condition="{view} == 'show'">
 				<f:if condition="{person.addressLines}">

@@ -2544,16 +2544,6 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
-     * The same without the place of the current address, for pages that show the address.
-     *
-     * @return list<array{text:string, place:Location}>
-     */
-    public function getResidenceEntries(): array
-    {
-        return $this->describePlaces($this->findResidencePlaces());
-    }
-
-    /**
      * Every text is returned only once.
      *
      * @param iterable<Location> $places

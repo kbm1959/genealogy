@@ -1616,6 +1616,7 @@ return [
         ],
         'address' => [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.address.description',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:person.tabs.address.note',
             'showitem' => '
             address_in_use,
             --linebreak--, 

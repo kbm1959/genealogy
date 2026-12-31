@@ -769,6 +769,9 @@
 			<trans-unit id="tx_genealogy.lineage.profession" resname="tx_genealogy.lineage.profession">
 				<source>Profession</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy.person.residences" resname="tx_genealogy.person.residences">
+				<source>Places of stay</source>
+			</trans-unit>
 			<trans-unit id="tx_genealogy.lineage.livingPlace" resname="tx_genealogy.lineage.livingPlace">
 				<source>Living places</source>
 			</trans-unit>
