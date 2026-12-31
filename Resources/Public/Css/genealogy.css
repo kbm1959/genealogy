@@ -183,6 +183,11 @@
 	font-weight: bold;
 	line-height: 1.4;
 	print-color-adjust: exact;
+
+	/* All bars look the same, even if the theme has its own font or a maximum width for headings. */
+	max-inline-size: none;
+	font-family: inherit;
+	letter-spacing: inherit;
 }
 
 /* Dates that are not exact: icon for the precision and date in one line */
