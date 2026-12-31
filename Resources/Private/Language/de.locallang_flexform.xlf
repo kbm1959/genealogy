@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2026-12-31T12:00:00Z" product-name="genealogy">
+		<header/>
+		<body>
+			<trans-unit id="flexform.sheet.general" resname="flexform.sheet.general">
+				<source>Genealogy frontend settings</source>
+				<target>Genealogie: Einstellungen für die Website</target>
+			</trans-unit>
+			<trans-unit id="flexform.settings.storagePid" resname="flexform.settings.storagePid">
+				<source>Storage folder(s)</source>
+				<target>Datenordner</target>
+			</trans-unit>
+			<trans-unit id="flexform.settings.recursive" resname="flexform.settings.recursive">
+				<source>Recursive depth</source>
+				<target>Ebenen der Unterordner</target>
+			</trans-unit>
+			<trans-unit id="flexform.settings.recursive.0" resname="flexform.settings.recursive.0">
+				<source>0</source>
+				<target>0</target>
+			</trans-unit>
+			<trans-unit id="flexform.settings.recursive.1" resname="flexform.settings.recursive.1">
+				<source>1</source>
+				<target>1</target>
+			</trans-unit>
+			<trans-unit id="flexform.settings.recursive.2" resname="flexform.settings.recursive.2">
+				<source>2</source>
+				<target>2</target>
+			</trans-unit>
+			<trans-unit id="flexform.settings.recursive.3" resname="flexform.settings.recursive.3">
+				<source>3</source>
+				<target>3</target>
+			</trans-unit>
+			<trans-unit id="flexform.settings.recursive.4" resname="flexform.settings.recursive.4">
+				<source>4</source>
+				<target>4</target>
+			</trans-unit>
+			<trans-unit id="flexform.settings.recursive.all" resname="flexform.settings.recursive.all">
+				<source>All levels</source>
+				<target>Alle Ebenen</target>
+			</trans-unit>
+			<trans-unit id="flexform.settings.destinationPage" resname="flexform.settings.destinationPage">
+				<source>Destination page</source>
+				<target>Zielseite</target>
+			</trans-unit>
+			<trans-unit id="flexform.settings.displayMode" resname="flexform.settings.displayMode">
+				<source>Display mode</source>
+				<target>Darstellung</target>
+			</trans-unit>
+			<trans-unit id="flexform.settings.displayMode.surnames" resname="flexform.settings.displayMode.surnames">
+				<source>Surnames</source>
+				<target>Nachnamen</target>
+			</trans-unit>
+			<trans-unit id="flexform.settings.displayMode.givennames" resname="flexform.settings.displayMode.givennames">
+				<source>Given names</source>
+				<target>Vornamen</target>
+			</trans-unit>
+			<trans-unit id="flexform.settings.displayMode.birthplaces" resname="flexform.settings.displayMode.birthplaces">
+				<source>Birthplaces</source>
+				<target>Geburtsorte</target>
+			</trans-unit>
+			<trans-unit id="flexform.settings.displayMode.livingplaces" resname="flexform.settings.displayMode.livingplaces">
+				<source>Living places</source>
+				<target>Wohnorte</target>
+			</trans-unit>
+			<trans-unit id="flexform.settings.displayMode.professions" resname="flexform.settings.displayMode.professions">
+				<source>Professions</source>
+				<target>Berufe</target>
+			</trans-unit>
+			<trans-unit id="flexform.settings.displayMode.birthyears" resname="flexform.settings.displayMode.birthyears">
+				<source>Birth years</source>
+				<target>Geburtsjahre</target>
+			</trans-unit>
+			<trans-unit id="flexform.settings.displayMode.singlePerson" resname="flexform.settings.displayMode.singlePerson">
+				<source>Single person</source>
+				<target>Einzelne Person</target>
+			</trans-unit>
+			<trans-unit id="flexform.settings.singlePerson" resname="flexform.settings.singlePerson">
+				<source>Single person target</source>
+				<target>Anzuzeigende Person</target>
+			</trans-unit>
+			<trans-unit id="flexform.settings.progenySortMode" resname="flexform.settings.progenySortMode">
+				<source>Progeny sorting</source>
+				<target>Sortierung der Nachkommen</target>
+			</trans-unit>
+			<trans-unit id="flexform.settings.progenySortMode.families" resname="flexform.settings.progenySortMode.families">
+				<source>Families</source>
+				<target>Familien</target>
+			</trans-unit>
+			<trans-unit id="flexform.settings.progenySortMode.generations" resname="flexform.settings.progenySortMode.generations">
+				<source>Generations</source>
+				<target>Generationen</target>
+			</trans-unit>
+			<trans-unit id="flexform.settings.ancestorsSortMode" resname="flexform.settings.ancestorsSortMode">
+				<source>Ancestors sorting</source>
+				<target>Sortierung der Vorfahren</target>
+			</trans-unit>
+			<trans-unit id="flexform.settings.ancestorsSortMode.parents" resname="flexform.settings.ancestorsSortMode.parents">
+				<source>Parents</source>
+				<target>Eltern</target>
+			</trans-unit>
+			<trans-unit id="flexform.settings.ancestorsSortMode.generations" resname="flexform.settings.ancestorsSortMode.generations">
+				<source>Generations</source>
+				<target>Generationen</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

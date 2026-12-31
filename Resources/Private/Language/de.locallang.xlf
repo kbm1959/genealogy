@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2026-12-31T12:00:00Z" product-name="genealogy">
+		<header/>
+		<body>
+			<trans-unit id="tx_genealogy_domain_model_person.comment" resname="tx_genealogy_domain_model_person.comment">
+				<source>Comment</source>
+				<target>Kommentar</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.address" resname="tx_genealogy_domain_model_person.address">
+				<source>Address</source>
+				<target>Adresse</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.phone" resname="tx_genealogy_domain_model_person.phone">
+				<source>Phone</source>
+				<target>Telefon</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.mobile" resname="tx_genealogy_domain_model_person.mobile">
+				<source>Mobile</source>
+				<target>Mobiltelefon</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.call_name" resname="tx_genealogy_domain_model_person.call_name">
+				<source>Call name</source>
+				<target>Rufname</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.nickname" resname="tx_genealogy_domain_model_person.nickname">
+				<source>Nickname</source>
+				<target>Spitzname</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.education" resname="tx_genealogy_domain_model_person.education">
+				<source>Education</source>
+				<target>Ausbildung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.media" resname="tx_genealogy_domain_model_person.media">
+				<source>Media</source>
+				<target>Medien</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.email" resname="tx_genealogy_domain_model_person.email">
+				<source>Email</source>
+				<target>E-Mail</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model.unknown" resname="tx_genealogy_domain_model.unknown">
+				<source>unknown</source>
+				<target>unbekannt</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.person.lastModified" resname="tx_genealogy.person.lastModified">
+				<source>last modified</source>
+				<target>zuletzt geändert</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.search.wildcardHelp" resname="tx_genealogy.search.wildcardHelp">
+				<source>Wildcards: * = any number of characters, ? = exactly one character.</source>
+				<target>Platzhalter: * = beliebig viele Zeichen, ? = genau ein Zeichen.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.list.summary.totalItems" resname="tx_genealogy.list.summary.totalItems">
+				<source>Total items</source>
+				<target>Einträge insgesamt</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.progenyOf" resname="tx_genealogy.lineage.progenyOf">
+				<source>Progeny of %s</source>
+				<target>Nachkommen von %s</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.ancestorsOf" resname="tx_genealogy.lineage.ancestorsOf">
+				<source>Ancestors of %s</source>
+				<target>Vorfahren von %s</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.number" resname="tx_genealogy.lineage.number">
+				<source>No.</source>
+				<target>Nr.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.generation" resname="tx_genealogy.lineage.generation">
+				<source>Generation</source>
+				<target>Generation</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.kekule" resname="tx_genealogy.lineage.kekule">
+				<source>Kekule</source>
+				<target>Kekule</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.person" resname="tx_genealogy.lineage.person">
+				<source>Person</source>
+				<target>Person</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.sorting" resname="tx_genealogy.lineage.sorting">
+				<source>Sorting</source>
+				<target>Sortierung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.duplicate" resname="tx_genealogy.lineage.duplicate">
+				<source>Duplicate</source>
+				<target>Mehrfach</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.noProgenyEntries" resname="tx_genealogy.lineage.noProgenyEntries">
+				<source>No progeny entries found.</source>
+				<target>Keine Nachkommen gefunden.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.noAncestorEntries" resname="tx_genealogy.lineage.noAncestorEntries">
+				<source>No ancestor entries found.</source>
+				<target>Keine Vorfahren gefunden.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.backToPerson" resname="tx_genealogy.lineage.backToPerson">
+				<source>Back to person</source>
+				<target>Zurück zur Person</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.backToList" resname="tx_genealogy.lineage.backToList">
+				<source>Back to list</source>
+				<target>Zurück zur Liste</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.birth" resname="tx_genealogy.lineage.birth">
+				<source>Birth</source>
+				<target>Geburt</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.baptism" resname="tx_genealogy.lineage.baptism">
+				<source>Baptism</source>
+				<target>Taufe</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.death" resname="tx_genealogy.lineage.death">
+				<source>Death</source>
+				<target>Tod</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.burial" resname="tx_genealogy.lineage.burial">
+				<source>Burial</source>
+				<target>Bestattung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.profession" resname="tx_genealogy.lineage.profession">
+				<source>Profession</source>
+				<target>Beruf</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.person.residences" resname="tx_genealogy.person.residences">
+				<source>Places of stay</source>
+				<target>Aufenthaltsorte</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.livingPlace" resname="tx_genealogy.lineage.livingPlace">
+				<source>Living places</source>
+				<target>Wohnorte</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.person.map" resname="tx_genealogy.person.map">
+				<source>Show on map</source>
+				<target>Auf der Karte zeigen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.progeny" resname="tx_genealogy.lineage.progeny">
+				<source>Progeny</source>
+				<target>Nachkommen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.lineage.ancestors" resname="tx_genealogy.lineage.ancestors">
+				<source>Ancestors</source>
+				<target>Vorfahren</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.privacy.notAuthorized" resname="tx_genealogy.privacy.notAuthorized">
+				<source>You are not authorized to view this data!</source>
+				<target>Keine Berechtigung, diese Daten anzusehen!</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.person.photos" resname="tx_genealogy.person.photos">
+				<source>%d photos</source>
+				<target>%d Fotos</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.list.people" resname="tx_genealogy.list.people">
+				<source>Person List</source>
+				<target>Personenliste</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.list.noTopics" resname="tx_genealogy.list.noTopics">
+				<source>No topics found.</source>
+				<target>Keine Einträge gefunden.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.list.noPeople" resname="tx_genealogy.list.noPeople">
+				<source>No persons found.</source>
+				<target>Keine Personen gefunden.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.list.pages" resname="tx_genealogy.list.pages">
+				<source>Pages</source>
+				<target>Seiten</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.list.previousPage" resname="tx_genealogy.list.previousPage">
+				<source>Previous page</source>
+				<target>Vorherige Seite</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.list.nextPage" resname="tx_genealogy.list.nextPage">
+				<source>Next page</source>
+				<target>Nächste Seite</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.search.submit" resname="tx_genealogy.search.submit">
+				<source>Search</source>
+				<target>Suchen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.search.topics" resname="tx_genealogy.search.topics">
+				<source>Search</source>
+				<target>Suche</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.search.topics.placeholder" resname="tx_genealogy.search.topics.placeholder">
+				<source>Name, place, profession...</source>
+				<target>Name, Ort, Beruf...</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.search.people" resname="tx_genealogy.search.people">
+				<source>Search people</source>
+				<target>Personen suchen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.search.people.placeholder" resname="tx_genealogy.search.people.placeholder">
+				<source>Name</source>
+				<target>Name</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.family.spouse" resname="tx_genealogy.family.spouse">
+				<source>Spouse</source>
+				<target>Ehepartner</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.family.partner" resname="tx_genealogy.family.partner">
+				<source>Partner</source>
+				<target>Partner</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.family.marriage" resname="tx_genealogy.family.marriage">
+				<source>Marriage</source>
+				<target>Hochzeit</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.family.marriageName" resname="tx_genealogy.family.marriageName">
+				<source>Married name:</source>
+				<target>Ehename:</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.family.divorce" resname="tx_genealogy.family.divorce">
+				<source>Divorce</source>
+				<target>Scheidung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.events" resname="tx_genealogy.events">
+				<source>Events</source>
+				<target>Ereignisse</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.sources" resname="tx_genealogy.sources">
+				<source>Sources</source>
+				<target>Quellen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.sources.birth" resname="tx_genealogy.sources.birth">
+				<source>Birth</source>
+				<target>Geburt</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.sources.baptism" resname="tx_genealogy.sources.baptism">
+				<source>Baptism</source>
+				<target>Taufe</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.sources.death" resname="tx_genealogy.sources.death">
+				<source>Death</source>
+				<target>Tod</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.sources.burial" resname="tx_genealogy.sources.burial">
+				<source>Burial</source>
+				<target>Bestattung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.sources.marriage" resname="tx_genealogy.sources.marriage">
+				<source>Marriage</source>
+				<target>Hochzeit</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.sources.divorce" resname="tx_genealogy.sources.divorce">
+				<source>Divorce</source>
+				<target>Scheidung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.sources.general" resname="tx_genealogy.sources.general">
+				<source>General</source>
+				<target>Allgemein</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.precision.before" resname="tx_genealogy.precision.before">
+				<source>before</source>
+				<target>vor</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.precision.after" resname="tx_genealogy.precision.after">
+				<source>after</source>
+				<target>nach</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.precision.between" resname="tx_genealogy.precision.between">
+				<source>between</source>
+				<target>zwischen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.precision.about" resname="tx_genealogy.precision.about">
+				<source>about</source>
+				<target>um</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.precision.calculated" resname="tx_genealogy.precision.calculated">
+				<source>calculated</source>
+				<target>berechnet</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.precision.estimated" resname="tx_genealogy.precision.estimated">
+				<source>estimated</source>
+				<target>geschätzt</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.precision.timespan" resname="tx_genealogy.precision.timespan">
+				<source>timespan</source>
+				<target>Zeitraum</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.precision.since" resname="tx_genealogy.precision.since">
+				<source>from</source>
+				<target>ab</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.precision.until" resname="tx_genealogy.precision.until">
+				<source>until</source>
+				<target>bis</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.family.children" resname="tx_genealogy.family.children">
+				<source>Children</source>
+				<target>Kinder</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.family.parents" resname="tx_genealogy.family.parents">
+				<source>Parents</source>
+				<target>Eltern</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.family.siblings" resname="tx_genealogy.family.siblings">
+				<source>Siblings</source>
+				<target>Geschwister</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.family.relations" resname="tx_genealogy.family.relations">
+				<source>Relations</source>
+				<target>Beziehungen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.sources.name" resname="tx_genealogy.sources.name">
+				<source>Name at birth</source>
+				<target>Geburtsname</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.sources.entry" resname="tx_genealogy.sources.entry">
+				<source>Entry</source>
+				<target>Eintrag</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.reference.surname" resname="tx_genealogy.reference.surname">
+				<source>Further explanation of surname %s</source>
+				<target>Weitere Erläuterung zum Nachnamen %s</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.reference.givenname" resname="tx_genealogy.reference.givenname">
+				<source>Further explanation of given name %s</source>
+				<target>Weitere Erläuterung zum Vornamen %s</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.reference.location" resname="tx_genealogy.reference.location">
+				<source>Further explanation of location %s</source>
+				<target>Weitere Erläuterung zum Ort %s</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.reference.source" resname="tx_genealogy.reference.source">
+				<source>Source</source>
+				<target>Quelle</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.reference.author" resname="tx_genealogy.reference.author">
+				<source>Author</source>
+				<target>Verfasser</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.reference.publication" resname="tx_genealogy.reference.publication">
+				<source>Publication</source>
+				<target>Veröffentlichung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.reference.archive" resname="tx_genealogy.reference.archive">
+				<source>Archive</source>
+				<target>Archiv</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.reference.link" resname="tx_genealogy.reference.link">
+				<source>Further information</source>
+				<target>Weitere Informationen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.reference.none" resname="tx_genealogy.reference.none">
+				<source>There is no further explanation.</source>
+				<target>Es gibt keine weitere Erläuterung.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.topics.surnames" resname="tx_genealogy.topics.surnames">
+				<source>Surnames</source>
+				<target>Nachnamen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.topics.givennames" resname="tx_genealogy.topics.givennames">
+				<source>Given names</source>
+				<target>Vornamen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.topics.birthplaces" resname="tx_genealogy.topics.birthplaces">
+				<source>Birthplaces</source>
+				<target>Geburtsorte</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.topics.livingplaces" resname="tx_genealogy.topics.livingplaces">
+				<source>Living places</source>
+				<target>Wohnorte</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.topics.professions" resname="tx_genealogy.topics.professions">
+				<source>Professions</source>
+				<target>Berufe</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.topics.birthyears" resname="tx_genealogy.topics.birthyears">
+				<source>Birth years</source>
+				<target>Geburtsjahre</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.topics.other" resname="tx_genealogy.topics.other">
+				<source>Topics</source>
+				<target>Themen</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

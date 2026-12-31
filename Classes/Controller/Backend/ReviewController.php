@@ -78,7 +78,7 @@ final class ReviewController
         $days = [];
         foreach (array_slice($changeRequests, 0, $filter->limit) as $changeRequest) {
             $changeRequest['personLabel'] = $this->getPersonLabel($changeRequest);
-            $changeRequest['fields'] = implode(', ', array_column($this->changePresenter->buildRows($changeRequest['changes'], $changeRequest['person']), 'label'));
+            $changeRequest['fields'] = implode(', ', array_column($this->changePresenter->buildRows($changeRequest['changes'], $changeRequest['person'], $changeRequest['pid']), 'label'));
             $days[date('d.m.Y', $changeRequest['crdate'])][] = $this->addStatus($changeRequest);
         }
 
@@ -107,7 +107,7 @@ final class ReviewController
         $isOpen = $changeRequest['status'] === ChangeRequestStatus::Open;
         $current = $this->getCurrentValues($changeRequest);
         // The values of a decided change are history, a comparison with the current values would only be confusing.
-        $rows = $this->changePresenter->buildRows($changeRequest['changes'], $changeRequest['person'], $isOpen ? $current : null);
+        $rows = $this->changePresenter->buildRows($changeRequest['changes'], $changeRequest['person'], $changeRequest['pid'], $isOpen ? $current : null);
 
         return $this->createModuleTemplate($request)
             ->assignMultiple([
@@ -150,7 +150,7 @@ final class ReviewController
 
         // The reviewer has to see the values that get overwritten.
         $current = $this->getCurrentValues($changeRequest);
-        $hasConflict = in_array(true, array_column($this->changePresenter->buildRows($changeRequest['changes'], $changeRequest['person'], $current), 'isConflict'), true);
+        $hasConflict = in_array(true, array_column($this->changePresenter->buildRows($changeRequest['changes'], $changeRequest['person'], $changeRequest['pid'], $current), 'isConflict'), true);
         if (
             $current === null
             || ($data['version'] ?? '') !== $this->buildVersion($current)

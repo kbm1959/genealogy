@@ -28,6 +28,7 @@ use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Http\PropagateResponseException;
 use TYPO3\CMS\Core\Security\RequestToken;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 use TYPO3\CMS\Frontend\Controller\ErrorController;
 
 /**
@@ -82,7 +83,7 @@ class ChangeRequestController extends AbstractFrontendController
             $changeRequest['personRecord'] = $person;
             $changeRequest['isVisible'] = $isVisible;
             $changeRequest['rows'] = $isVisible ? $this->changePresenter->addPreviews(
-                $this->changePresenter->buildRows($changeRequest['changes'], $changeRequest['person'], applyPrivacy: true)
+                $this->changePresenter->buildRows($changeRequest['changes'], $changeRequest['person'], $changeRequest['pid'], applyPrivacy: true)
             ) : [];
             $changeRequest['statusKey'] = $changeRequest['direct'] ? 'direct' : (string)$changeRequest['status']->value;
             $changeRequest['isOpen'] = $changeRequest['status'] === ChangeRequestStatus::Open;
@@ -114,7 +115,10 @@ class ChangeRequestController extends AbstractFrontendController
 
     public function submitAction(): ResponseInterface
     {
-        return $this->submit($this->resolveContextOfPerson());
+        $context = $this->resolveContextOfPerson();
+
+        // The language menu of the website can link to the address of a submitted form.
+        return $this->request->getMethod() === 'POST' ? $this->submit($context) : $this->redirect('edit', null, null, $context->getArguments());
     }
 
     /**
@@ -141,7 +145,9 @@ class ChangeRequestController extends AbstractFrontendController
 
     public function createAction(): ResponseInterface
     {
-        return $this->submit($this->resolveContextOfNewPerson());
+        $context = $this->resolveContextOfNewPerson();
+
+        return $this->request->getMethod() === 'POST' ? $this->submit($context) : $this->redirect('new', null, null, $context->getArguments());
     }
 
     /**
@@ -503,7 +509,7 @@ class ChangeRequestController extends AbstractFrontendController
         throw new PropagateResponseException(
             GeneralUtility::makeInstance(ErrorController::class)->accessDeniedAction(
                 $this->request,
-                'You are not authorized to edit this data.'
+                (string)LocalizationUtility::translate('LLL:EXT:genealogy/Resources/Private/Language/locallang_edit.xlf:error.notAllowed')
             ),
             1798380002
         );

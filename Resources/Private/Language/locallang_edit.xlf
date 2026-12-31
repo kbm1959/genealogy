@@ -81,6 +81,9 @@
 			<trans-unit id="error.tooMany" resname="error.tooMany">
 				<source>You have too many open proposals. Please wait until some of them have been checked.</source>
 			</trans-unit>
+			<trans-unit id="error.notAllowed" resname="error.notAllowed">
+				<source>You are not authorized to edit this data.</source>
+			</trans-unit>
 			<trans-unit id="error.save" resname="error.save">
 				<source>The changes could not be saved. Please contact the administrator.</source>
 			</trans-unit>

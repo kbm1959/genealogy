@@ -1,0 +1,928 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2026-12-31T12:00:00Z" product-name="genealogy">
+		<header/>
+		<body>
+			<trans-unit id="edit" resname="edit">
+				<source>Edit</source>
+				<target>Bearbeiten</target>
+			</trans-unit>
+			<trans-unit id="edit.title" resname="edit.title">
+				<source>Edit: %s</source>
+				<target>Bearbeiten: %s</target>
+			</trans-unit>
+			<trans-unit id="edit.review" resname="edit.review">
+				<source>Your changes are checked before they appear on the website.</source>
+				<target>Deine Änderungen werden geprüft, bevor sie auf der Website erscheinen.</target>
+			</trans-unit>
+			<trans-unit id="edit.direct" resname="edit.direct">
+				<source>Your changes appear on the website immediately.</source>
+				<target>Deine Änderungen erscheinen sofort auf der Website.</target>
+			</trans-unit>
+			<trans-unit id="edit.open" resname="edit.open">
+				<source>You already proposed changes for this person, which have not been checked yet. The form contains your proposed values. If you submit it again, it replaces your earlier proposal.</source>
+				<target>Du hast für diese Person bereits Änderungen vorgeschlagen, die noch nicht geprüft sind. Das Formular enthält deine vorgeschlagenen Werte. Wenn du es erneut absendest, ersetzt es deinen früheren Vorschlag.</target>
+			</trans-unit>
+			<trans-unit id="edit.givenNames.help" resname="edit.givenNames.help">
+				<source>Separate several given names by commas. Existing names are suggested while you type.</source>
+				<target>Mehrere Vornamen bitte durch Kommas trennen. Beim Tippen werden vorhandene Namen vorgeschlagen.</target>
+			</trans-unit>
+			<trans-unit id="edit.date.day" resname="edit.date.day">
+				<source>Day</source>
+				<target>Tag</target>
+			</trans-unit>
+			<trans-unit id="edit.date.month" resname="edit.date.month">
+				<source>Month</source>
+				<target>Monat</target>
+			</trans-unit>
+			<trans-unit id="edit.date.year" resname="edit.date.year">
+				<source>Year</source>
+				<target>Jahr</target>
+			</trans-unit>
+			<trans-unit id="edit.date.precision" resname="edit.date.precision">
+				<source>Precision</source>
+				<target>Genauigkeit</target>
+			</trans-unit>
+			<trans-unit id="edit.date.second" resname="edit.date.second">
+				<source>Second date</source>
+				<target>Zweites Datum</target>
+			</trans-unit>
+			<trans-unit id="edit.message" resname="edit.message">
+				<source>Note for the check, for example the source of your information</source>
+				<target>Hinweis für die Prüfung, zum Beispiel woher deine Angaben stammen</target>
+			</trans-unit>
+			<trans-unit id="edit.submit" resname="edit.submit">
+				<source>Submit for checking</source>
+				<target>Zur Prüfung absenden</target>
+			</trans-unit>
+			<trans-unit id="edit.save" resname="edit.save">
+				<source>Save</source>
+				<target>Speichern</target>
+			</trans-unit>
+			<trans-unit id="edit.cancel" resname="edit.cancel">
+				<source>Cancel</source>
+				<target>Abbrechen</target>
+			</trans-unit>
+			<trans-unit id="edit.unknown" resname="edit.unknown">
+				<source>(not specified)</source>
+				<target>(keine Angabe)</target>
+			</trans-unit>
+			<trans-unit id="event.birth" resname="event.birth">
+				<source>Birth</source>
+				<target>Geburt</target>
+			</trans-unit>
+			<trans-unit id="event.baptism" resname="event.baptism">
+				<source>Baptism</source>
+				<target>Taufe</target>
+			</trans-unit>
+			<trans-unit id="event.death" resname="event.death">
+				<source>Death</source>
+				<target>Tod</target>
+			</trans-unit>
+			<trans-unit id="event.burial" resname="event.burial">
+				<source>Burial</source>
+				<target>Bestattung</target>
+			</trans-unit>
+			<trans-unit id="yes" resname="yes">
+				<source>yes</source>
+				<target>ja</target>
+			</trans-unit>
+			<trans-unit id="no" resname="no">
+				<source>no</source>
+				<target>nein</target>
+			</trans-unit>
+			<trans-unit id="error.summary" resname="error.summary">
+				<source>Nothing has been saved yet. Please check the marked fields.</source>
+				<target>Es wurde noch nichts gespeichert. Bitte prüfe die markierten Felder.</target>
+			</trans-unit>
+			<trans-unit id="error.token" resname="error.token">
+				<source>The form was open for too long. Nothing has been saved yet, please submit it again.</source>
+				<target>Das Formular war zu lange geöffnet. Es wurde noch nichts gespeichert, bitte sende es erneut ab.</target>
+			</trans-unit>
+			<trans-unit id="error.outdated" resname="error.outdated">
+				<source>Someone else has changed this person in the meantime. Nothing has been saved yet. Please check your values and submit the form again.</source>
+				<target>Diese Person wurde inzwischen von jemand anderem geändert. Es wurde noch nichts gespeichert. Bitte prüfe deine Werte und sende das Formular erneut ab.</target>
+			</trans-unit>
+			<trans-unit id="error.tooMany" resname="error.tooMany">
+				<source>You have too many open proposals. Please wait until some of them have been checked.</source>
+				<target>Du hast zu viele offene Vorschläge. Bitte warte, bis einige davon geprüft sind.</target>
+			</trans-unit>
+			<trans-unit id="error.notAllowed" resname="error.notAllowed">
+				<source>You are not authorized to edit this data.</source>
+				<target>Du darfst diese Daten nicht bearbeiten.</target>
+			</trans-unit>
+			<trans-unit id="error.save" resname="error.save">
+				<source>The changes could not be saved. Please contact the administrator.</source>
+				<target>Die Änderungen konnten nicht gespeichert werden. Bitte wende dich an den Administrator.</target>
+			</trans-unit>
+			<trans-unit id="error.invalid" resname="error.invalid">
+				<source>This value is not possible.</source>
+				<target>Dieser Wert ist nicht möglich.</target>
+			</trans-unit>
+			<trans-unit id="error.tooLong" resname="error.tooLong">
+				<source>This text is too long.</source>
+				<target>Dieser Text ist zu lang.</target>
+			</trans-unit>
+			<trans-unit id="error.email" resname="error.email">
+				<source>This is not a valid email address.</source>
+				<target>Das ist keine gültige E-Mail-Adresse.</target>
+			</trans-unit>
+			<trans-unit id="error.name" resname="error.name">
+				<source>Please enter a name without special characters.</source>
+				<target>Bitte gib einen Namen ohne Sonderzeichen ein.</target>
+			</trans-unit>
+			<trans-unit id="error.date" resname="error.date">
+				<source>This date is not possible.</source>
+				<target>Dieses Datum ist nicht möglich.</target>
+			</trans-unit>
+			<trans-unit id="error.deathBeforeBirth" resname="error.deathBeforeBirth">
+				<source>The death is earlier than the birth.</source>
+				<target>Der Tod liegt vor der Geburt.</target>
+			</trans-unit>
+			<trans-unit id="list.title" resname="list.title">
+				<source>My changes</source>
+				<target>Meine Änderungen</target>
+			</trans-unit>
+			<trans-unit id="list.empty" resname="list.empty">
+				<source>You have not proposed any changes yet.</source>
+				<target>Du hast noch keine Änderungen vorgeschlagen.</target>
+			</trans-unit>
+			<trans-unit id="list.previous" resname="list.previous">
+				<source>Previous changes</source>
+				<target>Frühere Änderungen</target>
+			</trans-unit>
+			<trans-unit id="list.withdraw" resname="list.withdraw">
+				<source>Withdraw</source>
+				<target>Zurückziehen</target>
+			</trans-unit>
+			<trans-unit id="list.toPerson" resname="list.toPerson">
+				<source>Back to the person</source>
+				<target>Zurück zur Person</target>
+			</trans-unit>
+			<trans-unit id="list.comment" resname="list.comment">
+				<source>Comment</source>
+				<target>Kommentar</target>
+			</trans-unit>
+			<trans-unit id="list.message" resname="list.message">
+				<source>Your note</source>
+				<target>Dein Hinweis</target>
+			</trans-unit>
+			<trans-unit id="notice.submitted" resname="notice.submitted">
+				<source>Thank you! Your changes have been submitted and will be checked.</source>
+				<target>Vielen Dank! Deine Änderungen sind eingegangen und werden geprüft.</target>
+			</trans-unit>
+			<trans-unit id="notice.saved" resname="notice.saved">
+				<source>Your changes have been saved.</source>
+				<target>Deine Änderungen wurden gespeichert.</target>
+			</trans-unit>
+			<trans-unit id="notice.unchanged" resname="notice.unchanged">
+				<source>You have not changed anything.</source>
+				<target>Du hast nichts geändert.</target>
+			</trans-unit>
+			<trans-unit id="notice.withdrawn" resname="notice.withdrawn">
+				<source>Your proposal has been withdrawn.</source>
+				<target>Dein Vorschlag wurde zurückgezogen.</target>
+			</trans-unit>
+			<trans-unit id="notice.notOpen" resname="notice.notOpen">
+				<source>This proposal has already been checked.</source>
+				<target>Dieser Vorschlag wurde bereits geprüft.</target>
+			</trans-unit>
+			<trans-unit id="status.0" resname="status.0">
+				<source>open</source>
+				<target>offen</target>
+			</trans-unit>
+			<trans-unit id="status.1" resname="status.1">
+				<source>accepted</source>
+				<target>angenommen</target>
+			</trans-unit>
+			<trans-unit id="status.2" resname="status.2">
+				<source>rejected</source>
+				<target>abgelehnt</target>
+			</trans-unit>
+			<trans-unit id="status.3" resname="status.3">
+				<source>withdrawn</source>
+				<target>zurückgezogen</target>
+			</trans-unit>
+			<trans-unit id="status.4" resname="status.4">
+				<source>replaced by a newer proposal</source>
+				<target>durch einen neueren Vorschlag ersetzt</target>
+			</trans-unit>
+			<trans-unit id="status.direct" resname="status.direct">
+				<source>saved without a check</source>
+				<target>ohne Prüfung gespeichert</target>
+			</trans-unit>
+			<trans-unit id="review.title" resname="review.title">
+				<source>Genealogy maintenance</source>
+				<target>Genealogie-Verwaltung</target>
+			</trans-unit>
+			<trans-unit id="review.open" resname="review.open">
+				<source>Open proposals</source>
+				<target>Offene Vorschläge</target>
+			</trans-unit>
+			<trans-unit id="review.all" resname="review.all">
+				<source>All changes</source>
+				<target>Alle Änderungen</target>
+			</trans-unit>
+			<trans-unit id="review.empty" resname="review.empty">
+				<source>There are no proposals.</source>
+				<target>Es gibt keine Vorschläge.</target>
+			</trans-unit>
+			<trans-unit id="review.emptyFilter" resname="review.emptyFilter">
+				<source>No changes match the filter.</source>
+				<target>Keine Änderung passt zum Filter.</target>
+			</trans-unit>
+			<trans-unit id="review.filter.all" resname="review.filter.all">
+				<source>All</source>
+				<target>Alle</target>
+			</trans-unit>
+			<trans-unit id="review.filter.from" resname="review.filter.from">
+				<source>From</source>
+				<target>Von</target>
+			</trans-unit>
+			<trans-unit id="review.filter.to" resname="review.filter.to">
+				<source>To</source>
+				<target>Bis</target>
+			</trans-unit>
+			<trans-unit id="review.filter.limit" resname="review.filter.limit">
+				<source>Number of entries</source>
+				<target>Anzahl der Einträge</target>
+			</trans-unit>
+			<trans-unit id="review.filter.set" resname="review.filter.set">
+				<source>Filter</source>
+				<target>Filtern</target>
+			</trans-unit>
+			<trans-unit id="review.filter.reset" resname="review.filter.reset">
+				<source>Reset</source>
+				<target>Zurücksetzen</target>
+			</trans-unit>
+			<trans-unit id="review.time" resname="review.time">
+				<source>Time</source>
+				<target>Uhrzeit</target>
+			</trans-unit>
+			<trans-unit id="review.person" resname="review.person">
+				<source>Person</source>
+				<target>Person</target>
+			</trans-unit>
+			<trans-unit id="review.editor" resname="review.editor">
+				<source>Editor</source>
+				<target>Bearbeitet von</target>
+			</trans-unit>
+			<trans-unit id="review.status" resname="review.status">
+				<source>Status</source>
+				<target>Status</target>
+			</trans-unit>
+			<trans-unit id="review.reviewer" resname="review.reviewer">
+				<source>Checked by</source>
+				<target>Geprüft von</target>
+			</trans-unit>
+			<trans-unit id="review.fields" resname="review.fields">
+				<source>Changed fields</source>
+				<target>Geänderte Felder</target>
+			</trans-unit>
+			<trans-unit id="review.check" resname="review.check">
+				<source>Check</source>
+				<target>Prüfen</target>
+			</trans-unit>
+			<trans-unit id="review.details" resname="review.details">
+				<source>Details</source>
+				<target>Details</target>
+			</trans-unit>
+			<trans-unit id="review.back" resname="review.back">
+				<source>Back to the list</source>
+				<target>Zurück zur Liste</target>
+			</trans-unit>
+			<trans-unit id="review.field" resname="review.field">
+				<source>Field</source>
+				<target>Feld</target>
+			</trans-unit>
+			<trans-unit id="review.old" resname="review.old">
+				<source>Old value</source>
+				<target>Alter Wert</target>
+			</trans-unit>
+			<trans-unit id="review.new" resname="review.new">
+				<source>New value</source>
+				<target>Neuer Wert</target>
+			</trans-unit>
+			<trans-unit id="review.current" resname="review.current">
+				<source>Current value</source>
+				<target>Aktueller Wert</target>
+			</trans-unit>
+			<trans-unit id="review.message" resname="review.message">
+				<source>Note of the editor</source>
+				<target>Hinweis zum Vorschlag</target>
+			</trans-unit>
+			<trans-unit id="review.comment" resname="review.comment">
+				<source>Comment for the editor (optional)</source>
+				<target>Kommentar an die vorschlagende Person (optional)</target>
+			</trans-unit>
+			<trans-unit id="review.accept" resname="review.accept">
+				<source>Accept and save</source>
+				<target>Annehmen und speichern</target>
+			</trans-unit>
+			<trans-unit id="review.reject" resname="review.reject">
+				<source>Reject</source>
+				<target>Ablehnen</target>
+			</trans-unit>
+			<trans-unit id="review.openRecord" resname="review.openRecord">
+				<source>Open the person record</source>
+				<target>Datensatz der Person öffnen</target>
+			</trans-unit>
+			<trans-unit id="review.conflict" resname="review.conflict">
+				<source>The marked values were changed after this proposal was submitted. Accepting it overwrites the current values.</source>
+				<target>Die markierten Werte wurden geändert, nachdem dieser Vorschlag eingereicht wurde. Beim Annehmen werden die aktuellen Werte überschrieben.</target>
+			</trans-unit>
+			<trans-unit id="review.override" resname="review.override">
+				<source>Overwrite the current values</source>
+				<target>Aktuelle Werte überschreiben</target>
+			</trans-unit>
+			<trans-unit id="review.missing" resname="review.missing">
+				<source>This person does not exist any more or was moved to another folder. The proposal can only be rejected.</source>
+				<target>Diese Person existiert nicht mehr oder wurde in einen anderen Ordner verschoben. Der Vorschlag kann nur abgelehnt werden.</target>
+			</trans-unit>
+			<trans-unit id="review.done.accept" resname="review.done.accept">
+				<source>The changes have been saved.</source>
+				<target>Die Änderungen wurden gespeichert.</target>
+			</trans-unit>
+			<trans-unit id="review.done.reject" resname="review.done.reject">
+				<source>The proposal has been rejected.</source>
+				<target>Der Vorschlag wurde abgelehnt.</target>
+			</trans-unit>
+			<trans-unit id="review.error.closed" resname="review.error.closed">
+				<source>This proposal is not open any more.</source>
+				<target>Dieser Vorschlag ist nicht mehr offen.</target>
+			</trans-unit>
+			<trans-unit id="review.error.conflict" resname="review.error.conflict">
+				<source>Nothing was saved. The person was changed in the meantime, please check the current values.</source>
+				<target>Es wurde nichts gespeichert. Die Person wurde inzwischen geändert, bitte prüfen Sie die aktuellen Werte.</target>
+			</trans-unit>
+			<trans-unit id="review.error.save" resname="review.error.save">
+				<source>Nothing was saved: %s</source>
+				<target>Es wurde nichts gespeichert: %s</target>
+			</trans-unit>
+			<trans-unit id="review.error.access" resname="review.error.access">
+				<source>You are not allowed to check this proposal.</source>
+				<target>Sie dürfen diesen Vorschlag nicht prüfen.</target>
+			</trans-unit>
+			<trans-unit id="review.limit" resname="review.limit">
+				<source>Only the latest %d entries are displayed. Older entries still exist.</source>
+				<target>Es werden nur die neuesten %d Einträge angezeigt. Ältere Einträge sind weiterhin vorhanden.</target>
+			</trans-unit>
+			<trans-unit id="edit.add.marriage" resname="edit.add.marriage">
+				<source>Add a partnership</source>
+				<target>Partnerschaft hinzufügen</target>
+			</trans-unit>
+			<trans-unit id="edit.add.relation" resname="edit.add.relation">
+				<source>Add a relation</source>
+				<target>Beziehung hinzufügen</target>
+			</trans-unit>
+			<trans-unit id="edit.new.marriage" resname="edit.new.marriage">
+				<source>New partnership</source>
+				<target>Neue Partnerschaft</target>
+			</trans-unit>
+			<trans-unit id="edit.new.relation" resname="edit.new.relation">
+				<source>New relation</source>
+				<target>Neue Beziehung</target>
+			</trans-unit>
+			<trans-unit id="edit.person.help" resname="edit.person.help">
+				<source>Type a part of the name and choose a person from the suggestions.</source>
+				<target>Gib einen Teil des Namens ein und wähle eine Person aus den Vorschlägen.</target>
+			</trans-unit>
+			<trans-unit id="edit.references.help" resname="edit.references.help">
+				<source>Existing entries are suggested while you type. A further field appears for the next entry.</source>
+				<target>Beim Tippen werden vorhandene Einträge vorgeschlagen. Für den nächsten Eintrag erscheint ein weiteres Feld.</target>
+			</trans-unit>
+			<trans-unit id="edit.addressZip.help" resname="edit.addressZip.help">
+				<source>Only if the place has no ZIP code or more than one.</source>
+				<target>Nur nötig, wenn der Ort keine oder mehrere Postleitzahlen hat.</target>
+			</trans-unit>
+			<trans-unit id="edit.coordinates.help" resname="edit.coordinates.help">
+				<source>Coordinates of the house, for example 49.234 and 6.996. Without them, the map shows the place. If you change the address, the old coordinates are removed.</source>
+				<target>Koordinaten des Hauses, zum Beispiel 49.234 und 6.996. Ohne sie zeigt die Karte den Ort. Wenn du die Adresse änderst, werden die alten Koordinaten entfernt.</target>
+			</trans-unit>
+			<trans-unit id="edit.relations" resname="edit.relations">
+				<source>Further relations, for example foster parents</source>
+				<target>Weitere Beziehungen, zum Beispiel Pflegeeltern</target>
+			</trans-unit>
+			<trans-unit id="event.marriage" resname="event.marriage">
+				<source>Wedding</source>
+				<target>Hochzeit</target>
+			</trans-unit>
+			<trans-unit id="event.divorce" resname="event.divorce">
+				<source>Divorce</source>
+				<target>Scheidung</target>
+			</trans-unit>
+			<trans-unit id="row.marriage" resname="row.marriage">
+				<source>Partnership with %s</source>
+				<target>Partnerschaft mit %s</target>
+			</trans-unit>
+			<trans-unit id="row.relation" resname="row.relation">
+				<source>Relation to %s</source>
+				<target>Beziehung zu %s</target>
+			</trans-unit>
+			<trans-unit id="row.delete" resname="row.delete">
+				<source>Remove</source>
+				<target>Entfernen</target>
+			</trans-unit>
+			<trans-unit id="row.delete.marriage" resname="row.delete.marriage">
+				<source>Remove this partnership</source>
+				<target>Diese Partnerschaft entfernen</target>
+			</trans-unit>
+			<trans-unit id="row.delete.relation" resname="row.delete.relation">
+				<source>Remove this relation</source>
+				<target>Diese Beziehung entfernen</target>
+			</trans-unit>
+			<trans-unit id="row.person.marriage" resname="row.person.marriage">
+				<source>Partner</source>
+				<target>Partner</target>
+			</trans-unit>
+			<trans-unit id="row.person.relation" resname="row.person.relation">
+				<source>Person</source>
+				<target>Person</target>
+			</trans-unit>
+			<trans-unit id="error.person" resname="error.person">
+				<source>Please choose a person from the suggestions.</source>
+				<target>Bitte wähle eine Person aus den Vorschlägen.</target>
+			</trans-unit>
+			<trans-unit id="error.samePerson" resname="error.samePerson">
+				<source>This is the edited person.</source>
+				<target>Das ist die bearbeitete Person selbst.</target>
+			</trans-unit>
+			<trans-unit id="error.descendant" resname="error.descendant">
+				<source>This person is a descendant of the edited person.</source>
+				<target>Diese Person stammt von der bearbeiteten Person ab.</target>
+			</trans-unit>
+			<trans-unit id="error.gender" resname="error.gender">
+				<source>The gender of this person does not match.</source>
+				<target>Das Geschlecht dieser Person passt nicht.</target>
+			</trans-unit>
+			<trans-unit id="error.tooYoung" resname="error.tooYoung">
+				<source>This person is not older than the edited person.</source>
+				<target>Diese Person ist nicht älter als die bearbeitete Person.</target>
+			</trans-unit>
+			<trans-unit id="error.required" resname="error.required">
+				<source>Please choose a person from the suggestions.</source>
+				<target>Bitte wähle eine Person aus den Vorschlägen.</target>
+			</trans-unit>
+			<trans-unit id="review.newRecord" resname="review.newRecord">
+				<source>New entry, please check the spelling. </source>
+				<target>Neuer Eintrag, bitte die Schreibweise prüfen.</target>
+			</trans-unit>
+			<trans-unit id="new.title" resname="new.title">
+				<source>Add a person</source>
+				<target>Person hinzufügen</target>
+			</trans-unit>
+			<trans-unit id="new.question" resname="new.question">
+				<source>How is the new person related to %s?</source>
+				<target>In welcher Beziehung steht die neue Person zu %s?</target>
+			</trans-unit>
+			<trans-unit id="new.relation.son" resname="new.relation.son">
+				<source>Son</source>
+				<target>Sohn</target>
+			</trans-unit>
+			<trans-unit id="new.relation.daughter" resname="new.relation.daughter">
+				<source>Daughter</source>
+				<target>Tochter</target>
+			</trans-unit>
+			<trans-unit id="new.relation.partner" resname="new.relation.partner">
+				<source>Partner</source>
+				<target>Partner</target>
+			</trans-unit>
+			<trans-unit id="new.relation.father" resname="new.relation.father">
+				<source>Father</source>
+				<target>Vater</target>
+			</trans-unit>
+			<trans-unit id="new.relation.mother" resname="new.relation.mother">
+				<source>Mother</source>
+				<target>Mutter</target>
+			</trans-unit>
+			<trans-unit id="new.relation.brother" resname="new.relation.brother">
+				<source>Brother</source>
+				<target>Bruder</target>
+			</trans-unit>
+			<trans-unit id="new.relation.sister" resname="new.relation.sister">
+				<source>Sister</source>
+				<target>Schwester</target>
+			</trans-unit>
+			<trans-unit id="new.relation.other" resname="new.relation.other">
+				<source>Not directly related, or something else</source>
+				<target>Nicht direkt verwandt oder etwas anderes</target>
+			</trans-unit>
+			<trans-unit id="new.existing" resname="new.existing">
+				<source>If the person is already part of the family tree, use the link "Edit" and choose them as parent or partner there.</source>
+				<target>Wenn die Person schon im Stammbaum steht, nutze den Link „Bearbeiten“ und wähle sie dort als Elternteil oder Partner aus.</target>
+			</trans-unit>
+			<trans-unit id="new.open" resname="new.open">
+				<source>This is your proposal for a new person, which has not been checked yet. If you submit it again, it replaces your earlier proposal.</source>
+				<target>Das ist dein Vorschlag für eine neue Person, der noch nicht geprüft ist. Wenn du ihn erneut absendest, ersetzt er deinen früheren Vorschlag.</target>
+			</trans-unit>
+			<trans-unit id="new.similar" resname="new.similar">
+				<source>These people already exist. Is the new person one of them?</source>
+				<target>Diese Personen gibt es schon. Ist die neue Person eine von ihnen?</target>
+			</trans-unit>
+			<trans-unit id="new.different" resname="new.different">
+				<source>No, this is a different person</source>
+				<target>Nein, das ist eine andere Person</target>
+			</trans-unit>
+			<trans-unit id="new.parentOf.help" resname="new.parentOf.help">
+				<source>Only if the new person is the father or mother of someone. Type a part of the name and choose the child from the suggestions.</source>
+				<target>Nur wenn die neue Person Vater oder Mutter von jemandem ist. Gib einen Teil des Namens ein und wähle das Kind aus den Vorschlägen.</target>
+			</trans-unit>
+			<trans-unit id="edit.photos" resname="edit.photos">
+				<source>Photos</source>
+				<target>Fotos</target>
+			</trans-unit>
+			<trans-unit id="edit.add.photo" resname="edit.add.photo">
+				<source>Add a photo</source>
+				<target>Foto hinzufügen</target>
+			</trans-unit>
+			<trans-unit id="edit.new.photo" resname="edit.new.photo">
+				<source>New photo</source>
+				<target>Neues Foto</target>
+			</trans-unit>
+			<trans-unit id="edit.photo.file" resname="edit.photo.file">
+				<source>Photo</source>
+				<target>Foto</target>
+			</trans-unit>
+			<trans-unit id="edit.photo.other" resname="edit.photo.other">
+				<source>Choose another photo</source>
+				<target>Anderes Foto auswählen</target>
+			</trans-unit>
+			<trans-unit id="edit.photo.keep" resname="edit.photo.keep">
+				<source>Use this photo</source>
+				<target>Dieses Foto verwenden</target>
+			</trans-unit>
+			<trans-unit id="edit.photo.help" resname="edit.photo.help">
+				<source>JPEG, PNG or WebP, up to %s for each photo. Please add only photos you are allowed to publish.</source>
+				<target>JPEG, PNG oder WebP, bis zu %s je Foto. Bitte füge nur Fotos hinzu, die du veröffentlichen darfst.</target>
+			</trans-unit>
+			<trans-unit id="row.photo" resname="row.photo">
+				<source>Photo %s</source>
+				<target>Foto %s</target>
+			</trans-unit>
+			<trans-unit id="row.photo.new" resname="row.photo.new">
+				<source>new</source>
+				<target>neu</target>
+			</trans-unit>
+			<trans-unit id="row.photo.file" resname="row.photo.file">
+				<source>File</source>
+				<target>Datei</target>
+			</trans-unit>
+			<trans-unit id="row.photo.description" resname="row.photo.description">
+				<source>Description</source>
+				<target>Beschreibung</target>
+			</trans-unit>
+			<trans-unit id="row.photo.uploaded" resname="row.photo.uploaded">
+				<source>(uploaded photo)</source>
+				<target>(hochgeladenes Foto)</target>
+			</trans-unit>
+			<trans-unit id="row.delete.photo" resname="row.delete.photo">
+				<source>Remove this photo</source>
+				<target>Dieses Foto entfernen</target>
+			</trans-unit>
+			<trans-unit id="list.newPerson" resname="list.newPerson">
+				<source>New person: %s</source>
+				<target>Neue Person: %s</target>
+			</trans-unit>
+			<trans-unit id="error.similar" resname="error.similar">
+				<source>Nothing has been saved yet. Please check whether the person already exists.</source>
+				<target>Es wurde noch nichts gespeichert. Bitte prüfe, ob es die Person schon gibt.</target>
+			</trans-unit>
+			<trans-unit id="error.tooLarge" resname="error.tooLarge">
+				<source>The photos were too large, so nothing arrived. Please go back in your browser and send fewer or smaller photos.</source>
+				<target>Die Fotos waren zu groß, deshalb ist nichts angekommen. Bitte gehe im Browser zurück und sende weniger oder kleinere Fotos.</target>
+			</trans-unit>
+			<trans-unit id="error.callName" resname="error.callName">
+				<source>The call name has to be one of the given names.</source>
+				<target>Der Rufname muss einer der Vornamen sein.</target>
+			</trans-unit>
+			<trans-unit id="error.nameRequired" resname="error.nameRequired">
+				<source>Please enter the birth name or a first name.</source>
+				<target>Bitte gib den Geburtsnamen oder einen Vornamen ein.</target>
+			</trans-unit>
+			<trans-unit id="error.genderRequired" resname="error.genderRequired">
+				<source>Please choose the gender.</source>
+				<target>Bitte wähle das Geschlecht.</target>
+			</trans-unit>
+			<trans-unit id="error.parentGender" resname="error.parentGender">
+				<source>Please choose the gender male or female for a father or mother.</source>
+				<target>Bitte wähle für einen Vater oder eine Mutter das Geschlecht männlich oder weiblich.</target>
+			</trans-unit>
+			<trans-unit id="error.hasParent" resname="error.hasParent">
+				<source>This person already has a father or mother. Please use the link "Edit" of this person.</source>
+				<target>Diese Person hat schon einen Vater oder eine Mutter. Bitte nutze den Link „Bearbeiten“ dieser Person.</target>
+			</trans-unit>
+			<trans-unit id="error.childTooOld" resname="error.childTooOld">
+				<source>This person is not younger than the new person.</source>
+				<target>Diese Person ist nicht jünger als die neue Person.</target>
+			</trans-unit>
+			<trans-unit id="error.photoRequired" resname="error.photoRequired">
+				<source>Please choose a photo or remove the texts.</source>
+				<target>Bitte wähle ein Foto oder entferne die Texte.</target>
+			</trans-unit>
+			<trans-unit id="error.photoSize" resname="error.photoSize">
+				<source>This photo is too large. Please choose a smaller one.</source>
+				<target>Dieses Foto ist zu groß. Bitte wähle ein kleineres.</target>
+			</trans-unit>
+			<trans-unit id="error.photoType" resname="error.photoType">
+				<source>This is not a JPEG, PNG or WebP photo.</source>
+				<target>Das ist kein Foto im Format JPEG, PNG oder WebP.</target>
+			</trans-unit>
+			<trans-unit id="error.photoFailed" resname="error.photoFailed">
+				<source>This photo could not be read. Please try it again or choose another one.</source>
+				<target>Dieses Foto konnte nicht gelesen werden. Bitte versuche es noch einmal oder wähle ein anderes.</target>
+			</trans-unit>
+			<trans-unit id="error.photoLimit" resname="error.photoLimit">
+				<source>A person can not have more than 25 photos.</source>
+				<target>Eine Person kann höchstens 25 Fotos haben.</target>
+			</trans-unit>
+			<trans-unit id="review.similar" resname="review.similar">
+				<source>These people may be the same as the new person:</source>
+				<target>Diese Personen könnten mit der neuen Person identisch sein:</target>
+			</trans-unit>
+			<trans-unit id="row.photo.title" resname="row.photo.title">
+				<source>Title</source>
+				<target>Titel</target>
+			</trans-unit>
+			<trans-unit id="row.photo.alternative" resname="row.photo.alternative">
+				<source>Alternative text</source>
+				<target>Alternativtext</target>
+			</trans-unit>
+			<trans-unit id="row.photo.date" resname="row.photo.date">
+				<source>Date</source>
+				<target>Datum</target>
+			</trans-unit>
+			<trans-unit id="error.titleRequired" resname="error.titleRequired">
+				<source>Please enter a title for the photo.</source>
+				<target>Bitte gib einen Titel für das Foto ein.</target>
+			</trans-unit>
+			<trans-unit id="error.photoDate" resname="error.photoDate">
+				<source>This date is not possible. Please use the form 24.12.1985, 12.1985, 1985 or ca. 1985.</source>
+				<target>Dieses Datum ist nicht möglich. Bitte nutze die Form 24.12.1985, 12.1985, 1985 oder ca. 1985.</target>
+			</trans-unit>
+			<trans-unit id="edit.photo.order.help" resname="edit.photo.order.help">
+				<source>The first photo is shown on the page of the person. Use the arrows or the number below a photo to change the order.</source>
+				<target>Das erste Foto erscheint auf der Seite der Person. Die Reihenfolge lässt sich mit den Pfeilen oder der Nummer unter einem Foto ändern.</target>
+			</trans-unit>
+			<trans-unit id="edit.photo.position" resname="edit.photo.position">
+				<source>Position</source>
+				<target>Position</target>
+			</trans-unit>
+			<trans-unit id="edit.photo.up" resname="edit.photo.up">
+				<source>Move up</source>
+				<target>Nach vorne</target>
+			</trans-unit>
+			<trans-unit id="edit.photo.down" resname="edit.photo.down">
+				<source>Move down</source>
+				<target>Nach hinten</target>
+			</trans-unit>
+			<trans-unit id="row.photo.order" resname="row.photo.order">
+				<source>Order of the photos</source>
+				<target>Reihenfolge der Fotos</target>
+			</trans-unit>
+			<trans-unit id="event.event" resname="event.event">
+				<source>Date</source>
+				<target>Datum</target>
+			</trans-unit>
+			<trans-unit id="edit.events.help" resname="edit.events.help">
+				<source>Further events with a date or place, for example an emigration or the years in a profession. Birth, baptism, death and burial have fields of their own in the other tabs.</source>
+				<target>Weitere Ereignisse mit Datum oder Ort, zum Beispiel eine Auswanderung oder die Jahre in einem Beruf. Geburt, Taufe, Tod und Bestattung haben eigene Felder in den anderen Reitern.</target>
+			</trans-unit>
+			<trans-unit id="edit.coupleEvents" resname="edit.coupleEvents">
+				<source>Further events of the couple</source>
+				<target>Weitere Ereignisse des Paares</target>
+			</trans-unit>
+			<trans-unit id="edit.add.event" resname="edit.add.event">
+				<source>Add an event</source>
+				<target>Ereignis hinzufügen</target>
+			</trans-unit>
+			<trans-unit id="edit.new.event" resname="edit.new.event">
+				<source>New event</source>
+				<target>Neues Ereignis</target>
+			</trans-unit>
+			<trans-unit id="row.event" resname="row.event">
+				<source>Event "%s"</source>
+				<target>Ereignis „%s“</target>
+			</trans-unit>
+			<trans-unit id="row.event.new" resname="row.event.new">
+				<source>New event %s</source>
+				<target>Neues Ereignis %s</target>
+			</trans-unit>
+			<trans-unit id="row.delete.event" resname="row.delete.event">
+				<source>Remove this event</source>
+				<target>Dieses Ereignis entfernen</target>
+			</trans-unit>
+			<trans-unit id="error.eventType" resname="error.eventType">
+				<source>Please choose the type of the event.</source>
+				<target>Bitte wähle die Art des Ereignisses.</target>
+			</trans-unit>
+			<trans-unit id="edit.callName.help" resname="edit.callName.help">
+				<source>The given name the person is called by. A name that is not one of the given names belongs in the field "Nickname".</source>
+				<target>Der Vorname, mit dem die Person gerufen wird. Ein Name, der nicht zu den Vornamen gehört, kommt in das Feld „Spitzname“.</target>
+			</trans-unit>
+			<trans-unit id="edit.names.help" resname="edit.names.help">
+				<source>For example an alias or the name of a farm. The surname at birth, the married name and the nickname have fields of their own.</source>
+				<target>Zum Beispiel ein Aliasname oder ein Hofname. Geburtsname, Ehename und Spitzname haben eigene Felder.</target>
+			</trans-unit>
+			<trans-unit id="edit.add.name" resname="edit.add.name">
+				<source>Add a further name</source>
+				<target>Weiteren Namen hinzufügen</target>
+			</trans-unit>
+			<trans-unit id="edit.new.name" resname="edit.new.name">
+				<source>New further name</source>
+				<target>Neuer weiterer Name</target>
+			</trans-unit>
+			<trans-unit id="row.name" resname="row.name">
+				<source>Further name "%s"</source>
+				<target>Weiterer Name „%s“</target>
+			</trans-unit>
+			<trans-unit id="row.name.new" resname="row.name.new">
+				<source>New further name %s</source>
+				<target>Neuer weiterer Name %s</target>
+			</trans-unit>
+			<trans-unit id="row.delete.name" resname="row.delete.name">
+				<source>Remove this name</source>
+				<target>Diesen Namen entfernen</target>
+			</trans-unit>
+			<trans-unit id="error.nameType" resname="error.nameType">
+				<source>Please choose the type of the name.</source>
+				<target>Bitte wähle die Art des Namens.</target>
+			</trans-unit>
+			<trans-unit id="error.furtherNameRequired" resname="error.furtherNameRequired">
+				<source>Please enter given names or a surname.</source>
+				<target>Bitte gib Vornamen oder einen Nachnamen ein.</target>
+			</trans-unit>
+			<trans-unit id="edit.details.help" resname="edit.details.help">
+				<source>Page or number, quote, link and comment for the sources of this form. "Belongs to" lists every source that is entered in the other tabs. If a source is removed from its field, its details are deleted. Sources of a new partnership, event or further name can get details after they were saved.</source>
+				<target>Seite oder Nummer, Zitat, Link und Kommentar zu den Quellen dieses Formulars. „Gehört zu“ listet alle Quellen auf, die in den anderen Reitern eingetragen sind. Wird eine Quelle aus ihrem Feld entfernt, werden auch ihre Angaben gelöscht. Quellen einer neuen Partnerschaft, eines neuen Ereignisses oder eines neuen weiteren Namens können Angaben bekommen, sobald sie gespeichert sind.</target>
+			</trans-unit>
+			<trans-unit id="edit.add.detail" resname="edit.add.detail">
+				<source>Add source details</source>
+				<target>Angaben zu einer Quelle hinzufügen</target>
+			</trans-unit>
+			<trans-unit id="edit.new.detail" resname="edit.new.detail">
+				<source>New source details</source>
+				<target>Neue Angaben zu einer Quelle</target>
+			</trans-unit>
+			<trans-unit id="target.person" resname="target.person">
+				<source>Person: %s</source>
+				<target>Person: %s</target>
+			</trans-unit>
+			<trans-unit id="target.marriage" resname="target.marriage">
+				<source>Partner %s: %s</source>
+				<target>Partner %s: %s</target>
+			</trans-unit>
+			<trans-unit id="row.detail" resname="row.detail">
+				<source>Source "%s" (%s)</source>
+				<target>Quelle „%s“ (%s)</target>
+			</trans-unit>
+			<trans-unit id="row.detail.new" resname="row.detail.new">
+				<source>New source details %s</source>
+				<target>Neue Quellenangaben %s</target>
+			</trans-unit>
+			<trans-unit id="row.delete.detail" resname="row.delete.detail">
+				<source>Remove these source details</source>
+				<target>Diese Quellenangaben entfernen</target>
+			</trans-unit>
+			<trans-unit id="error.detailTarget" resname="error.detailTarget">
+				<source>Please choose the source. It must not be removed from its field at the same time.</source>
+				<target>Bitte wähle die Quelle. Sie darf nicht gleichzeitig aus ihrem Feld entfernt werden.</target>
+			</trans-unit>
+			<trans-unit id="error.detailSource" resname="error.detailSource">
+				<source>Please choose the source.</source>
+				<target>Bitte wähle die Quelle.</target>
+			</trans-unit>
+			<trans-unit id="error.detailEmpty" resname="error.detailEmpty">
+				<source>Please enter a page or number, a quote, a link or a comment.</source>
+				<target>Bitte gib eine Seite oder Nummer, ein Zitat, einen Link oder einen Kommentar ein.</target>
+			</trans-unit>
+			<trans-unit id="error.link" resname="error.link">
+				<source>Please enter an address that starts with https:// or http://.</source>
+				<target>Bitte gib eine Adresse ein, die mit https:// oder http:// beginnt.</target>
+			</trans-unit>
+			<trans-unit id="error.zip" resname="error.zip">
+				<source>This is not a valid ZIP code.</source>
+				<target>Das ist keine gültige Postleitzahl.</target>
+			</trans-unit>
+			<trans-unit id="error.coordinate" resname="error.coordinate">
+				<source>Please enter a number like 49.234.</source>
+				<target>Bitte gib eine Zahl wie 49.234 ein.</target>
+			</trans-unit>
+			<trans-unit id="error.coordinatePair" resname="error.coordinatePair">
+				<source>Please enter both coordinates.</source>
+				<target>Bitte gib beide Koordinaten ein.</target>
+			</trans-unit>
+			<trans-unit id="error.eventLimit" resname="error.eventLimit">
+				<source>No further event can be added with this form. Please save first.</source>
+				<target>Mit diesem Formular kann kein weiteres Ereignis hinzugefügt werden. Bitte speichere zuerst.</target>
+			</trans-unit>
+			<trans-unit id="error.countryRequired" resname="error.countryRequired">
+				<source>Please choose a country.</source>
+				<target>Bitte wähle ein Land.</target>
+			</trans-unit>
+			<trans-unit id="error.zipDigits" resname="error.zipDigits">
+				<source>Please enter digits only.</source>
+				<target>Bitte gib nur Ziffern ein.</target>
+			</trans-unit>
+			<trans-unit id="edit.new.location" resname="edit.new.location">
+				<source>New location</source>
+				<target>Neuer Ort</target>
+			</trans-unit>
+			<trans-unit id="edit.new.source" resname="edit.new.source">
+				<source>New source</source>
+				<target>Neue Quelle</target>
+			</trans-unit>
+			<trans-unit id="edit.new.titles" resname="edit.new.titles">
+				<source>New title</source>
+				<target>Neuer Titel</target>
+			</trans-unit>
+			<trans-unit id="edit.new.namesuffixes" resname="edit.new.namesuffixes">
+				<source>New name addition</source>
+				<target>Neuer Namenszusatz</target>
+			</trans-unit>
+			<trans-unit id="edit.new.denomination" resname="edit.new.denomination">
+				<source>New denomination</source>
+				<target>Neue Konfession</target>
+			</trans-unit>
+			<trans-unit id="row.location" resname="row.location">
+				<source>New location "%s"</source>
+				<target>Neuer Ort „%s“</target>
+			</trans-unit>
+			<trans-unit id="row.source" resname="row.source">
+				<source>New source "%s"</source>
+				<target>Neue Quelle „%s“</target>
+			</trans-unit>
+			<trans-unit id="row.titles" resname="row.titles">
+				<source>New title "%s"</source>
+				<target>Neuer Titel „%s“</target>
+			</trans-unit>
+			<trans-unit id="row.namesuffixes" resname="row.namesuffixes">
+				<source>New name addition "%s"</source>
+				<target>Neuer Namenszusatz „%s“</target>
+			</trans-unit>
+			<trans-unit id="row.denomination" resname="row.denomination">
+				<source>New denomination "%s"</source>
+				<target>Neue Konfession „%s“</target>
+			</trans-unit>
+			<trans-unit id="record.help.review" resname="record.help.review">
+				<source>The new entry is part of your proposal. It is created as soon as the proposal is accepted.</source>
+				<target>Der neue Eintrag ist Teil deines Vorschlags. Er wird angelegt, sobald der Vorschlag angenommen ist.</target>
+			</trans-unit>
+			<trans-unit id="record.help.direct" resname="record.help.direct">
+				<source>The new entry is created when you save the form.</source>
+				<target>Der neue Eintrag wird angelegt, wenn du das Formular speicherst.</target>
+			</trans-unit>
+			<trans-unit id="record.similar" resname="record.similar">
+				<source>Similar entries exist already. Click an entry to use it instead of a new one:</source>
+				<target>Es gibt schon ähnliche Einträge. Klicke auf einen Eintrag, um ihn statt eines neuen zu verwenden:</target>
+			</trans-unit>
+			<trans-unit id="record.exists" resname="record.exists">
+				<source>This entry exists already. Please choose it from the similar entries, or add something that distinguishes the new one.</source>
+				<target>Diesen Eintrag gibt es schon. Bitte wähle ihn aus den ähnlichen Einträgen oder ergänze etwas, das den neuen unterscheidet.</target>
+			</trans-unit>
+			<trans-unit id="record.limit" resname="record.limit">
+				<source>No further entry of this kind can be described with this form. Please save first.</source>
+				<target>Mit diesem Formular kann kein weiterer Eintrag dieser Art beschrieben werden. Bitte speichere zuerst.</target>
+			</trans-unit>
+			<trans-unit id="record.apply" resname="record.apply">
+				<source>Use this entry</source>
+				<target>Diesen Eintrag verwenden</target>
+			</trans-unit>
+			<trans-unit id="record.edit" resname="record.edit">
+				<source>Edit "%s"</source>
+				<target>„%s“ bearbeiten</target>
+			</trans-unit>
+			<trans-unit id="review.existingRecord" resname="review.existingRecord">
+				<source>This entry was created after the proposal was submitted. The existing one is used, so its description in this proposal will not be saved.</source>
+				<target>Dieser Eintrag wurde angelegt, nachdem der Vorschlag eingereicht wurde. Der vorhandene Eintrag wird verwendet, die Beschreibung in diesem Vorschlag wird daher nicht gespeichert.</target>
+			</trans-unit>
+			<trans-unit id="error.entryName" resname="error.entryName">
+				<source>Please enter a name.</source>
+				<target>Bitte gib einen Namen ein.</target>
+			</trans-unit>
+			<trans-unit id="edit.new.surnames" resname="edit.new.surnames">
+				<source>New surname</source>
+				<target>Neuer Nachname</target>
+			</trans-unit>
+			<trans-unit id="edit.new.givennames" resname="edit.new.givennames">
+				<source>New given name</source>
+				<target>Neuer Vorname</target>
+			</trans-unit>
+			<trans-unit id="edit.new.profession" resname="edit.new.profession">
+				<source>New profession</source>
+				<target>Neuer Beruf</target>
+			</trans-unit>
+			<trans-unit id="row.surnames" resname="row.surnames">
+				<source>New surname "%s"</source>
+				<target>Neuer Nachname „%s“</target>
+			</trans-unit>
+			<trans-unit id="row.givennames" resname="row.givennames">
+				<source>New given name "%s"</source>
+				<target>Neuer Vorname „%s“</target>
+			</trans-unit>
+			<trans-unit id="row.profession" resname="row.profession">
+				<source>New profession "%s"</source>
+				<target>Neuer Beruf „%s“</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

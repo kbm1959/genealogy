@@ -1,0 +1,1696 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2026-12-31T12:00:00Z" product-name="genealogy">
+		<header/>
+		<body>
+			<trans-unit id="pages.tabs.genealogy" resname="pages.tabs.genealogy">
+				<source>Genealogy</source>
+				<target>Genealogie</target>
+			</trans-unit>
+			<trans-unit id="pages.tx_genealogy_data_folder" resname="pages.tx_genealogy_data_folder">
+				<source>General Record Storage page</source>
+				<target>Ordner für allgemeine Datensätze</target>
+			</trans-unit>
+			<trans-unit id="pages.tx_genealogy_data_folder.description" resname="pages.tx_genealogy_data_folder.description">
+				<source>Subfolder for all genealogy records except people: places, names, sources, marriages etc. Leave it empty to keep all records in the same folder.</source>
+				<target>Unterordner für alle Genealogie-Datensätze außer Personen: Orte, Namen, Quellen, Ehen usw. Leer lassen, wenn alle Datensätze im selben Ordner liegen sollen.</target>
+			</trans-unit>
+			<trans-unit id="plugin.topicIndex.title" resname="plugin.topicIndex.title">
+				<source>Genealogical Table</source>
+				<target>Genealogie: Stammbaum</target>
+			</trans-unit>
+			<trans-unit id="plugin.topicIndex.description" resname="plugin.topicIndex.description">
+				<source>Dedicated FE entry point for surname/topic index views.</source>
+				<target>Listen der Namen, Orte, Berufe und Geburtsjahre, Personenlisten, Personenseiten, Nachkommen und Vorfahren</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person" resname="tx_genealogy_domain_model_person">
+				<source>Person</source>
+				<target>Person</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth" resname="tx_genealogy_domain_model_person.birth">
+				<source>Birth</source>
+				<target>Geburt</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_day" resname="tx_genealogy_domain_model_person.birth_day">
+				<source>Birth Day</source>
+				<target>Geburt: Tag</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_day.description" resname="tx_genealogy_domain_model_person.birth_day.description">
+				<source>Day Of Birth</source>
+				<target>Tag der Geburt</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_day_two.description" resname="tx_genealogy_domain_model_person.birth_day_two.description">
+				<source>Day Of Birth (2.nd between or timespan)</source>
+				<target>Tag der Geburt (zweites Datum bei „zwischen“ oder „Zeitraum“)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_month" resname="tx_genealogy_domain_model_person.birth_month">
+				<source>Birth Month</source>
+				<target>Geburt: Monat</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_month.description" resname="tx_genealogy_domain_model_person.birth_month.description">
+				<source>Month Of Birth</source>
+				<target>Monat der Geburt</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_month_two.description" resname="tx_genealogy_domain_model_person.birth_month_two.description">
+				<source>Month Of Birth (2.nd between or timespan)</source>
+				<target>Monat der Geburt (zweites Datum bei „zwischen“ oder „Zeitraum“)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_year" resname="tx_genealogy_domain_model_person.birth_year">
+				<source>Birth Year</source>
+				<target>Geburt: Jahr</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_year.description" resname="tx_genealogy_domain_model_person.birth_year.description">
+				<source>Year Of Birth</source>
+				<target>Jahr der Geburt</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_year_two.description" resname="tx_genealogy_domain_model_person.birth_year_two.description">
+				<source>Year Of Birth (2.nd between or timespan)</source>
+				<target>Jahr der Geburt (zweites Datum bei „zwischen“ oder „Zeitraum“)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_precision" resname="tx_genealogy_domain_model_person.birth_precision">
+				<source>Birth Precision</source>
+				<target>Geburt: Genauigkeit des Datums</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_precision.description" resname="tx_genealogy_domain_model_person.birth_precision.description">
+				<source>Enter birth Precision. If you choose "between" or "timespan" you can enter a second date item.</source>
+				<target>Bei „zwischen“ oder „Zeitraum“ kann ein zweites Datum eingetragen werden.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_day" resname="tx_genealogy_domain_model_person.death_day">
+				<source>Death Day</source>
+				<target>Tod: Tag</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_day.description" resname="tx_genealogy_domain_model_person.death_day.description">
+				<source>Death Day</source>
+				<target>Tag des Todes</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_day_two.description" resname="tx_genealogy_domain_model_person.death_day_two.description">
+				<source>Death Day (2.nd between or timespan)</source>
+				<target>Tag des Todes (zweites Datum bei „zwischen“ oder „Zeitraum“)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_month" resname="tx_genealogy_domain_model_person.death_month">
+				<source>Death Month</source>
+				<target>Tod: Monat</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_month.description" resname="tx_genealogy_domain_model_person.death_month.description">
+				<source>Death Month</source>
+				<target>Monat des Todes</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_month_two.description" resname="tx_genealogy_domain_model_person.death_month_two.description">
+				<source>Death Month (2.nd between or timespan)</source>
+				<target>Monat des Todes (zweites Datum bei „zwischen“ oder „Zeitraum“)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_year" resname="tx_genealogy_domain_model_person.death_year">
+				<source>Death Year</source>
+				<target>Tod: Jahr</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_year.description" resname="tx_genealogy_domain_model_person.death_year.description">
+				<source>Death Year</source>
+				<target>Jahr des Todes</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_year_two.description" resname="tx_genealogy_domain_model_person.death_year_two.description">
+				<source>Death Year (2.nd between or timespan)</source>
+				<target>Jahr des Todes (zweites Datum bei „zwischen“ oder „Zeitraum“)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_precision" resname="tx_genealogy_domain_model_person.death_precision">
+				<source>Death Precision</source>
+				<target>Tod: Genauigkeit des Datums</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_precision.description" resname="tx_genealogy_domain_model_person.death_precision.description">
+				<source>Enter death precision. If you choose "between" or "timespan" you can enter a second date item.</source>
+				<target>Bei „zwischen“ oder „Zeitraum“ kann ein zweites Datum eingetragen werden.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_day" resname="tx_genealogy_domain_model_person.burial_day">
+				<source>Burial Day</source>
+				<target>Bestattung: Tag</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_day.description" resname="tx_genealogy_domain_model_person.burial_day.description">
+				<source>Burial Day</source>
+				<target>Tag der Bestattung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_month" resname="tx_genealogy_domain_model_person.burial_month">
+				<source>Burial Month</source>
+				<target>Bestattung: Monat</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_month.description" resname="tx_genealogy_domain_model_person.burial_month.description">
+				<source>Burial Month</source>
+				<target>Monat der Bestattung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_year" resname="tx_genealogy_domain_model_person.burial_year">
+				<source>Burial Year</source>
+				<target>Bestattung: Jahr</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_year.description" resname="tx_genealogy_domain_model_person.burial_year.description">
+				<source>Burial Year</source>
+				<target>Jahr der Bestattung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_precision" resname="tx_genealogy_domain_model_person.burial_precision">
+				<source>Burial Precision</source>
+				<target>Bestattung: Genauigkeit des Datums</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_precision.description" resname="tx_genealogy_domain_model_person.burial_precision.description">
+				<source>Enter burial precision. If you choose "between" or "timespan" you can enter a second date item.</source>
+				<target>Bei „zwischen“ oder „Zeitraum“ kann ein zweites Datum eingetragen werden.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_day" resname="tx_genealogy_domain_model_person.baptism_day">
+				<source>Baptism Day</source>
+				<target>Taufe: Tag</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_day_two.description" resname="tx_genealogy_domain_model_person.baptism_day_two.description">
+				<source>Baptism Day (2.nd between or timespan)</source>
+				<target>Tag der Taufe (zweites Datum bei „zwischen“ oder „Zeitraum“)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_day.description" resname="tx_genealogy_domain_model_person.baptism_day.description">
+				<source>Baptism Day</source>
+				<target>Tag der Taufe</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_month" resname="tx_genealogy_domain_model_person.baptism_month">
+				<source>Baptism Month</source>
+				<target>Taufe: Monat</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_month_two.description" resname="tx_genealogy_domain_model_person.baptism_month_two.description">
+				<source>Baptism Month (2.nd between or timespan)</source>
+				<target>Monat der Taufe (zweites Datum bei „zwischen“ oder „Zeitraum“)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_month.description" resname="tx_genealogy_domain_model_person.baptism_month.description">
+				<source>Baptism Month</source>
+				<target>Monat der Taufe</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_year" resname="tx_genealogy_domain_model_person.baptism_year">
+				<source>Baptism Year</source>
+				<target>Taufe: Jahr</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_year_two.description" resname="tx_genealogy_domain_model_person.baptism_year_two.description">
+				<source>Baptism Year (2.nd between or timespan)</source>
+				<target>Jahr der Taufe (zweites Datum bei „zwischen“ oder „Zeitraum“)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_year.description" resname="tx_genealogy_domain_model_person.baptism_year.description">
+				<source>Baptism Year</source>
+				<target>Jahr der Taufe</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_precision" resname="tx_genealogy_domain_model_person.baptism_precision">
+				<source>Baptism Precision</source>
+				<target>Taufe: Genauigkeit des Datums</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_precision.description" resname="tx_genealogy_domain_model_person.baptism_precision.description">
+				<source>Enter baptism precision. If you choose "between" or "timespan" you can enter a second date item.</source>
+				<target>Bei „zwischen“ oder „Zeitraum“ kann ein zweites Datum eingetragen werden.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.comment" resname="tx_genealogy_domain_model_person.comment">
+				<source>Comment</source>
+				<target>Kommentar</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.comment.description" resname="tx_genealogy_domain_model_person.comment.description">
+				<source>Enter any additional information about the person</source>
+				<target>Weitere Informationen zur Person</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.address" resname="tx_genealogy_domain_model_person.address">
+				<source>Address</source>
+				<target>Adresse</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.address.description" resname="tx_genealogy_domain_model_person.address.description">
+				<source>Enter street and house number</source>
+				<target>Straße und Hausnummer</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.address_zip" resname="tx_genealogy_domain_model_person.address_zip">
+				<source>ZIP code of the address</source>
+				<target>Postleitzahl der Adresse</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.address_zip.description" resname="tx_genealogy_domain_model_person.address_zip.description">
+				<source>Only if the place has no ZIP code or more than one. Otherwise the ZIP code of the place is used.</source>
+				<target>Nur nötig, wenn der Ort keine oder mehrere Postleitzahlen hat. Sonst wird die Postleitzahl des Ortes verwendet.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.address_latitude" resname="tx_genealogy_domain_model_person.address_latitude">
+				<source>Latitude of the address</source>
+				<target>Breitengrad der Adresse</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.address_latitude.description" resname="tx_genealogy_domain_model_person.address_latitude.description">
+				<source>For example 49.234. Without coordinates, the map shows the place. If you change the address, the old coordinates are removed.</source>
+				<target>Zum Beispiel 49.234. Ohne Koordinaten zeigt die Karte den Ort. Bei einer Änderung der Adresse werden die alten Koordinaten entfernt.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.address_longitude" resname="tx_genealogy_domain_model_person.address_longitude">
+				<source>Longitude of the address</source>
+				<target>Längengrad der Adresse</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.address_longitude.description" resname="tx_genealogy_domain_model_person.address_longitude.description">
+				<source>For example 6.996</source>
+				<target>Zum Beispiel 6.996</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.address_options" resname="tx_genealogy_domain_model_person.address_options">
+				<source>Take over or keep an address</source>
+				<target>Adresse übernehmen oder behalten</target>
+			</trans-unit>
+			<trans-unit id="event.residence.note" resname="event.residence.note">
+				<source>For a residence, please enter the time, too: select the precision, for example "timespan" with the first and the last year.</source>
+				<target>Bei einem Wohnsitz bitte auch die Zeit eintragen: die Genauigkeit wählen, zum Beispiel „Zeitraum“ mit dem ersten und dem letzten Jahr.</target>
+			</trans-unit>
+			<trans-unit id="address.takeOver" resname="address.takeOver">
+				<source>Take over the address of %s</source>
+				<target>Adresse von %s übernehmen</target>
+			</trans-unit>
+			<trans-unit id="address.keep" resname="address.keep">
+				<source>The person has moved: keep the old address as a residence event</source>
+				<target>Die Person ist umgezogen: alte Adresse als Ereignis „Wohnsitz“ behalten</target>
+			</trans-unit>
+			<trans-unit id="address.keep.help" resname="address.keep.help">
+				<source>Only needed if you enter a new address. Without this mark, the change is a correction of the old address.</source>
+				<target>Nur nötig, wenn eine neue Adresse eingetragen wird. Ohne diese Markierung gilt die Änderung als Korrektur der alten Adresse.</target>
+			</trans-unit>
+			<trans-unit id="address.saveFirst" resname="address.saveFirst">
+				<source>After saving, addresses of partners and parents can be taken over here.</source>
+				<target>Nach dem Speichern können hier Adressen von Partnern und Eltern übernommen werden.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.phone" resname="tx_genealogy_domain_model_person.phone">
+				<source>Phone</source>
+				<target>Telefon</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.phone.description" resname="tx_genealogy_domain_model_person.phone.description">
+				<source>Enter phone number</source>
+				<target>Telefonnummer</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.mobile" resname="tx_genealogy_domain_model_person.mobile">
+				<source>Mobile</source>
+				<target>Mobiltelefon</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.mobile.description" resname="tx_genealogy_domain_model_person.mobile.description">
+				<source>Enter mobile phone number</source>
+				<target>Mobiltelefonnummer</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.address_in_use" resname="tx_genealogy_domain_model_person.address_in_use">
+				<source>Address In Use</source>
+				<target>Aktuelle Adresse</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.address_in_use.description" resname="tx_genealogy_domain_model_person.address_in_use.description">
+				<source>Active if the person lives here now. If it is switched off, saving turns the address into an event of the type "Residence" and empties its fields.</source>
+				<target>Aktiv, wenn die Person jetzt hier wohnt. Wird es ausgeschaltet, macht das Speichern aus der Adresse ein Ereignis der Art „Wohnsitz“ und leert ihre Felder.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.gender" resname="tx_genealogy_domain_model_person.gender">
+				<source>Gender</source>
+				<target>Geschlecht</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.gender.description" resname="tx_genealogy_domain_model_person.gender.description">
+				<source>select Gender</source>
+				<target>Geschlecht auswählen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.gender.I.0" resname="tx_genealogy_domain_model_person.gender.I.0">
+				<source>female</source>
+				<target>weiblich</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.gender.I.1" resname="tx_genealogy_domain_model_person.gender.I.1">
+				<source>male</source>
+				<target>männlich</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.gender.I.2" resname="tx_genealogy_domain_model_person.gender.I.2">
+				<source>divers</source>
+				<target>divers</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.gender.I.3" resname="tx_genealogy_domain_model_person.gender.I.3">
+				<source>unknown</source>
+				<target>unbekannt</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_reason" resname="tx_genealogy_domain_model_person.death_reason">
+				<source>Death Reason</source>
+				<target>Todesursache</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_reason.description" resname="tx_genealogy_domain_model_person.death_reason.description">
+				<source>Enter reason of death</source>
+				<target>Ursache des Todes</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.deceased" resname="tx_genealogy_domain_model_person.deceased">
+				<source>Deceased, year unknown</source>
+				<target>Verstorben, Jahr unbekannt</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.deceased.description" resname="tx_genealogy_domain_model_person.deceased.description">
+				<source>Only needed if the year of death is unknown. Otherwise the website shows people as alive if they are young enough.</source>
+				<target>Nur nötig, wenn das Todesjahr unbekannt ist. Sonst zeigt die Website Personen als lebend an, wenn sie jung genug sind.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.call_name" resname="tx_genealogy_domain_model_person.call_name">
+				<source>Call name (Rufname)</source>
+				<target>Rufname</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.call_name.description" resname="tx_genealogy_domain_model_person.call_name.description">
+				<source>The given name the person is called by, if it is known. Without it, the website emphasizes the first given name.</source>
+				<target>Der Vorname, mit dem die Person gerufen wird, falls bekannt. Ohne ihn hebt die Website den ersten Vornamen hervor.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.nickname" resname="tx_genealogy_domain_model_person.nickname">
+				<source>Nickname</source>
+				<target>Spitzname</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.nickname.description" resname="tx_genealogy_domain_model_person.nickname.description">
+				<source>Name the person is usually called by, if it differs from the given names</source>
+				<target>Name, mit dem die Person üblicherweise gerufen wird, wenn er nicht zu den Vornamen gehört</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.education" resname="tx_genealogy_domain_model_person.education">
+				<source>Education</source>
+				<target>Ausbildung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.education.description" resname="tx_genealogy_domain_model_person.education.description">
+				<source>Enter details to the education</source>
+				<target>Angaben zur Ausbildung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.source_general" resname="tx_genealogy_domain_model_person.source_general">
+				<source>Specific Source</source>
+				<target>Besondere Quelle</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.source_general.description" resname="tx_genealogy_domain_model_person.source_general.description">
+				<source>Enter any specific source information for that person</source>
+				<target>Besondere Angaben zu den Quellen für diese Person</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.media" resname="tx_genealogy_domain_model_person.media">
+				<source>Media</source>
+				<target>Medien</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.media.description" resname="tx_genealogy_domain_model_person.media.description">
+				<source>Up to 10 files, for example PDF documents, videos or audio recordings. Each file can have a poster of its own.</source>
+				<target>Bis zu 10 Dateien, zum Beispiel PDF-Dokumente, Videos oder Tonaufnahmen. Jede Datei kann ein eigenes Vorschaubild haben.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.image" resname="tx_genealogy_domain_model_person.image">
+				<source>Image</source>
+				<target>Bild</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.image.description" resname="tx_genealogy_domain_model_person.image.description">
+				<source>Image</source>
+				<target>Bild</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.image_caption" resname="tx_genealogy_domain_model_person.image_caption">
+				<source>Image Caption</source>
+				<target>Bildunterschrift</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.image_caption.description" resname="tx_genealogy_domain_model_person.image_caption.description">
+				<source>Image Caption</source>
+				<target>Bildunterschrift</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.image_titletext" resname="tx_genealogy_domain_model_person.image_titletext">
+				<source>Image Titletext</source>
+				<target>Titel des Bildes</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.image_titletext.description" resname="tx_genealogy_domain_model_person.image_titletext.description">
+				<source>Image Titletext</source>
+				<target>Titel des Bildes</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.image_alttext" resname="tx_genealogy_domain_model_person.image_alttext">
+				<source>Image Alttext</source>
+				<target>Alternativtext des Bildes</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.image_alttext.description" resname="tx_genealogy_domain_model_person.image_alttext.description">
+				<source>Image Alttext</source>
+				<target>Alternativtext des Bildes</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.email" resname="tx_genealogy_domain_model_person.email">
+				<source>Email</source>
+				<target>E-Mail</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.email.description" resname="tx_genealogy_domain_model_person.email.description">
+				<source>Enter email address</source>
+				<target>E-Mail-Adresse</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.label_name" resname="tx_genealogy_domain_model_person.label_name">
+				<source>Label Name</source>
+				<target>Bezeichnung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.label_name.description" resname="tx_genealogy_domain_model_person.label_name.description">
+				<source>Label Name</source>
+				<target>Bezeichnung in Listen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_name" resname="tx_genealogy_domain_model_person.birth_name">
+				<source>Birth Name</source>
+				<target>Geburtsname</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_name.description" resname="tx_genealogy_domain_model_person.birth_name.description">
+				<source>Enter surname (birthname) of that person</source>
+				<target>Nachname der Person bei der Geburt</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.first_name" resname="tx_genealogy_domain_model_person.first_name">
+				<source>First Name</source>
+				<target>Vornamen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.first_name.description" resname="tx_genealogy_domain_model_person.first_name.description">
+				<source>Enter all givennames of that person</source>
+				<target>Alle Vornamen der Person</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.father" resname="tx_genealogy_domain_model_person.father">
+				<source>Father</source>
+				<target>Vater</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.father.description" resname="tx_genealogy_domain_model_person.father.description">
+				<source>Select father of that person</source>
+				<target>Vater der Person auswählen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.mother" resname="tx_genealogy_domain_model_person.mother">
+				<source>Mother</source>
+				<target>Mutter</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.mother.description" resname="tx_genealogy_domain_model_person.mother.description">
+				<source>Select mother of that person</source>
+				<target>Mutter der Person auswählen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_location" resname="tx_genealogy_domain_model_person.birth_location">
+				<source>Birth Location</source>
+				<target>Geburtsort</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_location.description" resname="tx_genealogy_domain_model_person.birth_location.description">
+				<source>Select birth location</source>
+				<target>Geburtsort auswählen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_name_source" resname="tx_genealogy_domain_model_person.birth_name_source">
+				<source>Source of the name</source>
+				<target>Quelle des Namens</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_name_source.description" resname="tx_genealogy_domain_model_person.birth_name_source.description">
+				<source>Source(s) that prove the birth name, only if they are not the same as for the birth</source>
+				<target>Quellen, die den Geburtsnamen belegen, nur wenn es nicht dieselben sind wie für die Geburt</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_source" resname="tx_genealogy_domain_model_person.birth_source">
+				<source>Birth Source</source>
+				<target>Quelle der Geburt</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.birth_source.description" resname="tx_genealogy_domain_model_person.birth_source.description">
+				<source>Select source(s) of birth information</source>
+				<target>Quellen für die Angaben zur Geburt auswählen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.profession" resname="tx_genealogy_domain_model_person.profession">
+				<source>Profession</source>
+				<target>Beruf</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.profession.description" resname="tx_genealogy_domain_model_person.profession.description">
+				<source>Enter the person's occupations</source>
+				<target>Berufe der Person</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_location" resname="tx_genealogy_domain_model_person.death_location">
+				<source>Death Location</source>
+				<target>Sterbeort</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_location.description" resname="tx_genealogy_domain_model_person.death_location.description">
+				<source>Select death location</source>
+				<target>Sterbeort auswählen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_source" resname="tx_genealogy_domain_model_person.death_source">
+				<source>Death Source</source>
+				<target>Quelle des Todes</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.death_source.description" resname="tx_genealogy_domain_model_person.death_source.description">
+				<source>Select source(s) of death information</source>
+				<target>Quellen für die Angaben zum Tod auswählen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_location" resname="tx_genealogy_domain_model_person.burial_location">
+				<source>Burial Location</source>
+				<target>Bestattungsort</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_location.description" resname="tx_genealogy_domain_model_person.burial_location.description">
+				<source>Select burial location</source>
+				<target>Bestattungsort auswählen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_source" resname="tx_genealogy_domain_model_person.burial_source">
+				<source>Burial Source</source>
+				<target>Quelle der Bestattung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.burial_source.description" resname="tx_genealogy_domain_model_person.burial_source.description">
+				<source>Select source(s) of burial information</source>
+				<target>Quellen für die Angaben zur Bestattung auswählen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_location" resname="tx_genealogy_domain_model_person.baptism_location">
+				<source>Baptism Location</source>
+				<target>Taufort</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_location.description" resname="tx_genealogy_domain_model_person.baptism_location.description">
+				<source>Select baptism location</source>
+				<target>Taufort auswählen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_source" resname="tx_genealogy_domain_model_person.baptism_source">
+				<source>Baptism Source</source>
+				<target>Quelle der Taufe</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.baptism_source.description" resname="tx_genealogy_domain_model_person.baptism_source.description">
+				<source>Select source(s) of baptism information</source>
+				<target>Quellen für die Angaben zur Taufe auswählen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.city" resname="tx_genealogy_domain_model_person.city">
+				<source>City</source>
+				<target>Ort</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.city.description" resname="tx_genealogy_domain_model_person.city.description">
+				<source>Select city</source>
+				<target>Ort auswählen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.life_location" resname="tx_genealogy_domain_model_person.life_location">
+				<source>Life Location</source>
+				<target>Lebensmittelpunkt</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.life" resname="tx_genealogy_domain_model_person.life">
+				<source>Life</source>
+				<target>Leben</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.denomination" resname="tx_genealogy_domain_model_person.denomination">
+				<source>Denomination</source>
+				<target>Konfession</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.denomination.description" resname="tx_genealogy_domain_model_person.denomination.description">
+				<source>Select denomination</source>
+				<target>Konfession auswählen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.title" resname="tx_genealogy_domain_model_person.title">
+				<source>Title (before name)</source>
+				<target>Titel (vor dem Namen)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.title.description" resname="tx_genealogy_domain_model_person.title.description">
+				<source>Enter all titles before the name (e.g. Prof., Dr.)</source>
+				<target>Alle Titel vor dem Namen (z. B. Prof., Dr.)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.name_suffix" resname="tx_genealogy_domain_model_person.name_suffix">
+				<source>Name addition (behind name)</source>
+				<target>Namenszusatz (hinter dem Namen)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.name_suffix.description" resname="tx_genealogy_domain_model_person.name_suffix.description">
+				<source>Enter all additions and titles behind the name (e.g. Jr., Sr., III, MBA)</source>
+				<target>Alle Zusätze und Titel hinter dem Namen (z. B. jun., sen., III, MBA)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.relation" resname="tx_genealogy_domain_model_person.relation">
+				<source>Relation</source>
+				<target>Beziehung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.relation.description" resname="tx_genealogy_domain_model_person.relation.description">
+				<source>Select relation to main person (adopted or foster child / parents)</source>
+				<target>Beziehung zur Person auswählen (Adoptiv- oder Pflegekind, Adoptiv- oder Pflegeeltern)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.partners" resname="tx_genealogy_domain_model_person.partners">
+				<source>Partners</source>
+				<target>Partner</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.partners.description" resname="tx_genealogy_domain_model_person.partners.description">
+				<source>Configure partnerships and marriages of the person</source>
+				<target>Partnerschaften und Ehen der Person</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_surnames" resname="tx_genealogy_domain_model_surnames">
+				<source>Surnames</source>
+				<target>Nachnamen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_surnames.sn_name" resname="tx_genealogy_domain_model_surnames.sn_name">
+				<source>Surname</source>
+				<target>Nachname</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_surnames.sn_name.description" resname="tx_genealogy_domain_model_surnames.sn_name.description">
+				<source>Enter surname</source>
+				<target>Nachname</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_surnames.sn_comment" resname="tx_genealogy_domain_model_surnames.sn_comment">
+				<source>Surname Comment</source>
+				<target>Kommentar zum Nachnamen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_surnames.sn_comment.description" resname="tx_genealogy_domain_model_surnames.sn_comment.description">
+				<source>Short note, at most 100 characters. The website can show it when the mouse is over the surname. Longer texts belong in the comment of the source below.</source>
+				<target>Kurzer Hinweis, höchstens 100 Zeichen. Die Website kann ihn anzeigen, wenn die Maus auf dem Nachnamen steht. Längere Texte gehören in den Kommentar der Quelle darunter.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_surnames.sn_source" resname="tx_genealogy_domain_model_surnames.sn_source">
+				<source>Source with further explanation</source>
+				<target>Quelle mit weiterer Erläuterung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_surnames.sn_source.description" resname="tx_genealogy_domain_model_surnames.sn_source.description">
+				<source>The website can show the link [ref], which opens a page with all fields of this source, including its comment</source>
+				<target>Die Website kann den Link [ref] anzeigen. Er öffnet eine Seite mit allen Feldern dieser Quelle, einschließlich ihres Kommentars.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_givennames" resname="tx_genealogy_domain_model_givennames">
+				<source>Givennames</source>
+				<target>Vornamen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_givennames.gn_name" resname="tx_genealogy_domain_model_givennames.gn_name">
+				<source>Given Name</source>
+				<target>Vorname</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_givennames.gn_name.description" resname="tx_genealogy_domain_model_givennames.gn_name.description">
+				<source>Enter given name</source>
+				<target>Vorname</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_givennames.gn_comment" resname="tx_genealogy_domain_model_givennames.gn_comment">
+				<source>Given Name Comment</source>
+				<target>Kommentar zum Vornamen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_givennames.gn_comment.description" resname="tx_genealogy_domain_model_givennames.gn_comment.description">
+				<source>Short note, at most 100 characters. The website can show it when the mouse is over the given name. Longer texts belong in the comment of the source below.</source>
+				<target>Kurzer Hinweis, höchstens 100 Zeichen. Die Website kann ihn anzeigen, wenn die Maus auf dem Vornamen steht. Längere Texte gehören in den Kommentar der Quelle darunter.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_givennames.gn_source" resname="tx_genealogy_domain_model_givennames.gn_source">
+				<source>Source with further explanation</source>
+				<target>Quelle mit weiterer Erläuterung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_givennames.gn_source.description" resname="tx_genealogy_domain_model_givennames.gn_source.description">
+				<source>The website can show the link [ref], which opens a page with all fields of this source, including its comment</source>
+				<target>Die Website kann den Link [ref] anzeigen. Er öffnet eine Seite mit allen Feldern dieser Quelle, einschließlich ihres Kommentars.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location" resname="tx_genealogy_domain_model_location">
+				<source>Location</source>
+				<target>Ort</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.city" resname="tx_genealogy_domain_model_location.city">
+				<source>City</source>
+				<target>Ort</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.city.description" resname="tx_genealogy_domain_model_location.city.description">
+				<source>Enter city name</source>
+				<target>Name des Ortes</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.zip" resname="tx_genealogy_domain_model_location.zip">
+				<source>Zip</source>
+				<target>Postleitzahl</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.zip.description" resname="tx_genealogy_domain_model_location.zip.description">
+				<source>Enter zip of city</source>
+				<target>Postleitzahl des Ortes</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.label_name" resname="tx_genealogy_domain_model_location.label_name">
+				<source>Label Name</source>
+				<target>Bezeichnung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.label_name.description" resname="tx_genealogy_domain_model_location.label_name.description">
+				<source>Label Name</source>
+				<target>Bezeichnung in Listen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.lo_comment" resname="tx_genealogy_domain_model_location.lo_comment">
+				<source>Location Comment</source>
+				<target>Kommentar zum Ort</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.lo_comment.description" resname="tx_genealogy_domain_model_location.lo_comment.description">
+				<source>Short note, at most 100 characters. The website can show it when the mouse is over the location. Longer texts belong in the comment of the source below.</source>
+				<target>Kurzer Hinweis, höchstens 100 Zeichen. Die Website kann ihn anzeigen, wenn die Maus auf dem Ort steht. Längere Texte gehören in den Kommentar der Quelle darunter.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.lo_source" resname="tx_genealogy_domain_model_location.lo_source">
+				<source>Source with further explanation</source>
+				<target>Quelle mit weiterer Erläuterung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.lo_source.description" resname="tx_genealogy_domain_model_location.lo_source.description">
+				<source>The website can show the link [ref], which opens a page with all fields of this source, including its comment</source>
+				<target>Die Website kann den Link [ref] anzeigen. Er öffnet eine Seite mit allen Feldern dieser Quelle, einschließlich ihres Kommentars.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.longitude" resname="tx_genealogy_domain_model_location.longitude">
+				<source>Longitude</source>
+				<target>Längengrad</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.longitude.description" resname="tx_genealogy_domain_model_location.longitude.description">
+				<source>Enter longitude of city center (decimal degrees)</source>
+				<target>Längengrad der Ortsmitte (Dezimalgrad)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.latitude" resname="tx_genealogy_domain_model_location.latitude">
+				<source>Latitude</source>
+				<target>Breitengrad</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.latitude.description" resname="tx_genealogy_domain_model_location.latitude.description">
+				<source>Enter latitude of city center (decimal degrees)</source>
+				<target>Breitengrad der Ortsmitte (Dezimalgrad)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.location_link" resname="tx_genealogy_domain_model_location.location_link">
+				<source>Location Link</source>
+				<target>Link zum Ort</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.location_link.description" resname="tx_genealogy_domain_model_location.location_link.description">
+				<source>Enter link to location</source>
+				<target>Link zu einer Seite über den Ort</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.country" resname="tx_genealogy_domain_model_location.country">
+				<source>Country</source>
+				<target>Land</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.country.description" resname="tx_genealogy_domain_model_location.country.description">
+				<source>SelectCountry</source>
+				<target>Land auswählen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.region" resname="tx_genealogy_domain_model_location.region">
+				<source>Region</source>
+				<target>Region</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_location.region.description" resname="tx_genealogy_domain_model_location.region.description">
+				<source>Select Region In Country</source>
+				<target>Region des Landes auswählen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source" resname="tx_genealogy_domain_model_source">
+				<source>Source</source>
+				<target>Quelle</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.source" resname="tx_genealogy_domain_model_source.source">
+				<source>Source Name</source>
+				<target>Name der Quelle</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.source.description" resname="tx_genealogy_domain_model_source.source.description">
+				<source>Name of the source</source>
+				<target>Name der Quelle</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.author" resname="tx_genealogy_domain_model_source.author">
+				<source>Author</source>
+				<target>Verfasser</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.author.description" resname="tx_genealogy_domain_model_source.author.description">
+				<source>Person or organisation who wrote or collected the source</source>
+				<target>Person oder Organisation, die die Quelle geschrieben oder zusammengestellt hat</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.publication" resname="tx_genealogy_domain_model_source.publication">
+				<source>Publication</source>
+				<target>Veröffentlichung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.publication.description" resname="tx_genealogy_domain_model_source.publication.description">
+				<source>Publisher, place and year</source>
+				<target>Verlag, Ort und Jahr</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.archive" resname="tx_genealogy_domain_model_source.archive">
+				<source>Archive</source>
+				<target>Archiv</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.archive.description" resname="tx_genealogy_domain_model_source.archive.description">
+				<source>Archive, library or person who keeps the source</source>
+				<target>Archiv, Bibliothek oder Person, bei der die Quelle liegt</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.call_number" resname="tx_genealogy_domain_model_source.call_number">
+				<source>Call number</source>
+				<target>Signatur</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.call_number.description" resname="tx_genealogy_domain_model_source.call_number.description">
+				<source>Number of the source in this archive. The page or number of a single entry does not belong here, because many people share the source.</source>
+				<target>Nummer der Quelle in diesem Archiv. Die Seite oder Nummer eines einzelnen Eintrags gehört nicht hierher, weil viele Personen dieselbe Quelle nutzen.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.s_comment" resname="tx_genealogy_domain_model_source.s_comment">
+				<source>Additional source comments</source>
+				<target>Weiterer Kommentar zur Quelle</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.s_comment.description" resname="tx_genealogy_domain_model_source.s_comment.description">
+				<source>Additional comments about the source. Everybody can read them if the source explains a surname, given name or location</source>
+				<target>Weitere Angaben zur Quelle. Alle können sie lesen, wenn die Quelle einen Nachnamen, Vornamen oder Ort erläutert.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.source_link" resname="tx_genealogy_domain_model_source.source_link">
+				<source>Source Link</source>
+				<target>Link zur Quelle</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_source.source_link.description" resname="tx_genealogy_domain_model_source.source_link.description">
+				<source>Link to the source</source>
+				<target>Link zur Quelle</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_profession" resname="tx_genealogy_domain_model_profession">
+				<source>Profession</source>
+				<target>Beruf</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_profession.profession" resname="tx_genealogy_domain_model_profession.profession">
+				<source>Profession</source>
+				<target>Beruf</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_profession.profession.description" resname="tx_genealogy_domain_model_profession.profession.description">
+				<source>Enter profession</source>
+				<target>Bezeichnung des Berufs</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_profession.p_comment" resname="tx_genealogy_domain_model_profession.p_comment">
+				<source>Profession Comment</source>
+				<target>Kommentar zum Beruf</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_profession.p_comment.description" resname="tx_genealogy_domain_model_profession.p_comment.description">
+				<source>Additional comments about the profession</source>
+				<target>Weitere Angaben zum Beruf</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_denomination" resname="tx_genealogy_domain_model_denomination">
+				<source>Denomination</source>
+				<target>Konfession</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_denomination.short_title" resname="tx_genealogy_domain_model_denomination.short_title">
+				<source>Short Title</source>
+				<target>Kurzform</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_denomination.short_title.description" resname="tx_genealogy_domain_model_denomination.short_title.description">
+				<source>Enter shortform of denomination</source>
+				<target>Kurzform der Konfession</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_denomination.long_title" resname="tx_genealogy_domain_model_denomination.long_title">
+				<source>Long Title</source>
+				<target>Langform</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_denomination.long_title.description" resname="tx_genealogy_domain_model_denomination.long_title.description">
+				<source>Enter longform of denomination</source>
+				<target>Langform der Konfession</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_denomination.d_comment" resname="tx_genealogy_domain_model_denomination.d_comment">
+				<source>Denomination Comment</source>
+				<target>Kommentar zur Konfession</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_denomination.d_comment.description" resname="tx_genealogy_domain_model_denomination.d_comment.description">
+				<source>Enter denomination comment</source>
+				<target>Weitere Angaben zur Konfession</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_titles" resname="tx_genealogy_domain_model_titles">
+				<source>Titles</source>
+				<target>Titel</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_titles.title_long" resname="tx_genealogy_domain_model_titles.title_long">
+				<source>Title Long</source>
+				<target>Langform</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_titles.title_long.description" resname="tx_genealogy_domain_model_titles.title_long.description">
+				<source>Enter longform of title</source>
+				<target>Langform des Titels</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_titles.title_short" resname="tx_genealogy_domain_model_titles.title_short">
+				<source>Title Short</source>
+				<target>Kurzform</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_titles.title_short.description" resname="tx_genealogy_domain_model_titles.title_short.description">
+				<source>Enter shortform of title</source>
+				<target>Kurzform des Titels</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_titles.is_nobility" resname="tx_genealogy_domain_model_titles.is_nobility">
+				<source>Nobility title</source>
+				<target>Adelstitel</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_titles.is_nobility.description" resname="tx_genealogy_domain_model_titles.is_nobility.description">
+				<source>For example "Marquess of Hartington". GEDCOM files have a separate field for nobility titles.</source>
+				<target>Zum Beispiel „Graf von Muster“. GEDCOM-Dateien haben ein eigenes Feld für Adelstitel.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_titles.title_comment" resname="tx_genealogy_domain_model_titles.title_comment">
+				<source>Title Comment</source>
+				<target>Kommentar zum Titel</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_titles.title_comment.description" resname="tx_genealogy_domain_model_titles.title_comment.description">
+				<source>Enter title comment</source>
+				<target>Weitere Angaben zum Titel</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_namesuffixes" resname="tx_genealogy_domain_model_namesuffixes">
+				<source>Name Additions</source>
+				<target>Namenszusätze</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_namesuffixes.name_suffix_short" resname="tx_genealogy_domain_model_namesuffixes.name_suffix_short">
+				<source>Name Addition Short</source>
+				<target>Kurzform</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_namesuffixes.name_suffix_short.description" resname="tx_genealogy_domain_model_namesuffixes.name_suffix_short.description">
+				<source>Enter shortform of name addition</source>
+				<target>Kurzform des Namenszusatzes</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_namesuffixes.name_suffix_long" resname="tx_genealogy_domain_model_namesuffixes.name_suffix_long">
+				<source>Name Addition Long</source>
+				<target>Langform</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_namesuffixes.name_suffix_long.description" resname="tx_genealogy_domain_model_namesuffixes.name_suffix_long.description">
+				<source>Enter longform of name addition</source>
+				<target>Langform des Namenszusatzes</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_namesuffixes.name_suffix_comment" resname="tx_genealogy_domain_model_namesuffixes.name_suffix_comment">
+				<source>Name Addition Comment</source>
+				<target>Kommentar zum Namenszusatz</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_namesuffixes.name_suffix_comment.description" resname="tx_genealogy_domain_model_namesuffixes.name_suffix_comment.description">
+				<source>Enter name addition comment</source>
+				<target>Weitere Angaben zum Namenszusatz</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furtherrelation" resname="tx_genealogy_domain_model_furtherrelation">
+				<source>Further Relation</source>
+				<target>Weitere Beziehung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furtherrelation.sorting_rself" resname="tx_genealogy_domain_model_furtherrelation.sorting_rself">
+				<source>Sorting Person</source>
+				<target>Sortierung der Person</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furtherrelation.sorting_relation" resname="tx_genealogy_domain_model_furtherrelation.sorting_relation">
+				<source>Sorting Relation</source>
+				<target>Sortierung der Beziehung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furtherrelation.relation" resname="tx_genealogy_domain_model_furtherrelation.relation">
+				<source>Further Relation</source>
+				<target>Weitere Beziehung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furtherrelation.relation.description" resname="tx_genealogy_domain_model_furtherrelation.relation.description">
+				<source>Further Relation</source>
+				<target>Person, zu der die Beziehung besteht</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furtherrelation.rself" resname="tx_genealogy_domain_model_furtherrelation.rself">
+				<source>Further Relation Person</source>
+				<target>Person der weiteren Beziehung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furtherrelation.rself.description" resname="tx_genealogy_domain_model_furtherrelation.rself.description">
+				<source>Further Relation Person itself</source>
+				<target>Die Person selbst</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furtherrelation.r_comment" resname="tx_genealogy_domain_model_furtherrelation.r_comment">
+				<source>Further Relation Comment</source>
+				<target>Kommentar zur Beziehung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furtherrelation.r_comment.description" resname="tx_genealogy_domain_model_furtherrelation.r_comment.description">
+				<source>Enter further relation comment</source>
+				<target>Weitere Angaben zur Beziehung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage" resname="tx_genealogy_domain_model_marriage">
+				<source>Marriage</source>
+				<target>Ehe</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.married" resname="tx_genealogy_domain_model_marriage.married">
+				<source>Married</source>
+				<target>Verheiratet</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.married.description" resname="tx_genealogy_domain_model_marriage.married.description">
+				<source>Married</source>
+				<target>Verheiratet</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_type" resname="tx_genealogy_domain_model_marriage.marriage_type">
+				<source>Type of wedding</source>
+				<target>Art der Trauung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_type.description" resname="tx_genealogy_domain_model_marriage.marriage_type.description">
+				<source>What the date below belongs to. A second wedding is an event of the couple.</source>
+				<target>Zu welcher Trauung das Datum darunter gehört. Eine zweite Trauung ist ein Ereignis des Paares.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_type.I.0" resname="tx_genealogy_domain_model_marriage.marriage_type.I.0">
+				<source>Not specified</source>
+				<target>Keine Angabe</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_type.I.1" resname="tx_genealogy_domain_model_marriage.marriage_type.I.1">
+				<source>Civil</source>
+				<target>Standesamtlich</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_type.I.2" resname="tx_genealogy_domain_model_marriage.marriage_type.I.2">
+				<source>Church</source>
+				<target>Kirchlich</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_day" resname="tx_genealogy_domain_model_marriage.marriage_day">
+				<source>Wedding Day</source>
+				<target>Hochzeit: Tag</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_day.description" resname="tx_genealogy_domain_model_marriage.marriage_day.description">
+				<source>Enter wedding day</source>
+				<target>Tag der Hochzeit</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_month" resname="tx_genealogy_domain_model_marriage.marriage_month">
+				<source>Wedding Month</source>
+				<target>Hochzeit: Monat</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_month.description" resname="tx_genealogy_domain_model_marriage.marriage_month.description">
+				<source>Enter wedding month</source>
+				<target>Monat der Hochzeit</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_year" resname="tx_genealogy_domain_model_marriage.marriage_year">
+				<source>Wedding Year</source>
+				<target>Hochzeit: Jahr</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_year.description" resname="tx_genealogy_domain_model_marriage.marriage_year.description">
+				<source>Enter wedding year</source>
+				<target>Jahr der Hochzeit</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_day_two.description" resname="tx_genealogy_domain_model_marriage.marriage_day_two.description">
+				<source>Wedding Day (2.nd between or timespan)</source>
+				<target>Tag der Hochzeit (zweites Datum bei „zwischen“ oder „Zeitraum“)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_month_two.description" resname="tx_genealogy_domain_model_marriage.marriage_month_two.description">
+				<source>Wedding Month (2.nd between or timespan)</source>
+				<target>Monat der Hochzeit (zweites Datum bei „zwischen“ oder „Zeitraum“)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_year_two.description" resname="tx_genealogy_domain_model_marriage.marriage_year_two.description">
+				<source>Wedding Year (2.nd between or timespan)</source>
+				<target>Jahr der Hochzeit (zweites Datum bei „zwischen“ oder „Zeitraum“)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_precision" resname="tx_genealogy_domain_model_marriage.marriage_precision">
+				<source>Wedding Date Precision</source>
+				<target>Hochzeit: Genauigkeit des Datums</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_precision.description" resname="tx_genealogy_domain_model_marriage.marriage_precision.description">
+				<source>Select precision of wedding date</source>
+				<target>Bei „zwischen“ oder „Zeitraum“ kann ein zweites Datum eingetragen werden.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_day" resname="tx_genealogy_domain_model_marriage.divorce_day">
+				<source>Divorce Day</source>
+				<target>Scheidung: Tag</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_day.description" resname="tx_genealogy_domain_model_marriage.divorce_day.description">
+				<source>Enter day of divorce</source>
+				<target>Tag der Scheidung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_month" resname="tx_genealogy_domain_model_marriage.divorce_month">
+				<source>Divorce Month</source>
+				<target>Scheidung: Monat</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_month.description" resname="tx_genealogy_domain_model_marriage.divorce_month.description">
+				<source>Enter month of divorce</source>
+				<target>Monat der Scheidung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_year" resname="tx_genealogy_domain_model_marriage.divorce_year">
+				<source>Divorce Year</source>
+				<target>Scheidung: Jahr</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_year.description" resname="tx_genealogy_domain_model_marriage.divorce_year.description">
+				<source>Enter year of divorce</source>
+				<target>Jahr der Scheidung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_day_two.description" resname="tx_genealogy_domain_model_marriage.divorce_day_two.description">
+				<source>Divorce Day (2.nd between or timespan)</source>
+				<target>Tag der Scheidung (zweites Datum bei „zwischen“ oder „Zeitraum“)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_month_two.description" resname="tx_genealogy_domain_model_marriage.divorce_month_two.description">
+				<source>Divorce Month (2.nd between or timespan)</source>
+				<target>Monat der Scheidung (zweites Datum bei „zwischen“ oder „Zeitraum“)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_year_two.description" resname="tx_genealogy_domain_model_marriage.divorce_year_two.description">
+				<source>Divorce Year (2.nd between or timespan)</source>
+				<target>Jahr der Scheidung (zweites Datum bei „zwischen“ oder „Zeitraum“)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_precision" resname="tx_genealogy_domain_model_marriage.divorce_precision">
+				<source>Divorce Date Pecision</source>
+				<target>Scheidung: Genauigkeit des Datums</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_precision.description" resname="tx_genealogy_domain_model_marriage.divorce_precision.description">
+				<source>Select precision of divorce date</source>
+				<target>Bei „zwischen“ oder „Zeitraum“ kann ein zweites Datum eingetragen werden.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorced" resname="tx_genealogy_domain_model_marriage.divorced">
+				<source>Divorced</source>
+				<target>Geschieden</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorced.description" resname="tx_genealogy_domain_model_marriage.divorced.description">
+				<source>Divorced</source>
+				<target>Geschieden</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.m_comment" resname="tx_genealogy_domain_model_marriage.m_comment">
+				<source>Partnership Comment</source>
+				<target>Kommentar zur Partnerschaft</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.m_comment.description" resname="tx_genealogy_domain_model_marriage.m_comment.description">
+				<source>Enter comments regarding the partnership</source>
+				<target>Weitere Angaben zur Partnerschaft</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.spouse" resname="tx_genealogy_domain_model_marriage.spouse">
+				<source>Partner</source>
+				<target>Partner</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.spouse.description" resname="tx_genealogy_domain_model_marriage.spouse.description">
+				<source>Select partner (spouse)</source>
+				<target>Partner auswählen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.m_marriage_name" resname="tx_genealogy_domain_model_marriage.m_marriage_name">
+				<source>Marriage Name (male)</source>
+				<target>Ehename (Mann)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.m_marriage_name.description" resname="tx_genealogy_domain_model_marriage.m_marriage_name.description">
+				<source>Select marriage name (male, if changed)</source>
+				<target>Ehename des Mannes, falls er sich geändert hat</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.f_marriage_name" resname="tx_genealogy_domain_model_marriage.f_marriage_name">
+				<source>Marriage Name (female)</source>
+				<target>Ehename (Frau)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.f_marriage_name.description" resname="tx_genealogy_domain_model_marriage.f_marriage_name.description">
+				<source>Select marriage name (female, if changed)</source>
+				<target>Ehename der Frau, falls er sich geändert hat</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_location" resname="tx_genealogy_domain_model_marriage.marriage_location">
+				<source>Marriage Location</source>
+				<target>Ort der Hochzeit</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_location.description" resname="tx_genealogy_domain_model_marriage.marriage_location.description">
+				<source>Select marriage location</source>
+				<target>Ort der Hochzeit auswählen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_source" resname="tx_genealogy_domain_model_marriage.marriage_source">
+				<source>Marriage Source</source>
+				<target>Quelle der Hochzeit</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_source.description" resname="tx_genealogy_domain_model_marriage.marriage_source.description">
+				<source>Select marriage source(s)</source>
+				<target>Quellen für die Hochzeit auswählen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_location" resname="tx_genealogy_domain_model_marriage.divorce_location">
+				<source>Divorce Location</source>
+				<target>Ort der Scheidung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_location.description" resname="tx_genealogy_domain_model_marriage.divorce_location.description">
+				<source>Enter divorce location</source>
+				<target>Ort der Scheidung auswählen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_source" resname="tx_genealogy_domain_model_marriage.divorce_source">
+				<source>Divorce Source</source>
+				<target>Quelle der Scheidung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.divorce_source.description" resname="tx_genealogy_domain_model_marriage.divorce_source.description">
+				<source>Select divorce source(s)</source>
+				<target>Quellen für die Scheidung auswählen</target>
+			</trans-unit>
+			<trans-unit id="location.tabs.address" resname="location.tabs.address">
+				<source>Address</source>
+				<target>Adresse</target>
+			</trans-unit>
+			<trans-unit id="location.tabs.references" resname="location.tabs.references">
+				<source>References</source>
+				<target>Verweise</target>
+			</trans-unit>
+			<trans-unit id="location.tabs.links" resname="location.tabs.links">
+				<source>Link</source>
+				<target>Link</target>
+			</trans-unit>
+			<trans-unit id="location.tabs.coordinates" resname="location.tabs.coordinates">
+				<source>Coordinates</source>
+				<target>Koordinaten</target>
+			</trans-unit>
+			<trans-unit id="person.tabs.person" resname="person.tabs.person">
+				<source>Person</source>
+				<target>Person</target>
+			</trans-unit>
+			<trans-unit id="person.tabs.person.description" resname="person.tabs.person.description">
+				<source>Here you can register basic data of the person</source>
+				<target>Grunddaten der Person</target>
+			</trans-unit>
+			<trans-unit id="person.tabs.parents" resname="person.tabs.parents">
+				<source>Parents</source>
+				<target>Eltern</target>
+			</trans-unit>
+			<trans-unit id="person.tabs.parents.description" resname="person.tabs.parents.description">
+				<source>Here you can register the parents of the person</source>
+				<target>Eltern der Person</target>
+			</trans-unit>
+			<trans-unit id="person.tabs.images" resname="person.tabs.images">
+				<source>Images</source>
+				<target>Bilder</target>
+			</trans-unit>
+			<trans-unit id="person.tabs.images.description" resname="person.tabs.images.description">
+				<source>Register up to 25 image files related to the person (visible in the frontend)</source>
+				<target>Bis zu 25 Bilder der Person (auf der Website sichtbar)</target>
+			</trans-unit>
+			<trans-unit id="person.tabs.birth" resname="person.tabs.birth">
+				<source>Birth</source>
+				<target>Geburt</target>
+			</trans-unit>
+			<trans-unit id="person.tabs.birth.description" resname="person.tabs.birth.description">
+				<source>Please register here birth data of the person</source>
+				<target>Angaben zur Geburt der Person</target>
+			</trans-unit>
+			<trans-unit id="person.tabs.baptism" resname="person.tabs.baptism">
+				<source>Baptism</source>
+				<target>Taufe</target>
+			</trans-unit>
+			<trans-unit id="person.tabs.baptism.description" resname="person.tabs.baptism.description">
+				<source>Please register here baptism data of the person</source>
+				<target>Angaben zur Taufe der Person</target>
+			</trans-unit>
+			<trans-unit id="person.tabs.death" resname="person.tabs.death">
+				<source>Death</source>
+				<target>Tod</target>
+			</trans-unit>
+			<trans-unit id="person.tabs.death.description" resname="person.tabs.death.description">
+				<source>Please register here death data of the person</source>
+				<target>Angaben zum Tod der Person</target>
+			</trans-unit>
+			<trans-unit id="person.tabs.burial" resname="person.tabs.burial">
+				<source>Burial</source>
+				<target>Bestattung</target>
+			</trans-unit>
+			<trans-unit id="person.tabs.burial.description" resname="person.tabs.burial.description">
+				<source>Please register here burial data of the person</source>
+				<target>Angaben zur Bestattung der Person</target>
+			</trans-unit>
+			<trans-unit id="person.tabs.media" resname="person.tabs.media">
+				<source>Media</source>
+				<target>Medien</target>
+			</trans-unit>
+			<trans-unit id="person.tabs.media.description" resname="person.tabs.media.description">
+				<source>Register additional media files related to the person (for download)</source>
+				<target>Weitere Mediendateien zur Person (zum Herunterladen)</target>
+			</trans-unit>
+			<trans-unit id="person.tabs.partners" resname="person.tabs.partners">
+				<source>Partners</source>
+				<target>Partner</target>
+			</trans-unit>
+			<trans-unit id="person.tabs.partners.description" resname="person.tabs.partners.description">
+				<source>Here you can register partnerships and marriages of the person</source>
+				<target>Partnerschaften und Ehen der Person</target>
+			</trans-unit>
+			<trans-unit id="person.tabs.address" resname="person.tabs.address">
+				<source>Address</source>
+				<target>Adresse</target>
+			</trans-unit>
+			<trans-unit id="person.tabs.address.note" resname="person.tabs.address.note">
+				<source>The address is the place where the person lives now. Please enter former places of residence in the tab "Events", as events of the type "Residence".</source>
+				<target>Die Adresse ist der Ort, an dem die Person jetzt wohnt. Frühere Wohnorte bitte im Reiter „Ereignisse“ als Ereignisse der Art „Wohnsitz“ eintragen.</target>
+			</trans-unit>
+			<trans-unit id="person.tabs.address.description" resname="person.tabs.address.description">
+				<source>Please register here contact data of the person</source>
+				<target>Kontaktdaten der Person</target>
+			</trans-unit>
+			<trans-unit id="person.tabs.details" resname="person.tabs.details">
+				<source>Details</source>
+				<target>Details</target>
+			</trans-unit>
+			<trans-unit id="person.tabs.details.description" resname="person.tabs.details.description">
+				<source>Please register here further details of the person</source>
+				<target>Weitere Angaben zur Person</target>
+			</trans-unit>
+			<trans-unit id="partners.tabs.partners" resname="partners.tabs.partners">
+				<source>Partners</source>
+				<target>Partner</target>
+			</trans-unit>
+			<trans-unit id="partners.tabs.marriage" resname="partners.tabs.marriage">
+				<source>Marriage</source>
+				<target>Hochzeit</target>
+			</trans-unit>
+			<trans-unit id="partners.tabs.divorce" resname="partners.tabs.divorce">
+				<source>Divorce</source>
+				<target>Scheidung</target>
+			</trans-unit>
+			<trans-unit id="person.precision.I.0" resname="person.precision.I.0">
+				<source>exactly</source>
+				<target>genau</target>
+			</trans-unit>
+			<trans-unit id="person.precision.I.1" resname="person.precision.I.1">
+				<source>before</source>
+				<target>vor</target>
+			</trans-unit>
+			<trans-unit id="person.precision.I.2" resname="person.precision.I.2">
+				<source>after</source>
+				<target>nach</target>
+			</trans-unit>
+			<trans-unit id="person.precision.I.3" resname="person.precision.I.3">
+				<source>between</source>
+				<target>zwischen</target>
+			</trans-unit>
+			<trans-unit id="person.precision.I.4" resname="person.precision.I.4">
+				<source>about</source>
+				<target>um</target>
+			</trans-unit>
+			<trans-unit id="person.precision.I.5" resname="person.precision.I.5">
+				<source>calculated</source>
+				<target>berechnet</target>
+			</trans-unit>
+			<trans-unit id="person.precision.I.6" resname="person.precision.I.6">
+				<source>estimated</source>
+				<target>geschätzt</target>
+			</trans-unit>
+			<trans-unit id="person.precision.I.7" resname="person.precision.I.7">
+				<source>timespan</source>
+				<target>Zeitraum</target>
+			</trans-unit>
+			<trans-unit id="tabs.general" resname="tabs.general">
+				<source>General</source>
+				<target>Allgemein</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.parent_of" resname="tx_genealogy_domain_model_person.parent_of">
+				<source>Father or mother of</source>
+				<target>Vater oder Mutter von</target>
+			</trans-unit>
+			<trans-unit id="person.photo.description" resname="person.photo.description">
+				<source>Description</source>
+				<target>Beschreibung</target>
+			</trans-unit>
+			<trans-unit id="person.photo.title" resname="person.photo.title">
+				<source>Title</source>
+				<target>Titel</target>
+			</trans-unit>
+			<trans-unit id="person.photo.title.description" resname="person.photo.title.description">
+				<source>Short title</source>
+				<target>Kurzer Titel</target>
+			</trans-unit>
+			<trans-unit id="person.photo.description.description" resname="person.photo.description.description">
+				<source>Description of the photo content, without the date</source>
+				<target>Beschreibung des Bildinhalts, ohne das Datum</target>
+			</trans-unit>
+			<trans-unit id="person.photo.alternative" resname="person.photo.alternative">
+				<source>Alternative text</source>
+				<target>Alternativtext</target>
+			</trans-unit>
+			<trans-unit id="person.photo.alternative.description" resname="person.photo.alternative.description">
+				<source>Description for people with disabilities. If you leave it empty, the description is used, or the title if there is no description.</source>
+				<target>Beschreibung für Menschen mit Behinderung. Bleibt das Feld leer, wird die Beschreibung verwendet, oder der Titel, wenn es keine Beschreibung gibt.</target>
+			</trans-unit>
+			<trans-unit id="person.media.poster" resname="person.media.poster">
+				<source>Poster</source>
+				<target>Vorschaubild</target>
+			</trans-unit>
+			<trans-unit id="person.media.poster.description" resname="person.media.poster.description">
+				<source>Small image that is shown on the website and opens this media file.</source>
+				<target>Kleines Bild, das auf der Website erscheint und diese Mediendatei öffnet.</target>
+			</trans-unit>
+			<trans-unit id="person.photo.date" resname="person.photo.date">
+				<source>Date of the photo</source>
+				<target>Datum des Fotos</target>
+			</trans-unit>
+			<trans-unit id="person.photo.date.description" resname="person.photo.date.description">
+				<source>For example 24.12.1985, 12.1985, 1985 or ca. 1985.</source>
+				<target>Zum Beispiel 24.12.1985, 12.1985, 1985 oder ca. 1985.</target>
+			</trans-unit>
+			<trans-unit id="person.photo.date.camera" resname="person.photo.date.camera">
+				<source>If you leave it empty, the date saved by the camera is used, if there is one.</source>
+				<target>Bleibt das Feld leer, wird das von der Kamera gespeicherte Datum verwendet, falls vorhanden.</target>
+			</trans-unit>
+			<trans-unit id="person.tabs.events" resname="person.tabs.events">
+				<source>Events</source>
+				<target>Ereignisse</target>
+			</trans-unit>
+			<trans-unit id="person.tabs.events.description" resname="person.tabs.events.description">
+				<source>Further events of the person, for example an emigration, and periods of a profession or residence. The website shows them in the order of their dates.</source>
+				<target>Weitere Ereignisse der Person, zum Beispiel eine Auswanderung, und Zeiträume eines Berufs oder Wohnsitzes. Die Website zeigt sie in der Reihenfolge ihrer Daten.</target>
+			</trans-unit>
+			<trans-unit id="partners.tabs.events" resname="partners.tabs.events">
+				<source>Events</source>
+				<target>Ereignisse</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event" resname="tx_genealogy_domain_model_event">
+				<source>Event</source>
+				<target>Ereignis</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_type" resname="tx_genealogy_domain_model_event.event_type">
+				<source>Type</source>
+				<target>Art</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_type.description" resname="tx_genealogy_domain_model_event.event_type.description">
+				<source>The list can be changed in the page TSconfig, see README.md of the extension.</source>
+				<target>Die Liste kann im Seiten-TSconfig geändert werden, siehe README.md der Extension.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_name" resname="tx_genealogy_domain_model_event.event_name">
+				<source>Name of the event</source>
+				<target>Name des Ereignisses</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_name.description" resname="tx_genealogy_domain_model_event.event_name.description">
+				<source>Shown instead of "Other", for example "Passport"</source>
+				<target>Wird statt „Sonstiges“ angezeigt, zum Beispiel „Reisepass“</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_text" resname="tx_genealogy_domain_model_event.event_text">
+				<source>Text</source>
+				<target>Text</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_text.description" resname="tx_genealogy_domain_model_event.event_text.description">
+				<source>For example the profession, the school, the military unit or the street of a residence</source>
+				<target>Zum Beispiel der Beruf, die Schule, die militärische Einheit oder die Straße eines Wohnsitzes</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_day" resname="tx_genealogy_domain_model_event.event_day">
+				<source>Day</source>
+				<target>Tag</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_month" resname="tx_genealogy_domain_model_event.event_month">
+				<source>Month</source>
+				<target>Monat</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_year" resname="tx_genealogy_domain_model_event.event_year">
+				<source>Year</source>
+				<target>Jahr</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_precision" resname="tx_genealogy_domain_model_event.event_precision">
+				<source>Precision of the date</source>
+				<target>Genauigkeit des Datums</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_precision.description" resname="tx_genealogy_domain_model_event.event_precision.description">
+				<source>With "between" or "timespan" you can enter a second date, for example for a profession from 1920 to 1935.</source>
+				<target>Bei „zwischen“ oder „Zeitraum“ kann ein zweites Datum eingetragen werden, zum Beispiel für einen Beruf von 1920 bis 1935.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_day_two" resname="tx_genealogy_domain_model_event.event_day_two">
+				<source>Day (second date)</source>
+				<target>Tag (zweites Datum)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_month_two" resname="tx_genealogy_domain_model_event.event_month_two">
+				<source>Month (second date)</source>
+				<target>Monat (zweites Datum)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_year_two" resname="tx_genealogy_domain_model_event.event_year_two">
+				<source>Year (second date)</source>
+				<target>Jahr (zweites Datum)</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_location" resname="tx_genealogy_domain_model_event.event_location">
+				<source>Place</source>
+				<target>Ort</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.event_source" resname="tx_genealogy_domain_model_event.event_source">
+				<source>Sources</source>
+				<target>Quellen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_event.comment" resname="tx_genealogy_domain_model_event.comment">
+				<source>Comment</source>
+				<target>Kommentar</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.events" resname="tx_genealogy_domain_model_person.events">
+				<source>Events</source>
+				<target>Ereignisse</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.events" resname="tx_genealogy_domain_model_marriage.events">
+				<source>Events</source>
+				<target>Ereignisse</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.events.description" resname="tx_genealogy_domain_model_marriage.events.description">
+				<source>Further events of the couple, for example the engagement</source>
+				<target>Weitere Ereignisse des Paares, zum Beispiel die Verlobung</target>
+			</trans-unit>
+			<trans-unit id="event.type.emigration" resname="event.type.emigration">
+				<source>Emigration</source>
+				<target>Auswanderung</target>
+			</trans-unit>
+			<trans-unit id="event.type.immigration" resname="event.type.immigration">
+				<source>Immigration</source>
+				<target>Einwanderung</target>
+			</trans-unit>
+			<trans-unit id="event.type.naturalization" resname="event.type.naturalization">
+				<source>Naturalisation</source>
+				<target>Einbürgerung</target>
+			</trans-unit>
+			<trans-unit id="event.type.census" resname="event.type.census">
+				<source>Census</source>
+				<target>Volkszählung</target>
+			</trans-unit>
+			<trans-unit id="event.type.confirmation" resname="event.type.confirmation">
+				<source>Confirmation</source>
+				<target>Konfirmation / Firmung</target>
+			</trans-unit>
+			<trans-unit id="event.type.first_communion" resname="event.type.first_communion">
+				<source>First communion</source>
+				<target>Erstkommunion</target>
+			</trans-unit>
+			<trans-unit id="event.type.ordination" resname="event.type.ordination">
+				<source>Ordination</source>
+				<target>Ordination / Weihe</target>
+			</trans-unit>
+			<trans-unit id="event.type.military_service" resname="event.type.military_service">
+				<source>Military service</source>
+				<target>Militärdienst</target>
+			</trans-unit>
+			<trans-unit id="event.type.graduation" resname="event.type.graduation">
+				<source>Graduation</source>
+				<target>Abschluss</target>
+			</trans-unit>
+			<trans-unit id="event.type.retirement" resname="event.type.retirement">
+				<source>Retirement</source>
+				<target>Ruhestand</target>
+			</trans-unit>
+			<trans-unit id="event.type.adoption" resname="event.type.adoption">
+				<source>Adoption</source>
+				<target>Adoption</target>
+			</trans-unit>
+			<trans-unit id="event.type.will" resname="event.type.will">
+				<source>Will</source>
+				<target>Testament</target>
+			</trans-unit>
+			<trans-unit id="event.type.probate" resname="event.type.probate">
+				<source>Probate</source>
+				<target>Testamentseröffnung</target>
+			</trans-unit>
+			<trans-unit id="event.type.cremation" resname="event.type.cremation">
+				<source>Cremation</source>
+				<target>Feuerbestattung</target>
+			</trans-unit>
+			<trans-unit id="event.type.residence" resname="event.type.residence">
+				<source>Residence</source>
+				<target>Wohnsitz</target>
+			</trans-unit>
+			<trans-unit id="event.type.profession" resname="event.type.profession">
+				<source>Profession</source>
+				<target>Beruf</target>
+			</trans-unit>
+			<trans-unit id="event.type.education" resname="event.type.education">
+				<source>Education</source>
+				<target>Ausbildung</target>
+			</trans-unit>
+			<trans-unit id="event.type.engagement" resname="event.type.engagement">
+				<source>Engagement</source>
+				<target>Verlobung</target>
+			</trans-unit>
+			<trans-unit id="event.type.banns" resname="event.type.banns">
+				<source>Banns</source>
+				<target>Aufgebot</target>
+			</trans-unit>
+			<trans-unit id="event.type.civil_wedding" resname="event.type.civil_wedding">
+				<source>Civil wedding</source>
+				<target>Standesamtliche Trauung</target>
+			</trans-unit>
+			<trans-unit id="event.type.church_wedding" resname="event.type.church_wedding">
+				<source>Church wedding</source>
+				<target>Kirchliche Trauung</target>
+			</trans-unit>
+			<trans-unit id="event.type.marriage_contract" resname="event.type.marriage_contract">
+				<source>Marriage contract</source>
+				<target>Ehevertrag</target>
+			</trans-unit>
+			<trans-unit id="event.type.marriage_licence" resname="event.type.marriage_licence">
+				<source>Marriage licence</source>
+				<target>Heiratserlaubnis</target>
+			</trans-unit>
+			<trans-unit id="event.type.separation" resname="event.type.separation">
+				<source>Separation</source>
+				<target>Trennung</target>
+			</trans-unit>
+			<trans-unit id="event.type.annulment" resname="event.type.annulment">
+				<source>Annulment</source>
+				<target>Annullierung</target>
+			</trans-unit>
+			<trans-unit id="event.type.other" resname="event.type.other">
+				<source>Other</source>
+				<target>Sonstiges</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furthername" resname="tx_genealogy_domain_model_furthername">
+				<source>Further name</source>
+				<target>Weiterer Name</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furthername.name_type" resname="tx_genealogy_domain_model_furthername.name_type">
+				<source>Type</source>
+				<target>Art</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furthername.name_type.description" resname="tx_genealogy_domain_model_furthername.name_type.description">
+				<source>The list can be changed in the page TSconfig, see README.md of the extension.</source>
+				<target>Die Liste kann im Seiten-TSconfig geändert werden, siehe README.md der Extension.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furthername.given_names" resname="tx_genealogy_domain_model_furthername.given_names">
+				<source>Given names</source>
+				<target>Vornamen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furthername.surname" resname="tx_genealogy_domain_model_furthername.surname">
+				<source>Surname</source>
+				<target>Nachname</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furthername.name_source" resname="tx_genealogy_domain_model_furthername.name_source">
+				<source>Sources</source>
+				<target>Quellen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_furthername.comment" resname="tx_genealogy_domain_model_furthername.comment">
+				<source>Comment</source>
+				<target>Kommentar</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.further_names" resname="tx_genealogy_domain_model_person.further_names">
+				<source>Further names</source>
+				<target>Weitere Namen</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_person.further_names.description" resname="tx_genealogy_domain_model_person.further_names.description">
+				<source>Other names of the person, for example an alias or the name of a farm. The surname at birth, the married name and the nickname have fields of their own.</source>
+				<target>Andere Namen der Person, zum Beispiel ein Aliasname oder ein Hofname. Geburtsname, Ehename und Spitzname haben eigene Felder.</target>
+			</trans-unit>
+			<trans-unit id="name.type.aka" resname="name.type.aka">
+				<source>Also known as</source>
+				<target>Auch bekannt als</target>
+			</trans-unit>
+			<trans-unit id="name.type.name_change" resname="name.type.name_change">
+				<source>Name after a name change</source>
+				<target>Name nach einer Namensänderung</target>
+			</trans-unit>
+			<trans-unit id="name.type.immigration" resname="name.type.immigration">
+				<source>Name after immigration</source>
+				<target>Name nach der Einwanderung</target>
+			</trans-unit>
+			<trans-unit id="name.type.house_name" resname="name.type.house_name">
+				<source>House or farm name</source>
+				<target>Haus- oder Hofname</target>
+			</trans-unit>
+			<trans-unit id="name.type.religious_name" resname="name.type.religious_name">
+				<source>Religious name</source>
+				<target>Ordensname</target>
+			</trans-unit>
+			<trans-unit id="name.type.stage_name" resname="name.type.stage_name">
+				<source>Stage name</source>
+				<target>Künstlername</target>
+			</trans-unit>
+			<trans-unit id="name.type.other" resname="name.type.other">
+				<source>Other name</source>
+				<target>Anderer Name</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail" resname="tx_genealogy_domain_model_sourcedetail">
+				<source>Source details</source>
+				<target>Quellenangaben</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.list" resname="tx_genealogy_domain_model_sourcedetail.list">
+				<source>Source details</source>
+				<target>Quellenangaben</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.list.description" resname="tx_genealogy_domain_model_sourcedetail.list.description">
+				<source>Page or number, quote, link and comment for a source of this form. First enter the source and save, then add its details here. If a source is removed from its field, its details are deleted.</source>
+				<target>Seite oder Nummer, Zitat, Link und Kommentar zu einer Quelle dieses Formulars. Zuerst die Quelle eintragen und speichern, dann hier ihre Angaben hinzufügen. Wird eine Quelle aus ihrem Feld entfernt, werden auch ihre Angaben gelöscht.</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.fact" resname="tx_genealogy_domain_model_sourcedetail.fact">
+				<source>Belongs to</source>
+				<target>Gehört zu</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.fact.description" resname="tx_genealogy_domain_model_sourcedetail.fact.description">
+				<source>Only sources that are already saved in this form</source>
+				<target>Nur Quellen, die in diesem Formular bereits gespeichert sind</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.owner.person" resname="tx_genealogy_domain_model_sourcedetail.owner.person">
+				<source>Person</source>
+				<target>Person</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.owner.marriage" resname="tx_genealogy_domain_model_sourcedetail.owner.marriage">
+				<source>Partner</source>
+				<target>Partner</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.fact.event" resname="tx_genealogy_domain_model_sourcedetail.fact.event">
+				<source>Event "%s"</source>
+				<target>Ereignis „%s“</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.fact.furthername" resname="tx_genealogy_domain_model_sourcedetail.fact.furthername">
+				<source>Further name "%s"</source>
+				<target>Weiterer Name „%s“</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.fact.name" resname="tx_genealogy_domain_model_sourcedetail.fact.name">
+				<source>Name at birth</source>
+				<target>Geburtsname</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.fact.birth" resname="tx_genealogy_domain_model_sourcedetail.fact.birth">
+				<source>Birth</source>
+				<target>Geburt</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.fact.baptism" resname="tx_genealogy_domain_model_sourcedetail.fact.baptism">
+				<source>Baptism</source>
+				<target>Taufe</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.fact.death" resname="tx_genealogy_domain_model_sourcedetail.fact.death">
+				<source>Death</source>
+				<target>Tod</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.fact.burial" resname="tx_genealogy_domain_model_sourcedetail.fact.burial">
+				<source>Burial</source>
+				<target>Bestattung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.fact.marriage" resname="tx_genealogy_domain_model_sourcedetail.fact.marriage">
+				<source>Marriage</source>
+				<target>Hochzeit</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.fact.divorce" resname="tx_genealogy_domain_model_sourcedetail.fact.divorce">
+				<source>Divorce</source>
+				<target>Scheidung</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.source" resname="tx_genealogy_domain_model_sourcedetail.source">
+				<source>Source</source>
+				<target>Quelle</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.page" resname="tx_genealogy_domain_model_sourcedetail.page">
+				<source>Page or number</source>
+				<target>Seite oder Nummer</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.page.description" resname="tx_genealogy_domain_model_sourcedetail.page.description">
+				<source>Where to find the entry in the source, for example 174/67</source>
+				<target>Wo der Eintrag in der Quelle steht, zum Beispiel 174/67</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.quote" resname="tx_genealogy_domain_model_sourcedetail.quote">
+				<source>Quote</source>
+				<target>Zitat</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.quote.description" resname="tx_genealogy_domain_model_sourcedetail.quote.description">
+				<source>Text of the entry in the source</source>
+				<target>Text des Eintrags in der Quelle</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.source_link" resname="tx_genealogy_domain_model_sourcedetail.source_link">
+				<source>Link</source>
+				<target>Link</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.source_link.description" resname="tx_genealogy_domain_model_sourcedetail.source_link.description">
+				<source>Link to the entry, for example to a scan of the page</source>
+				<target>Link zum Eintrag, zum Beispiel zu einem Scan der Seite</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.comment" resname="tx_genealogy_domain_model_sourcedetail.comment">
+				<source>Comment</source>
+				<target>Kommentar</target>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_sourcedetail.comment.description" resname="tx_genealogy_domain_model_sourcedetail.comment.description">
+				<source>For editors, not shown on the website</source>
+				<target>Für die Bearbeitung, wird nicht auf der Website angezeigt</target>
+			</trans-unit>
+			<trans-unit id="person.tabs.sources" resname="person.tabs.sources">
+				<source>Sources</source>
+				<target>Quellen</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

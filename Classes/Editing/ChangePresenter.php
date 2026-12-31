@@ -19,6 +19,9 @@ final class ChangePresenter
     private const LABELS_DB = 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:';
     private const PRIVACY_NOTE = 'LLL:EXT:genealogy/Resources/Private/Language/locallang.xlf:tx_genealogy.privacy.notAuthorized';
 
+    /** @var array<int, array<string, array<string, string>>> Labels by folder, kind and type */
+    private array $typeLabels = [];
+
     public function __construct(
         private readonly RelatedRecords $relatedRecords,
         private readonly PersonDataService $personDataService,
@@ -69,12 +72,13 @@ final class ChangePresenter
     /**
      * @param array<string, array{old:string,new:string,oldText?:string,newText?:string}> $changes
      * @param int $personUid The changed person, 0 for a new one
+     * @param int $folder Folder of the person
      * @param array<string, string>|null $current Current values of the person, to find changes made in the meantime
      * @param bool $applyPrivacy Whether to hide related people according to the privacy policy of the website
      * @return list<array{field:string,label:string,old:string,new:string,current:string,isConflict:bool,upload:string,photo:int}>
      *         upload: name of an uploaded photo, photo: uid of the file reference of an existing one
      */
-    public function buildRows(array $changes, int $personUid, ?array $current = null, bool $applyPrivacy = false): array
+    public function buildRows(array $changes, int $personUid, int $folder, ?array $current = null, bool $applyPrivacy = false): array
     {
         $personFields = array_flip([
             EditableFields::GIVEN_NAMES,
@@ -103,18 +107,21 @@ final class ChangePresenter
             $isTarget = ($row['name'] ?? '') === EditableFields::DETAIL_TARGET;
             // These texts contain names of people.
             $useSavedText = !$applyPrivacy || (!$isTarget && (EditableFields::getReference($field)['table'] ?? '') !== 'person');
-            $format = fn (array $values): string => $isTarget
+            $format = fn (array $values): string => $this->findTranslatedText($field, $row, $values[0], $folder) ?? ($isTarget
                 ? $this->buildTargetLabel($values[0], $personUid, $applyPrivacy)
-                : $this->format($field, $values, $applyPrivacy);
+                : $this->format($field, $values, $applyPrivacy));
+            $savedText = fn (string $version, string $value): ?string => $useSavedText && isset($changes[$field][$version . 'Text'])
+                ? $this->findTranslatedText($field, $row, $value, $folder) ?? $changes[$field][$version . 'Text']
+                : null;
             // Only the first row of a photo shows it.
             $photo = ($row['kind'] ?? '') === EditableFields::PHOTO && isset($photos[(int)$row['uid']]) ? (int)$row['uid'] : 0;
             unset($photos[$photo]);
-            $oldText = ($useSavedText ? $changes[$field]['oldText'] ?? null : null) ?? $format($old);
+            $oldText = $savedText('old', $old[0]) ?? $format($old);
             $rows[$key] = [
                 'field' => $key,
                 'label' => $this->buildLabel($field, $event, $changes, $personUid, $applyPrivacy),
                 'old' => $oldText,
-                'new' => ($useSavedText ? $changes[$field]['newText'] ?? null : null) ?? $format($new),
+                'new' => $savedText('new', $new[0]) ?? $format($new),
                 'current' => in_array($row['name'] ?? '', [EditableFields::EVENT_TYPE, EditableFields::NAME_TYPE], true) && $now === $old ? $oldText : $format($now),
                 'isConflict' => $now !== $old && $now !== $new,
                 'upload' => ($row['name'] ?? '') === EditableFields::ROW_FILE ? $new[0] : '',
@@ -123,6 +130,43 @@ final class ChangePresenter
         }
 
         return array_values($rows);
+    }
+
+    /**
+     * The saved texts are in the language of the editor. Returns the text in the current language, or null if there is only
+     * the saved one, for example because the type was removed from the configuration.
+     *
+     * @param array{kind:string,uid:string,name:string}|null $row See {@see EditableFields::parseRowField()}
+     */
+    private function findTranslatedText(string $field, ?array $row, string $value, int $folder): ?string
+    {
+        if ($value === '') {
+            return null;
+        }
+
+        return match ($row['name'] ?? '') {
+            EditableFields::EVENT_TYPE => $this->getTypeLabels($folder, $row['kind'] === EditableFields::COUPLE_EVENT ? EventTypeService::COUPLE : EventTypeService::PERSON)[$value] ?? null,
+            EditableFields::NAME_TYPE => $this->getTypeLabels($folder, EditableFields::NAME)[$value] ?? null,
+            // Other targets contain names that may have changed.
+            EditableFields::DETAIL_TARGET => preg_match('/^[a-z]+$/', $value) === 1 ? $this->buildTargetLabel($value, 0) : null,
+            default => match (EditableFields::getRecordFieldType($field)) {
+                'country' => $this->countryService->getCountries()[(int)$value]['label'] ?? null,
+                'region' => $this->countryService->getRegions()[(int)$value]['label'] ?? null,
+                default => null,
+            },
+        };
+    }
+
+    /**
+     * @param string $kind Person or couple for events, otherwise further names
+     * @return array<string, string>
+     */
+    private function getTypeLabels(int $folder, string $kind): array
+    {
+        return $this->typeLabels[$folder][$kind] ??= array_map(
+            static fn (array $type): string => $type['label'],
+            $kind === EditableFields::NAME ? $this->nameTypeService->getTypes($folder) : $this->eventTypeService->getTypes($folder, $kind)
+        );
     }
 
     /**
