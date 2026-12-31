@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace KBM\Genealogy\Domain\Model;
 
 use KBM\Genealogy\Domain\DisplayDate;
+use KBM\Genealogy\Service\EventTypeService;
 use TYPO3\CMS\Extbase\Annotation\ORM\Lazy;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
@@ -31,6 +32,14 @@ class Marriage extends AbstractEntity
      * @var bool
      */
     protected $married = false;
+
+    /**
+     * "civil", "church" or empty, see EventTypeService::WEDDINGS
+     */
+    protected string $marriageType = '';
+
+    /** Runtime-only label of the type, see EventTypeService */
+    protected string $marriageTypeLabel = '';
 
     /**
      * marriageDay
@@ -268,6 +277,24 @@ class Marriage extends AbstractEntity
     public function isMarried()
     {
         return $this->married;
+    }
+
+    /**
+     * Returns the type of the main wedding, or an empty string if it is unknown or the couple is not married.
+     */
+    public function getMarriageType(): string
+    {
+        return $this->married ? $this->marriageType : '';
+    }
+
+    public function getMarriageTypeLabel(): string
+    {
+        return $this->marriageTypeLabel;
+    }
+
+    public function setMarriageTypeLabel(string $marriageTypeLabel): void
+    {
+        $this->marriageTypeLabel = $marriageTypeLabel;
     }
 
     /**
@@ -843,6 +870,37 @@ class Marriage extends AbstractEntity
     public function getSortedEvents(): array
     {
         return Event::sortByDate($this->events);
+    }
+
+    /**
+     * Returns the weddings besides the main one, for example the church wedding.
+     *
+     * @return list<Event>
+     */
+    public function getFurtherWeddings(): array
+    {
+        return $this->filterEvents(true);
+    }
+
+    /**
+     * Returns the events that are no weddings.
+     *
+     * @return list<Event>
+     */
+    public function getOtherEvents(): array
+    {
+        return $this->filterEvents(false);
+    }
+
+    /**
+     * @return list<Event>
+     */
+    private function filterEvents(bool $isWedding): array
+    {
+        return array_values(array_filter(
+            $this->getSortedEvents(),
+            static fn (Event $event): bool => in_array($event->getEventType(), EventTypeService::WEDDINGS, true) === $isWedding
+        ));
     }
 
     /**

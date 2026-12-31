@@ -1,11 +1,16 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>
 	The fields of a partnership. The order is the same as in the backend.
-	Arguments: row (id, events), values, events, errors, precisions
+	Arguments: row (id, events), values, events, errors, precisions, marriageTypes
 </f:comment>
 <f:render partial="ChangeRequest/Field" arguments="{name: '{row.id}_m_comment', label: 'tx_genealogy_domain_model_marriage.m_comment', value: '{values.{row.id}_m_comment}', errors: errors, rows: 2}" />
 <div class="gy-form__field">
 	<label><f:form.checkbox name="data[{row.id}_married]" value="1" checked="{values.{row.id}_married} == 1" /> <f:translate key="LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.married" /></label>
+</div>
+<div class="gy-form__field">
+	<label for="gy-{row.id}_marriage_type"><f:translate key="LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.marriage_type" /></label>
+	<f:form.select id="gy-{row.id}_marriage_type" name="data[{row.id}_marriage_type]" value="{values.{row.id}_marriage_type}" options="{marriageTypes}" />
+	<p><f:translate key="LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.marriage_type.description" /></p>
 </div>
 <f:render partial="ChangeRequest/Event" arguments="{event: '{events.{row.id}_marriage}', precisions: precisions}" />
 <div class="gy-form__columns">

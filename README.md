@@ -138,6 +138,12 @@ The type "Other" always exists. Its events can have a name of their own.
 
 The form on the website has the tab "Events", too. Events of a couple are part of the partnership in the tab "Partners". One form can add up to 5 events of the person and 2 events to each partnership. Afterwards, more events can be added.
 
+## Civil and church weddings
+
+A partnership has fields for one main wedding. "Type of wedding" tells whether its date belongs to the civil or the church wedding, also if only one of them is known. A second wedding is an event of the couple with the type "Civil wedding" or "Church wedding", with its own date, place, source and comment. The website shows it directly below the main wedding.
+
+The names of these two event types (`civil_wedding` and `church_wedding`) are fixed, because GEDCOM files need them. Their labels can be changed like those of all other types; the label is also used for the main wedding on the website.
+
 ## Addresses
 
 The address of a person consists of the street, a place and these optional details:

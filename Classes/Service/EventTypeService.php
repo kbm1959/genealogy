@@ -16,6 +16,9 @@ final class EventTypeService extends AbstractTypeService
     public const PERSON = 'person';
     public const COUPLE = 'couple';
 
+    /** Types for a further wedding of a couple, by the type of the main wedding in the field "marriage_type" */
+    public const WEDDINGS = ['civil' => 'civil_wedding', 'church' => 'church_wedding'];
+
     private const LABEL_OTHER = 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.other';
 
     /**

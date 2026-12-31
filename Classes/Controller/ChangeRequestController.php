@@ -460,6 +460,7 @@ class ChangeRequestController extends AbstractFrontendController
             'hasOpenRequest' => $context->openRequest !== null,
             'isDirect' => $this->permissionService->canEditWithoutReview($context->folder),
             'genders' => $this->changePresenter->getGenderOptions(),
+            'marriageTypes' => $this->changePresenter->getMarriageTypeOptions(),
             'precisions' => $this->changePresenter->getPrecisionOptions(),
             'maxFileSize' => PhotoUploads::getMaxFileSize(),
             'maxRequestSize' => GeneralUtility::getBytesFromSizeMeasurement((string)ini_get('post_max_size')),

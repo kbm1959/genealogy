@@ -75,6 +75,9 @@ tx_genealogy {
             engagement.gedcom = ENGA
             banns.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.banns
             banns.gedcom = MARB
+            # A second wedding besides the main one. GEDCOM files contain it as MARR with TYPE CIVIL or RELI
+            civil_wedding.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.civil_wedding
+            church_wedding.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.church_wedding
             marriage_contract.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.marriage_contract
             marriage_contract.gedcom = MARC
             marriage_licence.label = LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:event.type.marriage_licence

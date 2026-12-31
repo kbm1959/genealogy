@@ -155,6 +155,22 @@ return [
                 'default' => 0,
             ]
         ],
+        'marriage_type' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.marriage_type',
+            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.marriage_type.description',
+            'displayCond' => 'FIELD:married:=:1',
+            'config' => [
+                'type' => 'select',
+                'renderType' => 'selectSingle',
+                'items' => [
+                    ['LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.marriage_type.I.0', ''],
+                    ['LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.marriage_type.I.1', 'civil'],
+                    ['LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.marriage_type.I.2', 'church'],
+                ],
+                'default' => '',
+            ],
+        ],
         'marriage_day' => [
             'exclude' => true,
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_marriage.marriage_day',
@@ -681,7 +697,7 @@ return [
             ],
         'marriage' => [
             'showitem' => '
-            married,
+            married, marriage_type,
             --linebreak--,
             marriage_day, marriage_month, marriage_year, 
             --linebreak--,

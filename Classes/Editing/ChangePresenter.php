@@ -169,6 +169,14 @@ final class ChangePresenter
     }
 
     /**
+     * @return array<string, string> Labels by value
+     */
+    public function getMarriageTypeOptions(): array
+    {
+        return $this->buildOptions(EditableFields::MARRIAGE_TYPES, 'tx_genealogy_domain_model_marriage.marriage_type.I.');
+    }
+
+    /**
      * Example: "Partnership with Muster, Anna #12: Wedding"
      *
      * @param array<string, array{old:string,new:string}> $changes
@@ -324,6 +332,7 @@ final class ChangePresenter
 
         return match (EditableFields::parseRowField($field)['name'] ?? $field) {
             'gender' => $this->getGenderOptions()[$values[0]] ?? $values[0],
+            EditableFields::MARRIAGE_TYPE => $values[0] === '' ? '' : ($this->getMarriageTypeOptions()[$values[0]] ?? $values[0]),
             EditableFields::ROW_FILE => $values[0] === '' ? '' : $this->translate(self::LABELS . 'row.photo.uploaded'),
             'address_in_use', 'deceased', 'married', 'divorced', 'is_nobility', EditableFields::ROW_DELETE => $this->translate(self::LABELS . ($values[0] === '1' ? 'yes' : 'no')),
             default => $values[0],

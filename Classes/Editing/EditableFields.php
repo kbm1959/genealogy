@@ -29,6 +29,9 @@ final class EditableFields
     public const EVENTS = ['birth', 'baptism', 'death', 'burial'];
     public const EVENT_PARTS = ['day', 'month', 'year', 'precision', 'day_two', 'month_two', 'year_two'];
     public const GENDERS = ['f', 'm', 'd', 'u'];
+    /** Types of the main wedding, see {@see EventTypeService::WEDDINGS} for a further one */
+    public const MARRIAGE_TYPE = 'marriage_type';
+    public const MARRIAGE_TYPES = ['', 'civil', 'church'];
     public const PRECISIONS = ['0', '1', '2', '3', '4', '5', '6', '7'];
 
     public const GIVEN_NAMES = 'first_name';
@@ -278,7 +281,7 @@ final class EditableFields
         $dates = array_fill_keys([...self::getEventFields('marriage'), ...self::getEventFields('divorce')], '0');
         $references = ['m_marriage_name', 'f_marriage_name', 'marriage_location', 'marriage_source', 'divorce_location', 'divorce_source'];
 
-        return ['married' => '0', 'divorced' => '0', 'm_comment' => '', ...$dates, ...array_fill_keys($references, '')];
+        return ['married' => '0', self::MARRIAGE_TYPE => '', 'divorced' => '0', 'm_comment' => '', ...$dates, ...array_fill_keys($references, '')];
     }
 
     public static function isEventKind(string $kind): bool
@@ -759,6 +762,9 @@ final class EditableFields
     {
         if ($field === 'gender') {
             return in_array($value, self::GENDERS, true) ? '' : 'invalid';
+        }
+        if ((self::parseRowField($field)['name'] ?? '') === self::MARRIAGE_TYPE) {
+            return in_array($value, self::MARRIAGE_TYPES, true) ? '' : 'invalid';
         }
         if (self::isFlag($field)) {
             return in_array($value, ['0', '1'], true) ? '' : 'invalid';

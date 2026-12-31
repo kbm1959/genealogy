@@ -1,7 +1,7 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>
 	Partnerships or further relations of the person, followed by empty forms for new ones.
-	Arguments: kind ("marriage" or "relation"), rows (existing and new), values, events, errors, precisions
+	Arguments: kind ("marriage" or "relation"), rows (existing and new), values, events, errors, precisions, marriageTypes (only for marriages)
 </f:comment>
 <f:variable name="labels" value="LLL:EXT:genealogy/Resources/Private/Language/locallang_edit.xlf:" />
 <f:for each="{rows.existing}" as="row">
@@ -12,7 +12,7 @@
 				<div class="gy-form__field">
 					<label><f:form.checkbox name="data[{row.id}_delete]" value="1" checked="{values.{row.id}_delete} == 1" /> <f:translate key="{labels}row.delete.{kind}" /></label>
 				</div>
-				<f:render partial="ChangeRequest/{f:if(condition: '{kind} == \'marriage\'', then: 'Marriage', else: 'Relation')}" arguments="{row: row, values: values, events: events, errors: errors, precisions: precisions}" />
+				<f:render partial="ChangeRequest/{f:if(condition: '{kind} == \'marriage\'', then: 'Marriage', else: 'Relation')}" arguments="{row: row, values: values, events: events, errors: errors, precisions: precisions, marriageTypes: marriageTypes}" />
 			</details>
 		</f:then>
 		<f:else><div class="gy-form__record"><f:render partial="Person/HiddenPerson" arguments="{person: row.hiddenPerson, settings: settings}" /></div></f:else>
@@ -23,7 +23,7 @@
 		<details class="gy-form__record"{f:if(condition: row.isOpen, then: ' open')}>
 			<summary><f:translate key="{labels}edit.new.{kind}" /></summary>
 			<f:render partial="ChangeRequest/Field" arguments="{name: '{row.id}_person', label: '{f:if(condition: \'{kind} == marriage\', then: \'tx_genealogy_domain_model_marriage.spouse\', else: \'tx_genealogy_domain_model_furtherrelation.relation\')}', value: '{values.{row.id}_person}', errors: errors, list: kind, help: '{f:translate(key: \'{labels}edit.person.help\')}'}" />
-			<f:render partial="ChangeRequest/{f:if(condition: '{kind} == \'marriage\'', then: 'Marriage', else: 'Relation')}" arguments="{row: row, values: values, events: events, errors: errors, precisions: precisions}" />
+			<f:render partial="ChangeRequest/{f:if(condition: '{kind} == \'marriage\'', then: 'Marriage', else: 'Relation')}" arguments="{row: row, values: values, events: events, errors: errors, precisions: precisions, marriageTypes: marriageTypes}" />
 		</details>
 	</f:for>
 </div>

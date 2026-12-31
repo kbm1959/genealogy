@@ -324,6 +324,9 @@ class PersonController extends AbstractFrontendController
      */
     private function prepareEvents(Person|Marriage $record, string $kind, int $folder): array
     {
+        if ($record instanceof Marriage && isset(EventTypeService::WEDDINGS[$record->getMarriageType()])) {
+            $record->setMarriageTypeLabel($this->eventTypeService->getLabel($folder, $kind, EventTypeService::WEDDINGS[$record->getMarriageType()]));
+        }
         $events = $record->getSortedEvents();
         foreach ($events as $event) {
             $event->setTypeLabel($this->eventTypeService->getLabel($folder, $kind, $event->getEventType()));

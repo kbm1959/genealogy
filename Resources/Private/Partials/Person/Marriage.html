@@ -4,16 +4,19 @@
 	Arguments: marriage, marriageName (surname of the spouse since the marriage)
 </f:comment>
 <ul class="gy-events gy-marriage">
-	<f:if condition="{marriage.displayMarriageDate} || {marriage.marriageLocationDetails} || {marriageName}">
+	<f:if condition="{marriage.displayMarriageDate} || {marriage.marriageLocationDetails} || {marriageName} || {marriage.marriageTypeLabel}">
 		<li class="gy-event gy-icon gy-icon--marriage"><span>
-			<f:translate key="tx_genealogy.family.marriage" /> <gy:date date="{marriage.displayMarriageDate}" /> {marriage.marriageLocationDetails}
+			<f:if condition="{marriage.marriageTypeLabel}"><f:then>{marriage.marriageTypeLabel}</f:then><f:else><f:translate key="tx_genealogy.family.marriage" /></f:else></f:if> <gy:date date="{marriage.displayMarriageDate}" /> {marriage.marriageLocationDetails}
 			<f:if condition="{marriageName}"><br /><f:translate key="tx_genealogy.family.marriageName" /> {marriageName}</f:if>
 		</span></li>
 	</f:if>
+	<f:for each="{marriage.furtherWeddings}" as="event">
+		<li class="gy-event gy-icon gy-icon--marriage"><div>{event.label} <f:render partial="Person/EventDetails" arguments="{event: event}" /></div></li>
+	</f:for>
 	<f:if condition="{marriage.divorced} || {marriage.displayDivorceDate} || {marriage.divorceLocationDetails}">
 		<li class="gy-event gy-icon gy-icon--divorce"><span><f:translate key="tx_genealogy.family.divorce" /> <gy:date date="{marriage.displayDivorceDate}" /> {marriage.divorceLocationDetails}</span></li>
 	</f:if>
-	<f:for each="{marriage.sortedEvents}" as="event">
+	<f:for each="{marriage.otherEvents}" as="event">
 		<li class="gy-event gy-icon gy-icon--event"><div>{event.label} <f:render partial="Person/EventDetails" arguments="{event: event}" /></div></li>
 	</f:for>
 </ul>

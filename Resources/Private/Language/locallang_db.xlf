@@ -772,6 +772,21 @@
 			<trans-unit id="tx_genealogy_domain_model_marriage.married.description" resname="tx_genealogy_domain_model_marriage.married.description">
 				<source>Married</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_type" resname="tx_genealogy_domain_model_marriage.marriage_type">
+				<source>Type of wedding</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_type.description" resname="tx_genealogy_domain_model_marriage.marriage_type.description">
+				<source>What the date below belongs to. A second wedding is an event of the couple.</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_type.I.0" resname="tx_genealogy_domain_model_marriage.marriage_type.I.0">
+				<source>Not specified</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_type.I.1" resname="tx_genealogy_domain_model_marriage.marriage_type.I.1">
+				<source>Civil</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_type.I.2" resname="tx_genealogy_domain_model_marriage.marriage_type.I.2">
+				<source>Church</source>
+			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_marriage.marriage_day" resname="tx_genealogy_domain_model_marriage.marriage_day">
 				<source>Wedding Day</source>
 			</trans-unit>
@@ -1176,6 +1191,12 @@
 			</trans-unit>
 			<trans-unit id="event.type.banns" resname="event.type.banns">
 				<source>Banns</source>
+			</trans-unit>
+			<trans-unit id="event.type.civil_wedding" resname="event.type.civil_wedding">
+				<source>Civil wedding</source>
+			</trans-unit>
+			<trans-unit id="event.type.church_wedding" resname="event.type.church_wedding">
+				<source>Church wedding</source>
 			</trans-unit>
 			<trans-unit id="event.type.marriage_contract" resname="event.type.marriage_contract">
 				<source>Marriage contract</source>
