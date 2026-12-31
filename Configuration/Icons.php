@@ -33,6 +33,7 @@ return [
     'gy-denomination-icon' => $buildIcon('denomination'),
     'gy-source-icon' => $buildIcon('source'),
     'gy-sourcedetail-icon' => $buildIcon('source-detail'),
+    'gy-notification-icon' => $buildIcon('notification'),
 
     'gy-plugin-icon' => $buildIcon('plugin'),
 

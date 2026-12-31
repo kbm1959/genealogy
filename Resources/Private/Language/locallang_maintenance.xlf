@@ -273,6 +273,9 @@
 			<trans-unit id="deleted.noBackup" resname="deleted.noBackup">
 				<source>There is no backup with this family tree in this module yet.</source>
 			</trans-unit>
+			<trans-unit id="function.genealogy_review.notifications" resname="function.genealogy_review.notifications">
+				<source>Notifications</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

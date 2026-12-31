@@ -74,7 +74,7 @@ final class FamilyTreeFinder
                 ->select('pid', 'deleted')
                 ->addSelectLiteral($queryBuilder->expr()->count('uid', 'number'))
                 ->from($table)
-                ->where($queryBuilder->expr()->eq('t3ver_wsid', 0))
+                ->where(...RecordRelations::buildLiveConditions($queryBuilder, $table))
                 ->groupBy('pid', 'deleted')
                 ->executeQuery()
                 ->iterateAssociative();

@@ -1,0 +1,11 @@
+{greeting -> f:format.raw()}
+<f:for each="{days}" as="occasions" key="day">
+{day -> f:format.raw()}
+<f:for each="{occasions}" as="occasion">
+- {occasion.title -> f:format.raw()}
+  {occasion.origin -> f:format.raw()}<f:if condition="{occasion.contacts}">
+  {occasion.contacts -> f:format.raw()}</f:if><f:if condition="{occasion.link}">
+  {occasion.link -> f:format.raw()}</f:if>
+</f:for></f:for>
+-- 
+{footer -> f:format.raw()}

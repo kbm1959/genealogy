@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" datatype="plaintext" original="messages" date="2026-12-31T12:00:00Z" product-name="genealogy">
+		<header/>
+		<body>
+			<trans-unit id="locale" resname="locale">
+				<source>en_GB</source>
+			</trans-unit>
+			<trans-unit id="table" resname="table">
+				<source>Notification</source>
+			</trans-unit>
+			<trans-unit id="tab.contents" resname="tab.contents">
+				<source>Contents</source>
+			</trans-unit>
+			<trans-unit id="field.hidden" resname="field.hidden">
+				<source>Active</source>
+			</trans-unit>
+			<trans-unit id="field.title" resname="field.title">
+				<source>Title</source>
+			</trans-unit>
+			<trans-unit id="field.title.description" resname="field.title.description">
+				<source>For example "Birthdays for Anna". The recipient sees it, too.</source>
+			</trans-unit>
+			<trans-unit id="field.recipient_name" resname="field.recipient_name">
+				<source>Name of the recipient</source>
+			</trans-unit>
+			<trans-unit id="field.recipient_email" resname="field.recipient_email">
+				<source>Email address of the recipient</source>
+			</trans-unit>
+			<trans-unit id="field.recipient_email.description" resname="field.recipient_email.description">
+				<source>The emails contain data of living people. The privacy settings of the website do not apply to them.</source>
+			</trans-unit>
+			<trans-unit id="field.email_language" resname="field.email_language">
+				<source>Language of the emails</source>
+			</trans-unit>
+			<trans-unit id="field.email_language.en" resname="field.email_language.en">
+				<source>English</source>
+			</trans-unit>
+			<trans-unit id="field.email_language.de" resname="field.email_language.de">
+				<source>German</source>
+			</trans-unit>
+			<trans-unit id="field.people" resname="field.people">
+				<source>People</source>
+			</trans-unit>
+			<trans-unit id="field.scope" resname="field.scope">
+				<source>Who is included</source>
+			</trans-unit>
+			<trans-unit id="field.scope.0" resname="field.scope.0">
+				<source>Only these people</source>
+			</trans-unit>
+			<trans-unit id="field.scope.1" resname="field.scope.1">
+				<source>These people and their progeny</source>
+			</trans-unit>
+			<trans-unit id="field.scope.2" resname="field.scope.2">
+				<source>These people, their progeny and the partners of all of them</source>
+			</trans-unit>
+			<trans-unit id="field.scope.description" resname="field.scope.description">
+				<source>Only living people are reported. The chosen people themselves may be deceased.</source>
+			</trans-unit>
+			<trans-unit id="field.generations" resname="field.generations">
+				<source>Maximum number of generations</source>
+			</trans-unit>
+			<trans-unit id="field.generations.description" resname="field.generations.description">
+				<source>1: children, 2: also grandchildren and so on, 0: all</source>
+			</trans-unit>
+			<trans-unit id="field.birthdays" resname="field.birthdays">
+				<source>Birthdays</source>
+			</trans-unit>
+			<trans-unit id="field.weddings" resname="field.weddings">
+				<source>Wedding days</source>
+			</trans-unit>
+			<trans-unit id="field.days_before" resname="field.days_before">
+				<source>When</source>
+			</trans-unit>
+			<trans-unit id="field.days_before.0" resname="field.days_before.0">
+				<source>On the day</source>
+			</trans-unit>
+			<trans-unit id="field.days_before.1" resname="field.days_before.1">
+				<source>1 day before</source>
+			</trans-unit>
+			<trans-unit id="field.days_before.3" resname="field.days_before.3">
+				<source>3 days before</source>
+			</trans-unit>
+			<trans-unit id="field.days_before.7" resname="field.days_before.7">
+				<source>7 days before</source>
+			</trans-unit>
+			<trans-unit id="field.days_before.14" resname="field.days_before.14">
+				<source>14 days before</source>
+			</trans-unit>
+			<trans-unit id="field.days_before.30" resname="field.days_before.30">
+				<source>30 days before</source>
+			</trans-unit>
+			<trans-unit id="field.only_round" resname="field.only_round">
+				<source>Only special ones</source>
+			</trans-unit>
+			<trans-unit id="field.only_round.description" resname="field.only_round.description">
+				<source>Birthdays: 18, every 10 years and from 75 on every 5 years. Wedding days: every 10 years, 25 and from 60 on every 5 years.</source>
+			</trans-unit>
+			<trans-unit id="field.show_contacts" resname="field.show_contacts">
+				<source>Phone numbers and email address of people with a birthday</source>
+			</trans-unit>
+			<trans-unit id="field.detail_page" resname="field.detail_page">
+				<source>Page for links to the people</source>
+			</trans-unit>
+			<trans-unit id="field.detail_page.description" resname="field.detail_page.description">
+				<source>Page of the website that shows a person. Without a page, the emails contain no links. The site needs a complete address with a host name.</source>
+			</trans-unit>
+			<trans-unit id="field.last_run" resname="field.last_run">
+				<source>Last check</source>
+			</trans-unit>
+			<trans-unit id="and" resname="and" xml:space="preserve">
+				<source> and </source>
+			</trans-unit>
+			<trans-unit id="occasion.birthday" resname="occasion.birthday">
+				<source>%s birthday of %s</source>
+			</trans-unit>
+			<trans-unit id="occasion.wedding" resname="occasion.wedding">
+				<source>%s wedding day of %s</source>
+			</trans-unit>
+			<trans-unit id="occasion.civil" resname="occasion.civil">
+				<source>%s wedding day of %s (civil wedding)</source>
+			</trans-unit>
+			<trans-unit id="occasion.church" resname="occasion.church">
+				<source>%s wedding day of %s (church wedding)</source>
+			</trans-unit>
+			<trans-unit id="born" resname="born">
+				<source>born on %s</source>
+			</trans-unit>
+			<trans-unit id="married" resname="married">
+				<source>married on %s</source>
+			</trans-unit>
+			<trans-unit id="day.today" resname="day.today">
+				<source>Today</source>
+			</trans-unit>
+			<trans-unit id="day.tomorrow" resname="day.tomorrow">
+				<source>Tomorrow</source>
+			</trans-unit>
+			<trans-unit id="day.yesterday" resname="day.yesterday">
+				<source>Yesterday</source>
+			</trans-unit>
+			<trans-unit id="day.ago" resname="day.ago">
+				<source>%d days ago</source>
+			</trans-unit>
+			<trans-unit id="day.in" resname="day.in">
+				<source>In %d days</source>
+			</trans-unit>
+			<trans-unit id="email.subject" resname="email.subject">
+				<source>%s and %d more</source>
+			</trans-unit>
+			<trans-unit id="email.test" resname="email.test">
+				<source>Test: %s</source>
+			</trans-unit>
+			<trans-unit id="email.greeting" resname="email.greeting">
+				<source>Hello,</source>
+			</trans-unit>
+			<trans-unit id="email.greeting.name" resname="email.greeting.name">
+				<source>Hello %s,</source>
+			</trans-unit>
+			<trans-unit id="email.link" resname="email.link">
+				<source>More about this person</source>
+			</trans-unit>
+			<trans-unit id="email.footer" resname="email.footer">
+				<source>You get this email because of the notification "%s" of the family tree. If you do not want it any more, please contact the administrator.</source>
+			</trans-unit>
+			<trans-unit id="module.intro" resname="module.intro">
+				<source>Birthdays and wedding days of living people in the next %d days, for each recipient. The emails are sent by the command "genealogy:notify", which has to run once a day, for example with the scheduler.</source>
+			</trans-unit>
+			<trans-unit id="module.new" resname="module.new">
+				<source>New notification</source>
+			</trans-unit>
+			<trans-unit id="module.empty" resname="module.empty">
+				<source>There are no notifications for this family tree.</source>
+			</trans-unit>
+			<trans-unit id="module.nothing" resname="module.nothing">
+				<source>No birthdays or wedding days in this time.</source>
+			</trans-unit>
+			<trans-unit id="module.inactive" resname="module.inactive">
+				<source>switched off</source>
+			</trans-unit>
+			<trans-unit id="module.lastRun" resname="module.lastRun">
+				<source>Last check: %s</source>
+			</trans-unit>
+			<trans-unit id="module.neverRun" resname="module.neverRun">
+				<source>Not checked yet</source>
+			</trans-unit>
+			<trans-unit id="module.test" resname="module.test">
+				<source>Send a test email to me</source>
+			</trans-unit>
+			<trans-unit id="module.test.done" resname="module.test.done">
+				<source>The test email was sent to %s.</source>
+			</trans-unit>
+			<trans-unit id="module.test.noAddress" resname="module.test.noAddress">
+				<source>Your backend user has no valid email address. Please enter it in the user settings.</source>
+			</trans-unit>
+			<trans-unit id="module.test.nothing" resname="module.test.nothing">
+				<source>There is nothing to report in the next %d days, so no test email was sent.</source>
+			</trans-unit>
+			<trans-unit id="module.test.error" resname="module.test.error">
+				<source>The test email was not sent: %s</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

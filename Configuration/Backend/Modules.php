@@ -79,6 +79,15 @@ return [
                 'methods' => ['POST'],
                 'target' => MaintenanceController::class . '::deleteBackupAction',
             ],
+            'notifications' => [
+                'path' => '/notifications',
+                'target' => MaintenanceController::class . '::notificationsAction',
+            ],
+            'notifications-test' => [
+                'path' => '/notifications/test',
+                'methods' => ['POST'],
+                'target' => MaintenanceController::class . '::testNotificationAction',
+            ],
         ],
     ],
 ];

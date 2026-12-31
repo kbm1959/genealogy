@@ -66,6 +66,9 @@ $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['proc
 // Date of photos uploaded in the backend
 GeneralUtility::makeInstance(ExtractorRegistry::class)->registerExtractionService(PhotoDateExtractor::class);
 
+// Emails about birthdays and wedding days
+$GLOBALS['TYPO3_CONF_VARS']['MAIL']['templateRootPaths'][1798760000] = 'EXT:genealogy/Resources/Private/Templates/Email/';
+
 // Folder for new records in the forms of the backend, see DataFolderTsConfigListener
 $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['formDataGroup']['tcaDatabaseRecord'][DataFolderFormDataProvider::class] = [
     'depends' => [TcaGroup::class],

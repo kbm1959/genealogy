@@ -91,9 +91,9 @@ final class DeletedRecords
                 ->from($table)
                 ->where(
                     $queryBuilder->expr()->eq('deleted', 1),
-                    $queryBuilder->expr()->eq('t3ver_wsid', 0),
                     $queryBuilder->expr()->in('pid', $tree->folders),
-                    $queryBuilder->expr()->lte('tstamp', $deletedBefore)
+                    $queryBuilder->expr()->lte('tstamp', $deletedBefore),
+                    ...RecordRelations::buildLiveConditions($queryBuilder, $table)
                 )
                 ->executeQuery()
                 ->fetchFirstColumn());

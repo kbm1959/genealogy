@@ -10,6 +10,7 @@ use KBM\Genealogy\Editing\EditableFields;
 use KBM\Genealogy\Editing\RelatedRecords;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Database\Query\QueryBuilder;
 
 /**
  * Knows all relations between the genealogy tables, read from the TCA
@@ -200,8 +201,8 @@ final class RecordRelations
             ->from($table)
             ->where(
                 $queryBuilder->expr()->eq('deleted', 0),
-                $queryBuilder->expr()->eq('t3ver_wsid', 0),
-                $queryBuilder->expr()->lte('sys_language_uid', 0)
+                ...self::buildLiveConditions($queryBuilder, $table),
+                ...isset($GLOBALS['TCA'][$table]['ctrl']['languageField']) ? [$queryBuilder->expr()->lte('sys_language_uid', 0)] : []
             )
             ->orderBy('uid')
             ->executeQuery()
@@ -279,6 +280,16 @@ final class RecordRelations
     public function getFieldLabel(string $table, string $field): string
     {
         return rtrim($GLOBALS['LANG']->sL($GLOBALS['TCA'][$table]['columns'][$field]['label'] ?? ''), ': ') ?: $field;
+    }
+
+    /**
+     * Excludes the versions of workspaces. Some tables have none.
+     *
+     * @return list<string>
+     */
+    public static function buildLiveConditions(QueryBuilder $queryBuilder, string $table): array
+    {
+        return empty($GLOBALS['TCA'][$table]['ctrl']['versioningWS']) ? [] : [$queryBuilder->expr()->eq('t3ver_wsid', 0)];
     }
 
     /**

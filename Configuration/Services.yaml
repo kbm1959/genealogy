@@ -23,3 +23,10 @@ services:
     tags:
       - name: install.upgradewizard
         identifier: genealogy_mediaPosters
+
+  KBM\Genealogy\Command\NotifyCommand:
+    tags:
+      - name: console.command
+        command: 'genealogy:notify'
+        description: 'Sends emails about birthdays and wedding days, see the records "Notification". Run it once a day.'
+        schedulable: true

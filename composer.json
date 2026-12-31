@@ -14,6 +14,9 @@
         "typo3/cms-core": "^13.4 || ^14.3",
         "typo3/cms-extbase": "^13.4 || ^14.3"
     },
+    "suggest": {
+        "typo3/cms-scheduler": "Runs the command genealogy:notify once a day, which sends emails about birthdays and wedding days"
+    },
     "require-dev": {
         "typo3/testing-framework": "^6.9.0"
     },

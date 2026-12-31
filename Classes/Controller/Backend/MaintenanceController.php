@@ -13,12 +13,19 @@ use KBM\Genealogy\Maintenance\FamilyTreeFinder;
 use KBM\Genealogy\Maintenance\OrphanFinder;
 use KBM\Genealogy\Maintenance\RecordMerger;
 use KBM\Genealogy\Maintenance\RecordRelations;
+use KBM\Genealogy\Notification\NotificationMailer;
+use KBM\Genealogy\Notification\NotificationService;
+use KBM\Genealogy\Notification\Occasion;
+use KBM\Genealogy\Notification\OccasionTexts;
+use KBM\Genealogy\Notification\Subscription;
+use KBM\Genealogy\Notification\SubscriptionRepository;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Backend\Attribute\AsController;
 use TYPO3\CMS\Backend\Routing\UriBuilder;
 use TYPO3\CMS\Backend\Template\ModuleTemplate;
 use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
+use TYPO3\CMS\Backend\Utility\BackendUtility;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
 use TYPO3\CMS\Core\Http\RedirectResponse;
@@ -42,11 +49,13 @@ final class MaintenanceController
     private const DUPLICATES = 'genealogy_review.duplicates';
     private const DELETED = 'genealogy_review.deleted';
     private const BACKUP = 'genealogy_review.backup';
+    private const NOTIFICATIONS = 'genealogy_review.notifications';
     /** More check boxes could exceed the limit of PHP for submitted values (max_input_vars) */
     private const MAX_ITEMS = 500;
     /** Choices for the minimum age of deleted records, in days */
     private const AGES = [0, 30, 90, 365];
     private const SECONDS_PER_DAY = 86400;
+    private const PREVIEW_DAYS = 30;
 
     public function __construct(
         private readonly ModuleTemplateFactory $moduleTemplateFactory,
@@ -59,7 +68,10 @@ final class MaintenanceController
         private readonly RecordMerger $recordMerger,
         private readonly DeletedRecords $deletedRecords,
         private readonly Backups $backups,
-        private readonly RecordRelations $relations
+        private readonly RecordRelations $relations,
+        private readonly SubscriptionRepository $subscriptionRepository,
+        private readonly NotificationService $notificationService,
+        private readonly NotificationMailer $notificationMailer
     ) {
     }
 
@@ -338,6 +350,77 @@ final class MaintenanceController
         $this->log(DatabaseAction::DELETE, 'Genealogy: the backup "%s" was deleted', [$name]);
 
         return $this->redirect(self::BACKUP, null, [], 'backup.deleted', ContextualFeedbackSeverity::OK, $name);
+    }
+
+    public function notificationsAction(ServerRequestInterface $request): ResponseInterface
+    {
+        if (!$this->isAllowed()) {
+            return $this->denyAccess();
+        }
+        $trees = $this->findLiveTrees();
+        $tree = $this->resolveTree($trees, $request->getQueryParams());
+        $texts = new OccasionTexts($GLOBALS['LANG']);
+        $today = new \DateTimeImmutable('today');
+        $subscriptions = [];
+        foreach ($tree === null ? [] : $this->subscriptionRepository->findInFolders($tree->folders) as $subscription) {
+            $subscriptions[] = [
+                'subscription' => $subscription,
+                'lastRun' => $subscription->lastRun === '' ? '' : $texts->formatDate(new \DateTimeImmutable($subscription->lastRun), false),
+                'occasions' => array_map(
+                    static fn (Occasion $occasion): array => ['day' => $texts->buildDay($occasion->date, $today), 'title' => $texts->buildTitle($occasion)],
+                    $this->notificationService->findNext($subscription, $today, self::PREVIEW_DAYS)
+                ),
+            ];
+        }
+
+        return $this->createModuleTemplate($request, self::NOTIFICATIONS, $trees, $tree)
+            ->assignMultiple([
+                'subscriptions' => $subscriptions,
+                'days' => self::PREVIEW_DAYS,
+                'table' => Subscription::TABLE,
+                // The same folder as for all other records of the family tree except people
+                'folder' => $tree === null ? 0 : (int)(BackendUtility::getPagesTSconfig($tree->uid)['tx_genealogy.']['dataFolder'] ?? $tree->uid),
+            ])
+            ->renderResponse('Maintenance/Notifications');
+    }
+
+    /**
+     * Sends the email to the backend user, not to the recipient.
+     */
+    public function testNotificationAction(ServerRequestInterface $request): ResponseInterface
+    {
+        if (!$this->isAllowed()) {
+            return $this->denyAccess();
+        }
+        $data = (array)$request->getParsedBody();
+        $tree = $this->resolveTree($this->findLiveTrees(), $data, false);
+        $subscription = $this->subscriptionRepository->findByUid((int)($data['notification'] ?? 0));
+        if ($tree === null || $subscription === null) {
+            return $this->redirect(self::NOTIFICATIONS, $tree, [], 'error.selection', ContextualFeedbackSeverity::WARNING);
+        }
+
+        $texts = new OccasionTexts($GLOBALS['LANG']);
+        $address = (string)($this->getBackendUser()->user['email'] ?? '');
+        $today = new \DateTimeImmutable('today');
+        $severity = ContextualFeedbackSeverity::WARNING;
+        try {
+            $occasions = $this->notificationService->findNext($subscription, $today, self::PREVIEW_DAYS);
+            if (!GeneralUtility::validEmail($address)) {
+                $message = $texts->translate('module.test.noAddress');
+            } elseif ($occasions === []) {
+                $message = $texts->translate('module.test.nothing', self::PREVIEW_DAYS);
+            } else {
+                $this->notificationMailer->send($subscription, $occasions, $today, $address);
+                $message = $texts->translate('module.test.done', $address);
+                $severity = ContextualFeedbackSeverity::OK;
+            }
+        } catch (\Throwable $exception) {
+            $message = $texts->translate('module.test.error', $exception->getMessage());
+            $severity = ContextualFeedbackSeverity::ERROR;
+        }
+        $this->flashMessageService->getMessageQueueByIdentifier()->enqueue(new FlashMessage($message, '', $severity, true));
+
+        return $this->redirect(self::NOTIFICATIONS, $tree);
     }
 
     /**
