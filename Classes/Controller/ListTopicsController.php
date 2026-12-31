@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace KBM\Genealogy\Controller;
 
 use Psr\Http\Message\ResponseInterface;
+use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 
 /**
  * This file is part of the "Genealogical Table" Extension for TYPO3 CMS.
@@ -80,20 +81,11 @@ class ListTopicsController extends AbstractFrontendController
             : [];
     }
 
-    /**
-     * Resolves a human-readable title for topic list modes.
-     */
     private function resolveTopicTitle(string $displayMode): string
     {
-        return match ($displayMode) {
-            'surnames' => 'Surnames',
-            'givennames' => 'Given names',
-            'birthplaces' => 'Birthplaces',
-            'livingplaces' => 'Living places',
-            'professions' => 'Professions',
-            'birthyears' => 'Birth years',
-            default => 'Topics',
-        };
+        $labels = 'LLL:EXT:genealogy/Resources/Private/Language/locallang.xlf:tx_genealogy.topics.';
+
+        return LocalizationUtility::translate($labels . $displayMode) ?? (string)LocalizationUtility::translate($labels . 'other');
     }
 
     /**

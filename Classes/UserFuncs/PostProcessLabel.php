@@ -8,7 +8,6 @@ use KBM\Genealogy\Domain\Model\Person;
 use KBM\Genealogy\Domain\Repository\PersonRepository;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
-use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
@@ -19,7 +18,8 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 class PostProcessLabel
 {
     private const TABLE = 'tx_genealogy_domain_model_person';
-    private const LABEL_UNKNOWN = 'LLL:EXT:genealogy/Resources/Private/Language/locallang.xlf:tx_genealogy_domain_model.unknown';
+    /** Stored in the record, so it does not depend on the language of the user */
+    public const UNKNOWN = '?';
 
     /**
      * @var list<int> Uids of the people saved by the current DataHandler run
@@ -74,15 +74,11 @@ class PostProcessLabel
      */
     private function buildLabel(Person $person): string
     {
-        $unknown = GeneralUtility::makeInstance(LanguageServiceFactory::class)
-            ->createFromUserPreferences($GLOBALS['BE_USER'])
-            ->sL(self::LABEL_UNKNOWN);
-
         return sprintf(
             '%s, %s (%s)',
-            $this->joinNames($person->getBirthName(), 'getSnName') ?: $unknown,
-            $this->joinNames($person->getFirstName(), 'getGnName') ?: $unknown,
-            $this->formatBirthDate($person->getBirthDay(), $person->getBirthMonth(), $person->getBirthYear()) ?: $unknown
+            $this->joinNames($person->getBirthName(), 'getSnName') ?: self::UNKNOWN,
+            $this->joinNames($person->getFirstName(), 'getGnName') ?: self::UNKNOWN,
+            $this->formatBirthDate($person->getBirthDay(), $person->getBirthMonth(), $person->getBirthYear()) ?: self::UNKNOWN
         );
     }
 

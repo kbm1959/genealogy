@@ -10,6 +10,10 @@ use KBM\Genealogy\Service\ListAggregationService;
 use KBM\Genealogy\Service\TreeSettingsService;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Core\Cache\CacheTag;
+use TYPO3\CMS\Core\Context\Context;
+use TYPO3\CMS\Core\Context\LanguageAspect;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Extbase\Mvc\RequestInterface;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 
 /**
@@ -37,6 +41,23 @@ abstract class AbstractFrontendController extends ActionController
         protected readonly ListAggregationService $listAggregationService,
         protected readonly TreeSettingsService $treeSettingsService
     ) {
+    }
+
+    /**
+     * Runs the action with records in the default language: people and all related records, including photos, are not
+     * translated. Otherwise Extbase skips them if the language of the page has the fallback type "strict" or "free".
+     * The language of the page itself, which is used for labels and links, stays the same.
+     */
+    public function processRequest(RequestInterface $request): ResponseInterface
+    {
+        $context = GeneralUtility::makeInstance(Context::class);
+        $pageLanguage = $context->getAspect('language');
+        $context->setAspect('language', new LanguageAspect((int)$context->getPropertyFromAspect('language', 'id', 0), 0, LanguageAspect::OVERLAYS_OFF));
+        try {
+            return parent::processRequest($request);
+        } finally {
+            $context->setAspect('language', $pageLanguage);
+        }
     }
 
     /**

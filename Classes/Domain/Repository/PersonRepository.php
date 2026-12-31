@@ -12,6 +12,7 @@ use KBM\Genealogy\Domain\Model\FurtherRelation;
 use KBM\Genealogy\Domain\Model\Marriage;
 use KBM\Genealogy\Domain\Model\Person;
 use KBM\Genealogy\Domain\PrivacyPolicy;
+use KBM\Genealogy\Service\CountryService;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\Query\QueryBuilder;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -332,7 +333,7 @@ class PersonRepository extends Repository
             // Some places have only a country. The code of the country distinguishes places with the same name.
             $queryBuilder
                 ->leftJoin('topic', 'static_countries', 'country', 'country.uid = topic.country')
-                ->addSelectLiteral('MIN(country.cn_iso_2) AS country_code', 'MIN(country.cn_short_local) AS country_name');
+                ->addSelectLiteral('MIN(country.cn_iso_2) AS country_code', 'MIN(country.uid) AS country_uid');
         }
         if ($commentColumn !== '') {
             $queryBuilder->addSelectLiteral('MIN(' . $commentColumn . ') AS topic_comment');
@@ -348,11 +349,12 @@ class PersonRepository extends Repository
             ->executeQuery()
             ->fetchAllAssociative();
 
+        $countryService = GeneralUtility::makeInstance(CountryService::class);
         $topics = [];
         foreach ($rows as $row) {
             $name = $label = trim((string)$row['topic_label']);
             if ($isPlace) {
-                $label = $label === '' ? trim((string)$row['country_name']) : trim($label . ' ' . ($row['country_code'] ? '(' . $row['country_code'] . ')' : ''));
+                $label = $label === '' ? $countryService->getCountryName((int)$row['country_uid']) : trim($label . ' ' . ($row['country_code'] ? '(' . $row['country_code'] . ')' : ''));
             }
             if ((int)$row['topic_uid'] <= 0 || $label === '') {
                 continue;

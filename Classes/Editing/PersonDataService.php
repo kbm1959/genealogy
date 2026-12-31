@@ -477,7 +477,7 @@ final class PersonDataService
         $personId = $personUid ?: 'NEW' . md5(self::PERSON_TABLE);
         $descriptions = $this->relatedRecords->findDescriptions($this->getNewValues($changes));
         $newRecords = [];
-        $record = $personUid === 0 ? ['pid' => $folder, 'sys_language_uid' => 0] : [];
+        $record = $personUid === 0 ? ['pid' => $folder] : [];
         $rows = [];
         $events = [];
         $furtherNames = [];
@@ -770,8 +770,6 @@ final class PersonDataService
         $id = 'NEW' . md5($table . $text);
         $newRecords[RelatedRecords::TABLE_PREFIX . $table][$id] = [
             'pid' => RelatedRecords::getDataFolder($folder),
-            // TYPO3 checks the permission for the language of a new record.
-            'sys_language_uid' => 0,
             ...$this->relatedRecords->buildNewRecord($table, $text, $description),
         ];
 
@@ -807,7 +805,7 @@ final class PersonDataService
             unset($values[EditableFields::ROW_DELETE], $values[EditableFields::ROW_PERSON]);
             if ($isNew) {
                 $uid = $this->buildNewRowId($kind, (string)$uid);
-                $values = ['pid' => RelatedRecords::getDataFolder($folder), 'sys_language_uid' => 0, $otherColumn => $otherPerson, ...$values];
+                $values = ['pid' => RelatedRecords::getDataFolder($folder), $otherColumn => $otherPerson, ...$values];
                 if ($personUid > 0) {
                     // For a new person, DataHandler adds the uid.
                     $values[$selfColumn] = $personUid;
@@ -863,7 +861,7 @@ final class PersonDataService
             unset($values[EditableFields::ROW_DELETE]);
             if ($isNew) {
                 $uid = $this->buildNewRowId($marriage . $kind, (string)$uid);
-                $values = ['pid' => RelatedRecords::getDataFolder($folder), 'sys_language_uid' => 0, ...$values];
+                $values = ['pid' => RelatedRecords::getDataFolder($folder), ...$values];
                 $remainingUids[] = $uid;
             }
             $data[$table][$uid] = $values;
@@ -934,7 +932,6 @@ final class PersonDataService
             $id = $this->buildNewRowId(EditableFields::SOURCE_DETAIL, (string)$uid);
             $data[SourceDetails::TABLE][$id] = [
                 'pid' => RelatedRecords::getDataFolder($folder),
-                'sys_language_uid' => 0,
                 ...$fact,
                 ...$rowValues,
             ];
@@ -1046,6 +1043,7 @@ final class PersonDataService
             $id = 'NEW' . md5('photo' . $uid);
             $data['sys_file_reference'][$id] = [
                 'pid' => $folder,
+                // TYPO3 checks the permission for the language of a new file reference.
                 'sys_language_uid' => 0,
                 'uid_local' => $file->getUid(),
             ];

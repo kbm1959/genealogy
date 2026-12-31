@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace KBM\Genealogy\Domain\Model;
 use KBM\Genealogy\Domain\MapLink;
+use KBM\Genealogy\Service\CountryService;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Annotation\ORM\Lazy;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 use SJBR\StaticInfoTables\Domain\Model\Country; // for countries
@@ -300,6 +302,22 @@ class Location extends AbstractEntity implements ReferencedRecord
         return MapLink::build($this->latitude, $this->longitude, MapLink::ZOOM_PLACE);
     }
 
+    /**
+     * Returns the name of the country in the current language.
+     */
+    public function getCountryName(): string
+    {
+        return GeneralUtility::makeInstance(CountryService::class)->getCountryName((int)$this->country?->getUid());
+    }
+
+    /**
+     * Returns the name of the region in the current language.
+     */
+    public function getRegionName(): string
+    {
+        return GeneralUtility::makeInstance(CountryService::class)->getRegionName((int)$this->region?->getUid());
+    }
+
     public function getReferenceType(): string
     {
         return 'location';
@@ -308,7 +326,7 @@ class Location extends AbstractEntity implements ReferencedRecord
     public function getReferenceName(): string
     {
         // Some places have only a country.
-        return trim($this->city) ?: trim((string)$this->country?->getShortNameLocal()) ?: trim($this->labelName);
+        return trim($this->city) ?: $this->getCountryName() ?: trim($this->labelName);
     }
 
     public function getReferenceSource(): ?Source

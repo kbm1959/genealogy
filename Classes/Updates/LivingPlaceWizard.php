@@ -120,7 +120,7 @@ final class LivingPlaceWizard implements UpgradeWizardInterface
         }
 
         $plans = [];
-        $people = $connection->select(['*'], self::PERSON_TABLE, ['deleted' => 0, 'l10n_parent' => 0], [], ['uid' => 'ASC'])->iterateAssociative();
+        $people = $connection->select(['*'], self::PERSON_TABLE, ['deleted' => 0, 'sys_language_uid' => 0], [], ['uid' => 'ASC'])->iterateAssociative();
         foreach ($people as $person) {
             $livingPlaces = array_values(array_filter($this->parseUids($person[self::OLD_COLUMN]), static fn (int $uid): bool => isset($places[$uid])));
             ['residences' => $residences, 'person' => $values] = $this->buildPlan($person, $livingPlaces, $known[(int)$person['uid']] ?? []);

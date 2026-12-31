@@ -62,8 +62,8 @@ trait DisplayTextTrait
 
         $parts = [
             $this->readRelatedValue($location, 'getCity'),
-            $this->readRelatedValue($location->getRegion(), 'getLocalName', 'getIsoCode'),
-            $this->readRelatedValue($location->getCountry(), 'getShortNameLocal', 'getOfficialNameLocal', 'getIsoCodeA3'),
+            $location->getRegionName(),
+            $location->getCountryName(),
         ];
 
         return implode(', ', array_filter($parts, static fn (string $part): bool => $part !== ''));

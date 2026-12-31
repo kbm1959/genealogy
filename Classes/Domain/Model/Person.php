@@ -2593,8 +2593,8 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
         $area = [];
         if ($location instanceof Location) {
             $area = [
-                $this->readRelatedValue($location->getRegion(), 'getLocalName', 'getIsoCode'),
-                $this->readRelatedValue($location->getCountry(), 'getShortNameLocal', 'getOfficialNameLocal', 'getIsoCodeA3'),
+                $location->getRegionName(),
+                $location->getCountryName(),
             ];
         }
         $lines = [

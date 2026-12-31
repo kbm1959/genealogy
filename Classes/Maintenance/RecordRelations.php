@@ -201,8 +201,7 @@ final class RecordRelations
             ->from($table)
             ->where(
                 $queryBuilder->expr()->eq('deleted', 0),
-                ...self::buildLiveConditions($queryBuilder, $table),
-                ...isset($GLOBALS['TCA'][$table]['ctrl']['languageField']) ? [$queryBuilder->expr()->lte('sys_language_uid', 0)] : []
+                ...self::buildLiveConditions($queryBuilder, $table)
             )
             ->orderBy('uid')
             ->executeQuery()

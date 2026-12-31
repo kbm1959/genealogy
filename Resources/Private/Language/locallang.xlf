@@ -937,6 +937,27 @@
 			<trans-unit id="tx_genealogy.reference.none" resname="tx_genealogy.reference.none">
 				<source>There is no further explanation.</source>
 			</trans-unit>
+			<trans-unit id="tx_genealogy.topics.surnames" resname="tx_genealogy.topics.surnames">
+				<source>Surnames</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.topics.givennames" resname="tx_genealogy.topics.givennames">
+				<source>Given names</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.topics.birthplaces" resname="tx_genealogy.topics.birthplaces">
+				<source>Birthplaces</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.topics.livingplaces" resname="tx_genealogy.topics.livingplaces">
+				<source>Living places</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.topics.professions" resname="tx_genealogy.topics.professions">
+				<source>Professions</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.topics.birthyears" resname="tx_genealogy.topics.birthyears">
+				<source>Birth years</source>
+			</trans-unit>
+			<trans-unit id="tx_genealogy.topics.other" resname="tx_genealogy.topics.other">
+				<source>Topics</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

@@ -397,7 +397,7 @@ The command has to run once a day:
 vendor/bin/typo3 genealogy:notify
 ```
 
-With the system extension Scheduler (`composer require typo3/cms-scheduler`), create a task "Execute console commands" with the command `genealogy:notify`, type "Recurring" and frequency `0 6 * * *` (every day at 6:00). The Scheduler itself needs a cron job on the server, for example:
+With the system extension Scheduler (`composer require typo3/cms-scheduler`), create a task: in TYPO3 v13 "Execute console commands" with the command `genealogy:notify`, in v14 directly `genealogy:notify`. Choose the type "Recurring" and the frequency `0 6 * * *` (every day at 6:00). The Scheduler itself needs a cron job on the server, for example:
 
 ```
 */15 * * * * /usr/bin/php /path/to/project/vendor/bin/typo3 scheduler:run

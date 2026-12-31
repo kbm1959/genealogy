@@ -1,19 +1,24 @@
+# The records are not translated: TCA has no language field. Queries skip translations from older versions by this column.
 CREATE TABLE tx_genealogy_domain_model_furtherrelation (
+	sys_language_uid int(11) NOT NULL DEFAULT 0,
 	sorting_rself int(11) NOT NULL DEFAULT '0',
 	sorting_relation int(11) NOT NULL DEFAULT '0',
 );
 
 CREATE TABLE tx_genealogy_domain_model_marriage (
+	sys_language_uid int(11) NOT NULL DEFAULT 0,
 	sorting_self int(11) NOT NULL DEFAULT '0',
 	sorting_spouse int(11) NOT NULL DEFAULT '0',
 );
 
 CREATE TABLE tx_genealogy_domain_model_location (
+	sys_language_uid int(11) NOT NULL DEFAULT 0,
 	label_name varchar(255) NOT NULL DEFAULT '',
 	sorting_child int(11) NOT NULL DEFAULT '0',
 );
 
 CREATE TABLE tx_genealogy_domain_model_event (
+	sys_language_uid int(11) NOT NULL DEFAULT 0,
 	person int(11) unsigned NOT NULL DEFAULT 0,
 	marriage int(11) unsigned NOT NULL DEFAULT 0,
 	sorting int(11) NOT NULL DEFAULT 0,
@@ -23,6 +28,7 @@ CREATE TABLE tx_genealogy_domain_model_event (
 );
 
 CREATE TABLE tx_genealogy_domain_model_furthername (
+	sys_language_uid int(11) NOT NULL DEFAULT 0,
 	person int(11) unsigned NOT NULL DEFAULT 0,
 
 	KEY person (person)
@@ -30,6 +36,7 @@ CREATE TABLE tx_genealogy_domain_model_furthername (
 
 # Every record belongs to a person or a marriage, and it can belong to one of their events or further names, see SourceDetails.
 CREATE TABLE tx_genealogy_domain_model_sourcedetail (
+	sys_language_uid int(11) NOT NULL DEFAULT 0,
 	person int(11) unsigned NOT NULL DEFAULT 0,
 	marriage int(11) unsigned NOT NULL DEFAULT 0,
 	event int(11) unsigned NOT NULL DEFAULT 0,
@@ -69,4 +76,36 @@ CREATE TABLE tx_genealogy_changerequest (
 	KEY status (status),
 	KEY person_user (person, fe_user),
 	KEY fe_user (fe_user)
+);
+
+CREATE TABLE tx_genealogy_domain_model_denomination (
+	sys_language_uid int(11) NOT NULL DEFAULT 0,
+);
+
+CREATE TABLE tx_genealogy_domain_model_givennames (
+	sys_language_uid int(11) NOT NULL DEFAULT 0,
+);
+
+CREATE TABLE tx_genealogy_domain_model_namesuffixes (
+	sys_language_uid int(11) NOT NULL DEFAULT 0,
+);
+
+CREATE TABLE tx_genealogy_domain_model_person (
+	sys_language_uid int(11) NOT NULL DEFAULT 0,
+);
+
+CREATE TABLE tx_genealogy_domain_model_profession (
+	sys_language_uid int(11) NOT NULL DEFAULT 0,
+);
+
+CREATE TABLE tx_genealogy_domain_model_source (
+	sys_language_uid int(11) NOT NULL DEFAULT 0,
+);
+
+CREATE TABLE tx_genealogy_domain_model_surnames (
+	sys_language_uid int(11) NOT NULL DEFAULT 0,
+);
+
+CREATE TABLE tx_genealogy_domain_model_titles (
+	sys_language_uid int(11) NOT NULL DEFAULT 0,
 );

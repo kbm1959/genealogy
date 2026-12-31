@@ -13,15 +13,20 @@ use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
  * The types of the extension are in Configuration/page.tsconfig. The main folder of a family tree can add types, change
  * their label or GEDCOM value, and disable types. See README.md.
  *
- * @phpstan-type RecordType array{label:string,gedcom:string,isDisabled:bool}
+ * @phpstan-type RecordType array{label:string,labels:array<string, string>,gedcom:string,isDisabled:bool}
  */
 abstract class AbstractTypeService
 {
+    /** Languages of GEDCOM files. They do not depend on the language of the user. */
+    private const FILE_LANGUAGES = ['en', 'de'];
+
     /** This type always exists. */
     public const OTHER = 'other';
 
     /**
      * Returns the types by their key, in the order of the configuration. "Other" is always the last one.
+     *
+     * "label" is in the current language, "labels" contains the labels by language for GEDCOM files.
      *
      * Disabled types are part of the result, because there may be records that already use them.
      *
@@ -42,22 +47,29 @@ abstract class AbstractTypeService
             $key = rtrim((string)$key, '.');
             if ($key !== '' && is_array($type)) {
                 $types[$key] = [
-                    'label' => $this->translate(trim((string)($type['label'] ?? ''))) ?: $key,
+                    ...$this->buildLabels(trim((string)($type['label'] ?? '')) ?: $key),
                     'gedcom' => trim((string)($type['gedcom'] ?? '')),
                     'isDisabled' => (bool)(int)($type['disabled'] ?? 0),
                 ];
             }
         }
 
-        $other = $types[self::OTHER] ?? ['label' => $this->translate($labelOther), 'gedcom' => ''];
+        $other = $types[self::OTHER] ?? [...$this->buildLabels($labelOther), 'gedcom' => ''];
         unset($types[self::OTHER]);
         $types[self::OTHER] = ['isDisabled' => false] + $other;
 
         return $types;
     }
 
-    private function translate(string $label): string
+    /**
+     * @return array{label:string,labels:array<string, string>}
+     */
+    private function buildLabels(string $label): array
     {
-        return str_starts_with($label, 'LLL:') ? (string)LocalizationUtility::translate($label) : $label;
+        $translate = static fn (?string $language = null): string => str_starts_with($label, 'LLL:')
+            ? (string)LocalizationUtility::translate($label, null, null, $language)
+            : $label;
+
+        return ['label' => $translate(), 'labels' => array_combine(self::FILE_LANGUAGES, array_map($translate, self::FILE_LANGUAGES))];
     }
 }
