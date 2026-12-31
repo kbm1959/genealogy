@@ -29,22 +29,22 @@
 			</f:for>
 			<f:if condition="{person.displayBirthDate} || {person.birthLocationDetails}">
 				<dt class="gy-icon gy-icon--birth"><f:translate key="tx_genealogy.lineage.birth" /></dt>
-				<dd><gy:date date="{person.displayBirthDate}" /> <gy:comment record="{person.birthLocation}" part="{person.birthCity}">{person.birthLocationDetails}</gy:comment><gy:reference record="{person.birthLocation}" pageUid="{destinationPage}" /></dd>
+				<dd><gy:date date="{person.displayBirthDate}" /> <gy:comment record="{person.birthLocation}" part="{person.birthCity}" isMapLinked="{view} == 'show'">{person.birthLocationDetails}</gy:comment><gy:reference record="{person.birthLocation}" pageUid="{destinationPage}" /></dd>
 			</f:if>
 			<f:if condition="{view} == 'show' && ({person.displayBaptismDate} || {person.baptismLocationDetails})">
 				<dt class="gy-icon gy-icon--baptism"><f:translate key="tx_genealogy.lineage.baptism" /></dt>
-				<dd><gy:date date="{person.displayBaptismDate}" /> <gy:comment record="{person.baptismLocation}" part="{person.baptismCity}">{person.baptismLocationDetails}</gy:comment><gy:reference record="{person.baptismLocation}" pageUid="{destinationPage}" /></dd>
+				<dd><gy:date date="{person.displayBaptismDate}" /> <gy:comment record="{person.baptismLocation}" part="{person.baptismCity}" isMapLinked="{view} == 'show'">{person.baptismLocationDetails}</gy:comment><gy:reference record="{person.baptismLocation}" pageUid="{destinationPage}" /></dd>
 			</f:if>
 			<f:if condition="{person.displayDeathDate} || {person.deathLocationDetails} || {person.deathReason} || {person.deceased}">
 				<dt class="gy-icon gy-icon--death"><f:translate key="tx_genealogy.lineage.death" /></dt>
 				<dd>
-					<gy:date date="{person.displayDeathDate}" /><f:if condition="{person.deceased} && !{person.displayDeathDate}"><span class="gy-unknown"><f:translate key="tx_genealogy_domain_model.unknown" /></span></f:if> <gy:comment record="{person.deathLocation}" part="{person.deathCity}">{person.deathLocationDetails}</gy:comment><gy:reference record="{person.deathLocation}" pageUid="{destinationPage}" />
+					<gy:date date="{person.displayDeathDate}" /><f:if condition="{person.deceased} && !{person.displayDeathDate}"><span class="gy-unknown"><f:translate key="tx_genealogy_domain_model.unknown" /></span></f:if> <gy:comment record="{person.deathLocation}" part="{person.deathCity}" isMapLinked="{view} == 'show'">{person.deathLocationDetails}</gy:comment><gy:reference record="{person.deathLocation}" pageUid="{destinationPage}" />
 					<f:if condition="{person.deathReason}"><div>{person.deathReason}</div></f:if>
 				</dd>
 			</f:if>
 			<f:if condition="{view} == 'show' && ({person.displayBurialDate} || {person.burialLocationDetails})">
 				<dt class="gy-icon gy-icon--burial"><f:translate key="tx_genealogy.lineage.burial" /></dt>
-				<dd><gy:date date="{person.displayBurialDate}" /> <gy:comment record="{person.burialLocation}" part="{person.burialCity}">{person.burialLocationDetails}</gy:comment><gy:reference record="{person.burialLocation}" pageUid="{destinationPage}" /></dd>
+				<dd><gy:date date="{person.displayBurialDate}" /> <gy:comment record="{person.burialLocation}" part="{person.burialCity}" isMapLinked="{view} == 'show'">{person.burialLocationDetails}</gy:comment><gy:reference record="{person.burialLocation}" pageUid="{destinationPage}" /></dd>
 			</f:if>
 			<f:if condition="{person.professionLabel}">
 				<dt class="gy-icon gy-icon--profession"><f:translate key="tx_genealogy.lineage.profession" /></dt>
@@ -58,14 +58,16 @@
 			<f:if condition="{view} == 'show'"><f:variable name="livingPlaces" value="{person.residenceEntries}" /></f:if>
 			<f:if condition="{livingPlaces}">
 				<dt class="gy-icon gy-icon--place"><f:translate key="tx_genealogy.lineage.livingPlace" /></dt>
-				<dd><f:for each="{livingPlaces}" as="place" iteration="iterator"><f:if condition="{iterator.index}"><br /></f:if><gy:comment record="{place.place}" part="{place.place.city}">{place.text}</gy:comment><gy:reference record="{place.place}" pageUid="{destinationPage}" /></f:for></dd>
+				<dd><f:for each="{livingPlaces}" as="place" iteration="iterator"><f:if condition="{iterator.index}"><br /></f:if><gy:comment record="{place.place}" part="{place.place.city}" isMapLinked="{view} == 'show'">{place.text}</gy:comment><gy:reference record="{place.place}" pageUid="{destinationPage}" /></f:for></dd>
 			</f:if>
 			<f:if condition="{view} == 'show'">
 				<f:if condition="{person.addressLines}">
-					<dt class="gy-icon gy-icon--home"><f:translate key="tx_genealogy_domain_model_person.address" /></dt>
+					<f:if condition="{person.addressMapUrl}">
+						<f:then><dt><a class="gy-icon gy-icon--home" href="{person.addressMapUrl}" target="_blank" rel="noopener noreferrer" title="{f:translate(key: 'tx_genealogy.person.map')}"><f:translate key="tx_genealogy_domain_model_person.address" /></a></dt></f:then>
+						<f:else><dt class="gy-icon gy-icon--home"><f:translate key="tx_genealogy_domain_model_person.address" /></dt></f:else>
+					</f:if>
 					<dd>
-						<f:for each="{person.addressLines}" as="line" iteration="iterator"><f:if condition="{iterator.index}"><br /></f:if><f:if condition="{line} == {person.addressCityLine}"><f:then><gy:comment record="{person.city}" part="{person.addressCity}">{line}</gy:comment><gy:reference record="{person.city}" pageUid="{destinationPage}" /></f:then><f:else>{line}</f:else></f:if></f:for>
-						<f:if condition="{person.addressMapUrl}"><br /><a href="{person.addressMapUrl}" target="_blank" rel="noopener noreferrer"><f:translate key="tx_genealogy.person.map" /></a></f:if>
+						<f:for each="{person.addressLines}" as="line" iteration="iterator"><f:if condition="{iterator.index}"><br /></f:if><f:if condition="{line} == {person.addressCityLine}"><f:then><gy:comment record="{person.city}" part="{person.addressCity}" isMapLinked="!{person.addressMapUrl}">{line}</gy:comment><gy:reference record="{person.city}" pageUid="{destinationPage}" /></f:then><f:else>{line}</f:else></f:if></f:for>
 					</dd>
 				</f:if>
 				<f:if condition="{person.phone}">

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 namespace KBM\Genealogy\Domain\Model;
+use KBM\Genealogy\Domain\MapLink;
 use TYPO3\CMS\Extbase\Annotation\ORM\Lazy;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 use SJBR\StaticInfoTables\Domain\Model\Country; // for countries
@@ -289,6 +290,14 @@ class Location extends AbstractEntity implements ReferencedRecord
     public function getCommentText(): string
     {
         return (string)$this->getLoComment();
+    }
+
+    /**
+     * Returns a link to a map, or an empty string without coordinates.
+     */
+    public function getMapUrl(): string
+    {
+        return MapLink::build($this->latitude, $this->longitude, MapLink::ZOOM_PLACE);
     }
 
     public function getReferenceType(): string

@@ -6,6 +6,7 @@ namespace KBM\Genealogy\Domain\Model;
 
 use KBM\Genealogy\Domain\Address;
 use KBM\Genealogy\Domain\DisplayDate;
+use KBM\Genealogy\Domain\MapLink;
 use TYPO3\CMS\Extbase\Annotation\ORM\Lazy;
 use TYPO3\CMS\Extbase\Domain\Model\FileReference;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
@@ -2638,27 +2639,11 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
-     * Returns a link to a map with the house or, if its coordinates are not known, with the place.
+     * Returns a link to a map with the house. It is empty if the address has no coordinates of its own; then the page links the city.
      */
     public function getAddressMapUrl(): string
     {
-        if ($this->getAddressLines() === []) {
-            return '';
-        }
-        $location = $this->resolveSingleRelatedItem($this->city);
-        $candidates = [[17, $this->addressLatitude, $this->addressLongitude]];
-        if ($location instanceof Location) {
-            $candidates[] = [13, $location->getLatitude(), $location->getLongitude()];
-        }
-        foreach ($candidates as [$zoom, $latitude, $longitude]) {
-            $latitude = Address::normalizeCoordinate($latitude);
-            $longitude = Address::normalizeCoordinate($longitude);
-            if (Address::isCoordinate($latitude, 90) && Address::isCoordinate($longitude, 180)) {
-                return sprintf('https://www.openstreetmap.org/?mlat=%1$s&mlon=%2$s#map=%3$d/%1$s/%2$s', (float)$latitude, (float)$longitude, $zoom);
-            }
-        }
-
-        return '';
+        return $this->getAddressLines() === [] ? '' : MapLink::build($this->addressLatitude, $this->addressLongitude, MapLink::ZOOM_HOUSE);
     }
 
     /**

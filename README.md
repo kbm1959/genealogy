@@ -149,9 +149,11 @@ The names of these two event types (`civil_wedding` and `church_wedding`) are fi
 The address of a person consists of the street, a place and these optional details:
 
 - **ZIP code of the address:** only needed if the place has no zip code, or if a city has more than one. It takes precedence over the zip code of the place. So one place is enough for a big city: leave its zip code empty and enter the zip code at the addresses. Any text is possible, for example "01067" or "SW1A 1AA".
-- **Latitude and longitude:** the position of the house. Without them, the map shows the place.
+- **Latitude and longitude:** the position of the house. Without them, the city is linked to the map instead, if the place has coordinates.
 
-The website shows the complete address only if "Address in use" is active, with a link to OpenStreetMap if the address or the place has coordinates. Zip codes only appear in addresses, not at births, marriages and other events.
+The website shows the complete address only if "Address in use" is active, with a link to OpenStreetMap at the title "Address" if the address has coordinates of its own. Zip codes only appear in addresses, not at births, marriages and other events.
+
+On the page of a person, the cities in the details and events of this person are linked to the map, too, if the places have coordinates. For relatives, only the cities of weddings are linked.
 
 Both forms, in the backend and on the website, make moving easier:
 

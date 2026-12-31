@@ -6,18 +6,18 @@
 <ul class="gy-events gy-marriage">
 	<f:if condition="{marriage.displayMarriageDate} || {marriage.marriageLocationDetails} || {marriageName} || {marriage.marriageTypeLabel}">
 		<li class="gy-event gy-icon gy-icon--marriage"><span>
-			<f:if condition="{marriage.marriageTypeLabel}"><f:then>{marriage.marriageTypeLabel}</f:then><f:else><f:translate key="tx_genealogy.family.marriage" /></f:else></f:if> <gy:date date="{marriage.displayMarriageDate}" /> {marriage.marriageLocationDetails}
+			<span class="gy-event__label"><f:if condition="{marriage.marriageTypeLabel}"><f:then>{marriage.marriageTypeLabel}</f:then><f:else><f:translate key="tx_genealogy.family.marriage" /></f:else></f:if></span> <gy:date date="{marriage.displayMarriageDate}" /> <gy:comment record="{marriage.marriageLocation}" part="{marriage.marriageCity}" isMapLinked="1" withComment="0">{marriage.marriageLocationDetails}</gy:comment>
 			<f:if condition="{marriageName}"><br /><f:translate key="tx_genealogy.family.marriageName" /> {marriageName}</f:if>
 		</span></li>
 	</f:if>
 	<f:for each="{marriage.furtherWeddings}" as="event">
-		<li class="gy-event gy-icon gy-icon--marriage"><div>{event.label} <f:render partial="Person/EventDetails" arguments="{event: event}" /></div></li>
+		<li class="gy-event gy-icon gy-icon--marriage"><div><span class="gy-event__label">{event.label}</span><f:render partial="Person/EventDetails" arguments="{event: event, isMapLinked: 1}" /></div></li>
 	</f:for>
 	<f:if condition="{marriage.divorced} || {marriage.displayDivorceDate} || {marriage.divorceLocationDetails}">
 		<li class="gy-event gy-icon gy-icon--divorce"><span><f:translate key="tx_genealogy.family.divorce" /> <gy:date date="{marriage.displayDivorceDate}" /> {marriage.divorceLocationDetails}</span></li>
 	</f:if>
 	<f:for each="{marriage.otherEvents}" as="event">
-		<li class="gy-event gy-icon gy-icon--event"><div>{event.label} <f:render partial="Person/EventDetails" arguments="{event: event}" /></div></li>
+		<li class="gy-event gy-icon gy-icon--event"><div>{event.label} <f:render partial="Person/EventDetails" arguments="{event: event, isMapLinked: 0}" /></div></li>
 	</f:for>
 </ul>
 <f:if condition="{marriage.mComment}"><p class="gy-comment"><f:format.nl2br>{marriage.mComment}</f:format.nl2br></p></f:if>

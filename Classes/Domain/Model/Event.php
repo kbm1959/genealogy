@@ -148,6 +148,14 @@ class Event extends AbstractEntity
         );
     }
 
+    /**
+     * Returns only the city, for the link to the map.
+     */
+    public function getCity(): string
+    {
+        return $this->readRelatedValue($this->eventLocation, 'getCity', 'getLabelName');
+    }
+
     public function getLocationDetails(): string
     {
         return $this->buildLocationDetails($this->eventLocation);

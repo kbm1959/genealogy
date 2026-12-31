@@ -944,6 +944,14 @@ class Marriage extends AbstractEntity
     }
 
     /**
+     * Returns only the city of the marriage, for the link to the map.
+     */
+    public function getMarriageCity(): string
+    {
+        return $this->readRelatedValue($this->marriageLocation, 'getCity', 'getLabelName');
+    }
+
+    /**
      * Returns the place of the marriage with city, zip, region and country.
      */
     public function getMarriageLocationDetails(): string

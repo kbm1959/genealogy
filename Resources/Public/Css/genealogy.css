@@ -321,6 +321,12 @@
 	font-size: 0.9em;
 }
 
+/* Kind of a wedding, in a line of its own above the date and place */
+.gy-event__label {
+	display: block;
+	color: var(--gy-muted);
+}
+
 .gy-marriage {
 	margin-block-start: 0.5rem;
 }
@@ -598,7 +604,8 @@
 		color: var(--gy-muted);
 		font-weight: normal;
 
-		&::before {
+		&::before,
+		& > a::before {
 			margin-inline-end: 0.5em;
 		}
 	}

@@ -10,7 +10,7 @@
 			<dl class="gy-facts gy-facts--events">
 				<f:for each="{events}" as="event">
 					<dt class="gy-icon gy-icon--event">{event.label}</dt>
-					<dd><f:render partial="Person/EventDetails" arguments="{event: event}" /></dd>
+					<dd><f:render partial="Person/EventDetails" arguments="{event: event, isMapLinked: 1}" /></dd>
 				</f:for>
 			</dl>
 		</details>

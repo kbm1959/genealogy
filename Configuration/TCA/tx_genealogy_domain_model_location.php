@@ -264,7 +264,7 @@ return [
         ],
         'coordinates' => [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:location.palette.coordinates',
-            'showitem' => 'longitude, latitude',
+            'showitem' => 'latitude, longitude',
         ],
         'link' => [
             'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:location.palette.link',

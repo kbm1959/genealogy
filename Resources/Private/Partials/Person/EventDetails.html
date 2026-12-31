@@ -1,8 +1,8 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:gy="http://typo3.org/ns/KBM/Genealogy/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>
 	Text, date and place of an event, separated by commas, and the comment.
-	Arguments: event
+	Arguments: event, isMapLinked (whether the place is linked to the map)
 </f:comment>
-{event.eventText}<f:if condition="{event.eventText} && {event.displayDate}">, </f:if><gy:date date="{event.displayDate}" /><f:if condition="{event.locationDetails}"><f:if condition="{event.eventText} || {event.displayDate}">, </f:if>{event.locationDetails}</f:if>
+{event.eventText}<f:if condition="{event.eventText} && {event.displayDate}">, </f:if><gy:date date="{event.displayDate}" /><f:if condition="{event.locationDetails}"><f:if condition="{event.eventText} || {event.displayDate}">, </f:if><gy:comment record="{event.eventLocation}" part="{event.city}" isMapLinked="{isMapLinked}" withComment="0">{event.locationDetails}</gy:comment></f:if>
 <f:if condition="{event.comment}"><div class="gy-event__comment"><f:format.nl2br>{event.comment}</f:format.nl2br></div></f:if>
 </html>
