@@ -37,6 +37,8 @@ plugin.tx_genealogy {
     }
     mvc {
         #callDefaultActionIfActionCantBeResolved = 1
+        # Old links to deleted people show "page not found" (404) instead of an error
+        showPageNotFoundIfTargetNotFoundException = 1
     }
 }
 
