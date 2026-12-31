@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace KBM\Genealogy\Controller\Backend;
 
 use KBM\Genealogy\Backend\ModuleMenu;
+use KBM\Genealogy\Maintenance\Backups;
 use KBM\Genealogy\Maintenance\DeletedRecords;
 use KBM\Genealogy\Maintenance\DuplicateFinder;
 use KBM\Genealogy\Maintenance\FamilyTree;
@@ -21,6 +22,8 @@ use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
 use TYPO3\CMS\Core\Http\RedirectResponse;
+use TYPO3\CMS\Core\Http\Response;
+use TYPO3\CMS\Core\Http\Stream;
 use TYPO3\CMS\Core\Messaging\FlashMessage;
 use TYPO3\CMS\Core\Messaging\FlashMessageService;
 use TYPO3\CMS\Core\SysLog\Action\Database as DatabaseAction;
@@ -30,7 +33,7 @@ use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
- * Functions of the backend module that tidy up a family tree, only for administrators
+ * Functions of the backend module that tidy up and save the family trees, only for administrators
  */
 #[AsController]
 final class MaintenanceController
@@ -38,6 +41,7 @@ final class MaintenanceController
     private const ORPHANS = 'genealogy_review.orphans';
     private const DUPLICATES = 'genealogy_review.duplicates';
     private const DELETED = 'genealogy_review.deleted';
+    private const BACKUP = 'genealogy_review.backup';
     /** More check boxes could exceed the limit of PHP for submitted values (max_input_vars) */
     private const MAX_ITEMS = 500;
     /** Choices for the minimum age of deleted records, in days */
@@ -54,6 +58,7 @@ final class MaintenanceController
         private readonly DuplicateFinder $duplicateFinder,
         private readonly RecordMerger $recordMerger,
         private readonly DeletedRecords $deletedRecords,
+        private readonly Backups $backups,
         private readonly RecordRelations $relations
     ) {
     }
@@ -234,6 +239,7 @@ final class MaintenanceController
                 'age' => $age,
                 'ages' => self::AGES,
                 'deletedBefore' => $deletedBefore,
+                'latestBackup' => $tree === null ? null : $this->backups->findLatest($tree),
             ])
             ->renderResponse('Maintenance/Deleted');
     }
@@ -256,16 +262,82 @@ final class MaintenanceController
         } catch (\Throwable $exception) {
             return $this->redirect(self::DELETED, $tree, [], 'error.save', ContextualFeedbackSeverity::ERROR, $exception->getMessage());
         }
-        $this->getBackendUser()->writelog(
-            LogType::DB,
+        $this->log(
             DatabaseAction::DELETE,
-            LogError::MESSAGE,
-            null,
             'Genealogy: %d deleted records of the family tree "%s" (folder %d) were removed from the database',
             [$number, $tree->title, $tree->uid]
         );
 
         return $this->redirect(self::DELETED, $tree, [], 'deleted.done', ContextualFeedbackSeverity::OK, $number, $tree->title);
+    }
+
+    public function backupAction(ServerRequestInterface $request): ResponseInterface
+    {
+        if (!$this->isAllowed()) {
+            return $this->denyAccess();
+        }
+        $trees = $this->findLiveTrees();
+
+        // The complete database is the first choice, not a family tree. The other functions start with the tree of this link.
+        return $this->createModuleTemplate($request, self::BACKUP, $trees, $this->resolveTree($trees, $request->getQueryParams(), false))
+            ->assignMultiple(['backups' => $this->backups->findAll(), 'folder' => Backups::FOLDER])
+            ->renderResponse('Maintenance/Backup');
+    }
+
+    public function createBackupAction(ServerRequestInterface $request): ResponseInterface
+    {
+        if (!$this->isAllowed()) {
+            return $this->denyAccess();
+        }
+        $data = (array)$request->getParsedBody();
+        $tree = $this->resolveTree($this->findLiveTrees(), $data, false);
+        if ($tree === null && ($data['tree'] ?? '') !== '0') {
+            return $this->redirect(self::BACKUP, null, [], 'error.selection', ContextualFeedbackSeverity::WARNING);
+        }
+
+        // Big databases need more time than a normal page.
+        set_time_limit(0);
+        try {
+            $name = $this->backups->create($tree);
+        } catch (\Throwable $exception) {
+            return $this->redirect(self::BACKUP, $tree, [], 'backup.error', ContextualFeedbackSeverity::ERROR, $exception->getMessage());
+        }
+        $this->log(DatabaseAction::INSERT, 'Genealogy: the backup "%s" was created', [$name]);
+
+        return $this->redirect(self::BACKUP, $tree, [], 'backup.done', ContextualFeedbackSeverity::OK, $name);
+    }
+
+    public function downloadBackupAction(ServerRequestInterface $request): ResponseInterface
+    {
+        if (!$this->isAllowed()) {
+            return $this->denyAccess();
+        }
+        $name = $request->getQueryParams()['file'] ?? '';
+        $file = is_string($name) ? $this->backups->findFile($name) : null;
+        if ($file === null) {
+            return $this->redirect(self::BACKUP, null, [], 'backup.missing', ContextualFeedbackSeverity::WARNING);
+        }
+
+        return new Response(new Stream($file), 200, [
+            'Content-Type' => 'application/gzip',
+            'Content-Length' => (string)filesize($file),
+            'Content-Disposition' => 'attachment; filename="' . $name . '"',
+            'Cache-Control' => 'no-store',
+        ]);
+    }
+
+    public function deleteBackupAction(ServerRequestInterface $request): ResponseInterface
+    {
+        if (!$this->isAllowed()) {
+            return $this->denyAccess();
+        }
+        $name = ((array)$request->getParsedBody())['file'] ?? '';
+        if (!is_string($name) || !$this->backups->delete($name)) {
+            return $this->redirect(self::BACKUP, null, [], 'backup.missing', ContextualFeedbackSeverity::WARNING);
+        }
+        $this->log(DatabaseAction::DELETE, 'Genealogy: the backup "%s" was deleted', [$name]);
+
+        return $this->redirect(self::BACKUP, null, [], 'backup.deleted', ContextualFeedbackSeverity::OK, $name);
     }
 
     /**
@@ -376,6 +448,14 @@ final class MaintenanceController
         $this->flashMessageService->getMessageQueueByIdentifier()->enqueue(
             new FlashMessage(vsprintf($this->translate($label), $arguments), '', $severity, true)
         );
+    }
+
+    /**
+     * @param list<string|int> $arguments
+     */
+    private function log(int $action, string $message, array $arguments): void
+    {
+        $this->getBackendUser()->writelog(LogType::DB, $action, LogError::MESSAGE, null, $message, $arguments);
     }
 
     private function translate(string $label): string

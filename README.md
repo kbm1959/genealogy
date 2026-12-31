@@ -275,7 +275,7 @@ Nobody may edit by default. Editors find the link "Edit" on the page of a person
 
 Do not use conditions with the uid or name of a single user: TYPO3 caches the pages for each combination of user groups, not for each user.
 
-Supervisors accept or reject the changes in the backend module "Genealogy review". They need access to the module, a mount point for the family tree, the permission to edit content there and the permission to modify all tables of the extension, because accepted changes may create new places, sources, names and so on. They also need all fields of these tables in the "Allowed excludefields" of their backend user group. If a permission is missing, the change is not saved and the module names the missing fields.
+Supervisors accept or reject the changes in the backend module "Genealogy maintenance". They need access to the module, a mount point for the family tree, the permission to edit content there and the permission to modify all tables of the extension, because accepted changes may create new places, sources, names and so on. They also need all fields of these tables in the "Allowed excludefields" of their backend user group. If a permission is missing, the change is not saved and the module names the missing fields.
 
 The list "All changes" is grouped by day and can be filtered by editor, reviewer ("Checked by"), time range and number of entries. Entries are never deleted automatically.
 
@@ -321,9 +321,9 @@ Supervisors who are no administrators additionally need the permission to modify
 
 All changes, including rejected ones and those saved directly, are stored in the table `tx_genealogy_changerequest` with the old and new values, the editor and the supervisor. The table can not be edited in the backend. After an update of the extension, create it with "Analyze Database Structure" in the maintenance module.
 
-## Tidying up a family tree
+## Tidying up and saving a family tree
 
-Administrators find three more functions in the menu at the top of the backend module "Genealogy review". The family tree is chosen on the page. For orphaned records and possible duplicates, a second menu contains the kinds of records with their numbers. Other backend users only see the changes from the website. The functions work in the live workspace.
+Administrators find four more functions in the menu at the top of the backend module "Genealogy maintenance". The family tree is chosen on the page. For orphaned records and possible duplicates, a second menu contains the kinds of records with their numbers. Other backend users only see the changes from the website. The functions work in the live workspace.
 
 ### Orphaned records
 
@@ -352,6 +352,23 @@ Deleted records stay in the database until they are removed here. The list also 
 - Links to photos and media files are removed, too. The files stay.
 - Deleted records stay if a remaining record or an open proposal still refers to them.
 - The record history of TYPO3 (`sys_history`) and the log of the changes from the website may still contain old values.
+
+### Backup
+
+Creates a compressed SQL file with the complete database or with one family tree. The files are in the folder `var/genealogy_backups` of the TYPO3 installation and can be downloaded and deleted in the module. This works with MySQL and MariaDB. Photos and media files are not included, only their titles, descriptions and links.
+
+- Backups contain data of living people, and those of the complete database also the encrypted passwords. With Composer, the folder `var` is outside of the document root, so nobody can open them with a web address. Without Composer, it is `typo3temp/var`. In this case, make sure that the web server denies the access.
+- Keep a copy somewhere else, because the folder is on the same server as the database.
+- The backup of the complete database contains all tables. Caches and logins (sessions) are empty.
+- The backup of a family tree contains its folders, all its records including deleted ones, the changes proposed on the website and the texts of its photos and media files. It does not contain website users, page contents and the record history of TYPO3.
+
+There is no button to restore a backup. Use the command line, or import the file with a tool like phpMyAdmin. The backup of a family tree replaces this family tree: records created after the backup disappear, other family trees stay. It is made for the same TYPO3 system, because the records keep their uids.
+
+```
+gunzip -c var/genealogy_backups/tree-17-example_20261231-120000.sql.gz | mysql -u user -p database
+vendor/bin/typo3 cache:flush
+vendor/bin/typo3 referenceindex:update
+```
 
 ## Update: media posters and media folder
 

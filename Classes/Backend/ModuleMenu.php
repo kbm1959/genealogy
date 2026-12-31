@@ -19,7 +19,7 @@ final class ModuleMenu
 {
     public const LABELS = 'LLL:EXT:genealogy/Resources/Private/Language/locallang_maintenance.xlf:';
     public const REVIEW = 'genealogy_review';
-    public const FUNCTIONS = ['genealogy_review', 'genealogy_review.orphans', 'genealogy_review.duplicates', 'genealogy_review.deleted'];
+    public const FUNCTIONS = ['genealogy_review', 'genealogy_review.orphans', 'genealogy_review.duplicates', 'genealogy_review.deleted', 'genealogy_review.backup'];
 
     public function __construct(private readonly UriBuilder $uriBuilder)
     {

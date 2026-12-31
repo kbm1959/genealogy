@@ -34,6 +34,13 @@
 					<form action="{f:be.uri(route: 'genealogy_review.deleted-remove')}" method="post" class="mt-4">
 						<input type="hidden" name="tree" value="{tree.uid}">
 						<input type="hidden" name="deletedBefore" value="{deletedBefore}">
+						<p>
+							<f:if condition="{latestBackup}">
+								<f:then><f:translate key="{labels}deleted.latestBackup" arguments="{0: '{latestBackup.time -> f:format.date(format: \'d.m.Y H:i\')}'}" /></f:then>
+								<f:else><f:translate key="{labels}deleted.noBackup" /></f:else>
+							</f:if>
+							<f:be.link route="genealogy_review.backup" parameters="{tree: tree.uid}" class="btn btn-default btn-sm"><f:translate key="{labels}backup.create" /></f:be.link>
+						</p>
 						<div class="form-check mb-3">
 							<input type="checkbox" name="confirm" value="1" id="gy-confirm" class="form-check-input" required>
 							<label for="gy-confirm" class="form-check-label"><f:translate key="{labels}deleted.confirm" /></label>

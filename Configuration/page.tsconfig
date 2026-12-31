@@ -25,7 +25,7 @@ tx_genealogy {
     maxPartnerAgeDifference = 50
 
     # Website users who may edit people: uids of the user groups, separated by commas. Nobody may edit by default.
-    # Changes of these groups have to be accepted in the backend module "Genealogy review"
+    # Changes of these groups have to be accepted in the backend module "Genealogy maintenance"
     editGroups =
     # Changes of these groups are saved directly
     editWithoutReviewGroups =

@@ -6,7 +6,7 @@ use KBM\Genealogy\Controller\Backend\MaintenanceController;
 use KBM\Genealogy\Controller\Backend\ReviewController;
 
 /**
- * Backend module to check the changes proposed on the website, for administrators also to tidy up the family trees
+ * Backend module to check the changes proposed on the website, for administrators also to tidy up and save the family trees
  */
 return [
     'genealogy_review' => [
@@ -60,6 +60,24 @@ return [
                 'path' => '/deleted/remove',
                 'methods' => ['POST'],
                 'target' => MaintenanceController::class . '::removeDeletedAction',
+            ],
+            'backup' => [
+                'path' => '/backup',
+                'target' => MaintenanceController::class . '::backupAction',
+            ],
+            'backup-create' => [
+                'path' => '/backup/create',
+                'methods' => ['POST'],
+                'target' => MaintenanceController::class . '::createBackupAction',
+            ],
+            'backup-download' => [
+                'path' => '/backup/download',
+                'target' => MaintenanceController::class . '::downloadBackupAction',
+            ],
+            'backup-delete' => [
+                'path' => '/backup/delete',
+                'methods' => ['POST'],
+                'target' => MaintenanceController::class . '::deleteBackupAction',
             ],
         ],
     ],

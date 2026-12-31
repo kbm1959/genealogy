@@ -213,6 +213,66 @@
 			<trans-unit id="deleted.error.confirm" resname="deleted.error.confirm">
 				<source>Nothing was removed. Please confirm that you have a backup.</source>
 			</trans-unit>
+			<trans-unit id="function.genealogy_review.backup" resname="function.genealogy_review.backup">
+				<source>Backup</source>
+			</trans-unit>
+			<trans-unit id="backup.intro" resname="backup.intro">
+				<source>A backup is a compressed SQL file in the folder "var/%s" of the TYPO3 installation. The website can not deliver it. Photos and media files are not included.</source>
+			</trans-unit>
+			<trans-unit id="backup.scope" resname="backup.scope">
+				<source>Contents</source>
+			</trans-unit>
+			<trans-unit id="backup.scope.database" resname="backup.scope.database">
+				<source>Complete database</source>
+			</trans-unit>
+			<trans-unit id="backup.scope.tree" resname="backup.scope.tree">
+				<source>Family tree: %s</source>
+			</trans-unit>
+			<trans-unit id="backup.create" resname="backup.create">
+				<source>Create a backup</source>
+			</trans-unit>
+			<trans-unit id="backup.list" resname="backup.list">
+				<source>Existing backups</source>
+			</trans-unit>
+			<trans-unit id="backup.empty" resname="backup.empty">
+				<source>There are no backups.</source>
+			</trans-unit>
+			<trans-unit id="backup.time" resname="backup.time">
+				<source>Date</source>
+			</trans-unit>
+			<trans-unit id="backup.size" resname="backup.size">
+				<source>Size</source>
+			</trans-unit>
+			<trans-unit id="backup.download" resname="backup.download">
+				<source>Download</source>
+			</trans-unit>
+			<trans-unit id="backup.delete" resname="backup.delete">
+				<source>Delete</source>
+			</trans-unit>
+			<trans-unit id="backup.delete.confirm" resname="backup.delete.confirm">
+				<source>Do you really want to delete this backup?</source>
+			</trans-unit>
+			<trans-unit id="backup.warning" resname="backup.warning">
+				<source>Backups contain data of living people, and those of the complete database also the encrypted passwords. Download them to a safe place and delete those you do not need any more.</source>
+			</trans-unit>
+			<trans-unit id="backup.done" resname="backup.done">
+				<source>The backup "%s" was created.</source>
+			</trans-unit>
+			<trans-unit id="backup.deleted" resname="backup.deleted">
+				<source>The backup "%s" was deleted.</source>
+			</trans-unit>
+			<trans-unit id="backup.missing" resname="backup.missing">
+				<source>This backup does not exist any more.</source>
+			</trans-unit>
+			<trans-unit id="backup.error" resname="backup.error">
+				<source>The backup was not created: %s</source>
+			</trans-unit>
+			<trans-unit id="deleted.latestBackup" resname="deleted.latestBackup">
+				<source>Latest backup with this family tree: %s</source>
+			</trans-unit>
+			<trans-unit id="deleted.noBackup" resname="deleted.noBackup">
+				<source>There is no backup with this family tree in this module yet.</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

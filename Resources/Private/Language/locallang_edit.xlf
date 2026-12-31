@@ -157,7 +157,7 @@
 				<source>saved without a check</source>
 			</trans-unit>
 			<trans-unit id="review.title" resname="review.title">
-				<source>Genealogy review</source>
+				<source>Genealogy maintenance</source>
 			</trans-unit>
 			<trans-unit id="review.open" resname="review.open">
 				<source>Open proposals</source>
