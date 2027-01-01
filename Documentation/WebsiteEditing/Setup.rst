@@ -37,6 +37,8 @@ the editors:
 The login itself needs a login form, for example of the system extension
 ``felogin``.
 
+For privacy reasons we strongly recommend using MFA for the frontend login!
+
 .. _supervisor-permissions:
 
 Permissions of the supervisors

@@ -11,7 +11,9 @@ What does it do?
 
 The extension stores family trees in TYPO3 and shows them on a website. One
 TYPO3 installation can contain several family trees, each with settings of its
-own.
+own. 
+This is the successor of the extension `kbm_gy (Genealogical Database) <https://extensions.typo3.org/extension/kbm_gy/>`__,
+which was supported with TYPO3 versions below 6.
 
 **On the website**
 
@@ -30,6 +32,8 @@ own.
 *  A module to check the changes from the website and to
    :ref:`tidy up and save family trees <maintenance>`
 *  :ref:`Emails <notifications>` about birthdays and wedding days
+
+For privacy reasons we strongly recommend using MFA for backend and frontend login.
 
 The labels are available in English and German.
 
