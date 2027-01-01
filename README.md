@@ -29,6 +29,10 @@ Then add the site set `Genealogical Table` (`kbm/genealogy`) to your site, and [
 
 ## Documentation
 
+The manual on docs.typo3.org: https://docs.typo3.org/p/kbm/genealogy/main/en-us/
+
+The same pages in this repository:
+
 - [Introduction](Documentation/Introduction/Index.rst)
 - [Installation](Documentation/Installation/Index.rst)
 - Configuration: [plugin and pages](Documentation/Configuration/Plugin.rst), [site settings](Documentation/Configuration/SiteSettings.rst), [settings of a family tree](Documentation/Configuration/FamilyTree.rst), [privacy](Documentation/Configuration/Privacy.rst), [types of events and names](Documentation/Configuration/Types.rst), [languages](Documentation/Configuration/Languages.rst), [emails](Documentation/Configuration/Notifications.rst)
