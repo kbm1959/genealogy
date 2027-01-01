@@ -35,6 +35,10 @@ return [
     'gy-sourcedetail-icon' => $buildIcon('source-detail'),
     'gy-notification-icon' => $buildIcon('notification'),
 
+    // Folders of a family tree
+    'gy-folder-tree-icon' => $buildIcon('folder-tree'),
+    'gy-folder-data-icon' => $buildIcon('folder-data'),
+
     'gy-plugin-icon' => $buildIcon('plugin'),
 
     // The modules of TYPO3 13 have colored tiles, those of TYPO3 14 have lines.

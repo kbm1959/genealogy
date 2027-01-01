@@ -72,6 +72,9 @@ The forms then save new records in the right folder and only suggest entries of
 this family tree. The data folder is optional. Without it, all records are in the
 main folder.
 
+In the backend, both folders have their own icon: a small family tree for the main
+folder, a list for the data folder. If you do not see them at once, reload the page tree.
+
 .. figure:: ../Images/DataFolder.png
    :alt: Page properties of the main folder, tab Genealogy
    :class: with-shadow

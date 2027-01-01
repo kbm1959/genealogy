@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use KBM\Genealogy\Backend\FolderIcon;
 use KBM\Genealogy\EventListener\DataFolderTsConfigListener;
 use TYPO3\CMS\Core\Domain\Repository\PageRepository;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
@@ -29,3 +30,5 @@ ExtensionManagementUtility::addToAllTCAtypes(
     '--div--;LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:pages.tabs.genealogy, ' . DataFolderTsConfigListener::FIELD,
     (string)PageRepository::DOKTYPE_SYSFOLDER
 );
+// Another extension can have such a function, too. There is only one.
+$GLOBALS['TCA']['pages']['ctrl']['typeicon_classes']['userFunc'] ??= FolderIcon::class . '->getIdentifier';
