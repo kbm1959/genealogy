@@ -11,6 +11,7 @@ use KBM\Genealogy\Service\EventTypeService;
 use TYPO3\CMS\Backend\Form\Element\AbstractFormElement;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
 use TYPO3\CMS\Core\Page\JavaScriptModuleInstruction;
+use TYPO3\CMS\Core\Type\Bitmask\Permission;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
@@ -42,13 +43,24 @@ final class AddressElement extends AbstractFormElement
     private function renderButtons(int $uid): string
     {
         $addressService = GeneralUtility::makeInstance(AddressService::class);
+        $user = $this->getBackendUser();
+        $fields = array_filter(Address::FIELDS, fn (string $field): bool => $user->check('non_exclude_fields', $this->data['tableName'] . ':' . $field));
         $buttons = [];
         foreach ($uid > 0 ? $addressService->findAddresses($addressService->findRelatives($uid)) : [] as $address) {
+            // A partner or parent can belong to a family tree the user has no access to.
+            if (
+                !in_array('address', $fields, true)
+                || BackendUtility::readPageAccess($address['pid'], $user->getPagePermsClause(Permission::PAGE_SHOW)) === false
+            ) {
+                continue;
+            }
             $location = $address['city'] > 0 ? BackendUtility::getRecord(self::LOCATION_TABLE, $address['city']) : null;
             $values = [
-                ...array_intersect_key($address, array_flip(Address::FIELDS)),
-                'city' => $location === null ? '' : self::LOCATION_TABLE . '_' . $address['city'],
-                'cityLabel' => $location === null ? '' : BackendUtility::getRecordTitle(self::LOCATION_TABLE, $location),
+                ...array_intersect_key($address, array_flip($fields)),
+                ...(in_array('city', $fields, true) ? [
+                    'city' => $location === null ? '' : self::LOCATION_TABLE . '_' . $address['city'],
+                    'cityLabel' => $location === null ? '' : BackendUtility::getRecordTitle(self::LOCATION_TABLE, $location),
+                ] : []),
             ];
             $buttons[] = sprintf(
                 '<button type="button" class="btn btn-default" data-genealogy-address="%s" data-genealogy-prefix="%s">%s</button>',

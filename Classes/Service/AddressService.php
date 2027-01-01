@@ -64,7 +64,7 @@ final class AddressService
      * Returns the addresses in use. People without one are missing.
      *
      * @param list<int> $personUids
-     * @return array<int, array{name:string, address:string, address_zip:string, city:int, address_latitude:string, address_longitude:string}>
+     * @return array<int, array{pid:int, name:string, address:string, address_zip:string, city:int, address_latitude:string, address_longitude:string}>
      *         By uid of the person, in the order of the uids
      */
     public function findAddresses(array $personUids): array
@@ -74,7 +74,7 @@ final class AddressService
         }
         $queryBuilder = $this->createQueryBuilder('person');
         $rows = $queryBuilder
-            ->select('uid', 'label_name', ...Address::FIELDS)
+            ->select('uid', 'pid', 'label_name', ...Address::FIELDS)
             ->from(self::TABLE_PREFIX . 'person')
             ->where(
                 $queryBuilder->expr()->in('uid', $queryBuilder->createNamedParameter($personUids, ArrayParameterType::INTEGER)),
@@ -90,7 +90,7 @@ final class AddressService
                 continue;
             }
             $values = array_map(static fn (mixed $value): string => trim((string)$value), $rows[$uid]);
-            $addresses[$uid] = ['name' => $values['label_name'], 'city' => $city] + array_intersect_key($values, array_flip(Address::FIELDS));
+            $addresses[$uid] = ['pid' => (int)$rows[$uid]['pid'], 'name' => $values['label_name'], 'city' => $city] + array_intersect_key($values, array_flip(Address::FIELDS));
         }
 
         return $addresses;

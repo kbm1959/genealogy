@@ -36,6 +36,8 @@ return [
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
         'delete' => 'deleted',
+        // The emails contain data of all people of a tree, also for users who have no access to its folder.
+        'adminOnly' => true,
         'enablecolumns' => [
             'disabled' => 'hidden',
         ],

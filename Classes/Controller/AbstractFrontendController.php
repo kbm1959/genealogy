@@ -12,9 +12,11 @@ use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Core\Cache\CacheTag;
 use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Context\LanguageAspect;
+use TYPO3\CMS\Core\Http\PropagateResponseException;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Mvc\RequestInterface;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
+use TYPO3\CMS\Frontend\Controller\ErrorController;
 
 /**
  * This file is part of the "Genealogical Table" Extension for TYPO3 CMS.
@@ -35,6 +37,9 @@ abstract class AbstractFrontendController extends ActionController
 
     /** Records with the link [ref], see {@see \KBM\Genealogy\ViewHelpers\ReferenceViewHelper}, and their sources */
     private const REFERENCE_TABLES = ['location', 'surnames', 'givennames', 'source'];
+
+    /** Actions whose result is stored in the cache of the page */
+    protected const CACHED_ACTIONS = [];
 
     public function __construct(
         protected readonly PersonRepository $personRepository,
@@ -66,6 +71,7 @@ abstract class AbstractFrontendController extends ActionController
      */
     protected function initializeAction(): void
     {
+        $this->refuseUncheckedArguments();
         $this->settings = $this->treeSettingsService->applyTo($this->settings, $this->resolveTreeFolders());
         $this->personRepository->setPrivacyPolicy(new PrivacyPolicy(
             enabled: (int)$this->resolveSettingValue('privacyEnabled', $this->resolveSettingValue('privacy', 1)) !== 0,
@@ -86,21 +92,51 @@ abstract class AbstractFrontendController extends ActionController
     }
 
     /**
+     * Answers requests that send the arguments of a cached action in the body with "page not found".
+     *
+     * TYPO3 only checks the arguments of the web address (cHash). Those of the body are not part of the cache identifier, so
+     * all visitors of the page would get the result. No link or form of the extension sends such a request.
+     */
+    private function refuseUncheckedArguments(): void
+    {
+        $body = $this->request->getParsedBody();
+        $namespace = strtolower('tx_' . $this->request->getControllerExtensionName() . '_' . $this->request->getPluginName());
+        if (is_array($body) && isset($body[$namespace]) && in_array($this->request->getControllerActionName(), static::CACHED_ACTIONS, true)) {
+            $this->throwPageNotFound('The arguments of this action must be part of the web address.');
+        }
+    }
+
+    protected function throwPageNotFound(string $reason): never
+    {
+        throw new PropagateResponseException(
+            GeneralUtility::makeInstance(ErrorController::class)->pageNotFoundAction($this->request, $reason),
+            1798800001
+        );
+    }
+
+    /**
+     * Returns the folder of the requested person, or 0 if there is no such person.
+     */
+    protected function resolveFolderOfRequestedPerson(): int
+    {
+        if (!$this->request->hasArgument('person')) {
+            return 0;
+        }
+        $person = $this->request->getArgument('person');
+
+        return $this->personRepository->findFolderOfPerson((int)(is_array($person) ? $person['__identity'] ?? 0 : $person));
+    }
+
+    /**
      * Returns the folders with the displayed people: the folder of the requested person or the folders of the list.
      *
      * @return list<int>
      */
     protected function resolveTreeFolders(): array
     {
-        if ($this->request->hasArgument('person')) {
-            $person = $this->request->getArgument('person');
-            $folder = $this->personRepository->findFolderOfPerson((int)(is_array($person) ? $person['__identity'] ?? 0 : $person));
-            if ($folder > 0) {
-                return [$folder];
-            }
-        }
+        $folder = $this->resolveFolderOfRequestedPerson();
 
-        return $this->personRepository->findFolders($this->resolveStoragePageIds());
+        return $folder > 0 ? [$folder] : $this->personRepository->findFolders($this->resolveStoragePageIds());
     }
 
     /**

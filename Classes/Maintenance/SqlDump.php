@@ -27,7 +27,10 @@ final class SqlDump
         if (!$connection->getDatabasePlatform() instanceof AbstractMySQLPlatform) {
             throw new \RuntimeException('Backups are only possible for MySQL and MariaDB.', 1798750001);
         }
+        // Nobody else may read the file, not even while it is written.
+        $umask = umask(0177);
         $file = gzopen($path, 'wb6');
+        umask($umask);
         if ($file === false) {
             throw new \RuntimeException('The backup file can not be created.', 1798750002);
         }
@@ -60,17 +63,21 @@ final class SqlDump
     /**
      * @param string $command INSERT, INSERT IGNORE or REPLACE
      * @param string $condition Part of the SQL statement, must not contain user input
+     * @param string|null $secretColumns Regular expression, these columns are saved without their values
      */
-    public function writeRows(string $table, string $command = 'INSERT', string $condition = '1 = 1'): void
+    public function writeRows(string $table, string $command = 'INSERT', string $condition = '1 = 1', ?string $secretColumns = null): void
     {
         $name = $this->connection->quoteIdentifier($table);
-        $keys = $names = $isBinary = [];
+        $keys = $names = $isBinary = $empty = [];
         foreach ($this->connection->executeQuery('SHOW COLUMNS FROM ' . $name)->iterateAssociative() as $column) {
             if (str_contains(strtoupper($column['Extra']), 'GENERATED')) {
                 continue;
             }
             $names[$column['Field']] = $this->connection->quoteIdentifier($column['Field']);
             $isBinary[$column['Field']] = preg_match(self::BINARY_TYPES, $column['Type']) === 1;
+            if ($secretColumns !== null && preg_match($secretColumns, $column['Field']) === 1) {
+                $empty[$column['Field']] = $column['Null'] === 'YES' ? null : '';
+            }
             if ($column['Key'] === 'PRI') {
                 $keys[] = $column['Field'];
             }
@@ -98,7 +105,7 @@ final class SqlDump
             ))->fetchAllAssociative();
             foreach ($rows as $row) {
                 $values = [];
-                foreach ($row as $field => $value) {
+                foreach ([...$row, ...$empty] as $field => $value) {
                     $values[] = $this->formatValue($value, $isBinary[$field]);
                 }
                 $line = '(' . implode(',', $values) . ')';

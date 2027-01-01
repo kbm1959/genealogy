@@ -37,6 +37,8 @@ use TYPO3\CMS\Core\Cache\CacheTag;
  */
 class PersonController extends AbstractFrontendController
 {
+    protected const CACHED_ACTIONS = ['show', 'progeny', 'ancestors'];
+
     private const PROGENY_SORT_MODES = ['families', 'generations'];
 
     private const ANCESTORS_SORT_MODES = ['parents', 'generations'];
@@ -66,8 +68,21 @@ class PersonController extends AbstractFrontendController
      */
     protected function initializeAction(): void
     {
+        $this->refuseOtherTrees();
         parent::initializeAction();
         $this->addCacheTags();
+    }
+
+    /**
+     * A page only shows people of its storage folders. Otherwise a family tree on a page with restricted access could be
+     * read on any other page with the plugin.
+     */
+    private function refuseOtherTrees(): void
+    {
+        $folder = $this->resolveFolderOfRequestedPerson();
+        if ($folder > 0 && !in_array($folder, $this->personRepository->findFolders($this->resolveStoragePageIds()), true)) {
+            $this->throwPageNotFound('The person does not belong to the family trees of this page.');
+        }
     }
 
     /**

@@ -23,6 +23,8 @@ use TYPO3\CMS\Extbase\Persistence\PersistenceManagerInterface;
  */
 class ReferenceController extends AbstractFrontendController
 {
+    protected const CACHED_ACTIONS = ['show'];
+
     public const TYPES = [
         'surname' => Surnames::class,
         'givenname' => Givennames::class,
@@ -107,7 +109,7 @@ class ReferenceController extends AbstractFrontendController
         $pid = (int)$this->record?->getPid();
 
         return $pid <= 0 ? [] : array_values(array_filter(
-            $this->personRepository->findFolders(null),
+            $this->personRepository->findFolders($this->resolveStoragePageIds()),
             static fn (int $folder): bool => $folder === $pid || RelatedRecords::getDataFolder($folder) === $pid
         ));
     }

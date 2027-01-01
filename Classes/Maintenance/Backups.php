@@ -19,7 +19,9 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 final class Backups
 {
     public const FOLDER = 'genealogy_backups';
-    private const FILE_NAME = '/^(?:database|tree-(\d+)-([a-z0-9-]*))_(\d{8}-\d{6})\.sql\.gz$/D';
+    private const FILE_NAME = '/^(?:database|tree-(\d+)-([a-z0-9-]*))_(\d{8}-\d{6})(?:-[0-9a-f]{16})?\.sql\.gz$/D';
+    /** Second factors and codes to reset a password. Passwords are saved, because they are only stored encrypted. */
+    private const SECRET_COLUMNS = '/^(mfa.*|password_reset_token|felogin_forgothash)$/i';
     private const DATE_FORMAT = 'Ymd-His';
     /** Only the structure of these tables is saved. Sessions would allow others to take over a login. */
     private const VOLATILE_TABLES = '/^(cache_.*|[bf]e_sessions)$/';
@@ -92,12 +94,15 @@ final class Backups
     public function create(?FamilyTree $tree): string
     {
         GeneralUtility::mkdir_deep($this->getPath());
+        // Only the user of the web server may read the backups. This fails if the folder belongs to someone else.
+        @chmod($this->getPath(), 0700);
         $scope = 'database';
         if ($tree !== null) {
             $title = \Transliterator::create('Any-Latin; de-ASCII; Latin-ASCII; Lower()')?->transliterate($tree->title);
             $scope = 'tree-' . $tree->uid . '-' . substr(trim((string)preg_replace('/[^a-z0-9]+/', '-', (string)$title), '-'), 0, 50);
         }
-        $name = sprintf('%s_%s.sql.gz', $scope, date(self::DATE_FORMAT));
+        // The random part keeps others from guessing the name, if the folder is not protected against web access.
+        $name = sprintf('%s_%s-%s.sql.gz', $scope, date(self::DATE_FORMAT), bin2hex(random_bytes(8)));
         // An incomplete file must not look like a backup.
         $temporaryPath = $this->getPath() . $name . '.part';
         $connection = $this->connectionPool->getConnectionForTable(RecordRelations::PERSON);
@@ -115,19 +120,18 @@ final class Backups
             }
             throw $exception;
         }
-        GeneralUtility::fixPermissions($this->getPath() . $name);
 
         return $name;
     }
 
     private function writeDatabase(SqlDump $dump, Connection $connection): void
     {
-        $dump->write("-- Complete database. Caches and logins are empty.\n");
+        $dump->write("-- Complete database. Caches, logins and second factors are empty.\n");
         $tables = $connection->executeQuery("SHOW FULL TABLES WHERE Table_type = 'BASE TABLE'")->fetchFirstColumn();
         foreach ($tables as $table) {
             $dump->writeStructure($table);
             if (preg_match(self::VOLATILE_TABLES, $table) !== 1) {
-                $dump->writeRows($table);
+                $dump->writeRows($table, secretColumns: in_array($table, ['be_users', 'fe_users'], true) ? self::SECRET_COLUMNS : null);
             }
         }
     }

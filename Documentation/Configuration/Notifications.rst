@@ -7,7 +7,8 @@ Emails about birthdays and wedding days
 The extension can send emails about the birthdays and wedding days of living people.
 Each record "Notification" belongs to one recipient. Create it in the backend module
 :guilabel:`Genealogy maintenance`, function "Notifications", or in the data folder of
-the family tree.
+the family tree. Only administrators can do this, because the emails contain data of
+living people.
 
 * **People:** One or more people. They may be deceased, for example the
   great-grandparents.

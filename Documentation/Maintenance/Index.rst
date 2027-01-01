@@ -78,12 +78,15 @@ downloaded and deleted in the module. This works with MySQL and MariaDB. Photos 
 media files are not included, only their titles, descriptions and links.
 
 * Backups contain data of living people, and those of the complete database also the
-  encrypted passwords. With Composer, the folder ``var`` is outside of the document
+  encrypted passwords. Only the user of the web server can read the files. With Composer, the folder ``var`` is outside of the document
   root, so nobody can open them with a web address. Without Composer, it is
   ``typo3temp/var``. In this case, make sure that the web server denies the access.
 * Keep a copy somewhere else, because the folder is on the same server as the database.
 * The backup of the complete database contains all tables. Caches and logins (sessions)
   are empty.
+* The secrets of the second factor of a login (MFA) are not saved. After you restore the
+  complete database, all users have to set up their second factor again. Until then,
+  the password is enough to log in.
 * The backup of a family tree contains its folders, all its records including deleted
   ones, the changes proposed on the website and the texts of its photos and media files.
   It does not contain website users, page contents and the record history of TYPO3.
@@ -95,6 +98,6 @@ TYPO3 system, because the records keep their uids.
 
 .. code-block:: bash
 
-   gunzip -c var/genealogy_backups/tree-17-example_20261231-120000.sql.gz | mysql -u user -p database
+   gunzip -c var/genealogy_backups/tree-17-example_20261231-120000-0123456789abcdef.sql.gz | mysql -u user -p database
    vendor/bin/typo3 cache:flush
    vendor/bin/typo3 referenceindex:update

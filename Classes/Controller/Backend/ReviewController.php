@@ -258,11 +258,11 @@ final class ReviewController
     {
         $user = $this->getBackendUser();
 
-        return $user->isAdmin() || (
-            $user->workspace === 0
-            && $user->check('tables_modify', self::PERSON_TABLE)
+        // In a workspace, the accepted values would not appear on the website.
+        return $user->workspace === 0 && ($user->isAdmin() || (
+            $user->check('tables_modify', self::PERSON_TABLE)
             && BackendUtility::readPageAccess($folder, $user->getPagePermsClause(Permission::CONTENT_EDIT)) !== false
-        );
+        ));
     }
 
     /**

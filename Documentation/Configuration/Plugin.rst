@@ -14,7 +14,8 @@ The content element :guilabel:`Genealogical Table` has these options in the tab
    * - Option
      - Meaning
    * - Storage folder(s)
-     - Main folders of the family trees to show.
+     - Main folders of the family trees to show. The page of a person from another
+       family tree is not found here.
    * - Recursive depth
      - Also use subfolders of the storage folders, up to this level.
    * - Destination page
