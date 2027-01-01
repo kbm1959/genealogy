@@ -1,7 +1,14 @@
 {
     "name": "kbm/genealogy",
     "type": "typo3-cms-extension",
-    "description": "A typo3 frontend extension to display a pedigree table",
+    "description": "Genealogical Table - Manage family trees and show them on a website: people with relatives, progeny and ancestors, events, photos and sources",
+    "keywords": [
+        "typo3",
+        "genealogy",
+        "family tree",
+        "ancestors"
+    ],
+    "homepage": "https://github.com/kbm1959/genealogy",
     "authors": [
         {
             "name": "Karl Molter",
@@ -9,43 +16,40 @@
         }
     ],
     "license": "GPL-2.0-or-later",
+    "support": {
+        "issues": "https://github.com/kbm1959/genealogy/issues",
+        "source": "https://github.com/kbm1959/genealogy"
+    },
     "require": {
+        "php": "^8.2",
+        "ext-intl": "*",
+        "ext-mbstring": "*",
+        "ext-zlib": "*",
         "sjbr/static-info-tables": "^13.4 || ^14.3",
+        "typo3/cms-backend": "^13.4 || ^14.3",
         "typo3/cms-core": "^13.4 || ^14.3",
-        "typo3/cms-extbase": "^13.4 || ^14.3"
+        "typo3/cms-extbase": "^13.4 || ^14.3",
+        "typo3/cms-fluid": "^13.4 || ^14.3",
+        "typo3/cms-frontend": "^13.4 || ^14.3"
     },
     "suggest": {
         "typo3/cms-scheduler": "Runs the command genealogy:notify once a day, which sends emails about birthdays and wedding days"
-    },
-    "require-dev": {
-        "typo3/testing-framework": "^6.9.0"
     },
     "autoload": {
         "psr-4": {
             "KBM\\Genealogy\\": "Classes"
         }
     },
-    "autoload-dev": {
-        "psr-4": {
-            "KBM\\Genealogy\\Tests\\": "Tests"
-        }
-    },
-    "replace": {
-        "typo3-ter/genealogy": "self.version"
-    },
-    "config": {
-        "vendor-dir": ".Build/vendor",
-        "bin-dir": ".Build/bin"
-    },
-    "scripts": {
-        "post-autoload-dump": [
-            "TYPO3\\TestingFramework\\Composer\\ExtensionTestEnvironment::prepare"
-        ]
-    },
     "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        },
         "typo3/cms": {
-            "web-dir": ".Build/Web",
-            "extension-key": "genealogy"
+            "extension-key": "genealogy",
+            "version": "1.0.0",
+            "Package": {
+                "providesPackages": {}
+            }
         }
     }
 }

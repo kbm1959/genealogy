@@ -64,4 +64,4 @@ several extensions:
 .. code-block:: bash
 
    php Tests/checkLanguageFiles.php . ../gy_gedcom
-Texts for the developer or administrator, like the upgrade wizards, are only in English.
+Texts for the developer or administrator are only in English.

@@ -1,12 +1,12 @@
 # Genealogical Table (genealogy)
 
-TYPO3 extension to manage family trees and show them on a website: people with their their relatives, progeny and ancestors, events, photos and information sources.
+TYPO3 extension to manage family trees and show them on a website: people with their relatives, progeny and ancestors, events, photos and information sources.
 
 ![Page of a person](Documentation/Images/Person.png)
 
 - Overview lists (surnames, givennames, places, ...), pages of people, progeny and ancestors, for all screen sizes
 - Configurable privacy settings that hide the data of living people
-- Frontend editing Form on the website, with a review in the backend
+- Editing form on the website, with a review in the backend
 - Tools to tidy up and save a family tree, email notification service about birthdays and wedding days
 - Labels in English and German
 
@@ -20,8 +20,7 @@ The extension [gy_gedcom](https://github.com/kbm1959/gy_gedcom) imports (version
 ## Installation
 
 ```shell
-composer config repositories.genealogy vcs https://github.com/kbm1959/genealogy
-composer require kbm/genealogy:dev-main
+composer require kbm/genealogy
 vendor/bin/typo3 extension:setup
 vendor/bin/typo3 cache:flush
 ```

@@ -5,7 +5,6 @@ plugin.tx_genealogy {
         layoutRootPaths.0 = {$Genealogy.layoutRootPath}
     }
     persistence {
-        #recursive = 1
         storagePid = {$Genealogy.storagePid}
     }
     settings {
@@ -25,7 +24,6 @@ plugin.tx_genealogy {
         aliveMaxAge = {$Genealogy.aliveMaxAge}
         lastModifiedDateFormat = {$Genealogy.lastModifiedDateFormat}
         storagePid =
-        recursive = 0
         destinationPage =
         displayMode = surnames
         singlePerson =

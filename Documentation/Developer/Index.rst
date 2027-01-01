@@ -55,8 +55,6 @@ Structure
      - Media folder and date of photos
    * - ``Service``
      - Lists, relatives, progeny, ancestors, events, sources and settings
-   * - ``Updates``
-     - Upgrade wizards
    * - ``UserFuncs``, ``ViewHelpers``
      - Labels of the records, and helpers for the templates
 
@@ -83,3 +81,17 @@ Run this command in the folder of the extension. The result is in the folder
 
    docker run --rm --pull always -v $(pwd):/project -it \
        ghcr.io/typo3-documentation/render-guides:latest --config=Documentation
+
+.. _release:
+
+Release a new version
+=====================
+
+Change the version number in these files, and add the changes to the :ref:`change log
+<changelog>`:
+
+*  :file:`composer.json`: ``extra.typo3/cms.version``
+*  :file:`ext_emconf.php`
+*  :file:`Documentation/guides.xml`
+
+The Git tag is exactly the version number, for example ``1.0.0``.

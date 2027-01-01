@@ -4,23 +4,14 @@
 Change log
 ==========
 
-There are no releases yet. The version of the extension is 0.0.1, and all changes are
-in the `list of commits on GitHub
-<https://github.com/kbm1959/genealogy/commits/main>`__. The most important ones:
+All changes are in the `list of commits on GitHub
+<https://github.com/kbm1959/genealogy/commits/main>`__.
 
-January 2027
-============
+1.0.0 (January 2027)
+====================
 
-*  Security: a page only shows people of its storage folders, and the result of a
-   manipulated request is no longer stored in the cache
-*  Security: backups contain no second factors and can only be read by the web server
-*  Security: only administrators can edit notifications, and the buttons for addresses
-   respect the access to other family trees
+First release, for TYPO3 v13.4 and v14.3.
 
-December 2026
-=============
-
-*  Compatible with TYPO3 v14
 *  New design of the website for all screen sizes, photo gallery, much faster lists
 *  Data folder and settings for each family tree, privacy settings for names of
    hidden people

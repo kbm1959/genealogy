@@ -8,22 +8,6 @@ services:
   KBM\Genealogy\:
     resource: '../Classes/*'
 
-  # The attribute for upgrade wizards has different names in TYPO3 13 and 14.
-  KBM\Genealogy\Updates\TitleSuffixWizard:
-    tags:
-      - name: install.upgradewizard
-        identifier: genealogy_titleSuffixes
-
-  KBM\Genealogy\Updates\LivingPlaceWizard:
-    tags:
-      - name: install.upgradewizard
-        identifier: genealogy_livingPlaces
-
-  KBM\Genealogy\Updates\MediaPosterWizard:
-    tags:
-      - name: install.upgradewizard
-        identifier: genealogy_mediaPosters
-
   KBM\Genealogy\Command\NotifyCommand:
     tags:
       - name: console.command

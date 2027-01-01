@@ -16,8 +16,6 @@ The content element :guilabel:`Genealogical Table` has these options in the tab
    * - Storage folder(s)
      - Main folders of the family trees to show. The page of a person from another
        family tree is not found here.
-   * - Recursive depth
-     - Also use subfolders of the storage folders, up to this level.
    * - Destination page
      - Page that shows people, lists, progeny and ancestors. It needs the same
        content element. If it is empty, the current page is used.

@@ -10,6 +10,7 @@ Requirements
 ============
 
 *  TYPO3 v13.4 or v14.3
+*  MySQL or MariaDB, other databases are not tested
 *  The extension `static_info_tables
    <https://extensions.typo3.org/extension/static_info_tables>`__ for countries
    and regions. Composer installs it automatically.
@@ -21,13 +22,14 @@ Requirements
 Install the extension
 =====================
 
-#. Add the repository to the file :file:`composer.json` of your project, and
-   require the package:
+#. Install the package with Composer:
 
    .. code-block:: bash
 
-      composer config repositories.genealogy vcs https://github.com/kbm1959/genealogy
-      composer require kbm/genealogy:dev-main
+      composer require kbm/genealogy
+
+   Without Composer, install ``genealogy`` in the module :guilabel:`Extensions`.
+   Install ``static_info_tables`` first.
 
 #. Create the tables and import the countries:
 

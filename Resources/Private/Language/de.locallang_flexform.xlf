@@ -11,34 +11,6 @@
 				<source>Storage folder(s)</source>
 				<target>Datenordner</target>
 			</trans-unit>
-			<trans-unit id="flexform.settings.recursive" resname="flexform.settings.recursive">
-				<source>Recursive depth</source>
-				<target>Ebenen der Unterordner</target>
-			</trans-unit>
-			<trans-unit id="flexform.settings.recursive.0" resname="flexform.settings.recursive.0">
-				<source>0</source>
-				<target>0</target>
-			</trans-unit>
-			<trans-unit id="flexform.settings.recursive.1" resname="flexform.settings.recursive.1">
-				<source>1</source>
-				<target>1</target>
-			</trans-unit>
-			<trans-unit id="flexform.settings.recursive.2" resname="flexform.settings.recursive.2">
-				<source>2</source>
-				<target>2</target>
-			</trans-unit>
-			<trans-unit id="flexform.settings.recursive.3" resname="flexform.settings.recursive.3">
-				<source>3</source>
-				<target>3</target>
-			</trans-unit>
-			<trans-unit id="flexform.settings.recursive.4" resname="flexform.settings.recursive.4">
-				<source>4</source>
-				<target>4</target>
-			</trans-unit>
-			<trans-unit id="flexform.settings.recursive.all" resname="flexform.settings.recursive.all">
-				<source>All levels</source>
-				<target>Alle Ebenen</target>
-			</trans-unit>
 			<trans-unit id="flexform.settings.destinationPage" resname="flexform.settings.destinationPage">
 				<source>Destination page</source>
 				<target>Zielseite</target>
