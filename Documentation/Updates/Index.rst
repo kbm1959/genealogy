@@ -24,5 +24,14 @@ In TYPO3 v14, the module :guilabel:`Maintenance` is in the group :guilabel:`Syst
 
    Make a :ref:`backup <backup>` before the update.
 
-Changes that need more steps are described on this page. Version 1.0.0 is the first
-release, so there are none yet.
+Changes that need more steps are described on this page.
+
+.. _update-1-0-1:
+
+Version 1.0.1
+=============
+
+The old field "Label Name" of places (column ``label_name`` in the table
+``tx_genealogy_domain_model_location``) is no longer used. If you want to keep a text from
+it, move it to the comment of the place. Then you can remove the column with
+:guilabel:`Analyze Database Structure`. The field of people with the same name stays.
