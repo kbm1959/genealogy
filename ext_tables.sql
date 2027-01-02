@@ -13,7 +13,6 @@ CREATE TABLE tx_genealogy_domain_model_marriage (
 
 CREATE TABLE tx_genealogy_domain_model_location (
 	sys_language_uid int(11) NOT NULL DEFAULT 0,
-	label_name varchar(255) NOT NULL DEFAULT '',
 	sorting_child int(11) NOT NULL DEFAULT '0',
 );
 

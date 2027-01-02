@@ -12,6 +12,10 @@ Next version
 
 *  The date of the last change on the page of a person is always aligned to the right,
    also in themes that limit the width of paragraphs, like Camino
+*  The old field "Label Name" of places is removed, because nothing used it any more.
+   Lists show the country of a place without a city.
+   :guilabel:`Analyze Database Structure` removes the column ``label_name``. Before, move
+   texts you still need to the comment of the place.
 
 1.0.0 (January 2027)
 ====================

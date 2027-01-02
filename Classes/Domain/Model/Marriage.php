@@ -948,7 +948,7 @@ class Marriage extends AbstractEntity
      */
     public function getMarriageCity(): string
     {
-        return $this->readRelatedValue($this->marriageLocation, 'getCity', 'getLabelName');
+        return $this->readRelatedValue($this->marriageLocation, 'getCity', 'getCountryName');
     }
 
     /**

@@ -2443,31 +2443,11 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     }
 
     /**
-     * Returns birth location label.
-     *
-     * @return string
-     */
-    public function getBirthLocationLabel(): string
-    {
-        return $this->readRelatedValue($this->birthLocation, 'getLabelName');
-    }
-
-    /**
-     * Returns death location label.
-     *
-     * @return string
-     */
-    public function getDeathLocationLabel(): string
-    {
-        return $this->readRelatedValue($this->deathLocation, 'getLabelName');
-    }
-
-    /**
      * Returns only the city of birth, for lists.
      */
     public function getBirthCity(): string
     {
-        return $this->readRelatedValue($this->birthLocation, 'getCity', 'getLabelName');
+        return $this->readRelatedValue($this->birthLocation, 'getCity', 'getCountryName');
     }
 
     /**
@@ -2475,7 +2455,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      */
     public function getBaptismCity(): string
     {
-        return $this->readRelatedValue($this->baptismLocation, 'getCity', 'getLabelName');
+        return $this->readRelatedValue($this->baptismLocation, 'getCity', 'getCountryName');
     }
 
     /**
@@ -2483,7 +2463,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      */
     public function getDeathCity(): string
     {
-        return $this->readRelatedValue($this->deathLocation, 'getCity', 'getLabelName');
+        return $this->readRelatedValue($this->deathLocation, 'getCity', 'getCountryName');
     }
 
     /**
@@ -2491,7 +2471,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      */
     public function getBurialCity(): string
     {
-        return $this->readRelatedValue($this->burialLocation, 'getCity', 'getLabelName');
+        return $this->readRelatedValue($this->burialLocation, 'getCity', 'getCountryName');
     }
 
     /**
@@ -2501,7 +2481,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
     {
         $cities = [];
         foreach ($this->getLivingPlaces() as $place) {
-            $cities[] = $this->readRelatedValue($place, 'getCity', 'getLabelName');
+            $cities[] = $this->readRelatedValue($place, 'getCity', 'getCountryName');
         }
 
         return implode(', ', array_unique(array_filter($cities)));
@@ -2641,7 +2621,7 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      */
     public function getProfessionLabel(): string
     {
-        return $this->readRelatedValue($this->profession, 'getProfession', 'getLabelName');
+        return $this->readRelatedValue($this->profession, 'getProfession');
     }
 
     /**
@@ -2649,6 +2629,6 @@ class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
      */
     public function getDenominationLabel(): string
     {
-        return $this->readRelatedValue($this->denomination, 'getLongTitle', 'getShortTitle', 'getLabelName');
+        return $this->readRelatedValue($this->denomination, 'getLongTitle', 'getShortTitle');
     }
 }

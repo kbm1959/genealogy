@@ -655,14 +655,6 @@
 				<source>Enter zip of city</source>
 				<target>Postleitzahl des Ortes</target>
 			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_location.label_name" resname="tx_genealogy_domain_model_location.label_name">
-				<source>Label Name</source>
-				<target>Bezeichnung</target>
-			</trans-unit>
-			<trans-unit id="tx_genealogy_domain_model_location.label_name.description" resname="tx_genealogy_domain_model_location.label_name.description">
-				<source>Label Name</source>
-				<target>Bezeichnung in Listen</target>
-			</trans-unit>
 			<trans-unit id="tx_genealogy_domain_model_location.lo_comment" resname="tx_genealogy_domain_model_location.lo_comment">
 				<source>Location Comment</source>
 				<target>Kommentar zum Ort</target>

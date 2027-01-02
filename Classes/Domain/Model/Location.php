@@ -50,13 +50,6 @@ class Location extends AbstractEntity implements ReferencedRecord
     protected int $zip = 0;
 
     /**
-     * labelName
-     *
-     * @var string
-     */
-    protected string $labelName = '';
-
-    /**
      * loComment
      *
      * @var string
@@ -248,27 +241,6 @@ class Location extends AbstractEntity implements ReferencedRecord
     }
 
     /**
-     * Returns the labelName
-     *
-     * @return string labelName
-     */
-    public function getLabelName() : string
-    {
-        return $this->labelName;
-    }
-
-    /**
-     * Sets the labelName
-     *
-     * @param string $labelName
-     * @return void
-     */
-    public function setLabelName(string $labelName) : void
-    {
-        $this->labelName = $labelName;
-    }
-
-    /**
      * Returns the region
      *
      * @return \KBM\Genealogy\Domain\Model\Statictables
@@ -326,7 +298,7 @@ class Location extends AbstractEntity implements ReferencedRecord
     public function getReferenceName(): string
     {
         // Some places have only a country.
-        return trim($this->city) ?: $this->getCountryName() ?: trim($this->labelName);
+        return trim($this->city) ?: $this->getCountryName();
     }
 
     public function getReferenceSource(): ?Source

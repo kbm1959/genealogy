@@ -19,7 +19,7 @@ return [
             'starttime' => 'starttime',
             'endtime' => 'endtime',
         ],
-        'searchFields' => 'city,label_name,lo_comment,longitude,latitude,location_link',
+        'searchFields' => 'city,lo_comment,longitude,latitude,location_link',
         'typeicon_classes' => [
             'default' => 'gy-location-icon',
         ],
@@ -61,17 +61,6 @@ return [
                 'range' => [
                     'upper' => mktime(0, 0, 0, 1, 1, 2038)
                 ],
-            ],
-        ],
-        'label_name' => [
-            'exclude' => true,
-            'label' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_location.label_name',
-            'description' => 'LLL:EXT:genealogy/Resources/Private/Language/locallang_db.xlf:tx_genealogy_domain_model_location.label_name.description',
-            'config' => [
-                'type' => 'input',
-                'size' => 30,
-                'eval' => 'trim',
-                'default' => ''
             ],
         ],
         'city' => [

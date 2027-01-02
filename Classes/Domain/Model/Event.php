@@ -152,7 +152,7 @@ class Event extends AbstractEntity
      */
     public function getCity(): string
     {
-        return $this->readRelatedValue($this->eventLocation, 'getCity', 'getLabelName');
+        return $this->readRelatedValue($this->eventLocation, 'getCity', 'getCountryName');
     }
 
     public function getLocationDetails(): string
