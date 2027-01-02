@@ -7,6 +7,12 @@ Change log
 All changes are in the `list of commits on GitHub
 <https://github.com/kbm1959/genealogy/commits/main>`__.
 
+Next version
+============
+
+*  The date of the last change on the page of a person is always aligned to the right,
+   also in themes that limit the width of paragraphs, like Camino
+
 1.0.0 (January 2027)
 ====================
 

@@ -631,6 +631,8 @@
 }
 
 .gy-person__modified {
+	/* Not only the text: a theme can limit the width of paragraphs. */
+	justify-self: end;
 	color: var(--gy-muted);
 	font-size: 0.8em;
 	text-align: end;
